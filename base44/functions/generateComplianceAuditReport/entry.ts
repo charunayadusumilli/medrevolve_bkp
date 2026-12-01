@@ -445,6 +445,10 @@ function buildEmailHTML(items) {
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
+    const user = await base44.auth.me().catch(() => null);
+    if (!user || user.role !== 'admin') {
+      return Response.json({ error: 'Admin access required' }, { status: 403 });
+    }
 
     // Use admin email from env, or fallback
     const adminEmail = Deno.env.get('ADMIN_EMAIL') || 'info@medrevolve.com';

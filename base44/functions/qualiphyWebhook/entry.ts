@@ -32,8 +32,35 @@ async function sendEmail(base44, { to, subject, html }) {
   if (!res.ok) throw new Error(data.error?.message || 'Gmail send failed');
 }
 
+// Shared-secret check for inbound webhooks. The sender must present the secret as the
+// "x-webhook-secret" header or the "secret" query parameter. Fails closed.
+async function sameSecret(given, expected) {
+  const digest = async (value) =>
+    new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)));
+  const [a, b] = await Promise.all([digest(given), digest(expected)]);
+  return a.reduce((diff, byte, i) => diff | (byte ^ b[i]), 0) === 0;
+}
+
+async function rejectUnknownCaller(req, secretName) {
+  const expected = Deno.env.get(secretName);
+  if (!expected) {
+    console.error(`Webhook rejected: ${secretName} is not set`);
+    return Response.json({ error: 'Webhook not configured' }, { status: 503 });
+  }
+  const given = req.headers.get('x-webhook-secret') || new URL(req.url).searchParams.get('secret') || '';
+  if (!given || !(await sameSecret(given, expected))) {
+    console.warn('Webhook rejected: missing or wrong secret');
+    return Response.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+  return null;
+}
+
+// Point the Qualiphy webhook at .../functions/qualiphyWebhook?secret=<QUALIPHY_WEBHOOK_SECRET>
 Deno.serve(async (req) => {
   try {
+    const rejected = await rejectUnknownCaller(req, 'QUALIPHY_WEBHOOK_SECRET');
+    if (rejected) return rejected;
+
     const base44 = createClientFromRequest(req);
     const payload = await req.json();
 
