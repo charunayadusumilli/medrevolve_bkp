@@ -225,11 +225,8 @@ Deno.serve(async (req) => {
       <tr><td align="center" style="border-top:1px solid rgba(255,255,255,0.15);padding-top:12px;padding-bottom:8px;">
         <table cellpadding="0" cellspacing="0">
           <tr>
-            <td style="padding:0 6px;"><a href="https://instagram.com/medrevolve" style="text-decoration:none;"><img src="https://cdn-icons-png.flaticon.com/32/174/174857.png" alt="Instagram" style="width:16px;height:16px;opacity:0.7;" /></a></td>
             <td style="padding:0 6px;"><a href="https://twitter.com/medrevolve" style="text-decoration:none;"><img src="https://cdn-icons-png.flaticon.com/32/733/733579.png" alt="Twitter" style="width:16px;height:16px;opacity:0.7;" /></a></td>
-            <td style="padding:0 6px;"><a href="https://facebook.com/medrevolve" style="text-decoration:none;"><img src="https://cdn-icons-png.flaticon.com/32/174/174848.png" alt="Facebook" style="width:16px;height:16px;opacity:0.7;" /></a></td>
             <td style="padding:0 6px;"><a href="https://youtube.com/@medrevolve" style="text-decoration:none;"><img src="https://cdn-icons-png.flaticon.com/32/174/174860.png" alt="YouTube" style="width:16px;height:16px;opacity:0.7;" /></a></td>
-            <td style="padding:0 6px;"><a href="https://linkedin.com/company/medrevolve" style="text-decoration:none;"><img src="https://cdn-icons-png.flaticon.com/32/174/174857.png" alt="LinkedIn" style="width:16px;height:16px;opacity:0.7;" /></a></td>
           </tr>
         </table>
       </td></tr>
@@ -322,11 +319,8 @@ Deno.serve(async (req) => {
       <tr><td align="center" style="border-top:1px solid rgba(255,255,255,0.12);padding-top:10px;padding-bottom:6px;">
         <table cellpadding="0" cellspacing="0">
           <tr>
-            <td style="padding:0 5px;"><a href="https://instagram.com/medrevolve" style="text-decoration:none;"><img src="https://cdn-icons-png.flaticon.com/32/174/174857.png" alt="Instagram" style="width:14px;height:14px;opacity:0.65;" /></a></td>
             <td style="padding:0 5px;"><a href="https://twitter.com/medrevolve" style="text-decoration:none;"><img src="https://cdn-icons-png.flaticon.com/32/733/733579.png" alt="Twitter" style="width:14px;height:14px;opacity:0.65;" /></a></td>
-            <td style="padding:0 5px;"><a href="https://facebook.com/medrevolve" style="text-decoration:none;"><img src="https://cdn-icons-png.flaticon.com/32/174/174848.png" alt="Facebook" style="width:14px;height:14px;opacity:0.65;" /></a></td>
             <td style="padding:0 5px;"><a href="https://youtube.com/@medrevolve" style="text-decoration:none;"><img src="https://cdn-icons-png.flaticon.com/32/174/174860.png" alt="YouTube" style="width:14px;height:14px;opacity:0.65;" /></a></td>
-            <td style="padding:0 5px;"><a href="https://linkedin.com/company/medrevolve" style="text-decoration:none;"><img src="https://cdn-icons-png.flaticon.com/32/174/174857.png" alt="LinkedIn" style="width:14px;height:14px;opacity:0.65;" /></a></td>
           </tr>
         </table>
       </td></tr>

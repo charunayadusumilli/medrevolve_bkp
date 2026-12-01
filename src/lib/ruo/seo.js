@@ -143,9 +143,7 @@ export const organizationSchema = {
   description:
     'Reference materials for in-vitro laboratory research. Third-party tested, lot-matched certificates of analysis, research use only.',
   sameAs: [
-    'https://www.instagram.com/medrevolve',
     'https://www.tiktok.com/@medrevolve',
-    'https://www.linkedin.com/company/medrevolve',
   ],
 };
 

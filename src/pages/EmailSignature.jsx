@@ -18,20 +18,11 @@ const SIGNATURE_HTML = `
     <span style="color:#5A6B5A;font-size:13px;">📞 (234) 567-890 | ✉️ rned@medrevolve.com</span>
   </div>
   <div style="padding-top:8px;border-top:1px solid #E8E0D5;padding-bottom:8px;">
-    <a href="https://instagram.com/medrevolve" style="text-decoration:none;margin-right:8px;">
-      <img src="https://cdn-icons-png.flaticon.com/32/174/174857.png" alt="Instagram" style="width:18px;height:18px;" />
-    </a>
     <a href="https://twitter.com/medrevolve" style="text-decoration:none;margin-right:8px;">
       <img src="https://cdn-icons-png.flaticon.com/32/733/733579.png" alt="Twitter" style="width:18px;height:18px;" />
     </a>
-    <a href="https://facebook.com/medrevolve" style="text-decoration:none;margin-right:8px;">
-      <img src="https://cdn-icons-png.flaticon.com/32/174/174848.png" alt="Facebook" style="width:18px;height:18px;" />
-    </a>
     <a href="https://youtube.com/@medrevolve" style="text-decoration:none;margin-right:8px;">
       <img src="https://cdn-icons-png.flaticon.com/32/174/174860.png" alt="YouTube" style="width:18px;height:18px;" />
-    </a>
-    <a href="https://linkedin.com/company/medrevolve" style="text-decoration:none;">
-      <img src="https://cdn-icons-png.flaticon.com/32/174/174857.png" alt="LinkedIn" style="width:18px;height:18px;" />
     </a>
   </div>
   <div style="padding-top:8px;font-size:11px;color:#8B9A8B;">

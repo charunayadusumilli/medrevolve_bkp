@@ -31,28 +31,13 @@ export const EmailSignatureHTML = `
       <table cellpadding="0" cellspacing="0" border="0">
         <tr>
           <td style="padding-right: 8px;">
-            <a href="https://instagram.com/medrevolve" style="text-decoration: none;">
-              <img src="https://cdn-icons-png.flaticon.com/32/174/174857.png" alt="Instagram" style="width: 18px; height: 18px;" />
-            </a>
-          </td>
-          <td style="padding-right: 8px;">
             <a href="https://twitter.com/medrevolve" style="text-decoration: none;">
               <img src="https://cdn-icons-png.flaticon.com/32/733/733579.png" alt="Twitter" style="width: 18px; height: 18px;" />
             </a>
           </td>
           <td style="padding-right: 8px;">
-            <a href="https://facebook.com/medrevolve" style="text-decoration: none;">
-              <img src="https://cdn-icons-png.flaticon.com/32/174/174848.png" alt="Facebook" style="width: 18px; height: 18px;" />
-            </a>
-          </td>
-          <td style="padding-right: 8px;">
             <a href="https://youtube.com/@medrevolve" style="text-decoration: none;">
               <img src="https://cdn-icons-png.flaticon.com/32/174/174860.png" alt="YouTube" style="width: 18px; height: 18px;" />
-            </a>
-          </td>
-          <td>
-            <a href="https://linkedin.com/company/medrevolve" style="text-decoration: none;">
-              <img src="https://cdn-icons-png.flaticon.com/32/174/174857.png" alt="LinkedIn" style="width: 18px; height: 18px;" />
             </a>
           </td>
         </tr>
@@ -82,20 +67,11 @@ export default function EmailSignature() {
         <p>📞 (234) 567-890 | ✉️ rned@medrevolve.com</p>
       </div>
       <div className="flex gap-2 mb-3 pt-3 border-t border-[#E8E0D5]">
-        <a href="https://instagram.com/medrevolve" target="_blank" rel="noopener noreferrer" className="hover:opacity-70">
-          <img src="https://cdn-icons-png.flaticon.com/32/174/174857.png" alt="Instagram" className="w-4 h-4" />
-        </a>
         <a href="https://twitter.com/medrevolve" target="_blank" rel="noopener noreferrer" className="hover:opacity-70">
           <img src="https://cdn-icons-png.flaticon.com/32/733/733579.png" alt="Twitter" className="w-4 h-4" />
         </a>
-        <a href="https://facebook.com/medrevolve" target="_blank" rel="noopener noreferrer" className="hover:opacity-70">
-          <img src="https://cdn-icons-png.flaticon.com/32/174/174848.png" alt="Facebook" className="w-4 h-4" />
-        </a>
         <a href="https://youtube.com/@medrevolve" target="_blank" rel="noopener noreferrer" className="hover:opacity-70">
           <img src="https://cdn-icons-png.flaticon.com/32/174/174860.png" alt="YouTube" className="w-4 h-4" />
-        </a>
-        <a href="https://linkedin.com/company/medrevolve" target="_blank" rel="noopener noreferrer" className="hover:opacity-70">
-          <img src="https://cdn-icons-png.flaticon.com/32/174/174857.png" alt="LinkedIn" className="w-4 h-4" />
         </a>
       </div>
       <p className="text-xs text-[#8B9A8B]">

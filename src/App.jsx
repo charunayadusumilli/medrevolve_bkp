@@ -6,6 +6,7 @@ import NavigationTracker from '@/lib/NavigationTracker'
 import { pagesConfig } from './pages.config'
 import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
+import RequireAuth from '@/components/auth/RequireAuth';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 // ── ADMIN-ONLY INTERNAL TOOLS (auth-gated) ────────────────────────────────────
@@ -251,7 +252,7 @@ const AuthenticatedApp = () => {
       {/* ── TRACKED CAMPAIGN LINK — public, records the click then redirects ── */}
       <Route path="/go/:code" element={<GoLink />} />
       <Route path="/SystemArchitecture" element={<LayoutWrapper currentPageName="SystemArchitecture"><SystemArchitecture /></LayoutWrapper>} />
-      <Route path="/ComplianceAuditReport" element={<LayoutWrapper currentPageName="ComplianceAuditReport"><ComplianceAuditReport /></LayoutWrapper>} />
+      <Route path="/ComplianceAuditReport" element={<LayoutWrapper currentPageName="ComplianceAuditReport"><RequireAuth portalName="Compliance Audit" requiredRole="admin"><ComplianceAuditReport /></RequireAuth></LayoutWrapper>} />
       <Route path="/ProjectManagement" element={<LayoutWrapper currentPageName="ProjectManagement"><ProjectManagement /></LayoutWrapper>} />
       <Route path="/MarketingDashboard" element={<LayoutWrapper currentPageName="MarketingDashboard"><AuthGate><MarketingDashboard /></AuthGate></LayoutWrapper>} />
       <Route path="/SocialMediaDashboard" element={<LayoutWrapper currentPageName="SocialMediaDashboard"><AuthGate><SocialMediaDashboard /></AuthGate></LayoutWrapper>} />
@@ -260,11 +261,11 @@ const AuthenticatedApp = () => {
       <Route path="/MerchantInventoryPage" element={<LayoutWrapper currentPageName="MerchantInventoryPage"><MerchantInventoryPage /></LayoutWrapper>} />
       <Route path="/MerchantDomainPage" element={<LayoutWrapper currentPageName="MerchantDomainPage"><MerchantDomainPage /></LayoutWrapper>} />
       <Route path="/ProviderDashboard" element={<LayoutWrapper currentPageName="ProviderDashboard"><AuthGate><ProviderDashboard /></AuthGate></LayoutWrapper>} />
-      <Route path="/ProviderContracts" element={<LayoutWrapper currentPageName="ProviderContracts"><ProviderContracts /></LayoutWrapper>} />
-      <Route path="/PharmacyContracts" element={<LayoutWrapper currentPageName="PharmacyContracts"><PharmacyContracts /></LayoutWrapper>} />
+      <Route path="/ProviderContracts" element={<LayoutWrapper currentPageName="ProviderContracts"><RequireAuth portalName="Provider Contracts" requiredRole="admin"><ProviderContracts /></RequireAuth></LayoutWrapper>} />
+      <Route path="/PharmacyContracts" element={<LayoutWrapper currentPageName="PharmacyContracts"><RequireAuth portalName="Pharmacy Contracts" requiredRole="admin"><PharmacyContracts /></RequireAuth></LayoutWrapper>} />
       <Route path="/ProviderOutreach" element={<LayoutWrapper currentPageName="ProviderOutreach"><ProviderOutreach /></LayoutWrapper>} />
       <Route path="/PartnerPortal" element={<LayoutWrapper currentPageName="PartnerPortal"><PartnerPortal /></LayoutWrapper>} />
-      <Route path="/PartnerCompliance" element={<LayoutWrapper currentPageName="PartnerCompliance"><PartnerCompliance /></LayoutWrapper>} />
+      <Route path="/PartnerCompliance" element={<LayoutWrapper currentPageName="PartnerCompliance"><RequireAuth portalName="Partner Compliance"><PartnerCompliance /></RequireAuth></LayoutWrapper>} />
       <Route path="/PartnerProgram" element={<Navigate to="/services" replace />} />
       <Route path="/PartnerSignup" element={<LayoutWrapper currentPageName="PartnerSignup"><PartnerSignup /></LayoutWrapper>} />
       <Route path="/EmailAudit" element={<LayoutWrapper currentPageName="EmailAudit"><EmailAudit /></LayoutWrapper>} />

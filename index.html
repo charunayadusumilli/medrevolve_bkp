@@ -74,8 +74,6 @@
             "availableLanguage": "English"
           },
           "sameAs": [
-            "https://www.instagram.com/medrevolve",
-            "https://www.facebook.com/medrevolve",
             "https://www.tiktok.com/@medrevolve"
           ]
         },
@@ -157,15 +155,74 @@
       fetchpriority="high"
     />
 
-    <!-- Google tag (gtag.js) — GA4 (G-BZTEFSTDPL) + Google Ads (AW-18231023166) unified -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BZTEFSTDPL"></script>
+    <!-- Consent first: GA4 (G-BZTEFSTDPL) and Google Ads (AW-18231023166) load only after the
+         visitor chooses cookies in Cookiebot, and stay off on intake, care, cart and checkout pages. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-BZTEFSTDPL');
-      gtag('config', 'AW-18231023166');
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      (function () {
+        var GA_ID = 'G-BZTEFSTDPL';
+        var ADS_ID = 'AW-18231023166';
+        // React Router matches paths without regard to case.
+        var HEALTH = /^\/(intake|start|questionnaire|patientonboarding|customerintake|phoneintake|visittypeselector|bookappointment|myappointments|waitingroom|videocall|consultations|qualiphyconsult|autorxfollowup|patientportal|messages|cart|checkout|dtc-cart)(\/|$)/i;
+        var loaded = false;
+        var configured = {};
+
+        window.mrIsHealthPage = function () { return HEALTH.test(window.location.pathname); };
+
+        function configure(id) {
+          if (configured[id]) return;
+          if (!loaded) {
+            loaded = true;
+            gtag('js', new Date());
+            var tag = document.createElement('script');
+            tag.async = true;
+            tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+            document.head.appendChild(tag);
+          }
+          configured[id] = true;
+          gtag('config', id);
+        }
+
+        function apply() {
+          var bot = window.Cookiebot;
+          var choice = bot && bot.hasResponse ? bot.consent : null;
+          var health = window.mrIsHealthPage();
+          var stats = !health && !!(choice && choice.statistics);
+          var ads = !health && !!(choice && choice.marketing);
+          window['ga-disable-' + GA_ID] = !stats;
+          gtag('consent', 'update', {
+            analytics_storage: stats ? 'granted' : 'denied',
+            ad_storage: ads ? 'granted' : 'denied',
+            ad_user_data: ads ? 'granted' : 'denied',
+            ad_personalization: ads ? 'granted' : 'denied'
+          });
+          if (stats) configure(GA_ID);
+          if (ads) configure(ADS_ID);
+        }
+
+        ['CookiebotOnConsentReady', 'CookiebotOnAccept', 'CookiebotOnDecline', 'popstate'].forEach(function (name) {
+          window.addEventListener(name, apply);
+        });
+        // Re-check on in-app navigation, before any tag reacts to the new address.
+        ['pushState', 'replaceState'].forEach(function (method) {
+          var original = window.history[method];
+          window.history[method] = function () {
+            var result = original.apply(this, arguments);
+            apply();
+            return result;
+          };
+        });
+        window['ga-disable-' + GA_ID] = true;
+      })();
     </script>
+    <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="f872245e-106f-4258-bb1a-084567404e79" type="text/javascript" async></script>
 
     <!-- ═══════════════════════════════════════════════════════════════
          TODO — Add when IDs are ready:
