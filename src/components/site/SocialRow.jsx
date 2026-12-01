@@ -1,10 +1,9 @@
 import React from 'react';
-import { Youtube, Music2, Twitter } from 'lucide-react';
+import { Youtube, Music2 } from 'lucide-react';
 
 const PROFILES = [
   { label: 'TikTok', href: 'https://www.tiktok.com/@medrevolve', Icon: Music2 },
   { label: 'YouTube', href: 'https://www.youtube.com/@medrevolve', Icon: Youtube },
-  { label: 'X', href: 'https://x.com/medrevolve', Icon: Twitter },
 ];
 
 export default function SocialRow({ tone = 'light' }) {
