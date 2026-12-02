@@ -4,11 +4,11 @@
   "properties": {
     "name": {
       "type": "string",
-      "description": "Folder name"
+      "description": "Folder or file name"
     },
     "folder_id": {
       "type": "string",
-      "description": "Google Drive folder ID"
+      "description": "Google Drive folder ID, or file ID for kind=file"
     },
     "parent_id": {
       "type": "string",
@@ -17,10 +17,57 @@
     "path": {
       "type": "string",
       "description": "Human-readable path, e.g. MedRevolve/Providers"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "folder",
+        "file"
+      ],
+      "default": "folder",
+      "enumColors": [
+        "blue",
+        "gray"
+      ],
+      "description": "folder = Drive folder, file = copied file"
+    },
+    "mime_type": {
+      "type": "string",
+      "description": "MIME type for files"
+    },
+    "size_bytes": {
+      "type": "number",
+      "description": "File size in bytes"
+    },
+    "source_url": {
+      "type": "string",
+      "description": "Where the file was copied from"
     }
   },
   "required": [
     "name",
     "folder_id"
-  ]
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
 }
