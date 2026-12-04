@@ -71,6 +71,8 @@ import B2BServices from './pages/b2b/Services';
 import B2BPartners from './pages/b2b/Partners';
 import B2BAudit from './pages/b2b/Audit';
 import B2BServiceDetail from './pages/b2b/ServiceDetail';
+import B2BLaunch from './pages/b2b/Launch';
+import B2BLaunchSuccess from './pages/b2b/LaunchSuccess';
 import TelehealthMarketingServices from './pages/TelehealthMarketingServices';
 import MediaKitIndex from './pages/b2b/MediaKitIndex';
 import MediaKitPage from './pages/b2b/MediaKitPage';
@@ -344,6 +346,8 @@ const AuthenticatedApp = () => {
       />
       <Route path="/services" element={<PartnerLayout><B2BServices /></PartnerLayout>} />
       <Route path="/services/:slug" element={<PartnerLayout><B2BServiceDetail /></PartnerLayout>} />
+      <Route path="/launch" element={<PartnerLayout><B2BLaunch /></PartnerLayout>} />
+      <Route path="/launch/success" element={<PartnerLayout><B2BLaunchSuccess /></PartnerLayout>} />
       <Route path="/marketing" element={<PartnerLayout><TelehealthMarketingServices /></PartnerLayout>} />
       <Route path="/media-kit" element={<PartnerLayout><MediaKitIndex /></PartnerLayout>} />
       <Route path="/media-kit/:slug" element={<PartnerLayout><MediaKitPage /></PartnerLayout>} />
