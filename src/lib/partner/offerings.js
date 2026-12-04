@@ -31,6 +31,29 @@ const PAY = {
 
 export const AUDIT_URL = PAY.audit;
 
+/**
+ * December 2026 launch offer. The amount charged is fixed server-side in the
+ * b2bLaunchCheckout function; this object is display copy only.
+ */
+export const LAUNCH_OFFER = {
+  code: 'launch-2026-12',
+  price: '$4,999',
+  label: 'December launch offer',
+  endsLabel: 'Ends December 31, 2026',
+  endsAt: '2027-01-01T05:00:00Z',
+  path: '/launch',
+  headline: 'Every platform feature. One setup fee of $4,999.',
+  support: 'Ongoing support from about $1,000 a month, sized to the customer volume you need us to handle. Quoted before you commit.',
+};
+
+export function launchOfferActive(now = Date.now()) {
+  return now < Date.parse(LAUNCH_OFFER.endsAt);
+}
+
+export function launchHref(serviceSlug) {
+  return serviceSlug ? `${LAUNCH_OFFER.path}?service=${serviceSlug}` : LAUNCH_OFFER.path;
+}
+
 export const RUO_CATEGORIES = [
   {
     name: 'GLP-1 compounds',
@@ -241,19 +264,20 @@ export const PLATFORM_SERVICES = [
   {
     slug: 'full-platform-bundle',
     name: 'Full Platform Bundle',
-    price: '$4,000 setup + $250 / month',
-    ballpark: 'About $4,000 setup, then $250 a month',
-    summary: 'Every module above in one engagement, on one monthly fee.',
-    detail: 'Every module above, one engagement.',
+    price: '$4,999 setup (December offer) + support from ~$1,000 / month',
+    ballpark: '$4,999 one-time setup through Dec 31, then support from about $1,000 a month',
+    summary: 'Every module above in one engagement: entity, storefront, providers, pharmacy, payments, catalog and marketing.',
+    detail:
+      'December launch offer: every platform module for a single $4,999 setup fee. Ongoing support is billed monthly from about $1,000, sized to the customer volume you need handled.',
     included: [
       'Every platform module in one onboarding',
       'Single point of contact',
-      'One monthly fee instead of module-by-module',
+      'One setup fee instead of module-by-module',
       'A single onboarding schedule across modules',
+      'Monthly support sized to your customer volume',
     ],
     payments: [
-      { label: 'Setup - $4,000', url: PAY.bundleSetup },
-      { label: 'Then $250/month', url: PAY.bundleMonthly },
+      { label: 'Claim December offer - $4,999', url: '/launch?service=full-platform-bundle', primary: true, internal: true },
     ],
   },
 ];
