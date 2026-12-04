@@ -64,6 +64,41 @@ async function handleCheckoutComplete(base44, session) {
         const paymentId = session.metadata?.payment_id;
         const invoiceNumber = session.metadata?.invoice_number;
 
+        // B2B launch offer (medrevolveb2b.com /launch): mark the lead paid, alert the team.
+        if (session.metadata?.type === 'b2b_launch') {
+            const leadId = session.metadata?.lead_id || session.client_reference_id;
+            if (leadId) {
+                await base44.asServiceRole.entities.B2BLead.update(leadId, {
+                    status: 'paid',
+                    paid_at: new Date().toISOString()
+                });
+            }
+            if (customerEmail) {
+                await base44.asServiceRole.integrations.Core.SendEmail({
+                    to: customerEmail,
+                    subject: 'MedRevolve launch confirmed - next steps',
+                    body: `<h2>Thank you. Your platform launch is confirmed.</h2><p>Amount paid: $${(session.amount_total / 100).toFixed(2)}</p><p>Our onboarding team will email you within one business day to schedule your kickoff call. Ongoing support is quoted separately based on the support volume you need.</p>`
+                });
+            }
+            await base44.asServiceRole.integrations.Core.SendEmail({
+                to: 'rned@medrevolve.com',
+                subject: `New B2B launch sale: ${session.metadata?.business_name || customerEmail}`,
+                body: `<p>Paid: $${(session.amount_total / 100).toFixed(2)}</p><p>Email: ${customerEmail}</p><p>Lead id: ${leadId}</p><p>Source: ${session.metadata?.utm_source || 'direct'} / ${session.metadata?.utm_campaign || '-'} / service ${session.metadata?.source_service || '-'}</p>`
+            });
+            return;
+        }
+
+        // B2B service sold through a Stripe Payment Link on medrevolveb2b.com:
+        // not a patient order, so never run the patient/provider flow below.
+        if (session.payment_link) {
+            await base44.asServiceRole.integrations.Core.SendEmail({
+                to: 'rned@medrevolve.com',
+                subject: `New B2B service payment: $${(session.amount_total / 100).toFixed(2)}`,
+                body: `<p>Customer: ${customerEmail || 'unknown'}</p><p>Stripe session: ${session.id}</p><p>Payment link: ${session.payment_link}</p>`
+            });
+            return;
+        }
+
         // If this is a consultation payment, update payment record
         if (paymentId) {
             await base44.asServiceRole.entities.ConsultationPayment.update(paymentId, {
