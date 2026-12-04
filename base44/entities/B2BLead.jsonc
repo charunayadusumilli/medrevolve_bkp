@@ -1,0 +1,130 @@
+{
+  "name": "B2BLead",
+  "type": "object",
+  "properties": {
+    "business_name": {
+      "type": "string",
+      "description": "Business or brand name"
+    },
+    "contact_name": {
+      "type": "string",
+      "description": "Person filling in the form"
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "website": {
+      "type": "string"
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "idea",
+        "entity_formed",
+        "live_no_rx",
+        "live_scaling"
+      ],
+      "description": "Where the business is today"
+    },
+    "services_interested": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Service slugs the lead picked"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "offer": {
+      "type": "string",
+      "description": "Offer code, e.g. launch-2026-12"
+    },
+    "amount_usd": {
+      "type": "number"
+    },
+    "source_service": {
+      "type": "string",
+      "description": "Service page the lead came from"
+    },
+    "utm_source": {
+      "type": "string"
+    },
+    "utm_medium": {
+      "type": "string"
+    },
+    "utm_campaign": {
+      "type": "string"
+    },
+    "utm_content": {
+      "type": "string"
+    },
+    "ref_code": {
+      "type": "string"
+    },
+    "landing_path": {
+      "type": "string"
+    },
+    "referrer": {
+      "type": "string"
+    },
+    "consent_contact": {
+      "type": "boolean",
+      "description": "Agreed to be contacted by email and phone"
+    },
+    "consent_sms": {
+      "type": "boolean",
+      "description": "Separately agreed to SMS"
+    },
+    "stripe_session_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "checkout_started",
+        "paid",
+        "contacted",
+        "onboarding",
+        "lost"
+      ],
+      "default": "new"
+    },
+    "paid_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "business_name",
+    "contact_name",
+    "email"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
