@@ -4,6 +4,7 @@ import ServicePricingRows from '@/components/b2b/ServicePricingRows';
 import ServiceDetailBlock from '@/components/b2b/ServiceDetailBlock';
 import ServicesCloseOut from '@/components/b2b/ServicesCloseOut';
 import ContactBand from '@/components/b2b/ContactBand';
+import LaunchOfferBanner from '@/components/b2b/LaunchOfferBanner';
 import { SERVICES_PAGE_GROUPS, SERVICES_PAGE_CATALOG } from '@/lib/partner/servicesPage';
 import { PRICE_NOTE } from '@/lib/partner/offerings';
 import { applyStoreSeo } from '@/lib/storefront/seo';
@@ -13,7 +14,7 @@ export default function Services() {
     applyStoreSeo({
       title: 'Operator services and prices — MedRevolve',
       description:
-        'Every operator service, priced in full: processing readiness audit $500, custom development $95/hour, development retainer $3,420/month, marketing engine, LegitScript buildout, pharmacy and payment integration, LLC formation and the full platform bundle.',
+        'Every operator service, priced in full: processing readiness audit $500, custom development $95/hour, development retainer $3,420/month, marketing engine, LegitScript buildout, pharmacy and payment integration, LLC formation and the full platform bundle ($4,999 setup in December).',
       path: '/services',
     });
   }, []);
@@ -26,6 +27,7 @@ export default function Services() {
 
   return (
     <>
+      <LaunchOfferBanner />
       <ServicesHero />
 
       <section className="bg-site-cream">
