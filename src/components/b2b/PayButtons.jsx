@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { STRIPE_DISCLOSURE } from '@/lib/partner/offerings';
 import { withTracking } from '@/lib/tracking';
 
@@ -12,7 +13,16 @@ export default function PayButtons({ payments = [], serviceSlug, compact = false
   return (
     <div>
       <div className="flex flex-wrap gap-2">
-        {payments.map((payment) => (
+        {payments.map((payment) => payment.internal ? (
+          <Link
+            key={payment.url}
+            to={payment.url}
+            data-service={serviceSlug}
+            className="inline-flex items-center justify-center rounded-lg bg-site-rust px-4 py-2.5 text-[12px] font-semibold text-site-cream transition-colors duration-200 hover:opacity-90"
+          >
+            {payment.label}
+          </Link>
+        ) : (
           <a
             key={payment.url}
             href={withTracking(payment.url)}
