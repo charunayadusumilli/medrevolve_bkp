@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import PageNotFound from '@/lib/PageNotFound';
 import ContactBand from '@/components/b2b/ContactBand';
 import PayButtons from '@/components/b2b/PayButtons';
+import LaunchOfferBanner from '@/components/b2b/LaunchOfferBanner';
 import { getService, SERVICE_CATALOG, PRICE_NOTE } from '@/lib/partner/offerings';
 import { applyStoreSeo } from '@/lib/storefront/seo';
 
@@ -27,6 +28,7 @@ export default function ServiceDetail() {
 
   return (
     <>
+      <LaunchOfferBanner serviceSlug={service.slug} />
       <section className="border-b border-site-line bg-site-moss text-site-cream">
         <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 md:py-16">
           <Link
@@ -79,7 +81,7 @@ export default function ServiceDetail() {
               <p className="mt-1 font-mono text-[11px] text-site-rust">Ballpark: {service.ballpark}</p>
 
               <div className="mt-5">
-                <PayButtons payments={service.payments} />
+                <PayButtons payments={service.payments} serviceSlug={service.slug} />
               </div>
 
               <p className="mt-4 text-[12px] leading-relaxed text-site-greige">
