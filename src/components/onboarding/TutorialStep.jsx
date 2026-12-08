@@ -198,7 +198,7 @@ export default function TutorialStep() {
           },
           {
             icon: Shield,
-            title: 'HIPAA Compliant',
+            title: 'Privacy-minded',
             desc: 'Your privacy and data security are our top priority'
           },
           {

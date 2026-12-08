@@ -12,7 +12,7 @@ const FAQS = [
 ];
 
 const DAY_ONE = [
-  { icon: Layers, title: 'White-label services', desc: 'Intake, physicians in all 50 states, pharmacy fulfillment, EMR, and compliance monitoring.' },
+  { icon: Layers, title: 'White-label services', desc: 'Intake, physicians in the states our providers cover, pharmacy fulfillment, EMR, and compliance monitoring.' },
   { icon: CreditCard, title: 'Payment processing', desc: 'High-risk payment processing for telehealth, built in from day one.' },
   { icon: Users, title: 'Unified CRM', desc: 'A unified CRM running your entire customer base.' },
   { icon: Headset, title: 'Support to resolution', desc: '24/7, every issue tracked until fixed, so solo doesn\'t mean alone.' },

@@ -44,7 +44,7 @@ export const STOREFRONT_CATEGORIES = [
   {
     slug: 'daily-wellness',
     label: 'Daily wellness',
-    tagline: 'Foundations, third-party tested',
+    tagline: 'Everyday foundations',
     image: 'https://media.base44.com/images/public/698bb392815cbad420c2ec1a/435b6e2b5_generated_image.png',
   },
 ];

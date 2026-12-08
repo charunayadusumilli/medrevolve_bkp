@@ -74,7 +74,7 @@ export default function ForCreators() {
     {
       icon: Shield,
       title: 'Brand Protection',
-      description: 'Trusted telehealth platform, HIPAA-compliant, licensed providers',
+      description: 'Trusted telehealth platform, licensed providers',
       highlight: 'Your Reputation Safe'
     }
   ];

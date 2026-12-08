@@ -12,7 +12,7 @@ const FAQS = [
 ];
 
 const PILLARS = [
-  { icon: Layers, title: 'White-Label Services', desc: 'Intake, licensed physicians across all 50 states, pharmacy fulfillment, EMR, and real-time compliance monitoring — all under your brand.' },
+  { icon: Layers, title: 'White-Label Services', desc: 'Intake, licensed physicians across the states our providers cover, pharmacy fulfillment, EMR, and real-time compliance monitoring — all under your brand.' },
   { icon: CreditCard, title: 'Built-In Payment Processing', desc: 'High-risk payment processing designed for telehealth, integrated from day one. No separate processor relationship to lose.' },
   { icon: Users, title: 'Unified CRM', desc: 'Every lead, patient, conversation, and pipeline lives in one place — one dashboard replaces five tabs.' },
   { icon: Headset, title: '24/7 Support to Resolution', desc: 'Not a ticket queue. Every issue is tracked until it is actually resolved, so solo doesn\'t mean alone.' },

@@ -115,7 +115,7 @@ export default function WaitingRoom() {
         className="w-full max-w-4xl mb-6 flex items-center justify-center gap-3 bg-[#4A6741]/20 border border-[#4A6741]/30 rounded-full px-6 py-2.5"
       >
         <Lock className="w-4 h-4 text-[#A8C99B]" />
-        <span className="text-[#A8C99B] text-sm font-medium">HIPAA-Compliant Secure Session · End-to-End Encrypted · No Data Stored</span>
+        <span className="text-[#A8C99B] text-sm font-medium">Private video session</span>
         <Shield className="w-4 h-4 text-[#A8C99B]" />
       </motion.div>
 
@@ -261,7 +261,7 @@ export default function WaitingRoom() {
                 <div className="flex-1">
                   <p className="text-white/80 text-sm font-medium mb-1">Session Recording Consent</p>
                   <p className="text-white/40 text-xs leading-relaxed">
-                    This consultation may be recorded for your medical record with your consent. Recordings are stored securely and HIPAA-compliant.
+                    This consultation may be recorded for your medical record with your consent. Recordings are stored securely.
                   </p>
                 </div>
               </div>

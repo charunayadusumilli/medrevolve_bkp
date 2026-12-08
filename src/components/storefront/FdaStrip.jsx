@@ -57,9 +57,6 @@ export default function FdaStrip({ products }) {
               <p className="text-[15px] font-semibold">
                 Starting at {money(product.subscription_price ?? product.price)}/mo
               </p>
-              {product.compare_at_price > product.price && (
-                <p className="text-[11px] text-sf-muted line-through">{money(product.compare_at_price)}</p>
-              )}
               <p className="mt-1 text-[11px] text-sf-muted">after provider approval</p>
               <a
                 href={`/product/${product.slug}#safety`}

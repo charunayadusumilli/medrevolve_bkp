@@ -76,7 +76,7 @@ export default function TelehealthConsent() {
             <section>
               <h2 className="text-2xl font-light text-[#2D3A2D] mb-3">7. Privacy and Confidentiality</h2>
               <p className="text-[#5A6B5A] leading-relaxed">
-                All telehealth sessions and health information are protected under HIPAA. Sessions are conducted over encrypted, HIPAA-compliant video platforms. Sessions will only be recorded with your explicit written consent prior to the session. No unauthorized third parties will be present during your consultation without your permission. Please ensure you are in a private location during your consultation to protect your own privacy.
+                All telehealth sessions and health information are protected under HIPAA. Sessions are conducted over encrypted video platforms. Sessions will only be recorded with your explicit written consent prior to the session. No unauthorized third parties will be present during your consultation without your permission. Please ensure you are in a private location during your consultation to protect your own privacy.
               </p>
             </section>
 

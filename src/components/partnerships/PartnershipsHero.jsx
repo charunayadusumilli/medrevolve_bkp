@@ -16,7 +16,7 @@ export default function PartnershipsHero() {
             <span className="text-[#A66B3C]">Partnership-Ready Infrastructure.</span>
           </h1>
           <p className="text-white/55 text-lg max-w-3xl mx-auto leading-relaxed mb-10">
-            MedRevolve is the white-label infrastructure layer for telehealth and employer health programs: AI-powered intake, unified CRM, payment processing built for high-risk, 50-state pharmacy fulfillment, and real-time compliance monitoring.
+            MedRevolve is the white-label infrastructure layer for telehealth and employer health programs: AI-powered intake, unified CRM, payment processing built for high-risk, multi-state pharmacy fulfillment, and real-time compliance monitoring.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="#inquiry">

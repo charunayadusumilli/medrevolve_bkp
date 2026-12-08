@@ -1,9 +1,9 @@
 import React from 'react';
 
 const ITEMS = [
-  'LegitScript certified',
+  'Prices shown up front',
   'US-licensed providers',
-  '503A partner pharmacy',
+  'State-licensed pharmacies',
   'Free shipping over $99',
 ];
 

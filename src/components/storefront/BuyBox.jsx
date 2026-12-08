@@ -45,9 +45,6 @@ export default function BuyBox({ product, onGuardedAdd }) {
             Starting at {money(product.subscription_price ?? product.price)}
             <span className="font-body text-base text-sf-muted">/mo</span>
           </p>
-          {product.compare_at_price > product.price && (
-            <p className="text-sm text-sf-muted line-through">{money(product.compare_at_price)}</p>
-          )}
         </div>
         <p className="mt-1 text-[12px] text-sf-muted">after provider approval</p>
         {isCompounded(product) && (
@@ -90,9 +87,6 @@ export default function BuyBox({ product, onGuardedAdd }) {
             {purchaseType === 'subscription' ? '/mo' : ' one-time'}
           </span>
         </p>
-        {product.compare_at_price > product.price && (
-          <p className="text-sm text-sf-muted line-through">{money(product.compare_at_price)}</p>
-        )}
         {purchaseType === 'subscription' && unitSave > 0 && (
           <span className="rounded-full bg-sf-accent-soft px-2 py-0.5 text-[11px] font-semibold text-sf-accent">
             Save {money(unitSave)}
@@ -223,7 +217,6 @@ export default function BuyBox({ product, onGuardedAdd }) {
 
       <div className="mt-5 space-y-2 border-t border-sf-line pt-4 text-[12px] text-sf-muted">
         <p className="flex items-center gap-2"><Truck className="h-4 w-4 text-sf-accent" /> Free shipping over $50</p>
-        <p className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-sf-accent" /> Third-party tested, batch COA on request</p>
       </div>
     </div>
   );

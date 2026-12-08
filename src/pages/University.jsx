@@ -75,7 +75,7 @@ const RESOURCES = [
 const FAQS = [
   {
     q: 'What exactly does MedRevolve build for me?',
-    a: 'MedRevolve delivers a fully white-labeled telehealth platform under your brand — this includes your website, HIPAA-compliant patient intake, a connected provider network (all 50 states), pharmacy routing, Stripe checkout, CRM automation, and compliance documentation. You own the brand; we operate the infrastructure.',
+    a: 'MedRevolve delivers a fully white-labeled telehealth platform under your brand — this includes your website, patient intake, a connected provider network (coverage varies by state), pharmacy routing, Stripe checkout, CRM automation, and compliance documentation. You own the brand; we operate the infrastructure.',
   },
   {
     q: 'How long does it take to go live?',
@@ -91,15 +91,15 @@ const FAQS = [
   },
   {
     q: 'How does the provider network work?',
-    a: 'MedRevolve has a pre-credentialed network of board-certified physicians, NPs, and PAs licensed to practice across all 50 states. They are routed to your platform and see your patients under your brand. Providers use our integrated EMR, e-prescribing, and scheduling system.',
+    a: 'MedRevolve has a pre-credentialed network of board-certified physicians, NPs, and PAs licensed to practice across the states our providers cover. They are routed to your platform and see your patients under your brand. Providers use our integrated EMR, e-prescribing, and scheduling system.',
   },
   {
     q: 'What happens to pharmacy fulfillment?',
-    a: 'Once a provider issues a prescription through your platform, it is automatically routed to one of our NABP-verified 503A compounding pharmacy partners. The pharmacy fulfills and ships directly to the patient. No manual work on your end.',
+    a: 'Once a provider issues a prescription through your platform, it is automatically routed to one of our state-licensed pharmacy partners. The pharmacy fulfills and ships directly to the patient. No manual work on your end.',
   },
   {
     q: 'Is MedRevolve a pharmacy or healthcare provider?',
-    a: 'No. MedRevolve Corporation is a B2B infrastructure and services company. We do not prescribe, dispense, or provide clinical care. All clinical services on operator platforms are delivered by independently licensed providers and NABP-verified pharmacies.',
+    a: 'No. MedRevolve Corporation is a B2B infrastructure and services company. We do not prescribe, dispense, or provide clinical care. All clinical services on operator platforms are delivered by independently licensed providers and state-licensed pharmacies.',
   },
 ];
 

@@ -8,14 +8,13 @@ export const SAFETY_SLIDES = [
   {
     title: "What is actually in the vial",
     body:
-      "A prescription is only as good as what was filled. Compounded medication is prepared by a state-licensed 503A pharmacy under your prescriber's order, and the active ingredient is identified and measured before release.",
+      "A prescription is only as good as what was filled. Compounded medication is prepared by a state-licensed 503A pharmacy under your prescriber's order. It is not FDA-approved, and the FDA does not review it for safety, effectiveness or quality.",
     points: [
-      "Identity and strength confirmed by HPLC against a reference standard",
-      "Sterility and endotoxin testing on injectable lots",
-      "Lot number printed on the vial, certificate of analysis kept on file",
+      "Ask which pharmacy fills your prescription",
+      "Ask what testing the pharmacy performs, and for a certificate if one exists",
       "A 503A pharmacy compounds for a named patient — it is not mass-manufactured",
     ],
-    source: "Compounded medicines are not FDA-approved as finished products. Release testing is how quality is verified.",
+    source: "Compounded medicines are not FDA-approved as finished products. Ask your pharmacy how it checks quality.",
   },
   {
     title: "Who should not take it",
@@ -61,7 +60,7 @@ export const SAFETY_SLIDES = [
     points: [
       "Message your provider in-app — same-day replies on business days",
       "Text our support line for order, dosing and refill questions",
-      "Your lot number and certificate are retrievable after delivery",
+      "Keep your pharmacy label: it identifies what you were dispensed",
       "Adverse events are documented and reviewed by the clinical team",
     ],
     source: "Adverse events are reported to the dispensing pharmacy and, where required, to the manufacturer and FDA MedWatch.",
@@ -292,37 +291,10 @@ export const FIRST_QUESTIONS = [
   },
   {
     question: "Can I choose the cheapest option and still be safe?",
-    tldr: "Only if the paperwork follows the vial.",
+    tldr: "Only if you know who made it and who prescribed it.",
     detail:
-      "Compounded medication from an unverified source is the main safety failure in this market. What matters is a licensed pharmacy, a lot number, a certificate of analysis, and a clinician who reviews you — not the price alone.",
-  },
-  {
-    question: "What does the certificate of analysis actually tell me?",
-    tldr: "Identity, strength, purity and sterility for your lot.",
-    detail:
-      "It is the lab report for the batch your vial came from. It is not a guarantee of how you will respond — that depends on your dose, adherence and follow-up — but it is how you know what you injected is what the label says.",
+      "Compounded medication from an unverified source is the main safety failure in this market. What matters is a licensed pharmacy you can name and a clinician who reviews you — not the price alone.",
   },
 ];
 
-export const LAB_STEPS = [
-  {
-    step: "01",
-    title: "Prescriber order",
-    body: "A US-licensed clinician reviews your intake and writes a patient-specific order. Nothing is filled before that.",
-  },
-  {
-    step: "02",
-    title: "503A pharmacy fill",
-    body: "A state-licensed compounding pharmacy prepares the lot and assigns a batch number to it.",
-  },
-  {
-    step: "03",
-    title: "Accredited lab release",
-    body: "Identity, strength, purity and sterility are tested before the lot is released.",
-  },
-  {
-    step: "04",
-    title: "Lot on the vial",
-    body: "Your batch number travels with the shipment. Ask for that lot's certificate any time.",
-  },
-];
+export const LAB_STEPS = [];

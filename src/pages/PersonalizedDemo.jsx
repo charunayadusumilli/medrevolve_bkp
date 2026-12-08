@@ -24,8 +24,8 @@ const NICHES = {
     tagline: 'Physician-Supervised Weight Loss Programs',
     subtitle: 'GLP-1 medications, personalized protocols, and ongoing physician support — all from home.',
     heroHeadline: (biz) => `${biz} Weight Loss`,
-    heroSub: 'Clinically proven weight loss with physician-prescribed GLP-1 programs. No insurance required.',
-    badge: 'LegitScript Certified · Licensed Physicians',
+    heroSub: 'Weight care with physician-prescribed GLP-1 programs. No insurance required.',
+    badge: 'Licensed Physicians',
     products: [
       { name: 'Semaglutide Program', desc: 'Physician-prescribed compounded semaglutide. Monthly supply included. Provider check-ins every 4 weeks.', price: 299, freq: 'mo', tag: 'Most Popular', specs: ['Physician consultation included', '503A licensed pharmacy', 'Monthly dosage titration', 'Unlimited messaging'] },
       { name: 'Tirzepatide Protocol', desc: 'Dual GLP-1/GIP receptor agonist. Superior clinical outcomes. Provider-supervised monthly protocol.', price: 349, freq: 'mo', tag: 'Premium', specs: ['Board-certified physician', '503B pharmacy dispensed', 'Initial + monthly visits', 'Personalized titration'] },
@@ -33,7 +33,7 @@ const NICHES = {
     ],
     ctaLabel: 'Start My Program',
     ctaSub: 'Physician consultation required. Results may vary.',
-    trustBadges: ['HIPAA Compliant', '503A/B Pharmacy', 'Licensed Physicians', 'All 50 States'],
+    trustBadges: ['Privacy-minded', '503A/B Pharmacy', 'Licensed Physicians', 'Multi-state'],
     bgLight: '#F9F7F4',
     cardBg: '#FFFFFF',
   },
@@ -51,7 +51,7 @@ const NICHES = {
     ],
     ctaLabel: 'Get My Hormone Panel',
     ctaSub: 'Requires physician consultation and valid prescription.',
-    trustBadges: ['HIPAA Compliant', 'Licensed Pharmacy', 'Board-Certified MDs', 'All 50 States'],
+    trustBadges: ['Privacy-minded', 'Licensed Pharmacy', 'Board-Certified MDs', 'Multi-state'],
     bgLight: '#F7F8FA',
     cardBg: '#FFFFFF',
   },
@@ -69,7 +69,7 @@ const NICHES = {
     ],
     ctaLabel: 'Start My Program',
     ctaSub: 'Prescription required. Physician consultation included.',
-    trustBadges: ['HIPAA Compliant', 'Discreet Delivery', 'Licensed Physicians', 'All 50 States'],
+    trustBadges: ['Privacy-minded', 'Discreet Delivery', 'Licensed Physicians', 'Multi-state'],
     bgLight: '#F4F6F9',
     cardBg: '#FFFFFF',
   },
@@ -87,7 +87,7 @@ const NICHES = {
     ],
     ctaLabel: 'Start My Consultation',
     ctaSub: 'Physician consultation required. Prescription dispensed by licensed pharmacy.',
-    trustBadges: ['HIPAA Compliant', 'Female Specialists', 'Licensed Pharmacy', 'All 50 States'],
+    trustBadges: ['Privacy-minded', 'Female Specialists', 'Licensed Pharmacy', 'Multi-state'],
     bgLight: '#FAF7F9',
     cardBg: '#FFFFFF',
   },
@@ -105,7 +105,7 @@ const NICHES = {
     ],
     ctaLabel: 'Start My Protocol',
     ctaSub: 'Physician consultation required. Not available in all states.',
-    trustBadges: ['HIPAA Compliant', '503A Pharmacy', 'Board-Certified MDs', 'All 50 States'],
+    trustBadges: ['Privacy-minded', '503A Pharmacy', 'Board-Certified MDs', 'Multi-state'],
     bgLight: '#F4F9F7',
     cardBg: '#FFFFFF',
   },
@@ -123,7 +123,7 @@ const NICHES = {
     ],
     ctaLabel: 'Start My Protocol',
     ctaSub: 'Physician consultation required. Prescription dispensed by licensed pharmacy.',
-    trustBadges: ['HIPAA Compliant', '503A Pharmacy', 'Licensed Physicians', 'All 50 States'],
+    trustBadges: ['Privacy-minded', '503A Pharmacy', 'Licensed Physicians', 'Multi-state'],
     bgLight: '#F6F7F4',
     cardBg: '#FFFFFF',
   },
@@ -423,7 +423,7 @@ export default function PersonalizedDemo() {
                 </div>
                 <span className="font-bold">{bizRaw}</span>
               </div>
-              <p className="text-gray-400 text-xs max-w-xs">Physician-supervised telehealth programs. Licensed providers. Licensed pharmacy network. All 50 states.</p>
+              <p className="text-gray-400 text-xs max-w-xs">Physician-supervised telehealth programs. Licensed providers. Licensed pharmacy network. Multi-state.</p>
             </div>
             <div className="grid grid-cols-2 gap-x-12 gap-y-2 text-xs text-gray-400">
               {['Privacy Policy', 'Terms of Service', 'HIPAA Notice', 'Telehealth Consent', 'Medical Disclaimer', 'Contact Us'].map(l => (

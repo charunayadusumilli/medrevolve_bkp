@@ -16,7 +16,7 @@ const BENEFITS = [
   'Physician-supervised GLP-1 weight loss programs under your brand',
   'No new staff hiring — providers are included in the platform',
   'Same-week launch after onboarding call',
-  'HIPAA-compliant patient management built in',
+  'patient management built in',
   'Monthly recurring revenue from subscription programs',
   'Licensed 503A pharmacy fulfillment — ships direct to patients',
   'LegitScript-ready compliance framework',
@@ -27,7 +27,7 @@ const STATS = [
   { value: '3,600+', label: 'monthly searches for "med spa weight loss program"' },
   { value: '$399/mo', label: 'average patient revenue per month' },
   { value: '7 days', label: 'average time to launch' },
-  { value: '50 states', label: 'provider network coverage' },
+  { value: 'Multi-state', label: 'provider network coverage' },
 ];
 
 export default function ForMedSpas() {
@@ -35,7 +35,7 @@ export default function ForMedSpas() {
     <div className="bg-white">
       <SEOHead
         title="Launch Your Med Spa's Telehealth in 30 Days | MedRevolve"
-        description="Run your med spa with the white-label telehealth platform built for aesthetic medicine. HIPAA-compliant, multi-state, ready to launch."
+        description="Run your med spa with the white-label telehealth platform built for aesthetic medicine. Multi-state, ready to launch."
       />
 
       {/* ── HERO ── */}
@@ -49,7 +49,7 @@ export default function ForMedSpas() {
             <span className="text-green-400">in 30 days.</span>
           </motion.h1>
           <motion.p {...fade(0.2)} className="text-white/60 text-lg max-w-2xl mx-auto mb-8">
-            MedRevolve gives med spas and aesthetic clinics a complete, physician-supervised telehealth weight loss program — fully white-labeled under your brand, HIPAA compliant, and generating recurring monthly revenue from day one.
+            MedRevolve gives med spas and aesthetic clinics a complete, physician-supervised telehealth weight loss program — fully white-labeled under your brand, and generating recurring monthly revenue from day one.
           </motion.p>
           <motion.div {...fade(0.3)} className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/services?utm_source=lp&utm_medium=landing&utm_campaign=for-med-spas">
@@ -133,7 +133,7 @@ export default function ForMedSpas() {
           </Link>
           <div className="mt-6 flex items-center justify-center gap-4 text-xs text-gray-400">
             <span className="flex items-center gap-1"><CheckCircle className="w-3 h-3 text-green-500" /> No setup fees</span>
-            <span className="flex items-center gap-1"><CheckCircle className="w-3 h-3 text-green-500" /> HIPAA compliant</span>
+            <span className="flex items-center gap-1"><CheckCircle className="w-3 h-3 text-green-500" /> Privacy-minded</span>
             <span className="flex items-center gap-1"><CheckCircle className="w-3 h-3 text-green-500" /> Launch in 7 days</span>
           </div>
         </div>

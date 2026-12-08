@@ -47,12 +47,12 @@ export default function ProductTile({ product }) {
           <p className="mt-0.5 text-[12px] text-sf-muted">{product.generic_name}</p>
         )}
 
-        <p className="mt-2 flex items-center gap-1.5 text-[11px] font-medium text-sf-accent">
-          <FlaskConical className="h-3 w-3" />
-          {product.lot_number
-            ? `Lot ${product.lot_number}${product.purity_pct ? ` · ${product.purity_pct}% HPLC` : ''}`
-            : 'Certificate of analysis with every lot'}
-        </p>
+        {product.lot_number && (
+          <p className="mt-2 flex items-center gap-1.5 text-[11px] font-medium text-sf-accent">
+            <FlaskConical className="h-3 w-3" />
+            {`Lot ${product.lot_number}${product.purity_pct ? ` · ${product.purity_pct}% HPLC` : ''}`}
+          </p>
+        )}
 
         <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
           <span className="text-[17px] font-semibold">
@@ -62,9 +62,6 @@ export default function ProductTile({ product }) {
                 ? `${money(product.subscription_price)}/mo`
                 : `${money(product.price)} one-time`}
           </span>
-          {product.compare_at_price > product.price && (
-            <span className="text-[12px] text-sf-muted line-through">{money(product.compare_at_price)}</span>
-          )}
         </div>
         <p className="mt-1 text-[11px] text-sf-muted">
           {rx

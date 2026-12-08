@@ -7,8 +7,8 @@ const HERO_IMAGE =
 
 const MARKS = [
   { icon: Stethoscope, label: 'US-licensed clinicians' },
-  { icon: FlaskConical, label: 'Lab-tested lots' },
-  { icon: ShieldCheck, label: 'LegitScript certified' },
+  { icon: FlaskConical, label: 'Safety info up front' },
+  { icon: ShieldCheck, label: 'Prices shown' },
   { icon: Truck, label: 'Discreet delivery' },
 ];
 
@@ -18,15 +18,14 @@ export default function ConsumerHero() {
       <div className="grid items-center gap-12 md:grid-cols-[1.05fr_0.95fr] md:gap-14">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-site-rust">
-            Lab-verified telehealth · US licensed
+            Online care · licensed providers
           </p>
           <h1 className="mt-4 max-w-xl font-display text-[42px] leading-[1.03] tracking-tight text-site-moss sm:text-[58px]">
-            Know what's in it before it's in you.
+            Know what you're taking before you start.
           </h1>
           <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-site-greige">
-            Every compounded lot is tested by an accredited lab, filled by a state-licensed 503A pharmacy, and
-            prescribed by a clinician who has read your intake. The certificate, the studies and the dose
-            schedule sit on the same page as the price.
+            A licensed provider reviews your intake before anything is prescribed. Prices, safety information and
+            dose schedules sit on the same page. Compounded medicines are not FDA-approved.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -69,9 +68,9 @@ export default function ConsumerHero() {
               Included with every Rx order
             </p>
             <ul className="mt-2 space-y-1.5 text-[12px] leading-snug text-site-moss">
-              <li>Lot number printed on the vial</li>
-              <li>Certificate of analysis on file</li>
-              <li>A clinician check-in at every dose step</li>
+              <li>Safety information before you buy</li>
+              <li>A provider review before any prescription</li>
+              <li>Cash prices shown</li>
             </ul>
           </div>
         </div>

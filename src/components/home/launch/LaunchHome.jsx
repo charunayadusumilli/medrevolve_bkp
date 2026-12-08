@@ -114,7 +114,7 @@ const FAQS = [
   ['Is it really about 7 days?', 'About 7 days from a signed agreement, with your brand assets and underwriting documents ready. The checklist above lists what to have on hand.'],
   ['Is MedRevolve LegitScript certified?', 'LegitScript certifies each merchant business itself. We prepare your site, policies, pharmacy and provider disclosures for your application and guide you through review.'],
   ['Can I offer compounded medications?', 'Only where a prescriber documents a patient-specific clinical need, through a licensed 503A pharmacy. Compounded products are never presented as FDA-approved, and our audits check your pages for that wording.'],
-  ['Which states can I serve?', 'The provider network covers all 50 states. Visit types differ by state rules; we confirm each program\'s states during Day 1 scoping.'],
+  ['Which states can I serve?', 'Coverage varies by state. Visit types differ by state rules; we confirm each program\'s states during Day 1 scoping.'],
   ['What happens if a payment processor changes its rules?', 'A backup processor is lined up, and your payment flow, payout schedule and records move with you.'],
 ];
 
@@ -233,7 +233,7 @@ export default function LaunchHome() {
             <div className="stats">
               <div className="stat"><b>~7 days</b><span>signed agreement to live storefront</span></div>
               <div className="stat"><b>14 items</b><span>included in every launch</span></div>
-              <div className="stat"><b>50 states</b><span>provider network coverage</span></div>
+              <div className="stat"><b>Multi-state</b><span>provider network coverage</span></div>
               <div className="stat"><b>24/7</b><span>AI intake and support</span></div>
             </div>
           </div>

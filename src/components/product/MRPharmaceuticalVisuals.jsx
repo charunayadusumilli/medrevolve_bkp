@@ -109,7 +109,7 @@ export function MRFlashcard({
   price = 299,
   accentColor = '#2D3A2D',
   visualType = 'pen',
-  promise = 'Lose up to 15% body weight'
+  promise = 'Provider-guided weight care'
 }) {
   return (
     <div className="w-full max-w-sm bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100">

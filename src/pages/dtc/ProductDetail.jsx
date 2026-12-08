@@ -18,7 +18,7 @@ import ProductVisualCarousel from '@/components/dtc/ProductVisualCarousel';
 const TYPE_STYLES = {
   prescription: { bg: 'bg-blue-50', text: 'text-blue-700', border: 'border-blue-200', icon: Pill, label: 'Prescription Required', desc: 'A licensed provider must review your health history and approve this medication before it\'s prescribed.' },
   ruo: { bg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-200', icon: FlaskConical, label: 'Research Use Only', desc: 'This product is sold for laboratory research purposes only. Not for human consumption. Not FDA-approved.' },
-  supplement: { bg: 'bg-green-50', text: 'text-green-700', border: 'border-green-200', icon: Package, label: 'OTC / Lifestyle', desc: 'Over-the-counter. No prescription needed. Third-party tested for purity.' },
+  supplement: { bg: 'bg-green-50', text: 'text-green-700', border: 'border-green-200', icon: Package, label: 'OTC / Lifestyle', desc: 'Over-the-counter. No prescription needed.' },
 };
 
 export default function ProductDetail() {

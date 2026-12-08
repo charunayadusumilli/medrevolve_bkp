@@ -184,7 +184,7 @@ export default function VisitTypeSelector() {
           {[
             { icon: '🏥', title: 'Licensed Providers', desc: 'Board-certified physicians & NPs' },
             { icon: '⚡', title: 'Fast Turnaround', desc: 'Review within 24 hours' },
-            { icon: '🔒', title: 'HIPAA Compliant', desc: 'Your data is always secure' },
+            { icon: '🔒', title: 'Privacy-minded', desc: 'Your data is always secure' },
             { icon: '💊', title: 'Partner Pharmacies', desc: 'Compounding & retail nationwide' },
           ].map((item, i) => (
             <div key={i}>

@@ -187,7 +187,7 @@ export default function StoreProduct() {
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[11px] text-sf-muted">
             <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-sf-accent" /> Licensed US providers</span>
             <span className="inline-flex items-center gap-1.5"><Truck className="h-3.5 w-3.5 text-sf-accent" /> Free shipping over $50</span>
-            <span className="inline-flex items-center gap-1.5"><Lock className="h-3.5 w-3.5 text-sf-accent" /> HIPAA-secure</span>
+            <span className="inline-flex items-center gap-1.5"><Lock className="h-3.5 w-3.5 text-sf-accent" /> Private intake</span>
           </div>
 
           <CertificateBlock product={product} />

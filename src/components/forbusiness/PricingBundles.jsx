@@ -8,7 +8,7 @@ import { CheckCircle, ArrowRight } from 'lucide-react';
 
 const INCLUDED = [
   'Branded telehealth platform built on your domain',
-  'Provider network connected — licensed in all 50 states',
+  'Provider network connected — coverage varies by state',
   '503A compounding pharmacy integration and fulfilment',
   'Healthcare-ready payment processing and merchant account',
   'Patient intake, EMR, video visits and follow-up messaging',

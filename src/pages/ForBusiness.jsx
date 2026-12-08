@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 
 const OPERATOR_FAQS = [
-  { question: 'What is MedRevolve?', answer: 'A white-label telehealth platform: intake, licensed physicians across all 50 states, 503A/503B pharmacy fulfillment, EMR, real-time FDA/PCAC compliance monitoring, and payment processing — all under your own brand. You focus on growth and patient care; MedRevolve runs the backend.' },
+  { question: 'What is MedRevolve?', answer: 'A white-label telehealth platform: intake, licensed physicians across the states our providers cover, 503A/503B pharmacy fulfillment, EMR, real-time FDA/PCAC compliance monitoring, and payment processing — all under your own brand. You focus on growth and patient care; MedRevolve runs the backend.' },
   { question: 'What does it cost?', answer: 'The December 2026 launch offer is $4,999 one-time, covering the build, providers, pharmacy, payments and compliance setup. Ongoing support starts from about $1,000 a month, sized to your customer volume, and is set out in your proposal. Our pricing is built to be competitive. Book a free 20-minute call to get yours.' },
   { question: 'How fast can I launch?', answer: 'Days to weeks, not months — physicians, pharmacy, EMR, compliance, and payments are already built and licensed.' },
   { question: 'Do I keep my own brand?', answer: 'Yes — your domain, your logo, your pricing, your patient relationships. MedRevolve is the invisible backend.' },
@@ -28,8 +28,8 @@ const OPERATOR_FAQS = [
   { question: 'Who is this NOT for?', answer: 'Operators who want to prescribe without clinicians, cut corners on pharmacy sourcing, or ignore compliance. MedRevolve is built for legitimate brands that want to last.' },
   { question: 'How do I start?', answer: 'Apply at medrevolve.com/ForBusiness or book a demo. A specialist will walk you through the platform and your launch plan.' },
   { question: 'Why is MedRevolve described as an AI-powered platform?', answer: 'Every layer runs on automation: AI intake triage, AI receptionist, an on-site AI answer engine, automated compliance monitoring, and webhook-driven alerts — the LLM-grade infrastructure layer for telehealth.' },
-  { question: 'What makes MedRevolve different from competitors?', answer: 'Four service lines vs one or two; real-time compliance monitoring as a native layer; all-50-state physician network; payments built for high-risk telehealth; white-label from day one, with a $4,999 December 2026 launch offer and support from about $1,000 a month.' },
-  { question: 'Which states are covered?', answer: 'MedRevolve\'s physician network is licensed across all 50 states, so your patients can be seen and prescribed for wherever they live.' },
+  { question: 'What makes MedRevolve different from competitors?', answer: 'Four service lines vs one or two; real-time compliance monitoring as a native layer; multi-state physician network; payments built for high-risk telehealth; white-label from day one, with a $4,999 December 2026 launch offer and support from about $1,000 a month.' },
+  { question: 'Which states are covered?', answer: 'Coverage varies by state and visit type, and we confirm your states before launch, so your patients can be seen and prescribed for wherever they live.' },
   { question: 'Can I use my existing website?', answer: 'Yes. You can run the platform on your own domain with your branding, or embed the storefront into your existing clinic or spa site as an iframe or native integration.' },
   { question: 'What integrations are included?', answer: 'Secure high-risk payments, HubSpot and Zoho CRM, Twilio SMS/voice, Google Calendar scheduling, Qualiphy eConsent, Google Drive document storage, and Zapier for 5,000+ app connections — all pre-built, no dev work required.' },
 ];
@@ -48,7 +48,7 @@ const PRODUCT_TRACKS = [
     headline: 'Full Prescription Commerce Stack',
     body: 'Sell physician-supervised GLP-1s, hormones, and Rx compounds through a fully compliant telehealth funnel. Every order flows through a licensed provider visit, then routes to a licensed 503A compounding pharmacy.',
     products: ['Physician-Supervised GLP-1 Programs', 'Combination Weight Management Protocols', 'Testosterone Optimization Programs', 'Bioidentical Hormone Replacement Programs', 'Growth Hormone Secretagogue Programs', 'Custom Physician-Directed Protocols'],
-    requirements: ['Licensed provider on platform', '503A or 503B pharmacy partner', 'HIPAA-compliant checkout', 'State-by-state Rx laws covered'],
+    requirements: ['Licensed provider on platform', '503A or 503B pharmacy partner', 'Secure checkout', 'State-by-state Rx laws covered'],
     cta: 'Start GLP-1 Platform',
     link: 'MerchantOnboarding',
   },
@@ -117,8 +117,8 @@ const PHARMACY_B2B = [
   {
     icon: Package,
     title: 'Licensed Pharmacy Network',
-    desc: 'Our network of NABP-verified, state-licensed pharmacies fulfills patient-specific compounded prescriptions issued by licensed providers on the platform.',
-    tags: ['Patient-specific Rx only', 'State-licensed', 'NABP-verified', 'Licensed provider required'],
+    desc: 'Our network of state-licensed pharmacies fulfills patient-specific compounded prescriptions issued by licensed providers on the platform.',
+    tags: ['Patient-specific Rx only', 'State-licensed', 'Licensed provider required'],
   },
   {
     icon: Truck,
@@ -209,7 +209,7 @@ export default function ForBusiness() {
               {[
                 { v: '7 Days', l: 'Avg. setup time' },
                 { v: '503A', l: 'Compounding pharmacy' },
-                { v: '50 States', l: 'Covered' },
+                { v: 'Multi-state', l: 'Coverage' },
                 { v: 'White-Label', l: 'Your brand' },
               ].map(s => (
                 <div key={s.l} className="text-center">

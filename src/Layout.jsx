@@ -340,7 +340,7 @@ export default function Layout({ children }) {
           <div className="border-t border-white/5 pt-8 flex flex-col gap-3">
             <p className="text-xs text-white/20">© {new Date().getFullYear()} MedRevolve Corporation. All rights reserved. US residents only.</p>
             <p className="text-xs text-white/15 max-w-3xl leading-relaxed">
-              MedRevolve is a B2B infrastructure and services company. We build and operate white-label telehealth platforms for licensed business operators. All clinical services on operator platforms are delivered by independently licensed providers and NABP-verified pharmacies.
+              MedRevolve is a B2B infrastructure and services company. We build and operate white-label telehealth platforms for licensed business operators. All clinical services on operator platforms are delivered by independently licensed providers and state-licensed pharmacies.
             </p>
           </div>
         </div>

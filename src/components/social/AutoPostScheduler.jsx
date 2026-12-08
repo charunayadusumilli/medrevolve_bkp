@@ -121,7 +121,7 @@ export default function AutoPostScheduler() {
                 <p className="text-xs text-[#5A6B5A] mb-2"><strong>What gets posted:</strong></p>
                 <ul className="text-xs text-[#5A6B5A] space-y-1">
                   <li>• Mix of telehealth, business, and compliance content</li>
-                  <li>• All content is HIPAA-compliant and brand-consistent</li>
+                  <li>• All content is and brand-consistent</li>
                   <li>• Posted at optimal engagement times (9-11 AM or 7-9 PM EST)</li>
                   <li>• Includes strategic hashtags and hooks</li>
                 </ul>

@@ -37,7 +37,7 @@ export default function IVTherapyClinicPlatform() {
     <div className="bg-white">
       <SEOHead
         title="IV Therapy Clinic Platform | MedRevolve"
-        description="Power your IV therapy clinic with HIPAA-compliant scheduling, intake, and provider workflows. White-label, multi-state, launch-ready."
+        description="Power your IV therapy clinic with scheduling, intake, and provider workflows. White-label, multi-state, launch-ready."
       />
 
       {/* ── HERO ── */}
