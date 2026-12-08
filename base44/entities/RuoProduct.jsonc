@@ -1,25 +1,100 @@
 {
   "name": "RuoProduct",
-  "type": "object",
   "properties": {
-    "name": {
-      "type": "string",
-      "description": "Catalog name shown on the storefront"
+    "active": {
+      "default": true,
+      "description": "Show this record on the public storefront",
+      "type": "boolean"
     },
-    "slug": {
-      "type": "string",
-      "description": "Unique URL slug, used at /ruo/p/<slug>"
+    "box_cost": {
+      "description": "Internal: case cost. Never shown publicly.",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "number"
     },
-    "strength_label": {
-      "type": "string",
-      "description": "Fill strength as printed on the label, e.g. 10mg"
+    "coa_lot": {
+      "description": "Lot number the COA is matched to",
+      "type": "string"
+    },
+    "coa_url": {
+      "description": "Link to the lot-matched COA record",
+      "type": "string"
+    },
+    "cost_vial": {
+      "description": "Internal: cost per vial. Never shown publicly.",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "number"
+    },
+    "display_order": {
+      "default": 0,
+      "description": "Featured ordering for the catalog grid",
+      "type": "number"
+    },
+    "endotoxin_result": {
+      "description": "Endotoxin result exactly as written on the lab's report for coa_lot, e.g. <0.5 EU/mg. Leave empty if the lab did not test it.",
+      "type": "string"
+    },
+    "heavy_metals_result": {
+      "description": "Heavy metals result exactly as written on the lab's report for coa_lot. Leave empty if the lab did not test it.",
+      "type": "string"
+    },
+    "identity_result": {
+      "description": "Mass spec identity result exactly as written on the lab's report for coa_lot. Leave empty until the report is on file.",
+      "type": "string"
+    },
+    "image_url": {
+      "description": "Product image",
+      "type": "string"
+    },
+    "in_stock": {
+      "default": true,
+      "description": "Whether the lot can currently be ordered",
+      "type": "boolean"
+    },
+    "lab_name": {
+      "description": "Independent testing laboratory, exactly as named on the report. Leave empty until a lab has tested the lot.",
+      "type": "string"
+    },
+    "long_description": {
+      "description": "Full research record description. Plain text, blank lines separate paragraphs.",
+      "type": "string"
+    },
+    "margin_pct": {
+      "description": "Internal: margin percentage. Never shown publicly.",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "number"
     },
     "mg": {
-      "type": "number",
-      "description": "Fill mass per vial in mg"
+      "description": "Fill mass per vial in mg",
+      "type": "number"
+    },
+    "name": {
+      "description": "Catalog name shown on the storefront",
+      "type": "string"
+    },
+    "purity": {
+      "description": "Purity as released by the testing laboratory, e.g. 99.4%",
+      "type": "string"
     },
     "research_area": {
-      "type": "string",
+      "description": "Research area used by the catalog filter",
       "enum": [
         "Metabolic",
         "Tissue & Recovery",
@@ -30,100 +105,39 @@
         "Hormone & Signaling",
         "Supplies"
       ],
-      "description": "Research area used by the catalog filter"
+      "type": "string"
     },
     "retail_price": {
-      "type": "number",
-      "description": "Unit price for 1-2 units (USD)"
-    },
-    "tier_3_price": {
-      "type": "number",
-      "description": "Unit price at 3+ units (USD). Falls back to 5% off retail when empty."
-    },
-    "tier_6_price": {
-      "type": "number",
-      "description": "Unit price at 6+ units (USD). Falls back to 10% off retail when empty."
-    },
-    "box_cost": {
-      "type": "number",
-      "description": "Internal: case cost. Never shown publicly.",
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "cost_vial": {
-      "type": "number",
-      "description": "Internal: cost per vial. Never shown publicly.",
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "margin_pct": {
-      "type": "number",
-      "description": "Internal: margin percentage. Never shown publicly.",
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "purity": {
-      "type": "string",
-      "description": "Purity as released by the testing laboratory, e.g. 99.4%"
-    },
-    "lab_name": {
-      "type": "string",
-      "default": "Vanguard Laboratory",
-      "description": "Independent testing laboratory"
-    },
-    "coa_lot": {
-      "type": "string",
-      "description": "Lot number the COA is matched to"
-    },
-    "coa_url": {
-      "type": "string",
-      "description": "Link to the lot-matched COA record"
-    },
-    "in_stock": {
-      "type": "boolean",
-      "default": true,
-      "description": "Whether the lot can currently be ordered"
-    },
-    "stock_note": {
-      "type": "string",
-      "description": "Availability or lead-time note shown on the product page"
+      "description": "Unit price for 1-2 units (USD)",
+      "type": "number"
     },
     "short_description": {
-      "type": "string",
-      "description": "One or two line summary for cards and the product header"
+      "description": "One or two line summary for cards and the product header",
+      "type": "string"
     },
-    "long_description": {
-      "type": "string",
-      "description": "Full research record description. Plain text, blank lines separate paragraphs."
+    "slug": {
+      "description": "Unique URL slug, used at /ruo/p/<slug>",
+      "type": "string"
     },
-    "image_url": {
-      "type": "string",
-      "description": "Product image"
+    "sterility_result": {
+      "description": "Sterility result exactly as written on the lab's report for coa_lot. Leave empty if the lab did not test it.",
+      "type": "string"
     },
-    "display_order": {
-      "type": "number",
-      "default": 0,
-      "description": "Featured ordering for the catalog grid"
+    "stock_note": {
+      "description": "Availability or lead-time note shown on the product page",
+      "type": "string"
     },
-    "active": {
-      "type": "boolean",
-      "default": true,
-      "description": "Show this record on the public storefront"
+    "strength_label": {
+      "description": "Fill strength as printed on the label, e.g. 10mg",
+      "type": "string"
+    },
+    "tier_3_price": {
+      "description": "Unit price at 3+ units (USD). Falls back to 5% off retail when empty.",
+      "type": "number"
+    },
+    "tier_6_price": {
+      "description": "Unit price at 6+ units (USD). Falls back to 10% off retail when empty.",
+      "type": "number"
     }
   },
   "required": [
@@ -132,6 +146,7 @@
     "research_area",
     "retail_price"
   ],
+  "type": "object",
   "rls": {
     "create": {
       "user_condition": {
