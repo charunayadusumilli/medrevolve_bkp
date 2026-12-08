@@ -1,11 +1,9 @@
-const IMG = 'https://media.base44.com/images/public/698bb392815cbad420c2ec1a/';
-
 export const CARE_IMAGES = {
-  weight: `${IMG}94881ba5bb2db431c57c56ef30ef6c92_generated_7531dee5.png`,
-  longevity: `${IMG}7dc2c680ed2e949f68ad19b750e78735_generated_c964c1fb.png`,
-  men: `${IMG}6fd96410944d6ca06e06144955c3c3df_generated_6191ecde.png`,
-  women: `${IMG}921bef78527f67cca4fe06b03c9d9269_generated_4b741e72.png`,
-  visit: `${IMG}4bdc7d2fc0916c774a9bc369f1618f7d_generated_79afb09a.png`,
+  weight: '/care/weight.webp',
+  longevity: '/care/longevity.webp',
+  men: '/care/men.webp',
+  women: '/care/women.webp',
+  visit: '/care/visit.webp',
 };
 
 /** Add a pharmacy, provider group or integration here only once a signed agreement allows naming it. */
