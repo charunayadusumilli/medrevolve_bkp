@@ -43,6 +43,7 @@ export default function ConsumerFooter() {
               <li><Link to="/Contact" className="hover:text-site-rust">Contact</Link></li>
               <li><Link to="/PatientPortal" className="hover:text-site-rust">Your portal</Link></li>
               <li><Link to="/Privacy" className="hover:text-site-rust">Privacy</Link></li>
+              <li><Link to="/HIPAANotice" className="hover:text-site-rust">Privacy practices</Link></li>
               <li><Link to="/Terms" className="hover:text-site-rust">Terms</Link></li>
               <li><Link to="/TelehealthConsent" className="hover:text-site-rust">Telehealth consent</Link></li>
               <li><Link to="/RefundPolicy" className="hover:text-site-rust">Refund policy</Link></li>

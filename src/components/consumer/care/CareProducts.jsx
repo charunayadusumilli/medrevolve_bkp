@@ -41,6 +41,7 @@ export default function CareProducts({ care }) {
               <p className="text-[12px] text-site-greige">{money(p.price)} one-time</p>
             )}
             <Link
+              reloadDocument={rx}
               to={rx ? `/assessment/${care.slug}?product=${p.slug}` : `/product/${p.slug}`}
               className="mt-6 inline-flex justify-center rounded-full bg-site-moss px-5 py-3 text-[13px] font-semibold text-site-cream transition-opacity hover:opacity-90"
             >

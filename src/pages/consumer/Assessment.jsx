@@ -11,6 +11,8 @@ const INTEREST = {
   longevity: 'Longevity / Peptides',
   'mens-health': "Men's Health / TRT",
   'womens-health': "Women's Health / BHRT",
+  hair: 'Hair Health',
+  skin: 'Skin Health',
 };
 
 const FLAGS = [
@@ -28,9 +30,13 @@ export default function Assessment() {
   const { slug } = useParams();
   const { search } = useLocation();
   const care = findCare(slug);
-  const product = new URLSearchParams(search).get('product') || '';
-  const [step, setStep] = useState(0);
-  const [form, setForm] = useState({ goal: '', adult: '', state: '', flags: [], noFlags: false, full_name: '', email: '', phone: '', consent: false });
+  const params = new URLSearchParams(search);
+  const product = params.get('product') || '';
+  const preset = care?.goals.includes(params.get('goal')) ? params.get('goal') : '';
+  const steps = slug === 'weight-loss' ? ['goal', 'basics', 'body', 'safety', 'contact'] : ['goal', 'basics', 'safety', 'contact'];
+  const [step, setStep] = useState(preset ? 1 : 0);
+  const [body, setBody] = useState({ feet: '', inches: '', pounds: '' });
+  const [form, setForm] = useState({ goal: preset, adult: '', state: '', flags: [], noFlags: false, full_name: '', email: '', phone: '', consent: false });
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
 
@@ -44,6 +50,11 @@ export default function Assessment() {
   const set = (key, value) => setForm((f) => ({ ...f, [key]: value }));
   const toggle = (flag) =>
     setForm((f) => ({ ...f, noFlags: false, flags: f.flags.includes(flag) ? f.flags.filter((x) => x !== flag) : [...f.flags, flag] }));
+
+  const current = steps[step];
+  const next = () => setStep(step + 1);
+  const height = Number(body.feet) * 12 + Number(body.inches || 0);
+  const bmi = height >= 48 && height <= 90 && Number(body.pounds) >= 70 ? Math.round((703 * Number(body.pounds)) / (height * height) * 10) / 10 : null;
 
   const submit = async (event) => {
     event.preventDefault();
@@ -98,23 +109,23 @@ export default function Assessment() {
           </button>
         )}
         <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-site-line">
-          <div className="h-full bg-site-rust transition-all duration-300" style={{ width: `${(step + 1) * 25}%` }} />
+          <div className="h-full bg-site-rust transition-all duration-300" style={{ width: `${((step + 1) / steps.length) * 100}%` }} />
         </div>
-        <span className="text-[12px] text-site-greige">{step + 1} / 4</span>
+        <span className="text-[12px] text-site-greige">{step + 1} / {steps.length}</span>
       </div>
 
-      {step === 0 && (
+      {current === 'goal' && (
         <>
           <h1 className="mt-10 font-display text-[32px] leading-tight text-site-moss">What would you like help with?</h1>
           <div className="mt-6 space-y-3">
             {care.goals.map((g) => (
-              <button key={g} type="button" className={choice(form.goal === g)} onClick={() => { set('goal', g); setStep(1); }}>{g}</button>
+              <button key={g} type="button" className={choice(form.goal === g)} onClick={() => { set('goal', g); next(); }}>{g}</button>
             ))}
           </div>
         </>
       )}
 
-      {step === 1 && (
+      {current === 'basics' && (
         <>
           <h1 className="mt-10 font-display text-[32px] leading-tight text-site-moss">A couple of basics</h1>
           <p className="mt-6 text-[14px] font-semibold text-site-moss">Are you 18 or older?</p>
@@ -131,11 +142,32 @@ export default function Assessment() {
               {US_STATES.map((s) => <option key={s.code} value={s.code}>{s.name}</option>)}
             </select>
           </label>
-          <button type="button" className={primary} disabled={form.adult !== 'Yes' || !form.state} onClick={() => setStep(2)}>Continue</button>
+          <button type="button" className={primary} disabled={form.adult !== 'Yes' || !form.state} onClick={next}>Continue</button>
         </>
       )}
 
-      {step === 2 && (
+      {current === 'body' && (
+        <>
+          <h1 className="mt-10 font-display text-[32px] leading-tight text-site-moss">Your height and weight</h1>
+          <p className="mt-2 text-[13px] text-site-greige">Used to show your BMI on this screen. We do not save or send these numbers.</p>
+          <div className="mt-4 grid grid-cols-3 gap-3">
+            {[['feet', 'Feet'], ['inches', 'Inches'], ['pounds', 'Pounds']].map(([key, label]) => (
+              <label key={key} className="text-[14px] font-semibold text-site-moss">
+                {label}
+                <input type="number" inputMode="numeric" min="0" value={body[key]} onChange={(e) => setBody((b) => ({ ...b, [key]: e.target.value }))} className={field} />
+              </label>
+            ))}
+          </div>
+          {bmi && (
+            <p className="mt-5 rounded-xl border border-site-line bg-site-surface p-4 text-[14px] leading-relaxed text-site-moss">
+              Your BMI is about <strong>{bmi}</strong>. Weight-management medicines are generally labelled for adults with a BMI of 30 or more, or 27 or more with a weight-related condition. Your clinician decides.
+            </p>
+          )}
+          <button type="button" className={primary} disabled={!bmi} onClick={next}>Continue</button>
+        </>
+      )}
+
+      {current === 'safety' && (
         <>
           <h1 className="mt-10 font-display text-[32px] leading-tight text-site-moss">Do any of these apply?</h1>
           <p className="mt-2 text-[13px] text-site-greige">This helps your clinician prepare. We do not save which ones you tick.</p>
@@ -145,11 +177,11 @@ export default function Assessment() {
             ))}
             <button type="button" aria-pressed={form.noFlags} className={choice(form.noFlags)} onClick={() => setForm((x) => ({ ...x, flags: [], noFlags: true }))}>None of these</button>
           </div>
-          <button type="button" className={primary} disabled={!form.noFlags && !form.flags.length} onClick={() => setStep(3)}>Continue</button>
+          <button type="button" className={primary} disabled={!form.noFlags && !form.flags.length} onClick={next}>Continue</button>
         </>
       )}
 
-      {step === 3 && (
+      {current === 'contact' && (
         <form onSubmit={submit}>
           <h1 className="mt-10 font-display text-[32px] leading-tight text-site-moss">Where should we reach you?</h1>
           {[['full_name', 'Full name', 'text', 'name'], ['email', 'Email', 'email', 'email'], ['phone', 'Phone', 'tel', 'tel']].map(([key, label, type, auto]) => (

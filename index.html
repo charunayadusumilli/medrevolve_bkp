@@ -158,13 +158,19 @@
     />
 
     <!-- Google tag (gtag.js) — GA4 (G-BZTEFSTDPL) + Google Ads (AW-18231023166) unified -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BZTEFSTDPL"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-BZTEFSTDPL');
-      gtag('config', 'AW-18231023166');
+      // No analytics or ad tags on the health eligibility check.
+      if (!/^\/assessment(\/|$)/i.test(window.location.pathname)) {
+        var tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-BZTEFSTDPL';
+        document.head.appendChild(tag);
+        gtag('js', new Date());
+        gtag('config', 'G-BZTEFSTDPL');
+        gtag('config', 'AW-18231023166');
+      }
     </script>
 
     <!-- ═══════════════════════════════════════════════════════════════

@@ -20,7 +20,7 @@ export default function CareHero() {
         Answer a few questions, see a licensed provider online, and only get treatment if it is right for you.
       </p>
       <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        {CARE.map((c) => (
+        {CARE.slice(0, 4).map((c) => (
           <Link key={c.slug} to={`/care/${c.slug}`} className="group relative overflow-hidden rounded-2xl">
             <img src={c.image} alt="" className="aspect-[4/5] w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />

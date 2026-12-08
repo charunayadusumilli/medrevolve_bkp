@@ -10,6 +10,8 @@ const NAV = [
   { label: 'Longevity', to: '/care/longevity' },
   { label: "Men's Health", to: '/care/mens-health' },
   { label: "Women's Health", to: '/care/womens-health' },
+  { label: 'Hair', to: '/care/hair' },
+  { label: 'Skin', to: '/care/skin' },
   { label: 'Shop', to: '/shop' },
 ];
 

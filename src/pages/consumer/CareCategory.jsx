@@ -2,6 +2,8 @@ import React, { useEffect } from 'react';
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import CareProducts from '@/components/consumer/care/CareProducts';
 import HowItWorks from '@/components/consumer/care/HowItWorks';
+import MomentCards from '@/components/consumer/care/MomentCards';
+import GoalPicker from '@/components/consumer/care/GoalPicker';
 import { applyStoreSeo } from '@/lib/storefront/seo';
 import { findCare, captureAttribution, IMAGE_NOTE, COMPOUNDED_NOTE, TRADEMARK_NOTE, LABEL_LINKS } from '@/lib/consumer/care';
 
@@ -24,7 +26,7 @@ export default function CareCategory() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-site-rust">{care.label}</p>
           <h1 className="mt-4 font-display text-[42px] leading-[1.04] tracking-tight text-site-moss sm:text-[60px]">{care.headline}</h1>
           <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-site-greige">{care.sub}</p>
-          <Link to={`/assessment/${care.slug}`} className="mt-8 inline-flex rounded-full bg-site-rust px-8 py-4 text-[15px] font-semibold text-site-cream transition-opacity hover:opacity-90">
+          <Link reloadDocument to={`/assessment/${care.slug}`} className="mt-8 inline-flex rounded-full bg-site-rust px-8 py-4 text-[15px] font-semibold text-site-cream transition-opacity hover:opacity-90">
             Am I eligible?
           </Link>
           <p className="mt-4 text-[12px] text-site-greige">A prescription is not guaranteed · No insurance required · US residents 18+</p>
@@ -44,6 +46,7 @@ export default function CareCategory() {
         </p>
       </section>
 
+      <MomentCards />
       <HowItWorks />
 
       <section className="mx-auto max-w-3xl px-5 py-16 sm:px-8">
@@ -67,6 +70,7 @@ export default function CareCategory() {
           </p>
         )}
       </section>
+      <GoalPicker care={care} title="What would you like help with?" />
     </>
   );
 }
