@@ -20,18 +20,17 @@ export default function PlatformHero() {
     <section className="bg-site-moss text-site-cream">
       <div className="mx-auto max-w-7xl px-5 pb-14 pt-12 sm:px-8 md:pb-20 md:pt-20">
         <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-site-rust">
-          Research use only · B2B
+          Telehealth infrastructure · B2B
         </p>
 
         <h1 className="mt-4 max-w-4xl font-display text-[36px] leading-[1.06] tracking-tight sm:text-[56px]">
-          Building an RUO business? We build it with you.
+          Launch your telehealth business. We plug in everything.
         </h1>
 
         <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-site-cream/70">
-          Come to us with the research-use-only business you want to launch. We are the starting point: we
-          build the storefront, the research-use-only product pages and compliant checkout, connect supply,
-          providers and processing, run your marketing, and scan your site so it stays compliant. You bring
-          the buyers.
+          Company setup, your branded storefront, licensed providers, pharmacy fulfillment, payments,
+          compliance, marketing and customer support, plus a portal for your sales, products and customers.
+          Take one task or the whole build.
         </p>
 
         <ul className="mt-8 flex flex-wrap gap-2">
@@ -61,8 +60,8 @@ export default function PlatformHero() {
         </div>
 
         <p className="mt-8 max-w-3xl text-[11px] leading-relaxed text-site-cream/45">
-          Research-use-only clients are onboarded under a research-use agreement and must be 21 or older. Every
-          module is sold as a standalone service or as the full bundle.
+          Clinical care is delivered by independent licensed providers and prescriptions are filled by licensed
+          pharmacies. Availability and states covered are confirmed in your written quote.
         </p>
       </div>
     </section>
