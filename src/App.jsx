@@ -100,6 +100,8 @@ import UgcRegistry from './pages/admin/UgcRegistry';
 import StoreShop from './pages/storefront/StoreShop';
 import StoreProduct from './pages/storefront/StoreProduct';
 import IntakeStart from './pages/storefront/IntakeStart';
+import CareCategory from './pages/consumer/CareCategory';
+import Assessment from './pages/consumer/Assessment';
 import ToolsPage from './pages/storefront/ToolsPage';
 // ── PROVIDER / PATIENT FLOWS (auth-gated) ─────────────────────────────────────
 import BookAppointment from './pages/BookAppointment';
@@ -199,6 +201,8 @@ const AuthenticatedApp = () => {
           ? <StoreShell><RuoProductPage /></StoreShell>
           : <ConsumerShell><StoreProduct /></ConsumerShell>}
       />
+      <Route path="/care/:slug" element={<ConsumerShell><CareCategory /></ConsumerShell>} />
+      <Route path="/assessment/:slug" element={<ConsumerShell><Assessment /></ConsumerShell>} />
       <Route path="/intake/:category" element={<ConsumerShell><IntakeStart /></ConsumerShell>} />
       <Route path="/tools/:slug" element={<ConsumerShell><ToolsPage /></ConsumerShell>} />
 

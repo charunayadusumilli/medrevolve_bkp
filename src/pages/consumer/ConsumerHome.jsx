@@ -1,30 +1,32 @@
 import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import CareHero from '@/components/consumer/care/CareHero';
+import CategorySections from '@/components/consumer/care/CategorySections';
+import CareProducts from '@/components/consumer/care/CareProducts';
+import MomentCards from '@/components/consumer/care/MomentCards';
+import HowItWorks from '@/components/consumer/care/HowItWorks';
+import GoalPicker from '@/components/consumer/care/GoalPicker';
+import { CARE, captureAttribution, TRADEMARK_NOTE, LABEL_LINKS } from '@/lib/consumer/care';
 import { applyStoreSeo } from '@/lib/storefront/seo';
-import ConsumerHero from '@/components/consumer/ConsumerHero';
-import PriceProofStrip from '@/components/consumer/PriceProofStrip';
-import ProductShelf from '@/components/consumer/ProductShelf';
-import WalkthroughSection from '@/components/consumer/walkthrough/WalkthroughSection';
-import FirstWeekQuestions from '@/components/consumer/FirstWeekQuestions';
-import ResearchLibrary from '@/components/consumer/ResearchLibrary';
-import GuidelineCards from '@/components/consumer/GuidelineCards';
-import ConsumerCategoryGrid from '@/components/consumer/ConsumerCategoryGrid';
-import ConsumerTrustBand from '@/components/consumer/ConsumerTrustBand';
-import { SAFETY_SLIDES, EFFICACY_SLIDES, DOSE_SLIDES } from '@/lib/consumer/education';
+
+const COUNT_ON = [
+  { title: 'Prices before you start', body: 'Cash prices are listed on every program page.' },
+  { title: 'A clinician decides', body: 'Nothing is prescribed because you asked or paid for it.' },
+  { title: 'Real people to text', body: 'Message us Monday to Friday, 9 AM to 5 PM ET.' },
+];
 
 export default function ConsumerHome() {
   const location = useLocation();
 
   useEffect(() => {
+    captureAttribution(window.location.search);
     applyStoreSeo({
-      title: 'MedRevolve — telehealth, explained before you buy',
-      description:
-        'Clinician-prescribed care with plain-English safety walkthroughs, dose schedules and published research. Cash-pay pricing.',
+      title: 'MedRevolve — online care for weight, longevity, men and women',
+      description: 'Online care for weight loss, longevity, men’s and women’s health, hair and skin. Cash prices shown up front.',
       path: '/',
     });
   }, []);
 
-  // Deep links like /#safety or /#research land on the right section.
   useEffect(() => {
     const id = location.hash.replace('#', '');
     if (!id) return;
@@ -34,75 +36,42 @@ export default function ConsumerHome() {
 
   return (
     <>
-      <ConsumerHero />
-      <PriceProofStrip />
-      <ProductShelf />
+      <CareHero />
+      <MomentCards />
+      <CategorySections />
 
-      <WalkthroughSection
-        id="safety"
-        eyebrow="Is it safe?"
-        title="Safety, in the order it actually matters."
-        intro="Five screens that answer the question people really have. What is in the vial, who should not take it, what to expect, how you are monitored, and what to do if something goes wrong."
-        aside={{
-          label: 'The short answer',
-          body:
-            'These are prescription medicines, not supplements. Safety comes from screening, correct titration and follow-up — which is why nothing here ships without a provider review.',
-        }}
-        slides={SAFETY_SLIDES}
-      />
+      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
+        <h2 className="font-display text-[32px] tracking-tight text-site-moss sm:text-[40px]">Weight care and cash prices</h2>
+        <p className="mb-8 mt-2 text-[13px] text-site-greige">A clinician decides what, if anything, is prescribed.</p>
+        <CareProducts care={CARE[0]} />
+        <p className="mt-6 max-w-3xl text-[12px] leading-relaxed text-site-greige">
+          <strong>Important safety information.</strong> {CARE[0].safety} Prescribing information:{' '}
+          {LABEL_LINKS.map((l) => (
+            <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer" className="mr-3 underline">{l.name}</a>
+          ))}
+          {TRADEMARK_NOTE}
+        </p>
+      </section>
 
-      <WalkthroughSection
-        id="effectiveness"
-        eyebrow="How effective, and for how long"
-        title="What the trials show — and where it plateaus."
-        intro="Real numbers from the named trials, the timeline people actually experience, and an honest answer about what happens when you stop."
-        aside={{
-          label: 'Read the fine print',
-          body:
-            'Trial results are means across hundreds of people. Yours will differ. What is consistent is that the dose, the adherence and the follow-up are what move the result.',
-        }}
-        slides={EFFICACY_SLIDES}
-      />
+      <HowItWorks />
 
-      <WalkthroughSection
-        id="dosing"
-        eyebrow="How dosing works"
-        title="Dosage, without the mystery."
-        intro="Why you start low, what a dose is doing in your body, what to do about a missed week, and what maximum efficacy actually requires from you."
-        aside={{
-          label: 'Never guess a dose',
-          body:
-            'If you are unsure after a missed week, a side effect or a gap in supply, message your provider before the next injection. Guessing is how people get sick.',
-        }}
-        slides={DOSE_SLIDES}
-      />
-
-      <FirstWeekQuestions />
-      <ResearchLibrary />
-      <GuidelineCards />
-      <ConsumerCategoryGrid />
-      <ConsumerTrustBand />
-
-      <section className="border-t border-site-line bg-site-surface">
-        <div className="mx-auto max-w-7xl px-5 py-14 text-center sm:px-8 md:py-24">
-          <h2 className="mx-auto max-w-2xl font-display text-[32px] leading-tight tracking-tight text-site-moss sm:text-[44px]">
-            Ten minutes now. A clinician's decision next.
-          </h2>
-          <p className="mx-auto mt-4 max-w-md text-[14px] leading-relaxed text-site-greige">
-            Answer a short intake, get reviewed by a US-licensed provider, and — only if it's right for you —
-            have treatment shipped discreetly.
-          </p>
-          <Link
-            to="/start"
-            className="mt-8 inline-flex rounded-lg bg-site-rust px-6 py-3.5 text-[14px] font-semibold text-site-cream transition-opacity duration-200 hover:opacity-90"
-          >
-            Start your intake
-          </Link>
-          <p className="mt-4 text-[11px] text-site-greige">
-            Prescription not guaranteed · Cash-pay pricing · US residents only
-          </p>
+      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 md:py-20">
+        <h2 className="font-display text-[32px] tracking-tight text-site-moss sm:text-[40px]">What you can count on</h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {COUNT_ON.map((c) => (
+            <div key={c.title} className="rounded-2xl border border-site-line p-6">
+              <p className="text-[17px] font-semibold text-site-moss">{c.title}</p>
+              <p className="mt-2 text-[14px] leading-relaxed text-site-greige">{c.body}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link to="/PatientPortal" className="rounded-full border border-site-moss px-6 py-3 text-[13px] font-semibold text-site-moss">Open your patient portal</Link>
+          <Link to="/patient-faq" className="rounded-full border border-site-line px-6 py-3 text-[13px] font-semibold text-site-moss">Read the FAQ</Link>
         </div>
       </section>
+
+      <GoalPicker care={CARE[0]} title="What is your weight goal?" />
     </>
   );
 }

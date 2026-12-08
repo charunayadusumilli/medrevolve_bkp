@@ -232,6 +232,10 @@ Deno.serve(async (req) => {
 
     const { email, name, interest, drip_index } = body;
 
+    // These emails are a business-to-business pitch. Patients must never receive them.
+    if ((body.data?.customer_type || body.customer_type) === 'B2C Patient') {
+      return Response.json({ skipped: 'consumer lead' });
+    }
     if (!email) return Response.json({ error: 'email required' }, { status: 400 });
 
     const firstName = (name || 'there').replace(/^Dr\.\s*/i, '').split(' ')[0];

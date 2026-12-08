@@ -6,13 +6,13 @@ import useStoreCart from '@/hooks/useStoreCart';
 import { cartCount } from '@/lib/storefront/cart';
 
 const NAV = [
+  { label: 'Weight Loss', to: '/care/weight-loss' },
+  { label: 'Longevity', to: '/care/longevity' },
+  { label: "Men's Health", to: '/care/mens-health' },
+  { label: "Women's Health", to: '/care/womens-health' },
+  { label: 'Hair', to: '/care/hair' },
+  { label: 'Skin', to: '/care/skin' },
   { label: 'Shop', to: '/shop' },
-  { label: 'Weight Care', to: '/shop/weight-loss' },
-  { label: 'Hormone Health', to: '/shop/testosterone' },
-  { label: 'Skin', to: '/shop/skin' },
-  { label: 'Labs', to: '/shop/labs' },
-  { label: 'Is it safe?', to: '/#safety' },
-  { label: 'Research', to: '/#research' },
 ];
 
 export default function ConsumerHeader() {
@@ -65,10 +65,10 @@ export default function ConsumerHeader() {
           </button>
 
           <Link
-            to="/start"
+            to="/#programs"
             className="hidden rounded-lg bg-site-rust px-4 py-2.5 text-[13px] font-semibold text-site-cream transition-opacity duration-200 hover:opacity-90 sm:inline-flex"
           >
-            Start Intake
+            Get Started
           </Link>
 
           <button
@@ -90,8 +90,8 @@ export default function ConsumerHeader() {
                 {item.label}
               </Link>
             ))}
-            <Link to="/start" onClick={() => setOpen(false)} className="rounded-lg bg-site-rust px-4 py-2.5 text-center text-[13px] font-semibold text-site-cream">
-              Start Intake
+            <Link to="/#programs" onClick={() => setOpen(false)} className="rounded-lg bg-site-rust px-4 py-2.5 text-center text-[13px] font-semibold text-site-cream">
+              Get Started
             </Link>
           </div>
         </div>
