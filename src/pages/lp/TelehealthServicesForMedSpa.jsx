@@ -8,7 +8,7 @@ import { ArrowRight, Phone, Layers, CreditCard, Users, Headset, X, CheckCircle }
 
 const FAQS = [
   { question: 'Can a medspa offer telehealth under its own brand?', answer: 'Yes — white-label means your brand, your clients, your pricing; MedRevolve is the backend.' },
-  { question: 'What does it cost?', answer: 'The platform launch fee is $4,000 one-time, covering the build, providers, pharmacy, payments and compliance setup. Ongoing platform and support terms are set out in your proposal.' },
+  { question: 'What does it cost?', answer: 'The December 2026 launch offer is $4,999 one-time, covering the build, providers, pharmacy, payments and compliance setup. Ongoing support starts from about $1,000 a month, sized to your customer volume, and is set out in your proposal.' },
 ];
 
 const HARD_PARTS = [

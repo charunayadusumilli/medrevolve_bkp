@@ -66,7 +66,7 @@ export const MEDIA_KITS = {
   'marketing-engine': {
     promise: 'We run acquisition: channels built, flows shipped, results reported.',
     hooks: [
-      'A storefront with no traffic is a $4,000 mistake. Here is the fix.',
+      'A storefront with no traffic is an expensive mistake. Here is the fix.',
       'Setup, channels, lifecycle flows, weekly market scan. One monthly fee.',
       'You do not need another course on ads. You need someone running them.',
     ],

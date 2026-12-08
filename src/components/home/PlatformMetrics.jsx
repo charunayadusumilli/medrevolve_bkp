@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 
 const METRICS = [
   { value: '7 Days', label: 'Average platform setup time', sub: 'From intake call to live site' },
-  { value: '$4,000', label: 'One-time platform launch fee', sub: 'Ongoing terms set out in your proposal' },
+  { value: '$4,999', label: 'December 2026 launch offer, one-time', sub: 'Then support from about $1,000 a month' },
   { value: '50 States', label: 'Provider coverage', sub: 'Licensed in all 50' },
   { value: '503A', label: 'Pharmacy network', sub: 'Licensed compounding partners' },
 ];
