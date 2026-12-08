@@ -1,0 +1,134 @@
+{
+  "name": "PaymentIntake",
+  "type": "object",
+  "properties": {
+    "legal_name": {
+      "type": "string"
+    },
+    "dba": {
+      "type": "string"
+    },
+    "entity_type": {
+      "type": "string"
+    },
+    "formation_state": {
+      "type": "string"
+    },
+    "in_business_since": {
+      "type": "string"
+    },
+    "website": {
+      "type": "string"
+    },
+    "business_model": {
+      "type": "string"
+    },
+    "what_you_sell": {
+      "type": "string"
+    },
+    "billing_model": {
+      "type": "string"
+    },
+    "monthly_volume": {
+      "type": "string"
+    },
+    "average_ticket": {
+      "type": "string"
+    },
+    "highest_ticket": {
+      "type": "string"
+    },
+    "processing_history": {
+      "type": "string"
+    },
+    "current_processor": {
+      "type": "string"
+    },
+    "chargeback_rate": {
+      "type": "string"
+    },
+    "ever_terminated": {
+      "type": "string"
+    },
+    "licenses": {
+      "type": "string"
+    },
+    "provider_partner": {
+      "type": "string"
+    },
+    "pharmacy_partner": {
+      "type": "string"
+    },
+    "services_needed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contact_name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "consent_contact": {
+      "type": "boolean"
+    },
+    "consent_share": {
+      "type": "boolean",
+      "description": "Agreed we may share this summary with processors and banks"
+    },
+    "utm_source": {
+      "type": "string"
+    },
+    "utm_campaign": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "reviewing",
+        "sent_to_processor",
+        "approved",
+        "declined",
+        "closed"
+      ],
+      "default": "new"
+    },
+    "assigned_processor": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "legal_name",
+    "contact_name",
+    "email"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
