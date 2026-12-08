@@ -12,7 +12,7 @@ export default function ConsumerFooter() {
   return (
     <footer className="border-t border-site-line bg-site-cream">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 md:py-20">
-        <div className="grid gap-10 md:grid-cols-4">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <p className="font-display text-[24px] text-site-moss">MedRevolve</p>
             <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-site-greige">
