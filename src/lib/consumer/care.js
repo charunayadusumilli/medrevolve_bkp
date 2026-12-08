@@ -17,6 +17,11 @@ export const COMPOUNDED_NOTE =
 export const TRADEMARK_NOTE =
   'Wegovy® is a registered trademark of Novo Nordisk A/S. Zepbound® is a registered trademark of Eli Lilly and Company. MedRevolve is not affiliated with or endorsed by either company.';
 
+export const LABEL_LINKS = [
+  { name: 'Wegovy', href: 'https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=wegovy' },
+  { name: 'Zepbound', href: 'https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=zepbound' },
+];
+
 export const STEPS = [
   { title: 'Check eligibility', body: 'Answer a few questions online. It takes about three minutes.' },
   { title: 'See a clinician', body: 'A US-licensed provider reviews your history and decides what is appropriate.' },
@@ -28,11 +33,11 @@ export const CARE = [
     slug: 'weight-loss',
     label: 'Weight Loss',
     image: CARE_IMAGES.weight,
-    tile: 'Wegovy®, Zepbound® and more',
+    tile: 'Wegovy® and Zepbound®',
     headline: 'Weight care that starts with a clinician, not a coupon.',
     sub: 'Prescription GLP-1 options, including FDA-approved Wegovy® and Zepbound®, with a provider deciding what fits you.',
     brand: ['wegovy', 'zepbound'],
-    other: ['compounded-semaglutide', 'compounded-tirzepatide', 'metabolic-health-panel'],
+    other: ['metabolic-health-panel'],
     goals: ['Lose 1–20 lb', 'Lose 21–50 lb', 'Lose more than 50 lb', 'Not sure yet'],
     safety:
       'GLP-1 medicines carry a boxed warning about thyroid C-cell tumors. Do not use them if you or a family member has had medullary thyroid carcinoma, or if you have MEN 2. Common side effects include nausea, diarrhea, constipation and vomiting. Serious risks include pancreatitis and gallbladder disease. Not for use during pregnancy.',
@@ -73,7 +78,7 @@ export const CARE = [
       'Never take sildenafil or tadalafil with nitrates. Testosterone is a controlled substance that can raise blood pressure and reduce fertility, and needs lab work and a diagnosis. Finasteride can cause sexual side effects and mood changes.',
     faq: [
       { q: 'Can I get testosterone just by asking?', a: 'No. It requires symptoms, lab results and a clinician diagnosis, and state rules apply.' },
-      { q: 'Is the packaging discreet?', a: 'Orders ship in plain packaging.' },
+      { q: 'Do I need lab work?', a: 'Some treatments require it. Your clinician will tell you which.' },
     ],
   },
   {

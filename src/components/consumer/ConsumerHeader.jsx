@@ -11,7 +11,6 @@ const NAV = [
   { label: "Men's Health", to: '/care/mens-health' },
   { label: "Women's Health", to: '/care/womens-health' },
   { label: 'Shop', to: '/shop' },
-  { label: 'Is it safe?', to: '/#safety' },
 ];
 
 export default function ConsumerHeader() {

@@ -5,9 +5,6 @@ import HowItWorks from '@/components/consumer/care/HowItWorks';
 import { CARE, captureAttribution } from '@/lib/consumer/care';
 import CareProducts from '@/components/consumer/care/CareProducts';
 import { applyStoreSeo } from '@/lib/storefront/seo';
-import WalkthroughSection from '@/components/consumer/walkthrough/WalkthroughSection';
-import ResearchLibrary from '@/components/consumer/ResearchLibrary';
-import { SAFETY_SLIDES, EFFICACY_SLIDES, DOSE_SLIDES } from '@/lib/consumer/education';
 
 export default function ConsumerHome() {
   const location = useLocation();
@@ -35,51 +32,10 @@ export default function ConsumerHome() {
       <CareHero />
       <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
         <h2 className="font-display text-[32px] tracking-tight text-site-moss sm:text-[40px]">Weight care and cash prices</h2>
-        <p className="mb-8 mt-2 text-[13px] text-site-greige">A clinician decides what, if anything, is prescribed. Compounded medicines are not FDA-approved.</p>
+        <p className="mb-8 mt-2 text-[13px] text-site-greige">A clinician decides what, if anything, is prescribed. See each program page for safety information.</p>
         <CareProducts care={CARE[0]} />
       </section>
       <HowItWorks />
-
-      <WalkthroughSection
-        id="safety"
-        eyebrow="Is it safe?"
-        title="Safety, in the order it actually matters."
-        intro="Five screens that answer the question people really have. What is in the vial, who should not take it, what to expect, how you are monitored, and what to do if something goes wrong."
-        aside={{
-          label: 'The short answer',
-          body:
-            'These are prescription medicines, not supplements. Safety comes from screening, correct titration and follow-up — which is why nothing here ships without a provider review.',
-        }}
-        slides={SAFETY_SLIDES}
-      />
-
-      <WalkthroughSection
-        id="effectiveness"
-        eyebrow="How effective, and for how long"
-        title="What the trials show — and where it plateaus."
-        intro="Real numbers from the named trials, the timeline people actually experience, and an honest answer about what happens when you stop."
-        aside={{
-          label: 'Read the fine print',
-          body:
-            'Trial results are means across hundreds of people. Yours will differ. What is consistent is that the dose, the adherence and the follow-up are what move the result.',
-        }}
-        slides={EFFICACY_SLIDES}
-      />
-
-      <WalkthroughSection
-        id="dosing"
-        eyebrow="How dosing works"
-        title="Dosage, without the mystery."
-        intro="Why you start low, what a dose is doing in your body, what to do about a missed week, and what maximum efficacy actually requires from you."
-        aside={{
-          label: 'Never guess a dose',
-          body:
-            'If you are unsure after a missed week, a side effect or a gap in supply, message your provider before the next injection. Guessing is how people get sick.',
-        }}
-        slides={DOSE_SLIDES}
-      />
-
-      <ResearchLibrary />
 
       <section className="border-t border-site-line bg-site-surface">
         <div className="mx-auto max-w-7xl px-5 py-14 text-center sm:px-8 md:py-24">

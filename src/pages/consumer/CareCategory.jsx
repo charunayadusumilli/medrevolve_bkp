@@ -3,7 +3,7 @@ import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import CareProducts from '@/components/consumer/care/CareProducts';
 import HowItWorks from '@/components/consumer/care/HowItWorks';
 import { applyStoreSeo } from '@/lib/storefront/seo';
-import { findCare, captureAttribution, IMAGE_NOTE, COMPOUNDED_NOTE, TRADEMARK_NOTE } from '@/lib/consumer/care';
+import { findCare, captureAttribution, IMAGE_NOTE, COMPOUNDED_NOTE, TRADEMARK_NOTE, LABEL_LINKS } from '@/lib/consumer/care';
 
 export default function CareCategory() {
   const { slug } = useParams();
@@ -40,7 +40,7 @@ export default function CareCategory() {
         <p className="mb-8 mt-2 text-[13px] text-site-greige">Your clinician decides what, if anything, is prescribed.</p>
         <CareProducts care={care} />
         <p className="mt-6 max-w-3xl text-[11px] leading-relaxed text-site-greige">
-          {COMPOUNDED_NOTE} {care.brand.length > 0 && TRADEMARK_NOTE}
+          {[...care.brand, ...care.other].some((s) => /compounded|injection|oral-minoxidil/.test(s)) && COMPOUNDED_NOTE} {care.brand.length > 0 && TRADEMARK_NOTE}
         </p>
       </section>
 
@@ -58,6 +58,14 @@ export default function CareCategory() {
         </div>
         <h2 className="mt-12 text-[14px] font-semibold text-site-moss">Important safety information</h2>
         <p className="mt-2 text-[13px] leading-relaxed text-site-greige">{care.safety}</p>
+        {care.brand.length > 0 && (
+          <p className="mt-3 text-[13px] text-site-greige">
+            Full prescribing information and Medication Guide:{' '}
+            {LABEL_LINKS.map((l) => (
+              <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer" className="mr-3 underline">{l.name}</a>
+            ))}
+          </p>
+        )}
       </section>
     </>
   );
