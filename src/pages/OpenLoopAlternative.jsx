@@ -21,7 +21,7 @@ const COMPARISON = [
   { feature: 'Unified CRM (leads, patients, WhatsApp, pipelines)', medrevolve: true, openloop: false },
   { feature: 'Pharmacy fulfillment network included', medrevolve: true, openloop: false },
   { feature: 'Clinician network / virtual care APIs', medrevolve: true, openloop: true },
-  { feature: 'multi-state provider coverage', medrevolve: true, openloop: true },
+  { feature: 'Multi-state provider coverage', medrevolve: true, openloop: true },
   { feature: '24/7 support to resolution', medrevolve: true, openloop: false },
   { feature: 'Launch in days to weeks', medrevolve: true, openloop: false },
   { feature: '$4,999 launch offer stated upfront', medrevolve: true, openloop: false },

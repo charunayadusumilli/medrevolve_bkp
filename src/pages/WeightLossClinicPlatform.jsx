@@ -21,7 +21,7 @@ const STEPS = [
 
 const INCLUDED = [
   'White-label patient portal (your brand, your domain)',
-  'Licensed telehealth physicians — the states our providers cover',
+  'Licensed telehealth physicians — coverage varies by state',
   '503A pharmacy network — direct patient shipping',
   'patient records and messaging',
   'Automated subscription billing',

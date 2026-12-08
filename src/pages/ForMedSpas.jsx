@@ -35,7 +35,7 @@ export default function ForMedSpas() {
     <div className="bg-white">
       <SEOHead
         title="Launch Your Med Spa's Telehealth in 30 Days | MedRevolve"
-        description="Run your med spa with the white-label telehealth platform built for aesthetic medicine. multi-state, ready to launch."
+        description="Run your med spa with the white-label telehealth platform built for aesthetic medicine. Multi-state, ready to launch."
       />
 
       {/* ── HERO ── */}
@@ -133,7 +133,7 @@ export default function ForMedSpas() {
           </Link>
           <div className="mt-6 flex items-center justify-center gap-4 text-xs text-gray-400">
             <span className="flex items-center gap-1"><CheckCircle className="w-3 h-3 text-green-500" /> No setup fees</span>
-            <span className="flex items-center gap-1"><CheckCircle className="w-3 h-3 text-green-500" /> HIPAA compliant</span>
+            <span className="flex items-center gap-1"><CheckCircle className="w-3 h-3 text-green-500" /> Privacy-minded</span>
             <span className="flex items-center gap-1"><CheckCircle className="w-3 h-3 text-green-500" /> Launch in 7 days</span>
           </div>
         </div>

@@ -18,7 +18,7 @@ const COMPARISON = [
   { feature: 'Launch in 7 days', medrevolve: true, other: false },
   { feature: 'No per-patient transaction fees', medrevolve: true, other: false },
   { feature: 'LegitScript compliance support', medrevolve: true, other: true },
-  { feature: 'multi-state licensed provider network', medrevolve: true, other: true },
+  { feature: 'Multi-state licensed provider network', medrevolve: true, other: true },
   { feature: 'GLP-1 / Weight loss programs', medrevolve: true, other: true },
   { feature: 'Dedicated merchant success team', medrevolve: true, other: false },
 ];

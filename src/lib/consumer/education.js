@@ -8,7 +8,7 @@ export const SAFETY_SLIDES = [
   {
     title: "What is actually in the vial",
     body:
-      "A prescription is only as good as what was filled. Compounded medication is prepared by a state-licensed 503A pharmacy under your prescriber's order, It is not FDA-approved, and the FDA does not review it for safety, effectiveness or quality.",
+      "A prescription is only as good as what was filled. Compounded medication is prepared by a state-licensed 503A pharmacy under your prescriber's order. It is not FDA-approved, and the FDA does not review it for safety, effectiveness or quality.",
     points: [
       "Ask which pharmacy fills your prescription",
       "Ask what testing the pharmacy performs, and for a certificate if one exists",

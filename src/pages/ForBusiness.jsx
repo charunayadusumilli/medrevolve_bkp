@@ -29,7 +29,7 @@ const OPERATOR_FAQS = [
   { question: 'How do I start?', answer: 'Apply at medrevolve.com/ForBusiness or book a demo. A specialist will walk you through the platform and your launch plan.' },
   { question: 'Why is MedRevolve described as an AI-powered platform?', answer: 'Every layer runs on automation: AI intake triage, AI receptionist, an on-site AI answer engine, automated compliance monitoring, and webhook-driven alerts — the LLM-grade infrastructure layer for telehealth.' },
   { question: 'What makes MedRevolve different from competitors?', answer: 'Four service lines vs one or two; real-time compliance monitoring as a native layer; multi-state physician network; payments built for high-risk telehealth; white-label from day one, with a $4,999 December 2026 launch offer and support from about $1,000 a month.' },
-  { question: 'Which states are covered?', answer: 'MedRevolve\'s physician network is licensed across the states our providers cover, so your patients can be seen and prescribed for wherever they live.' },
+  { question: 'Which states are covered?', answer: 'Coverage varies by state and visit type, and we confirm your states before launch, so your patients can be seen and prescribed for wherever they live.' },
   { question: 'Can I use my existing website?', answer: 'Yes. You can run the platform on your own domain with your branding, or embed the storefront into your existing clinic or spa site as an iframe or native integration.' },
   { question: 'What integrations are included?', answer: 'Secure high-risk payments, HubSpot and Zoho CRM, Twilio SMS/voice, Google Calendar scheduling, Qualiphy eConsent, Google Drive document storage, and Zapier for 5,000+ app connections — all pre-built, no dev work required.' },
 ];
@@ -48,7 +48,7 @@ const PRODUCT_TRACKS = [
     headline: 'Full Prescription Commerce Stack',
     body: 'Sell physician-supervised GLP-1s, hormones, and Rx compounds through a fully compliant telehealth funnel. Every order flows through a licensed provider visit, then routes to a licensed 503A compounding pharmacy.',
     products: ['Physician-Supervised GLP-1 Programs', 'Combination Weight Management Protocols', 'Testosterone Optimization Programs', 'Bioidentical Hormone Replacement Programs', 'Growth Hormone Secretagogue Programs', 'Custom Physician-Directed Protocols'],
-    requirements: ['Licensed provider on platform', '503A or 503B pharmacy partner', 'checkout', 'State-by-state Rx laws covered'],
+    requirements: ['Licensed provider on platform', '503A or 503B pharmacy partner', 'Secure checkout', 'State-by-state Rx laws covered'],
     cta: 'Start GLP-1 Platform',
     link: 'MerchantOnboarding',
   },
