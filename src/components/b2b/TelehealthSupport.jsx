@@ -25,10 +25,10 @@ export default function TelehealthSupport() {
                   <p className="mt-2 text-[13px] leading-relaxed text-site-greige">{s.summary}</p>
                   <p className="mt-2 text-[12px] leading-relaxed text-site-greige">Includes: {s.includes}</p>
                   <Link
-                    to={`/quote?service=${s.slug}`}
+                    to={family.id === 'payments' ? '/payment-intake' : `/quote?service=${s.slug}`}
                     className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[12px] font-semibold text-site-rust"
                   >
-                    Request a quote <ArrowRight className="h-3.5 w-3.5" />
+                    {family.id === 'payments' ? 'Start payment intake' : 'Request a quote'} <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </article>
               ))}
