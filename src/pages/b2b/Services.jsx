@@ -5,6 +5,7 @@ import ServiceDetailBlock from '@/components/b2b/ServiceDetailBlock';
 import ServicesCloseOut from '@/components/b2b/ServicesCloseOut';
 import ContactBand from '@/components/b2b/ContactBand';
 import LaunchOfferBanner from '@/components/b2b/LaunchOfferBanner';
+import TelehealthSupport from '@/components/b2b/TelehealthSupport';
 import { SERVICES_PAGE_GROUPS, SERVICES_PAGE_CATALOG } from '@/lib/partner/servicesPage';
 import { PRICE_NOTE } from '@/lib/partner/offerings';
 import { applyStoreSeo } from '@/lib/storefront/seo';
@@ -58,6 +59,8 @@ export default function Services() {
           </div>
         </div>
       </section>
+
+      <TelehealthSupport />
 
       <ServicesCloseOut />
       <ContactBand />
