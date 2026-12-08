@@ -61,8 +61,7 @@ export default function ProductTile({ product }) {
               : product.subscription_price != null
                 ? `${money(product.subscription_price)}/mo`
                 : `${money(product.price)} one-time`}
-          </span></span>
-          )}
+          </span>
         </div>
         <p className="mt-1 text-[11px] text-sf-muted">
           {rx

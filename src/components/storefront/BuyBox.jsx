@@ -44,8 +44,7 @@ export default function BuyBox({ product, onGuardedAdd }) {
           <p className="text-[34px] font-display leading-none">
             Starting at {money(product.subscription_price ?? product.price)}
             <span className="font-body text-base text-sf-muted">/mo</span>
-          </p></p>
-          )}
+          </p>
         </div>
         <p className="mt-1 text-[12px] text-sf-muted">after provider approval</p>
         {isCompounded(product) && (
@@ -87,8 +86,7 @@ export default function BuyBox({ product, onGuardedAdd }) {
           <span className="font-body text-base text-sf-muted">
             {purchaseType === 'subscription' ? '/mo' : ' one-time'}
           </span>
-        </p></p>
-        )}
+        </p>
         {purchaseType === 'subscription' && unitSave > 0 && (
           <span className="rounded-full bg-sf-accent-soft px-2 py-0.5 text-[11px] font-semibold text-sf-accent">
             Save {money(unitSave)}

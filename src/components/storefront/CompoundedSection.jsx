@@ -49,8 +49,7 @@ export default function CompoundedSection({ products }) {
                   {isPrescription(product) ? 'Starting at ' : ''}
                   {money(isPrescription(product) ? product.subscription_price ?? product.price : product.price)}
                   {isPrescription(product) ? '/mo' : ' one-time'}
-                </p></p>
-                )}
+                </p>
                 <span className="mt-2 inline-flex rounded-full bg-sf-sun/15 px-2 py-0.5 text-[10px] font-semibold text-[#8a5a12]">
                   Not FDA-approved
                 </span>
