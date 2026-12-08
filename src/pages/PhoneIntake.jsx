@@ -126,7 +126,7 @@ export default function PhoneIntake() {
                 <div className="pt-4 border-t border-[#4A6741]/10">
                   <div className="flex items-center gap-2 text-sm text-[#5A6B5A]/70">
                     <Shield className="w-4 h-4" />
-                    <span>HIPAA-compliant phone system with secure recordings</span>
+                    <span>phone system with secure recordings</span>
                   </div>
                 </div>
               </CardContent>

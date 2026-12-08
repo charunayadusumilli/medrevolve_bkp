@@ -89,10 +89,7 @@ export default function ProductShelf() {
                       </span>
                     </div>
 
-                    <p className="mt-auto flex items-center gap-1.5 pt-4 text-[11px] text-site-greige">
-                      <span className={`h-1.5 w-1.5 rounded-full ${product.coa_url ? 'bg-site-rust' : 'bg-site-line'}`} />
-                      {product.coa_url ? 'Certificate of analysis on file' : 'Certificate available on request'}
-                    </p>
+                    {product.coa_url && <p className="mt-auto pt-4 text-[11px] text-site-greige">Certificate of analysis on file</p>}
                   </div>
                 </Link>
               );

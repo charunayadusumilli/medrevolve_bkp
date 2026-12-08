@@ -141,7 +141,7 @@ export default function PartnerLayout({ children }) {
           </ul>
           <p className="mt-5 text-[11px] text-site-greige">
             © {new Date().getFullYear()} MedRevolve Corporation. Clinical services are delivered by
-            independently licensed providers; pharmacy fulfillment by NABP-verified partners.
+            independently licensed providers; pharmacy fulfillment by state-licensed partners.
           </p>
         </div>
       </footer>

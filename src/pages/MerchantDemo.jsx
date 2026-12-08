@@ -380,7 +380,7 @@ export default function MerchantDemo() {
                 <div className="inline-flex items-center gap-2 bg-[#EEF5F0] rounded-full px-3 py-1 mb-4">
                   <ShieldCheck className="w-3 h-3 text-[#4A6741]" />
                   <span className="text-[10px] font-bold uppercase tracking-widest text-[#4A6741]">
-                    LegitScript Certified · Board-Certified Physicians
+                    Board-Certified Physicians
                   </span>
                 </div>
                 <h1 className="text-3xl md:text-5xl font-bold text-[#1a1a1a] mb-4 tracking-tight">
@@ -391,7 +391,7 @@ export default function MerchantDemo() {
                   Licensed providers. Real results. No insurance required.
                 </p>
                 <div className="flex flex-wrap gap-3 justify-center text-xs text-[#555]">
-                  {['Physician Consultation Included', '503A/B Licensed Pharmacy', 'LegitScript Certified', 'HIPAA Compliant'].map(t => (
+                  {['Physician Consultation Included', '503A/B Licensed Pharmacy', 'Privacy-minded'].map(t => (
                     <div key={t} className="flex items-center gap-1.5 border border-gray-200 rounded-full px-3 py-1.5">
                       <CheckCircle className="w-3 h-3 text-[#4A6741]" />{t}
                     </div>

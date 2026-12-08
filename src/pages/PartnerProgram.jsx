@@ -24,7 +24,7 @@ const perks = [
   'Referral Compensation Program (physician-supervised programs only)',
   'Marketing Guides, Training & Resources',
   'No Inventory. No Medical Liability.',
-  'HIPAA-Compliant Infrastructure',
+  'Privacy-minded infrastructure',
   'Typical Setup — Live Within 7 Business Days',
 ];
 
@@ -91,7 +91,7 @@ const whyUs = [
   'Zero medical liability for your business',
   'White-label app and managed website included',
   'Typical setup within 7 business days',
-  'Fully HIPAA-compliant model',
+  'Privacy-minded model',
   'No paying for medications upfront',
   'Access to 25+ high-demand prescription products',
   'Supports single or multi-location businesses',
@@ -106,7 +106,7 @@ const compliancePoints = [
   'Pure referral compensation model — no CPOM risk',
   'No payment-processor risk since partners don\'t take payment for medical services',
   'MedRevolve\'s affiliated physicians are responsible for all medical treatment',
-  'Platform is LegitScript Certified for online telehealth',
+  'We help you prepare your own LegitScript application',
   'SOC 2 Type II compliant infrastructure (via Zoho)',
   'PCI DSS compliant payment processing via licensed high-risk healthcare merchant accounts',
   'GDPR & CCPA data privacy compliance',
@@ -116,7 +116,7 @@ const compliancePoints = [
 
 const faqs = [
   { q: 'Do I need a medical license?', a: 'No. MedRevolve handles all physician licensing and clinical operations for you.' },
-  { q: 'What states are you available in?', a: 'All 50 states. Availability of specific medications may vary by state based on clinical and regulatory guidance.' },
+  { q: 'What states are you available in?', a: 'Coverage varies by state. Availability of specific medications may vary by state based on clinical and regulatory guidance.' },
   { q: 'How do I get paid?', a: 'We set you up with our payment partner to pay via direct ACH or your preferred method.' },
   { q: 'Who handles the physician side?', a: "MedRevolve's network of affiliated licensed physicians through separate clinical entities." },
   { q: 'Do I need to buy inventory?', a: 'Absolutely not. No upfront medication costs ever.' },
@@ -395,7 +395,7 @@ export default function PartnerProgram() {
                   Pricing is based on your business type, volume, and onboarding requirements. Speak with our team for a tailored quote.
                 </p>
                 <ul className="space-y-3 mb-8 text-left max-w-sm mx-auto">
-                  {['Setup Within 7 Business Days', 'Branded Product Links', 'White-Label App & Website', 'Training & Marketing Guides', 'Sell Online or In-Person', 'HIPAA Compliant'].map((f, i) => (
+                  {['Setup Within 7 Business Days', 'Branded Product Links', 'White-Label App & Website', 'Training & Marketing Guides', 'Sell Online or In-Person', 'Privacy-minded'].map((f, i) => (
                     <li key={i} className="flex items-center gap-2 text-sm">
                       <CheckCircle className="w-4 h-4 text-[#4A6741]" /> {f}
                     </li>

@@ -35,8 +35,8 @@ export const DTC_PRODUCTS = [
     description: 'Semaglutide is a GLP-1 receptor agonist that mimics a naturally occurring hormone to regulate appetite and blood sugar. Injected weekly, it tells your pancreas to stabilize glucose, your stomach to slow down, and your brain to stop sending so many hunger signals. The result? You simply eat less — without the white-knuckle willpower.',
     research: {
       mechanism: 'Activates GLP-1 receptors in the pancreas (insulin regulation), stomach (slowed emptying), and brain (reduced hunger signals).',
-      keyStudy: 'In a landmark 2018 NEJM trial, 2,000 participants averaged 232 lbs at baseline. The semaglutide group lost 34 lb over 16 months vs. 6 lb in the placebo group — with diet and exercise counseling for both.',
-      results: '~15% body weight loss over ~16 months (NEJM 2021). Currently used by an estimated 1 in 8 US adults.',
+      keyStudy: 'Published trials studied the FDA-approved product. Compounded versions have not been studied or reviewed by the FDA.',
+      results: 'Results vary from person to person. Ask your clinician about the trial data for approved medicines.',
       citations: [
         { title: 'Semaglutide in Obesity — NEJM 2021', url: 'https://www.nejm.org/doi/full/10.1056/NEJMoa2032183' },
         { title: 'Oral Semaglutide Bioavailability — PubMed 2025', url: 'https://pubmed.ncbi.nlm.nih.gov/40934115/' },
@@ -60,13 +60,13 @@ export const DTC_PRODUCTS = [
     billing: 'monthly',
     badge: 'Dual Agonist',
     icon: '🔥',
-    tagline: 'Two receptors, one peptide, significantly more weight gone',
+    tagline: 'A dual GLP-1 and GIP option',
     humor: 'Semaglutide\'s overachieving cousin. It hits GLP-1 AND GIP — like having two appetite-off switches instead of one.',
-    description: 'Tirzepatide is a dual GLP-1/GIP receptor agonist — the first of its kind. By activating two incretin pathways simultaneously, it delivers significantly greater weight loss than single-receptor peptides. Same weekly injection, same mechanism (less hunger, slower stomach), but the dual action means your brain gets a stronger "I\'m full" signal.',
+    description: 'Tirzepatide is a dual GLP-1/GIP receptor agonist — the first of its kind.',
     research: {
       mechanism: 'Dual agonist: activates both GLP-1 and GIP receptors, amplifying appetite suppression and potentially adding a metabolic effect.',
-      keyStudy: 'Published in NEJM, tirzepatide achieved ~23% weight loss in a comparable timeframe — vs. semaglutide\'s ~15%.',
-      results: '~23% body weight loss. If you started at 250 lbs, that\'s roughly 58 lbs gone.',
+      keyStudy: 'Published trials studied the FDA-approved product. Compounded versions have not been studied or reviewed by the FDA.',
+      results: 'Results vary from person to person. Ask your clinician about the trial data for approved medicines.',
       citations: [
         { title: 'Tirzepatide — NEJM 2022', url: 'https://www.nejm.org/doi/full/10.1056/NEJMoa2206038' },
       ],
@@ -76,36 +76,6 @@ export const DTC_PRODUCTS = [
     includes: ['Monthly medication', 'Unlimited provider messages', 'Progress monitoring', 'Free delivery'],
     popular: true,
   },
-  {
-    id: 'retatrutide',
-    name: 'Retatrutide',
-    category: 'weight_loss',
-    categoryLabel: 'GLP-1 Weight Loss',
-    type: 'prescription',
-    typeLabel: 'Prescription Required · Phase 3',
-    price: 499,
-    billing: 'monthly',
-    badge: 'Triple Agonist · Coming Soon',
-    icon: '🔥',
-    tagline: 'Three receptors. The most powerful weight-loss peptide in clinical trials.',
-    humor: 'GLP-1 + GIP + glucagon. It\'s like the Avengers of appetite suppression. Still finishing its clinical trials — join the waitlist.',
-    description: 'Retatrutide is a triple receptor agonist (GLP-1, GIP, and glucagon) currently in Phase 3 clinical trials. Early data shows ~28% weight loss — the highest of any peptide in this class. It\'s not widely available yet, but you can join the waitlist to be notified when our partner providers begin prescribing it.',
-    research: {
-      mechanism: 'Triple agonist: activates GLP-1, GIP, and glucagon receptors — the broadest appetite and metabolic targeting of any peptide in development.',
-      keyStudy: 'Lilly\'s Phase 3 data showed ~28% weight loss — meaning a 250 lb person could lose ~71 lbs over ~18 months.',
-      results: '~28% body weight loss (Phase 3 data). Not yet FDA-approved for general prescribing.',
-      citations: [
-        { title: 'Retatrutide Phase 3 Results — Eli Lilly', url: 'https://investor.lilly.com/news-releases/news-release-details/lillys-triple-agonist-retatrutide-delivered-powerful-weight-loss' },
-      ],
-    },
-    lifestyle: ['Waitlist priority access', 'Provider notification when available'],
-    image: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?w=600&q=80',
-    includes: ['Waitlist enrollment', 'Priority notification', 'Provider consultation when available'],
-    popular: false,
-    waitlist: true,
-  },
-
-  // ── PEPTIDES & RECOVERY ────────────────────────────────────────────────────
   {
     id: 'bpc157',
     name: 'BPC-157',
@@ -306,7 +276,7 @@ export const DTC_PRODUCTS = [
     },
     lifestyle: ['Mood tracking app integration', 'Sleep hygiene guide', 'Mindfulness starter kit'],
     image: 'https://images.unsplash.com/photo-1550572017-39a5c1b7d5e4?w=600&q=80',
-    includes: ['Monthly supply', '3 evidence-based supplements', 'Third-party tested', 'Free delivery'],
+    includes: ['Monthly supply', '3 supplements', 'Free delivery'],
     popular: false,
   },
 

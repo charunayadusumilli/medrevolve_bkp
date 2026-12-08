@@ -16,7 +16,7 @@ const FEATURES = [
   'White-label TRT telehealth portal under your brand',
   'Multi-state licensed physicians — testosterone prescribing',
   'Licensed 503A compounding pharmacy network included',
-  'HIPAA-compliant patient records and messaging',
+  'patient records and messaging',
   'Automated lab order integration',
   'Monthly subscription billing — set your own pricing',
   'LegitScript-ready compliance framework',
@@ -42,7 +42,7 @@ export default function TRTClinicPlatform() {
             <span className="text-blue-400">hormone-optimization practices.</span>
           </motion.h1>
           <motion.p {...fade(0.2)} className="text-white/60 text-lg max-w-2xl mx-auto mb-8">
-            MedRevolve gives entrepreneurs and clinic owners a complete testosterone replacement therapy telehealth platform — white-labeled, fully compliant, with licensed physicians in all 50 states and pharmacy fulfillment built in.
+            MedRevolve gives entrepreneurs and clinic owners a complete testosterone replacement therapy telehealth platform — white-labeled, fully compliant, with licensed physicians in the states our providers cover and pharmacy fulfillment built in.
           </motion.p>
           <motion.div {...fade(0.3)} className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/services?utm_source=lp&utm_medium=landing&utm_campaign=trt-clinic-platform">

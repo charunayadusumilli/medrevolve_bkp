@@ -6,7 +6,7 @@ import React from 'react';
 const STEPS = [
   ['Patient finds your brand', 'Your logo, your domain, your pricing.'],
   ['Nova AI intake, 24/7', 'Qualifies and books around the clock.'],
-  ['Licensed provider review', 'All 50 states.'],
+  ['Licensed provider review', 'Coverage varies by state.'],
   ['Pharmacy ships to patient', 'Straight to their door.'],
   ['Recurring revenue, your account', 'Subscriptions bill to you.'],
 ];

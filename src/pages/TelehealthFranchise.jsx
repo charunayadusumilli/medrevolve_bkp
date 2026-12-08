@@ -16,9 +16,9 @@ const fade = (delay = 0) => ({
 const BENEFITS = [
   'No franchise fees — flat monthly platform fee',
   'Your brand, your domain, your pricing',
-  'All 50 states covered via licensed physician network',
+  'Multi-state coverage via licensed physician network',
   'Pharmacy fulfillment network included',
-  'HIPAA-compliant infrastructure',
+  'infrastructure',
   'LegitScript compliance support',
   'Full training and onboarding',
   'Launch in 7 days or less',

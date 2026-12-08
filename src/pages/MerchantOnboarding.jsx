@@ -534,7 +534,7 @@ export default function MerchantOnboarding() {
                         <p>✓ Full branded homepage with hero, products, and how-it-works</p>
                         <p>✓ Personalized to your niche ({form.productInterests.slice(0, 2).map(i => i.replace('_', ' ')).join(', ')})</p>
                         <p>✓ Your brand color <span className="font-mono px-1.5 py-0.5 rounded" style={{ backgroundColor: `#${selectedColor}20`, color: `#${selectedColor}` }}>#{selectedColor}</span> throughout</p>
-                        <p>✓ Legal pages, trust badges, HIPAA compliance included</p>
+                        <p>✓ Legal pages, privacy notices included</p>
                       </div>
                       <button
                         onClick={openDemo}
@@ -657,7 +657,7 @@ export default function MerchantOnboarding() {
 
         {/* Trust signals */}
         <div className="flex items-center justify-center gap-6 mt-8 text-white/20 text-xs">
-          <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5" /> HIPAA Compliant</span>
+          <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5" /> Privacy-minded</span>
           <span className="flex items-center gap-1.5"><Lock className="w-3.5 h-3.5" /> Secured by Stripe</span>
           <span className="flex items-center gap-1.5"><Star className="w-3.5 h-3.5" /> $199 Consultation · No Long-Term Commitment</span>
         </div>

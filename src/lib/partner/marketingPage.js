@@ -15,7 +15,7 @@ export const MARKETING_META = {
 
 export const HERO_TRUST = [
   'Own platform, payments and pharmacy under one roof',
-  '50-state coverage',
+  'multi-state coverage',
   'Weekly reporting in plain English',
   'You own your accounts, domains and data',
 ];

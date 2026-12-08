@@ -13,7 +13,7 @@ const META_MAP = {
   // ── B2C: medrevolve.com ────────────────────────────────────────────────────
   '/': {
     title: 'White-Label Telehealth Platform | Launch in 7 Days | MedRevolve',
-    description: 'MedRevolve is the complete white-label telehealth platform for clinics, med spas, and wellness businesses. Licensed physicians (all 50 states), 503A pharmacy network, HIPAA compliance, and payments — launch under your brand in 7 days.',
+    description: 'MedRevolve is the complete white-label telehealth platform for clinics, med spas, and wellness businesses. Licensed physicians (coverage varies by state), 503A pharmacy network, privacy tooling, and payments — launch under your brand in 7 days.',
     keywords: 'white-label telehealth, telehealth platform for clinics, med spa telehealth, launch telehealth business, telehealth infrastructure, GLP-1 platform, physician network',
     og_image: 'https://media.base44.com/images/public/698bb392815cbad420c2ec1a/365373e0a_generated_image.png',
     canonical: 'https://medrevolve.com/',
@@ -73,21 +73,21 @@ const META_MAP = {
   // ── SEO Landing Pages ─────────────────────────────────────────────────────
   '/for-med-spas': {
     title: 'Add a GLP-1 Weight Loss Program to Your Med Spa in 7 Days | MedRevolve',
-    description: 'MedRevolve gives med spas a complete, white-label physician-supervised GLP-1 weight loss program. HIPAA compliant, licensed pharmacy included. Launch in 7 days.',
+    description: 'MedRevolve gives med spas a complete, white-label physician-supervised GLP-1 weight loss program. licensed pharmacy included. Launch in 7 days.',
     keywords: 'med spa weight loss program, telehealth for med spas, add glp-1 to med spa, med spa telehealth platform',
     canonical: 'https://medrevolve.com/for-med-spas',
     og_image: 'https://media.base44.com/images/public/698bb392815cbad420c2ec1a/365373e0a_generated_image.png',
   },
   '/trt-clinic-platform': {
     title: 'Start a TRT Telehealth Company Without Building the Infrastructure | MedRevolve',
-    description: 'Launch a compliant TRT clinic in 7 days. White-label testosterone replacement therapy platform with licensed physicians, 503A pharmacy, and HIPAA compliance included.',
+    description: 'Launch a compliant TRT clinic in 7 days. White-label testosterone replacement therapy platform with licensed physicians, 503A pharmacy, and privacy tooling included.',
     keywords: 'how to start a TRT company, TRT telehealth platform, testosterone clinic startup, mens health telehealth platform',
     canonical: 'https://medrevolve.com/trt-clinic-platform',
     og_image: 'https://media.base44.com/images/public/698bb392815cbad420c2ec1a/365373e0a_generated_image.png',
   },
   '/weight-loss-clinic-platform': {
     title: 'Start a Medical Weight Loss Clinic Without Hiring a Doctor | MedRevolve',
-    description: 'Launch a medical weight loss clinic in 7 days. GLP-1 programs, licensed physicians, 503A pharmacy, and HIPAA compliance — all included in your white-label platform.',
+    description: 'Launch a medical weight loss clinic in 7 days. GLP-1 programs, licensed physicians, 503A pharmacy, and privacy tooling — all included in your white-label platform.',
     keywords: 'start medical weight loss clinic, how to open a weight loss clinic, weight loss clinic startup, glp-1 clinic platform',
     canonical: 'https://medrevolve.com/weight-loss-clinic-platform',
     og_image: 'https://media.base44.com/images/public/698bb392815cbad420c2ec1a/365373e0a_generated_image.png',

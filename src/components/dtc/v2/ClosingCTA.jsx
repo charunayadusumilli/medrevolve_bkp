@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { V2_IMAGES } from './brand';
 
-const TRUST = ['US-licensed providers', 'Licensed US pharmacies', 'HIPAA-secure platform', 'Free discreet shipping'];
+const TRUST = ['US-licensed providers', 'Licensed US pharmacies', 'Private online platform', 'Free discreet shipping'];
 
 export default function ClosingCTA() {
   return (

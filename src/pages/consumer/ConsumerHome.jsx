@@ -3,7 +3,6 @@ import { Link, useLocation } from 'react-router-dom';
 import { applyStoreSeo } from '@/lib/storefront/seo';
 import ConsumerHero from '@/components/consumer/ConsumerHero';
 import PriceProofStrip from '@/components/consumer/PriceProofStrip';
-import LabVerifiedBand from '@/components/consumer/LabVerifiedBand';
 import ProductShelf from '@/components/consumer/ProductShelf';
 import WalkthroughSection from '@/components/consumer/walkthrough/WalkthroughSection';
 import FirstWeekQuestions from '@/components/consumer/FirstWeekQuestions';
@@ -18,9 +17,9 @@ export default function ConsumerHome() {
 
   useEffect(() => {
     applyStoreSeo({
-      title: 'MedRevolve — lab-verified telehealth, explained before you buy',
+      title: 'MedRevolve — telehealth, explained before you buy',
       description:
-        'Clinician-prescribed care with a certificate of analysis, plain-English safety walkthroughs, dose schedules and the published research behind every product. Cash-pay pricing, delivered.',
+        'Clinician-prescribed care with plain-English safety walkthroughs, dose schedules and published research. Cash-pay pricing.',
       path: '/',
     });
   }, []);
@@ -37,7 +36,6 @@ export default function ConsumerHome() {
     <>
       <ConsumerHero />
       <PriceProofStrip />
-      <LabVerifiedBand />
       <ProductShelf />
 
       <WalkthroughSection
@@ -92,7 +90,7 @@ export default function ConsumerHome() {
           </h2>
           <p className="mx-auto mt-4 max-w-md text-[14px] leading-relaxed text-site-greige">
             Answer a short intake, get reviewed by a US-licensed provider, and — only if it's right for you —
-            have treatment shipped discreetly with its lot certificate.
+            have treatment shipped discreetly.
           </p>
           <Link
             to="/start"

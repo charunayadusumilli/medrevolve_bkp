@@ -173,7 +173,7 @@ export default function IntakeStart() {
         </button>
 
         <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-sf-muted">
-          <Lock className="h-3.5 w-3.5" /> HIPAA-secure. We never sell your health information.
+          <Lock className="h-3.5 w-3.5" /> Used only to arrange your care.
         </p>
       </form>
 
