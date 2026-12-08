@@ -63,7 +63,8 @@
       "type": "boolean"
     },
     "lab_name": {
-      "description": "Independent testing laboratory, exactly as named on the report. Leave empty until a lab has tested the lot.",
+      "default": "Vanguard Laboratory",
+      "description": "Testing laboratory, exactly as named on the report",
       "type": "string"
     },
     "long_description": {
