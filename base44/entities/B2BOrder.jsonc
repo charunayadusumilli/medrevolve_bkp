@@ -1,0 +1,159 @@
+{
+  "name": "B2BOrder",
+  "type": "object",
+  "properties": {
+    "order_number": {
+      "type": "string",
+      "description": "Human-readable number, e.g. MRB-20261209-4821"
+    },
+    "buyer_user_id": {
+      "type": "string",
+      "description": "User id of the approved buyer"
+    },
+    "buyer_email": {
+      "type": "string",
+      "format": "email"
+    },
+    "application_id": {
+      "type": "string",
+      "description": "FK to RUOWholesaleApplication"
+    },
+    "business_name": {
+      "type": "string"
+    },
+    "ship_to": {
+      "type": "string",
+      "description": "Registered business address copied from the approved application"
+    },
+    "po_number": {
+      "type": "string",
+      "description": "Buyer's purchase order number"
+    },
+    "buyer_notes": {
+      "type": "string"
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "price_sheet_id": {
+            "type": "string"
+          },
+          "ruo_product_id": {
+            "type": "string"
+          },
+          "product_name": {
+            "type": "string"
+          },
+          "strength_label": {
+            "type": "string"
+          },
+          "cases": {
+            "type": "integer"
+          },
+          "case_size": {
+            "type": "integer"
+          },
+          "units": {
+            "type": "integer"
+          },
+          "list_unit_price": {
+            "type": "number"
+          },
+          "unit_price": {
+            "type": "number"
+          },
+          "line_total": {
+            "type": "number"
+          },
+          "coa_lot": {
+            "type": "string"
+          },
+          "coa_url": {
+            "type": "string"
+          },
+          "lab_name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "total_cases": {
+      "type": "integer"
+    },
+    "discount_pct": {
+      "type": "number",
+      "description": "Case-ladder discount applied to the whole order"
+    },
+    "subtotal_list": {
+      "type": "number",
+      "description": "Total at list price"
+    },
+    "total": {
+      "type": "number",
+      "description": "Total after the case discount (USD), before shipping and tax"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "submitted",
+        "confirmed",
+        "invoiced",
+        "paid",
+        "shipped",
+        "delivered",
+        "cancelled"
+      ],
+      "default": "submitted"
+    },
+    "tracking_number": {
+      "type": "string"
+    },
+    "carrier": {
+      "type": "string"
+    },
+    "invoice_url": {
+      "type": "string"
+    },
+    "admin_note": {
+      "type": "string",
+      "description": "Note shown to the buyer on the order"
+    }
+  },
+  "required": [
+    "buyer_user_id",
+    "buyer_email",
+    "lines",
+    "total"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.buyer_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
