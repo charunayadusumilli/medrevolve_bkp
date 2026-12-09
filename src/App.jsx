@@ -91,6 +91,11 @@ import RuoProductPage from './pages/ruo/store/RuoProductPage';
 import RuoVerifyPage from './pages/ruo/store/RuoVerifyPage';
 import RuoCoasPage from './pages/ruo/store/RuoCoasPage';
 import RuoWholesalePage from './pages/ruo/store/RuoWholesalePage';
+import WholesaleShell from './components/b2b/wholesale/WholesaleShell';
+import WholesaleLanding from './pages/b2b/wholesale/WholesaleLanding';
+import WholesaleRequest from './pages/b2b/wholesale/WholesaleRequest';
+import WholesalePortal from './pages/b2b/wholesale/WholesalePortal';
+import WholesaleAdmin from './pages/b2b/wholesale/WholesaleAdmin';
 import RuoDocumentationPage from './pages/ruo/store/RuoDocumentationPage';
 import RuoContactPage from './pages/ruo/store/RuoContactPage';
 import RuoCaseCartPage from './pages/ruo/store/RuoCaseCartPage';
@@ -217,6 +222,11 @@ const AuthenticatedApp = () => {
       <Route path="/ruo/verify" element={<StoreShell><RuoVerifyPage /></StoreShell>} />
       <Route path="/ruo/coas" element={<StoreShell><RuoCoasPage /></StoreShell>} />
       <Route path="/ruo/wholesale" element={<StoreShell><RuoWholesalePage /></StoreShell>} />
+      {/* Gated B2B wholesale and pharmacy integration service (medrevolveb2b.com/wholesale) */}
+      <Route path="/wholesale" element={<WholesaleShell><WholesaleLanding /></WholesaleShell>} />
+      <Route path="/wholesale/request" element={<WholesaleShell><WholesaleRequest /></WholesaleShell>} />
+      <Route path="/wholesale/portal" element={<WholesaleShell><WholesalePortal /></WholesaleShell>} />
+      <Route path="/wholesale/admin" element={<WholesaleShell><WholesaleAdmin /></WholesaleShell>} />
       <Route path="/ruo/documentation" element={<StoreShell><RuoDocumentationPage /></StoreShell>} />
       <Route path="/ruo/contact" element={<StoreShell><RuoContactPage /></StoreShell>} />
       <Route path="/ruo/cart" element={<StoreShell><RuoCaseCartPage /></StoreShell>} />
