@@ -5,9 +5,11 @@ const unwrap = (page) => page?.items ?? page ?? [];
 
 // Partners to approach. Status is tracked here until a signed agreement exists.
 const NETWORKS = [
-  { name: 'OpenLoop Health', role: 'Clinician network + platform', status: 'Draft email saved' },
-  { name: 'Beluga Health', role: 'Async physician network (code already built)', status: 'Draft email saved' },
-  { name: 'Wheel', role: 'Clinician network + platform', status: 'Draft email saved' },
+  { name: 'Qualiphy', role: 'Pay-per-exam network + API ($27.99 listed)', status: 'Email sent Dec 9; awaiting reply' },
+  { name: 'MD Integrations', role: 'White-label network + API', status: 'Web form sent Dec 9; reply within 1 business day' },
+  { name: 'OpenLoop Health', role: 'Clinician network + platform', status: 'Web form sent Dec 9' },
+  { name: 'Beluga Health', role: 'Async physician network (code already built)', status: 'Draft email saved; no address yet' },
+  { name: 'Wheel', role: 'Clinician network + platform', status: 'Draft email saved; no address yet' },
   { name: 'DoseSpot / Weno', role: 'E-prescribing API (own prescribers only)', status: 'Not started' },
 ];
 
@@ -100,7 +102,7 @@ export default function ProvidersDashboard() {
             </tbody>
           </table>
         </div>
-        <p className="mt-2 text-[11px] text-slate-400">Nothing has been sent. Status here is edited in code until a contract record exists.</p>
+        <p className="mt-2 text-[11px] text-slate-400">Status here is edited in code until a contract record exists.</p>
       </section>
 
       <section className="mt-10">
