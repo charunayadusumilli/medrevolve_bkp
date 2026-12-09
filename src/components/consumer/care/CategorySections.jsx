@@ -2,16 +2,23 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Check } from 'lucide-react';
 import { SECTIONS, IMAGE_NOTE } from '@/lib/consumer/care';
+import { TINTS } from '@/lib/consumer/scenes';
+import Reveal from '@/components/consumer/scroll/Reveal';
+import ParallaxImg from '@/components/consumer/scroll/ParallaxImg';
+
+const MORE = ['supplements', 'peptides', 'meals'];
 
 export default function CategorySections() {
+  const items = SECTIONS.filter((s) => MORE.includes(s.id));
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-5 py-6 sm:px-8">
-      {SECTIONS.map((s, i) => (
-        <section key={s.id} id={s.id} className="grid scroll-mt-24 overflow-hidden rounded-3xl border border-site-line bg-site-surface md:grid-cols-2">
-          <img src={s.image} alt="" loading="lazy" className={`h-64 w-full object-cover md:h-full md:max-h-[520px] ${i % 2 ? 'md:order-2' : ''}`} />
-          <div className="flex flex-col justify-center p-7 sm:p-10">
+    <div className="mx-auto max-w-7xl space-y-6 px-5 py-14 sm:px-8">
+      <Reveal as="h2" className="font-display text-[32px] tracking-tight text-site-moss sm:text-[44px]">More from MedRevolve</Reveal>
+      {items.map((s, i) => (
+        <section key={s.id} id={s.id} className="grid scroll-mt-24 overflow-hidden rounded-3xl md:grid-cols-2" style={{ background: TINTS[s.id] }}>
+          <ParallaxImg src={s.image} className={`h-64 w-full md:h-full md:min-h-[360px] ${i % 2 ? 'md:order-2' : ''}`} />
+          <Reveal className="flex flex-col justify-center p-7 sm:p-10">
             <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-site-rust">{s.kicker}{s.soon && ' · Coming soon'}</p>
-            <h2 className="mt-3 font-display text-[30px] leading-tight tracking-tight text-site-moss sm:text-[38px]">{s.title}</h2>
+            <h3 className="mt-3 font-display text-[30px] leading-tight tracking-tight text-site-moss sm:text-[38px]">{s.title}</h3>
             <p className="mt-3 text-[15px] leading-relaxed text-site-greige">{s.body}</p>
             <ul className="mt-5 space-y-2">
               {s.points.map((point) => (
@@ -22,7 +29,7 @@ export default function CategorySections() {
               <Link to={s.to} className="mt-7 inline-flex self-start rounded-full bg-site-moss px-6 py-3 text-[13px] font-semibold text-site-cream transition-opacity hover:opacity-90">{s.cta}</Link>
             )}
             {s.note && <p className="mt-4 text-[11px] leading-relaxed text-site-greige">{s.note}</p>}
-          </div>
+          </Reveal>
         </section>
       ))}
       <p className="text-[11px] text-site-greige">{IMAGE_NOTE}</p>

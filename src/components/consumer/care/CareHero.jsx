@@ -1,47 +1,57 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Stethoscope, MonitorSmartphone, Tag, Truck } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { CARE, IMAGE_NOTE } from '@/lib/consumer/care';
-
-const MARKS = [
-  { icon: Stethoscope, label: 'Licensed providers' },
-  { icon: MonitorSmartphone, label: '100% online' },
-  { icon: Tag, label: 'Prices up front' },
-  { icon: Truck, label: 'Shipped to your door' },
-];
+import { TINTS } from '@/lib/consumer/scenes';
+import Reveal from '@/components/consumer/scroll/Reveal';
+import Marquee from '@/components/consumer/scroll/Marquee';
 
 export default function CareHero() {
   return (
-    <section id="programs" className="mx-auto max-w-7xl px-5 pb-14 pt-12 sm:px-8 md:pt-20">
-      <h1 className="max-w-3xl font-display text-[46px] leading-[1.02] tracking-tight text-site-moss sm:text-[72px]">
-        Medical care that fits your actual life.
-      </h1>
-      <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-site-greige">
-        Answer a few questions, see a licensed provider online, and only get treatment if it is right for you.
-      </p>
-      <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        {CARE.slice(0, 4).map((c) => (
-          <Link key={c.slug} to={`/care/${c.slug}`} className="group relative overflow-hidden rounded-2xl">
-            <img src={c.image} alt="" className="aspect-[4/5] w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 text-white sm:p-5">
-              <div>
-                <p className="font-display text-[20px] leading-tight sm:text-[26px]">{c.label}</p>
-                <p className="mt-1 text-[11px] opacity-85 sm:text-[12px]">{c.tile}</p>
-              </div>
-              <ArrowUpRight className="h-5 w-5 shrink-0" />
-            </div>
-          </Link>
-        ))}
+    <section id="programs">
+      <div className="relative overflow-hidden bg-site-moss text-site-cream">
+        <div className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[920px] -translate-x-1/2 rounded-full bg-[#4f7a5a]/40 blur-3xl" />
+        <div className="relative mx-auto max-w-7xl px-5 pb-32 pt-14 text-center sm:px-8 md:pb-36 md:pt-24">
+          <Reveal>
+            <p className="mx-auto inline-flex rounded-full border border-site-cream/25 px-4 py-1.5 text-[12px] font-semibold tracking-wide text-site-cream/85">
+              Weight · Longevity · Men · Women · Hair · Skin
+            </p>
+          </Reveal>
+          <Reveal delay={100}>
+            <h1 className="mx-auto mt-6 max-w-4xl font-display text-[44px] leading-[1.02] tracking-tight sm:text-[78px]">
+              Medical care that <span className="text-[#b9d6ac]">fits</span> your actual life.
+            </h1>
+          </Reveal>
+          <Reveal delay={200}>
+            <p className="mx-auto mt-6 max-w-xl text-[16px] leading-relaxed text-site-cream/80">
+              Answer a few questions, see a licensed provider online, and only get treatment if it is right for you.
+            </p>
+          </Reveal>
+        </div>
       </div>
-      <p className="mt-2 text-[11px] text-site-greige">{IMAGE_NOTE}</p>
-      <ul className="mt-8 grid grid-cols-2 gap-4 border-y border-site-line py-5 md:grid-cols-4">
-        {MARKS.map(({ icon: Icon, label }) => (
-          <li key={label} className="flex items-center gap-2 text-[13px] font-semibold text-site-moss">
-            <Icon className="h-4 w-4 text-site-rust" /> {label}
-          </li>
-        ))}
-      </ul>
+
+      <div className="relative -mt-16 rounded-t-[36px] bg-site-cream px-5 pb-4 pt-6 sm:px-8">
+        <div className="mx-auto grid max-w-7xl gap-3 md:grid-cols-2">
+          {CARE.map((c, i) => (
+            <Reveal key={c.slug} delay={i * 70}>
+              <Link to={`/care/${c.slug}`} className="group flex h-28 items-stretch overflow-hidden rounded-2xl sm:h-32" style={{ background: TINTS[c.slug] }}>
+                <div className="w-[40%] shrink-0 overflow-hidden">
+                  <img src={c.image} alt="" loading={i < 2 ? 'eager' : 'lazy'} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                </div>
+                <div className="flex flex-1 items-center justify-between gap-3 bg-white/70 px-5">
+                  <div>
+                    <p className="font-display text-[22px] leading-tight text-site-moss sm:text-[26px]">{c.label}</p>
+                    <p className="mt-0.5 text-[12px] text-site-greige">{c.tile}</p>
+                  </div>
+                  <ArrowRight className="h-5 w-5 shrink-0 text-site-moss transition-transform duration-300 group-hover:translate-x-1" />
+                </div>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mx-auto mt-2 max-w-7xl text-[11px] text-site-greige">{IMAGE_NOTE}</p>
+        <Marquee />
+      </div>
     </section>
   );
 }

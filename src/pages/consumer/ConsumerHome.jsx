@@ -4,7 +4,9 @@ import CareHero from '@/components/consumer/care/CareHero';
 import CategorySections from '@/components/consumer/care/CategorySections';
 import CareProducts from '@/components/consumer/care/CareProducts';
 import MomentCards from '@/components/consumer/care/MomentCards';
-import HowItWorks from '@/components/consumer/care/HowItWorks';
+import ScrollScene from '@/components/consumer/scroll/ScrollScene';
+import Reveal from '@/components/consumer/scroll/Reveal';
+import { CATEGORY_SCENES, PROCESS_SCENES } from '@/lib/consumer/scenes';
 import GoalPicker from '@/components/consumer/care/GoalPicker';
 import { CARE, captureAttribution, TRADEMARK_NOTE, LABEL_LINKS } from '@/lib/consumer/care';
 import { applyStoreSeo } from '@/lib/storefront/seo';
@@ -37,7 +39,9 @@ export default function ConsumerHome() {
   return (
     <>
       <CareHero />
+      <ScrollScene label="Care areas" items={CATEGORY_SCENES} />
       <MomentCards />
+      <ScrollScene label="How it works" items={PROCESS_SCENES} perSegment={70} />
       <CategorySections />
 
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
@@ -53,16 +57,14 @@ export default function ConsumerHome() {
         </p>
       </section>
 
-      <HowItWorks />
-
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 md:py-20">
         <h2 className="font-display text-[32px] tracking-tight text-site-moss sm:text-[40px]">What you can count on</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {COUNT_ON.map((c) => (
-            <div key={c.title} className="rounded-2xl border border-site-line p-6">
+          {COUNT_ON.map((c, i) => (
+            <Reveal key={c.title} delay={i * 90} className="rounded-2xl p-6" style={{ background: ['#dcebe0', '#f0e8dc', '#e1e9f0'][i] }}>
               <p className="text-[17px] font-semibold text-site-moss">{c.title}</p>
               <p className="mt-2 text-[14px] leading-relaxed text-site-greige">{c.body}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
