@@ -34,14 +34,100 @@
         "new",
         "reviewing",
         "approved",
-        "declined"
+        "declined",
+        "suspended"
       ],
       "default": "new",
-      "description": "Internal review status"
+      "description": "Internal review status. Only an admin changes it, through b2bReviewAccess."
     },
     "notes": {
       "type": "string",
       "description": "Internal review notes"
+    },
+    "user_email": {
+      "type": "string",
+      "format": "email",
+      "description": "Email of the signed-in account that requested access on medrevolveb2b.com (empty for the older public form)"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "ruo_wholesale_form",
+        "b2b_portal"
+      ],
+      "default": "ruo_wholesale_form",
+      "description": "Which form created the request"
+    },
+    "account_type": {
+      "type": "string",
+      "enum": [
+        "Pharmacy",
+        "Compounding pharmacy (503A)",
+        "Outsourcing facility (503B)",
+        "Wholesale distributor",
+        "Clinic or practice",
+        "Research lab or university",
+        "Other"
+      ],
+      "description": "What kind of business is asking"
+    },
+    "services_requested": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "wholesale_pricing",
+          "bulk_ordering",
+          "pharmacy_integration"
+        ]
+      },
+      "description": "Which parts of the B2B service they want"
+    },
+    "website": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string",
+      "description": "Registered business street address (orders ship only here)"
+    },
+    "city": {
+      "type": "string"
+    },
+    "zip_code": {
+      "type": "string"
+    },
+    "license_number": {
+      "type": "string",
+      "description": "State pharmacy, wholesale distributor or facility license number"
+    },
+    "npi_number": {
+      "type": "string",
+      "description": "Organization NPI, if they have one"
+    },
+    "states_serviced": {
+      "type": "string",
+      "description": "States they ship or dispense to (free text)"
+    },
+    "products_of_interest": {
+      "type": "string",
+      "description": "Products or categories they want to buy"
+    },
+    "integration_needs": {
+      "type": "string",
+      "description": "For pharmacies: how they want to receive orders (portal, API, eRx, file drop) and their system"
+    },
+    "ruo_acknowledged": {
+      "type": "boolean",
+      "default": false,
+      "description": "Applicant confirmed research-use-only terms and that products are not for human use"
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reviewed_by": {
+      "type": "string",
+      "description": "Admin email that made the last decision"
     }
   },
   "required": [
@@ -52,11 +138,30 @@
     "email"
   ],
   "rls": {
-    "create": {},
-    "read": {
-      "user_condition": {
-        "role": "admin"
+    "create": {
+      "data.status": {
+        "$nin": [
+          "reviewing",
+          "approved",
+          "declined",
+          "suspended"
+        ]
       }
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
     },
     "update": {
       "user_condition": {
