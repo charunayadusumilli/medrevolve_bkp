@@ -5,8 +5,9 @@ import CategorySections from '@/components/consumer/care/CategorySections';
 import CareProducts from '@/components/consumer/care/CareProducts';
 import MomentCards from '@/components/consumer/care/MomentCards';
 import ScrollScene from '@/components/consumer/scroll/ScrollScene';
+import Journey from '@/components/consumer/scroll/Journey';
 import Reveal from '@/components/consumer/scroll/Reveal';
-import { CATEGORY_SCENES, PROCESS_SCENES } from '@/lib/consumer/scenes';
+import { CATEGORY_SCENES } from '@/lib/consumer/scenes';
 import GoalPicker from '@/components/consumer/care/GoalPicker';
 import { CARE, captureAttribution, TRADEMARK_NOTE, LABEL_LINKS } from '@/lib/consumer/care';
 import { applyStoreSeo } from '@/lib/storefront/seo';
@@ -41,7 +42,7 @@ export default function ConsumerHome() {
       <CareHero />
       <ScrollScene label="Care areas" items={CATEGORY_SCENES} />
       <MomentCards />
-      <ScrollScene label="How it works" items={PROCESS_SCENES} perSegment={70} />
+      <Journey />
       <CategorySections />
 
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
