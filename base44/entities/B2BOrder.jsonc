@@ -61,6 +61,10 @@
           "list_unit_price": {
             "type": "number"
           },
+          "discount_pct": {
+            "type": "number",
+            "description": "Case-ladder discount on this line"
+          },
           "unit_price": {
             "type": "number"
           },
@@ -81,10 +85,6 @@
     },
     "total_cases": {
       "type": "integer"
-    },
-    "discount_pct": {
-      "type": "number",
-      "description": "Case-ladder discount applied to the whole order"
     },
     "subtotal_list": {
       "type": "number",
