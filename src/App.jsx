@@ -101,6 +101,7 @@ import RuoContactPage from './pages/ruo/store/RuoContactPage';
 import RuoCaseCartPage from './pages/ruo/store/RuoCaseCartPage';
 import RuoCheckoutPage from './pages/ruo/store/RuoCheckoutPage';
 import UgcRegistry from './pages/admin/UgcRegistry';
+import ProvidersDashboard from './pages/admin/ProvidersDashboard';
 // ── CONSUMER STOREFRONT (medrevolve.com shop, product, intake) ────────────────
 import StoreShop from './pages/storefront/StoreShop';
 import StoreProduct from './pages/storefront/StoreProduct';
@@ -231,6 +232,7 @@ const AuthenticatedApp = () => {
       <Route path="/ruo/contact" element={<StoreShell><RuoContactPage /></StoreShell>} />
       <Route path="/ruo/cart" element={<StoreShell><RuoCaseCartPage /></StoreShell>} />
       <Route path="/ruo/checkout" element={<StoreShell><RuoCheckoutPage /></StoreShell>} />
+      <Route path="/admin/providers" element={<LayoutWrapper currentPageName="ProvidersDashboard"><AuthGate><ProvidersDashboard /></AuthGate></LayoutWrapper>} />
       <Route path="/admin/ugc" element={<LayoutWrapper currentPageName="UgcRegistry"><AuthGate><UgcRegistry /></AuthGate></LayoutWrapper>} />
       {/* legacy RUO entry points → the same storefront */}
       <Route path="/catalog" element={<StoreShell><RuoCatalogPage /></StoreShell>} />
