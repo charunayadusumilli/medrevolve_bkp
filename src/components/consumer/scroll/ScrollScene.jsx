@@ -38,14 +38,16 @@ export default function ScrollScene({ items, label, perSegment = 85 }) {
         if (!L) return;
         const l = clamp(seg - i);
         const fadeIn = i === 0 ? 1 : clamp((seg - (i - 0.3)) / 0.35);
-        const text = clamp((0.5 - Math.abs(seg - (i + 0.5))) * 5);
+        const d = seg - (i + 0.5);
+        const hold = (i === 0 && d < 0) || (i === n - 1 && d > 0);
+        const text = hold ? 1 : clamp((0.5 - Math.abs(d)) * 5);
         L.root.style.opacity = fadeIn.toFixed(3);
         L.root.style.visibility = fadeIn <= 0 ? 'hidden' : 'visible';
         L.root.style.pointerEvents = text > 0.6 ? 'auto' : 'none';
         L.bg.style.transform = `translate3d(0, ${((0.5 - l) * 36).toFixed(1)}px, 0) scale(${(1.06 + 0.14 * l).toFixed(3)})`;
         L.bg.style.filter = `blur(${((1 - clamp(l / 0.25)) * 10).toFixed(1)}px)`;
         L.text.style.opacity = text.toFixed(3);
-        L.text.style.transform = `translate3d(0, ${(clamp(seg - (i + 0.5), -0.5, 0.5) * -70).toFixed(1)}px, 0)`;
+        L.text.style.transform = `translate3d(0, ${(hold ? 0 : clamp(d, -0.5, 0.5) * -70).toFixed(1)}px, 0)`;
         if (L.card) {
           const rise = clamp(l / 0.4);
           const leave = i === n - 1 ? 0 : clamp((l - 0.85) / 0.15);
