@@ -15,8 +15,8 @@ const MAX_CASES_PER_LINE = 500;
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-function discountFor(totalCases: number) {
-  const tier = LADDER.find((t) => totalCases >= t.min_cases);
+function discountFor(cases: number) {
+  const tier = LADDER.find((t) => cases >= t.min_cases);
   return tier ? tier.pct : 0;
 }
 
@@ -92,12 +92,13 @@ Deno.serve(async (req) => {
       });
     }
 
-    const pct = discountFor(totalCases);
+    // The published terms apply the case ladder per line.
     let total = 0;
     for (const l of lines) {
+      const pct = discountFor(l.cases);
       const unit = round2(l.list_unit_price * (1 - pct / 100));
       const lineTotal = round2(unit * l.units);
-      Object.assign(l, { unit_price: unit, line_total: lineTotal });
+      Object.assign(l, { discount_pct: pct, unit_price: unit, line_total: lineTotal });
       total += lineTotal;
     }
     total = round2(total);
@@ -123,7 +124,6 @@ Deno.serve(async (req) => {
       buyer_notes: notes,
       lines,
       total_cases: totalCases,
-      discount_pct: pct,
       subtotal_list: round2(subtotalList),
       total,
       status: 'submitted',
