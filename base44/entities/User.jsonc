@@ -22,6 +22,34 @@
     "phone": {
       "type": "string",
       "description": "User's phone number"
+    },
+    "b2b_access": {
+      "type": "string",
+      "enum": [
+        "none",
+        "approved",
+        "suspended"
+      ],
+      "default": "none",
+      "description": "Access to the gated B2B wholesale portal. Set only by b2bReviewAccess / b2bMyAccess with the service role.",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "collaborator_role": "editor"
+          }
+        }
+      }
+    },
+    "b2b_application_id": {
+      "type": "string",
+      "description": "The approved RUOWholesaleApplication this account belongs to",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "collaborator_role": "editor"
+          }
+        }
+      }
     }
   },
   "required": [
