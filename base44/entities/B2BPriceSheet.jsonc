@@ -1,0 +1,85 @@
+{
+  "name": "B2BPriceSheet",
+  "type": "object",
+  "properties": {
+    "ruo_product_id": {
+      "type": "string",
+      "description": "FK to RuoProduct (lot, COA and lab come from there)"
+    },
+    "product_name": {
+      "type": "string"
+    },
+    "strength_label": {
+      "type": "string",
+      "description": "e.g. 10 mg"
+    },
+    "research_area": {
+      "type": "string",
+      "description": "e.g. Metabolic, Longevity"
+    },
+    "list_unit_price": {
+      "type": "number",
+      "description": "Wholesale list price per vial (USD) before the case discount ladder. Empty means quote on request."
+    },
+    "case_size": {
+      "type": "integer",
+      "default": 10,
+      "description": "Vials per case"
+    },
+    "origin": {
+      "type": "string",
+      "description": "Where it ships from (optional)"
+    },
+    "ship_days": {
+      "type": "string",
+      "description": "Typical business days to ship, e.g. 2-3 (optional)"
+    },
+    "available": {
+      "type": "boolean",
+      "default": true,
+      "description": "Shown and orderable in the wholesale portal"
+    },
+    "sort_order": {
+      "type": "integer",
+      "default": 0
+    },
+    "admin_note": {
+      "type": "string",
+      "description": "Internal note, e.g. price to confirm"
+    }
+  },
+  "required": [
+    "product_name"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "data.b2b_access": "approved"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
