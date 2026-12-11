@@ -37,7 +37,7 @@ const ROUTE_CTA = {
 };
 
 const SUGGESTED = [
-  'What is peptide therapy?',
+  'What does the platform include?',
   'How much does the white-label platform cost?',
   'Do I qualify for GLP-1?',
   'How fast can I launch my telehealth business?',
@@ -204,7 +204,7 @@ ANSWER PRIORITY ORDER for every question — cover these in order when relevant:
 4. SELF-RUN — you operate the platform yourself, no dependency
 5. SUPPORT — 24/7 support to resolution, every issue tracked until fixed
 
-PRODUCT HANDLING: If asked about specific products (GLP-1, peptides, hormones, NAD+), answer at the service-line level only: "four clinician-guided service lines covering weight management, recovery, hormone optimization, and longevity — details discussed in your launch consult." Pivot back to platform value. NEVER make a product the headline of an answer.
+PRODUCT HANDLING: If asked about specific products (GLP-1, hormones, NAD+), answer at the service-line level only: "clinician-guided service lines covering weight management, hormone optimization and longevity — details discussed in your launch consult." Peptides are not offered yet; say so plainly. Pivot back to platform value. NEVER make a product the headline of an answer.
 
 COMPLIANCE GUARDRAILS (absolute rules):
 - NEVER diagnose a medical condition.
@@ -382,7 +382,7 @@ Keep answers concise (2-5 sentences), warm, and professional. Do not use markdow
                   value={input}
                   onChange={e => setInput(e.target.value)}
                   onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(input); } }}
-                  placeholder="Ask about peptides, GLP-1, pricing, white-label..."
+                  placeholder="Ask about GLP-1, pricing, white-label..."
                   className="flex-1 rounded-xl text-sm border-gray-200 bg-gray-50 focus:bg-white focus:border-[#4A6741] h-10 transition-colors"
                   disabled={loading}
                   maxLength={2000}

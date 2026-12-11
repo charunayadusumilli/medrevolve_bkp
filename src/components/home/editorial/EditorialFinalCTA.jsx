@@ -26,7 +26,7 @@ export default function EditorialFinalCTA() {
                 Ready to launch your telehealth business?
               </h2>
               <p className="text-stone-600 text-sm leading-relaxed mb-7">
-                Book a 1-on-1 strategy consultation. We'll walk through your branded platform, providers, pharmacy, compliance, and payments — then build your launch roadmap. $199 one-time, no long-term commitment.
+                Book a Platform Onboarding Session. We'll walk through the platform modules, providers, pharmacy, compliance, and payments — then map your launch. $199 one-time, no long-term commitment.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link to="/MerchantOnboarding">
@@ -48,9 +48,9 @@ export default function EditorialFinalCTA() {
               <div className="flex items-center justify-between mb-5">
                 <div>
                   <p className="font-display text-2xl text-[#1A1A1A]">$199 One-Time</p>
-                  <p className="text-stone-400 text-xs">B2B Strategy Consultation</p>
+                  <p className="text-stone-400 text-xs">Platform Onboarding Session</p>
                 </div>
-                <span className="text-[10px] font-black text-green-700 bg-green-50 border border-green-200 rounded-full px-3 py-1">CONSULT</span>
+                <span className="text-[10px] font-black text-green-700 bg-green-50 border border-green-200 rounded-full px-3 py-1">ONBOARDING</span>
               </div>
               <p className="text-[10px] uppercase font-bold tracking-widest text-stone-400 mb-3">What's included</p>
               <ul className="space-y-2.5 mb-5">

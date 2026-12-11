@@ -49,7 +49,7 @@ export default function PlatformHero() {
             to="/audit"
             className="inline-flex items-center gap-2 rounded-lg bg-site-rust px-6 py-3.5 text-[14px] font-semibold text-site-cream transition-opacity hover:opacity-90"
           >
-            Start with the $500 audit <ArrowRight className="h-4 w-4" />
+            Start with the platform readiness audit <ArrowRight className="h-4 w-4" />
           </Link>
           <a
             href="#services"

@@ -11,7 +11,7 @@ export default function ServicesCloseOut() {
             Start here
           </p>
           <h2 className="mt-3 font-display text-[30px] leading-tight tracking-tight text-site-moss sm:text-[38px]">
-            Not sure which one? Start with the $500 audit.
+            Not sure which module? Start with the platform readiness audit.
           </h2>
           <p className="mt-4 text-[14px] leading-relaxed text-site-greige">
             Every engagement begins with a written scope. Nothing hourly starts before a fixed-price audit is
@@ -23,7 +23,7 @@ export default function ServicesCloseOut() {
               to="/audit"
               className="inline-flex items-center gap-2 rounded-lg bg-site-rust px-6 py-3.5 text-[14px] font-semibold text-site-cream transition-opacity hover:opacity-90"
             >
-              See the $500 audit <ArrowRight className="h-4 w-4" />
+              See the platform readiness audit <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               to="/partners"

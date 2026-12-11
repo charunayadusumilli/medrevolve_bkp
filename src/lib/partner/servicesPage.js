@@ -6,28 +6,25 @@ function pick(slugs) {
   return slugs.map((slug) => ALL.find((service) => service.slug === slug)).filter(Boolean);
 }
 
-/** /services renders these two tables, partner-referred services first. */
+/** /services renders the platform modules first, then implementation work as a secondary group. */
 export const SERVICES_PAGE_GROUPS = [
   {
-    label: 'Partner-referred services',
+    label: 'Platform modules',
     services: pick([
       'readiness-audit',
-      'custom-development',
-      'development-retainer',
+      'llc-formation',
+      'payment-integration',
+      'pharmacy-integration',
+      'product-integration',
+      'marketing-integration',
       'marketing-engine',
       'legitscript-buildout',
-      'pharmacy-integration',
+      'full-platform-bundle',
     ]),
   },
   {
-    label: 'Platform services',
-    services: pick([
-      'llc-formation',
-      'payment-integration',
-      'product-integration',
-      'marketing-integration',
-      'full-platform-bundle',
-    ]),
+    label: 'Implementation & development',
+    services: pick(['custom-development', 'development-retainer']),
   },
 ];
 

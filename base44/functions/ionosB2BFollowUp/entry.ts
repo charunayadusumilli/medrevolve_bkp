@@ -51,7 +51,7 @@ Deno.serve(async (req) => {
 </ul>
 <p><strong>Investment:</strong> $5,000 setup + $2,500/month + 5% revenue share</p>
 <p><a href="https://app.medrevolve.com/MerchantOnboarding" style="background:#4A6741;color:white;padding:12px 24px;text-decoration:none;border-radius:4px;font-weight:bold;">Start Your Platform →</a></p>
-<p>Or call us directly: <a href="tel:+17044263311">(704) 426-3311</a></p>
+<p>Or call us directly: <a href="tel:+19808996800">(980) 899-6800</a></p>
 <p>— MedRevolve B2B Team</p>
         `.trim();
       } else if (daysOld === 3) {
@@ -69,7 +69,7 @@ Deno.serve(async (req) => {
 </ul>
 <p>Happy to do a quick 15-minute call to answer any questions. Just reply with a good time.</p>
 <p>Or start directly: <a href="https://app.medrevolve.com/MerchantOnboarding">app.medrevolve.com/MerchantOnboarding</a></p>
-<p>— MedRevolve B2B Team<br/>(704) 426-3311</p>
+<p>— MedRevolve B2B Team<br/>(980) 899-6800</p>
         `.trim();
       } else if (daysOld === 7) {
         // Day 7 last follow-up
@@ -80,7 +80,7 @@ Deno.serve(async (req) => {
 <p>If you're ready to launch your ${inq.industry || 'wellness'} business under your own brand — we're here when you need us.</p>
 <p>When the timing is right, just visit:<br/>
 <a href="https://app.medrevolve.com/MerchantOnboarding">app.medrevolve.com/MerchantOnboarding</a></p>
-<p>Or call: <a href="tel:+17044263311">(704) 426-3311</a></p>
+<p>Or call: <a href="tel:+19808996800">(980) 899-6800</a></p>
 <p>Best of luck with your business!</p>
 <p>— MedRevolve B2B Team</p>
         `.trim();

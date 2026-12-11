@@ -2,8 +2,8 @@ import React from 'react';
 import { ShieldCheck, Award, Lock, Stethoscope, Pill, MapPin } from 'lucide-react';
 
 const BADGES = [
-  { icon: ShieldCheck, text: 'LegiScript Certified', sub: 'Advertising compliance verified' },
-  { icon: Award, text: 'FDA-Compliant', sub: '503A pharmacy network' },
+  { icon: ShieldCheck, text: 'Licensed US providers', sub: 'Care from licensed clinicians' },
+  { icon: Award, text: 'State-licensed 503A pharmacy', sub: 'Compounded under a patient Rx' },
   { icon: Lock, text: 'HIPAA Protected', sub: 'Your data is secure' },
   { icon: Stethoscope, text: 'US-Licensed Providers', sub: 'Board-certified physicians' },
   { icon: Pill, text: 'NABP-Verified Pharmacy', sub: 'Safe, regulated medications' },

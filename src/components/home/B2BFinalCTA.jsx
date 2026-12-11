@@ -34,14 +34,14 @@ export default function B2BFinalCTA() {
               <span className="text-[#A8C99B]">Business?</span>
             </h2>
             <p className="text-white/40 text-base leading-relaxed mb-8">
-              Book a 1-on-1 strategy consultation with a MedRevolve specialist. We'll walk through your branded platform, providers, pharmacy, compliance, and payments — then build your launch roadmap. $199 one-time, no long-term commitment.
+              Book a Platform Onboarding Session with a MedRevolve specialist. We'll walk through the platform modules, providers, pharmacy, compliance, and payments — then map your launch. $199 one-time, no long-term commitment.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-8">
               <Link to="/MerchantOnboarding">
                 <Button size="lg"
                   className="bg-white text-[#060606] hover:bg-white/90 rounded-sm font-black text-base px-10 h-auto py-4">
-                  Book My Consultation <ArrowRight className="ml-2 w-5 h-5" />
+                  Book the Onboarding Session <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </Link>
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
@@ -67,10 +67,10 @@ export default function B2BFinalCTA() {
               <div className="flex items-center justify-between mb-5">
                 <div>
                   <p className="text-white font-black text-2xl">$199 One-Time</p>
-                  <p className="text-white/30 text-xs">B2B Strategy Consultation</p>
+                  <p className="text-white/30 text-xs">Platform Onboarding Session</p>
                 </div>
                 <span className="text-[10px] font-black text-green-400 bg-green-400/10 border border-green-400/20 rounded-full px-3 py-1">
-                  CONSULT
+                  ONBOARDING
                 </span>
               </div>
 

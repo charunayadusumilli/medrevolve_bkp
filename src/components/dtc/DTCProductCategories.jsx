@@ -7,7 +7,7 @@ const CATEGORIES = [
   { icon: '🔥', title: 'GLP-1 Weight Loss', desc: 'Physician-supervised GLP-1 programs for sustainable weight management. Monthly plans include medication, provider access, and ongoing support.', price: 'From $399/mo', gradient: 'from-orange-50 to-red-50', border: 'border-orange-100' },
   { icon: '💪', title: "Men's Health / TRT", desc: 'Testosterone replacement therapy and men\'s wellness programs. Lab testing, provider consultation, and personalized treatment plans.', price: 'From $199/mo', gradient: 'from-blue-50 to-indigo-50', border: 'border-blue-100' },
   { icon: '🌸', title: "Women's Health / BHRT", desc: 'Bioidentical hormone replacement therapy and women\'s wellness. Personalized hormone optimization under medical supervision.', price: 'From $199/mo', gradient: 'from-pink-50 to-rose-50', border: 'border-pink-100' },
-  { icon: '🧬', title: 'Peptides / Longevity', desc: 'Cutting-edge peptide therapies for recovery, vitality, and longevity. Clinician-guided protocols from US-licensed providers.', price: 'From $249/mo', gradient: 'from-teal-50 to-cyan-50', border: 'border-teal-100' },
+  { icon: '🧬', title: 'Longevity / NAD+', desc: 'Clinician-guided longevity support: lab panels, NAD+ and wellness protocols from US-licensed providers.', price: 'From $249/mo', gradient: 'from-teal-50 to-cyan-50', border: 'border-teal-100' },
   { icon: '✨', title: 'Hair Health', desc: 'FDA-approved hair loss treatments prescribed online. Finasteride, minoxidil, and combination therapy delivered to your door.', price: 'From $25/mo', gradient: 'from-amber-50 to-yellow-50', border: 'border-amber-100' },
   { icon: '💆', title: 'Skin Health', desc: 'Prescription skincare and dermatology solutions. Personalized treatment plans for acne, anti-aging, and skin wellness.', price: 'From $30/mo', gradient: 'from-purple-50 to-violet-50', border: 'border-purple-100' },
 ];
@@ -32,7 +32,7 @@ export default function DTCProductCategories() {
             <span className="text-[#0B8B7A]">all in one place.</span>
           </h2>
           <p className="text-gray-500 max-w-xl mx-auto text-sm md:text-base">
-            From weight loss to longevity — every program is physician-supervised and delivered through our LegiScript-certified, FDA-compliant platform.
+            From weight loss to longevity — every program is physician-supervised and delivered by licensed US providers and state-licensed 503A pharmacies.
           </p>
         </motion.div>
 

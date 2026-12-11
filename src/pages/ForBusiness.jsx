@@ -17,13 +17,13 @@ import {
 } from 'lucide-react';
 
 const OPERATOR_FAQS = [
-  { question: 'What is MedRevolve?', answer: 'A white-label telehealth platform: intake, licensed physicians across the states our providers cover, 503A/503B pharmacy fulfillment, EMR, real-time FDA/PCAC compliance monitoring, and payment processing — all under your own brand. You focus on growth and patient care; MedRevolve runs the backend.' },
+  { question: 'What is MedRevolve?', answer: 'A white-label telehealth platform: intake, licensed physicians across the states our providers cover, 503A pharmacy fulfillment, EMR, real-time FDA/PCAC compliance monitoring, and payment processing — all under your own brand. You focus on growth and patient care; MedRevolve runs the backend.' },
   { question: 'What does it cost?', answer: 'The December 2026 launch offer is $4,999 one-time, covering the build, providers, pharmacy, payments and compliance setup. Ongoing support starts from about $1,000 a month, sized to your customer volume, and is set out in your proposal. Our pricing is built to be competitive. Book a free 20-minute call to get yours.' },
   { question: 'How fast can I launch?', answer: 'Days to weeks, not months — physicians, pharmacy, EMR, compliance, and payments are already built and licensed.' },
   { question: 'Do I keep my own brand?', answer: 'Yes — your domain, your logo, your pricing, your patient relationships. MedRevolve is the invisible backend.' },
   { question: 'Which services can I offer?', answer: 'Four service lines on one platform: GLP-1/weight management, peptide therapy, hormone optimization, and NAD+/longevity. Same patient, four revenue streams.' },
   { question: 'How does compliance work?', answer: 'Real-time monitoring of FDA announcements, PCAC recommendations, and Federal Register notices — operators are alerted within hours with substitution and continuity plans.' },
-  { question: 'How does pharmacy fulfillment work?', answer: '503A/503B licensed compounding pharmacies, COAs on every batch, no grey-market sourcing; prescriptions flow to pharmacy after clinician approval.' },
+  { question: 'How does pharmacy fulfillment work?', answer: 'State-licensed 503A compounding pharmacies, COAs on every batch, no grey-market sourcing; prescriptions flow to pharmacy after clinician approval.' },
   { question: 'What about payment processing?', answer: 'Telehealth is high-risk for mainstream processors. MedRevolve includes payment processing built for high-risk telehealth categories.' },
   { question: 'Who is this NOT for?', answer: 'Operators who want to prescribe without clinicians, cut corners on pharmacy sourcing, or ignore compliance. MedRevolve is built for legitimate brands that want to last.' },
   { question: 'How do I start?', answer: 'Apply at medrevolve.com/ForBusiness or book a demo. A specialist will walk you through the platform and your launch plan.' },
@@ -48,7 +48,7 @@ const PRODUCT_TRACKS = [
     headline: 'Full Prescription Commerce Stack',
     body: 'Sell physician-supervised GLP-1s, hormones, and Rx compounds through a fully compliant telehealth funnel. Every order flows through a licensed provider visit, then routes to a licensed 503A compounding pharmacy.',
     products: ['Physician-Supervised GLP-1 Programs', 'Combination Weight Management Protocols', 'Testosterone Optimization Programs', 'Bioidentical Hormone Replacement Programs', 'Growth Hormone Secretagogue Programs', 'Custom Physician-Directed Protocols'],
-    requirements: ['Licensed provider on platform', '503A or 503B pharmacy partner', 'Secure checkout', 'State-by-state Rx laws covered'],
+    requirements: ['Licensed provider on platform', '503A pharmacy partner', 'Secure checkout', 'State-by-state Rx laws covered'],
     cta: 'Start GLP-1 Platform',
     link: 'MerchantOnboarding',
   },
@@ -112,7 +112,7 @@ const PHARMACY_B2B = [
     icon: Building2,
     title: '503A Compounding Pharmacies',
     desc: 'Patient-specific compounding partners who fulfill individual Rx orders. Ideal for GLP-1, hormone, and peptide protocols.',
-    tags: ['Individual Rx fulfillment', 'Custom compound formulations', 'State-licensed', 'PCAB accredited'],
+    tags: ['Individual Rx fulfillment', 'Custom compound formulations', 'State-licensed 503A'],
   },
   {
     icon: Package,

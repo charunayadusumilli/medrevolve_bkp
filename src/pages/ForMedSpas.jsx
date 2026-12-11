@@ -34,7 +34,7 @@ export default function ForMedSpas() {
   return (
     <div className="bg-white">
       <SEOHead
-        title="Launch Your Med Spa's Telehealth in 30 Days | MedRevolve"
+        title="Launch Your Med Spa's Telehealth in 7 Days | MedRevolve"
         description="Run your med spa with the white-label telehealth platform built for aesthetic medicine. Multi-state, ready to launch."
       />
 
@@ -46,7 +46,7 @@ export default function ForMedSpas() {
           </motion.span>
           <motion.h1 {...fade(0.1)} className="text-4xl md:text-5xl font-black leading-tight mb-5">
             Launch your med spa's telehealth<br />
-            <span className="text-green-400">in 30 days.</span>
+            <span className="text-green-400">in about 7 days.</span>
           </motion.h1>
           <motion.p {...fade(0.2)} className="text-white/60 text-lg max-w-2xl mx-auto mb-8">
             MedRevolve gives med spas and aesthetic clinics a complete, physician-supervised telehealth weight loss program — fully white-labeled under your brand, and generating recurring monthly revenue from day one.

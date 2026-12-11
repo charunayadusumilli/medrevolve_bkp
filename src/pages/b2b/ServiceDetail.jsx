@@ -45,7 +45,7 @@ export default function ServiceDetail() {
           </h1>
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-site-cream/70">{service.summary}</p>
           <p className="mt-6 inline-flex border border-site-cream/25 px-4 py-2 font-mono text-[11px] tracking-wide text-site-cream/80">
-            Ballpark: {service.ballpark}
+            Price: {service.ballpark}
           </p>
         </div>
       </section>
@@ -78,7 +78,7 @@ export default function ServiceDetail() {
             <aside className="h-fit border border-site-line bg-site-surface p-5 sm:p-6">
               <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-site-greige">Price</p>
               <p className="mt-2 text-[22px] font-semibold leading-tight text-site-moss">{service.price}</p>
-              <p className="mt-1 font-mono text-[11px] text-site-rust">Ballpark: {service.ballpark}</p>
+              <p className="mt-1 font-mono text-[11px] text-site-rust">Price: {service.ballpark}</p>
 
               <div className="mt-5">
                 <PayButtons payments={service.payments} serviceSlug={service.slug} />

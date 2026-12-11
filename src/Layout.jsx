@@ -22,7 +22,7 @@ import {
 
 const B2B_NAV = [
   { label: 'Home',           path: '/' },
-  { label: 'Services',       path: '/services' },
+  { label: 'Platform modules', path: '/services' },
   { label: 'RUO',            path: '/ruo' },
   { label: 'Partners',       path: '/partners' },
   { label: 'Blog',           path: '/Blog' },
@@ -288,7 +288,7 @@ export default function Layout({ children }) {
               </div>
               <p className="text-sm text-white/40 leading-relaxed">
                 {isApp
-                  ? 'Physician-supervised telehealth for weight loss, hormones, peptides, and longevity. LegiScript-certified, FDA-compliant, delivered to your door.'
+                  ? 'Physician-supervised telehealth for weight loss, hormones and longevity. Delivered by licensed US providers and state-licensed 503A pharmacies.'
                   : 'Full-service B2B telehealth infrastructure. Website setup, provider integration, pharmacy network, compliance, and payments — all under your brand.'}
               </p>
             </div>
@@ -303,12 +303,11 @@ export default function Layout({ children }) {
                     <li><Link to="/shop?cat=weight_loss" className="text-sm text-white/40 hover:text-white transition-colors">Weight Loss</Link></li>
                     <li><Link to="/shop?cat=mens_health" className="text-sm text-white/40 hover:text-white transition-colors">Men's Health</Link></li>
                     <li><Link to="/shop?cat=womens_health" className="text-sm text-white/40 hover:text-white transition-colors">Women's Health</Link></li>
-                    <li><Link to="/shop?cat=peptides" className="text-sm text-white/40 hover:text-white transition-colors">Peptides</Link></li>
                     <li><Link to="/patient-faq" className="text-sm text-white/40 hover:text-white transition-colors">FAQ</Link></li>
                   </>
                 ) : (
                   <>
-                    <li><Link to="/services" className="text-sm text-white/40 hover:text-white transition-colors">Services &amp; Pricing</Link></li>
+                    <li><Link to="/services" className="text-sm text-white/40 hover:text-white transition-colors">Platform modules &amp; pricing</Link></li>
                     <li><Link to="/ruo" className="text-sm text-white/40 hover:text-white transition-colors">RUO Supply</Link></li>
                     <li><Link to="/partners" className="text-sm text-white/40 hover:text-white transition-colors">Partners</Link></li>
                     <li><Link to="/Blog" className="text-sm text-white/40 hover:text-white transition-colors">Blog</Link></li>
@@ -340,7 +339,9 @@ export default function Layout({ children }) {
           <div className="border-t border-white/5 pt-8 flex flex-col gap-3">
             <p className="text-xs text-white/20">© {new Date().getFullYear()} MedRevolve Corporation. All rights reserved. US residents only.</p>
             <p className="text-xs text-white/15 max-w-3xl leading-relaxed">
-              MedRevolve is a B2B infrastructure and services company. We build and operate white-label telehealth platforms for licensed business operators. All clinical services on operator platforms are delivered by independently licensed providers and state-licensed pharmacies.
+              {isApp
+                ? 'MedRevolve connects patients with independently licensed US providers and state-licensed 503A pharmacies. Compounded medications are not FDA-approved and are prepared by a 503A pharmacy under a patient-specific prescription.'
+                : 'MedRevolve is a B2B infrastructure and services company. We build and operate white-label telehealth platforms for licensed business operators. All clinical services on operator platforms are delivered by independently licensed providers and state-licensed pharmacies.'}
             </p>
           </div>
         </div>

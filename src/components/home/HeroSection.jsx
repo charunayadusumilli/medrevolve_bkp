@@ -6,7 +6,7 @@ import { createPageUrl } from '@/utils';
 
 const stats = [
   { v: '200+', l: 'Merchant Partners' },
-  { v: 'LegitScript', l: 'Certification Ready' },
+  { v: 'LegitScript', l: 'Application Ready' },
   { v: 'HIPAA', l: 'Compliant' },
   { v: '7 Days', l: 'Avg. Launch Time' },
 ];

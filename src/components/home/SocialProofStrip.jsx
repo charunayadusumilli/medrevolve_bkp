@@ -9,7 +9,7 @@ const stats = [
   { value: '$2.4M+', label: 'GMV Processed', sub: 'Monthly merchant volume' },
   { value: '50K+', label: 'Patients Served', sub: 'Across all storefronts' },
   { value: '99.9%', label: 'Uptime SLA', sub: 'Infrastructure reliability' },
-  { value: '30 Days', label: 'Avg. Time to Launch', sub: 'Onboarding to live' },
+  { value: '7 Days', label: 'Avg. Time to Launch', sub: 'Onboarding to live' },
   { value: 'HIPAA', label: 'Compliant', sub: 'Full regulatory coverage' },
 ];
 

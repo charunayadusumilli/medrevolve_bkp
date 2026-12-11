@@ -3,10 +3,10 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 // 30 TikTok-optimized posts (shorter, punchier for the algorithm)
 const TIKTOK_BLAST = [
   // B2B MERCHANT (8)
-  { caption: "Med Spa Owner? You could be making $30K/month with MedRevolve telehealth. 30-day setup.", image_url: "https://images.unsplash.com/photo-1576087192825-e56de36c8dec?w=540&h=960&fit=crop" },
+  { caption: "Med Spa Owner? You could be making $30K/month with MedRevolve telehealth. 7-day setup.", image_url: "https://images.unsplash.com/photo-1576087192825-e56de36c8dec?w=540&h=960&fit=crop" },
   { caption: "Gym owner here. Added GLP-1 revenue stream with MedRevolve. Already clearing $10K/month.", image_url: "https://images.unsplash.com/photo-1535214304b9-ceb984400910?w=540&h=960&fit=crop" },
   { caption: "Building a telehealth business solo = $90K in legal fees. MedRevolve = $2,999/mo. Everything included.", image_url: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=540&h=960&fit=crop" },
-  { caption: "HIPAA-compliant telehealth platform built in 30 days? That's the MedRevolve promise.", image_url: "https://images.unsplash.com/photo-1560169897-fc0cdbdfa4d5?w=540&h=960&fit=crop" },
+  { caption: "HIPAA-compliant telehealth platform built in about 7 days? That's the MedRevolve promise.", image_url: "https://images.unsplash.com/photo-1560169897-fc0cdbdfa4d5?w=540&h=960&fit=crop" },
   { caption: "Refer someone to MedRevolve = $500 commission. No cap. We've paid $75K to partners this month.", image_url: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=540&h=960&fit=crop" },
   { caption: "Nurse practitioner? Chiropractor? Coach? Add telehealth revenue. MedRevolve handles everything.", image_url: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=540&h=960&fit=crop" },
   { caption: "Licensed providers. White-label platform. Billing automation. Rx fulfillment. All $2,999/mo.", image_url: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=540&h=960&fit=crop" },
@@ -15,7 +15,7 @@ const TIKTOK_BLAST = [
   // COMPLIANCE (6)
   { caption: "Running telehealth without HIPAA compliance = federal crime waiting to happen. MedRevolve covers everything.", image_url: "https://images.unsplash.com/photo-1576091160550-217358c7db81?w=540&h=960&fit=crop" },
   { caption: "DEA audit almost shut down my telehealth biz. MedRevolve walked me through everything. Zero violations.", image_url: "https://images.unsplash.com/photo-1576091160397-112ba8d25d1d?w=540&h=960&fit=crop" },
-  { caption: "State-by-state prescribing laws? 503A/503B compliance? Patient consent docs? MedRevolve has it all.", image_url: "https://images.unsplash.com/photo-1579154204601-01d6cc01ae48?w=540&h=960&fit=crop" },
+  { caption: "State-by-state prescribing laws? 503A pharmacy compliance? Patient consent docs? MedRevolve has it all.", image_url: "https://images.unsplash.com/photo-1579154204601-01d6cc01ae48?w=540&h=960&fit=crop" },
   { caption: "GLP-1 regulations changed 14x this year. We're tracking all of them. You're covered.", image_url: "https://images.unsplash.com/photo-1583291165004-7d9d4a9955f6?w=540&h=960&fit=crop" },
   { caption: "$50K in legal work? Free with MedRevolve. HIPAA. BAA. Consent forms. Audit playbooks. Everything.", image_url: "https://images.unsplash.com/photo-1576091160575-2173dba999ef?w=540&h=960&fit=crop" },
   { caption: "Is your GLP-1 business compliant? Most aren't. That's why most fail. MedRevolve = zero violations.", image_url: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=540&h=960&fit=crop" },

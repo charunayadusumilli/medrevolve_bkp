@@ -28,7 +28,7 @@ Deno.serve(async (req) => {
       - 10-15 hashtags including #GLP1 #WeightLoss #Telehealth`,
       
       `Create a Facebook post for MedRevolve partner success:
-      - Story: "From idea to income in 30 days"
+      - Story: "From idea to income in about 7 days"
       - Features: White-label platform, compliance handled, fulfillment
       - CTA: "Start your wellness business today"
       - Include website and phone

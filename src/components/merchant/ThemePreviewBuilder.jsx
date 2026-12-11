@@ -107,7 +107,7 @@ export default function ThemePreviewBuilder({ mode }) {
           <p className="text-[11px] mb-4 leading-relaxed" style={{ color: selectedTheme.subtext }}>
             {isGLP
               ? `Physician-prescribed programs from ${displayName}. Licensed providers. 24-48hr delivery.`
-              : `HPLC-certified research peptides. COA included. Institutional access.`}
+              : `HPLC-verified research compounds. COA included. Institutional access.`}
           </p>
           {isGLP ? (
             <div className="flex gap-1.5 justify-center flex-wrap mb-4">

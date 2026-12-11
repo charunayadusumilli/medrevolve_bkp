@@ -1,5 +1,7 @@
 import React, { useEffect } from 'react';
 import ServicesHero from '@/components/b2b/ServicesHero';
+import PlatformStatement from '@/components/b2b/PlatformStatement';
+import PlatformIsIsNot from '@/components/b2b/PlatformIsIsNot';
 import ServicePricingRows from '@/components/b2b/ServicePricingRows';
 import ServiceDetailBlock from '@/components/b2b/ServiceDetailBlock';
 import ServicesCloseOut from '@/components/b2b/ServicesCloseOut';
@@ -13,9 +15,9 @@ import { applyStoreSeo } from '@/lib/storefront/seo';
 export default function Services() {
   useEffect(() => {
     applyStoreSeo({
-      title: 'Operator services and prices — MedRevolve',
+      title: 'Platform modules and prices — MedRevolve',
       description:
-        'Every operator service, priced in full: processing readiness audit $500, custom development $95/hour, development retainer $3,420/month, marketing engine, LegitScript buildout, pharmacy and payment integration, LLC formation and the full platform bundle ($4,999 setup in December).',
+        'Every MedRevolve platform module, priced in full: platform readiness audit $500, LLC formation, payment and pharmacy integration, catalog, marketing, LegitScript buildout and the full platform bundle ($4,999 setup in December), plus implementation and development.',
       path: '/services',
     });
   }, []);
@@ -30,6 +32,8 @@ export default function Services() {
     <>
       <LaunchOfferBanner />
       <ServicesHero />
+      <PlatformStatement />
+      <PlatformIsIsNot />
 
       <section className="bg-site-cream">
         <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 md:py-16">

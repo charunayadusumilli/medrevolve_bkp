@@ -91,7 +91,7 @@ Deno.serve(async (req) => {
         compliance_notes: productType === 'RUO'
           ? 'For Research Use Only - Not for human use'
           : productType === 'GLP'
-          ? 'Prescription Required - 503A/503B Pharmacy'
+          ? 'Prescription Required - 503A Pharmacy'
           : '',
         last_synced_at: new Date().toISOString(),
         raw_supplier_data: purerxProduct,

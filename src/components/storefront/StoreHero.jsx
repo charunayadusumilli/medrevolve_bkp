@@ -10,7 +10,7 @@ export default function StoreHero() {
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-sf-line bg-sf-surface px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-sf-muted">
             <BadgeCheck className="h-3.5 w-3.5 text-sf-accent" />
-            LegitScript certified telehealth
+            LegitScript-ready telehealth platform
           </span>
 
           <h1 className="mt-6 font-display text-[42px] leading-[1.02] tracking-tight sm:text-[58px] lg:text-[64px]">

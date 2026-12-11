@@ -52,7 +52,7 @@ Deno.serve(async (req) => {
             <p>Thank you for contacting MedRevolve! We've received your ${data.source.replace('ctm_', '')} regarding:</p>
             <p><strong>${data.subject}</strong></p>
             <p>Our team will review your inquiry and get back to you within 1 business day.</p>
-            <p>If this is urgent, please call us directly at (234) 567-890.</p>
+            <p>If this is urgent, please call us directly at (980) 899-6800.</p>
             <br/>
             <p>Best regards,<br/>MedRevolve Team</p>
           `

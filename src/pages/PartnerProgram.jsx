@@ -110,7 +110,7 @@ const compliancePoints = [
   'SOC 2 Type II compliant infrastructure (via Zoho)',
   'PCI DSS compliant payment processing via licensed high-risk healthcare merchant accounts',
   'GDPR & CCPA data privacy compliance',
-  'PCAB-accredited compounding pharmacy partners',
+  'State-licensed 503A compounding pharmacy partners',
   'ISO 27001-aligned security practices',
 ];
 

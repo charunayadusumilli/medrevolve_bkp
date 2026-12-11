@@ -177,8 +177,8 @@ export default function DTCCart() {
         {/* Trust strip */}
         {cart.length > 0 && (
           <div className="mt-10 flex flex-wrap items-center justify-center gap-6 text-xs text-gray-600">
-            <div className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#0B8B7A]" /> LegiScript Certified</div>
-            <div className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#0B8B7A]" /> FDA-Compliant Pharmacy</div>
+            <div className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#0B8B7A]" /> Licensed US Providers</div>
+            <div className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#0B8B7A]" /> State-Licensed 503A Pharmacy</div>
             <div className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#0B8B7A]" /> US-Licensed Providers</div>
             <div className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#0B8B7A]" /> Free Discreet Delivery</div>
           </div>

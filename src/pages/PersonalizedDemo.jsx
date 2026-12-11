@@ -28,7 +28,7 @@ const NICHES = {
     badge: 'Licensed Physicians',
     products: [
       { name: 'Semaglutide Program', desc: 'Physician-prescribed compounded semaglutide. Monthly supply included. Provider check-ins every 4 weeks.', price: 299, freq: 'mo', tag: 'Most Popular', specs: ['Physician consultation included', '503A licensed pharmacy', 'Monthly dosage titration', 'Unlimited messaging'] },
-      { name: 'Tirzepatide Protocol', desc: 'Dual GLP-1/GIP receptor agonist. Superior clinical outcomes. Provider-supervised monthly protocol.', price: 349, freq: 'mo', tag: 'Premium', specs: ['Board-certified physician', '503B pharmacy dispensed', 'Initial + monthly visits', 'Personalized titration'] },
+      { name: 'Tirzepatide Protocol', desc: 'Dual GLP-1/GIP receptor agonist. Superior clinical outcomes. Provider-supervised monthly protocol.', price: 349, freq: 'mo', tag: 'Premium', specs: ['Board-certified physician', 'State-licensed 503A pharmacy', 'Initial + monthly visits', 'Personalized titration'] },
       { name: 'Metabolic Reset', desc: 'Comprehensive weight management: GLP-1 + metabolic panel + nutrition coaching. Full-service program.', price: 449, freq: 'mo', tag: null, specs: ['Full metabolic panel', 'Nutrition coaching', 'Physician supervised', 'Lab results included'] },
     ],
     ctaLabel: 'Start My Program',

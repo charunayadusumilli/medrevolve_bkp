@@ -40,8 +40,8 @@ const JOURNEY = [
   {
     step: '04', icon: Pill, tag: 'Pharmacy',
     title: 'Routed to a Verified Pharmacy', subtitle: 'Compounding, commercial, specialty — nationwide.',
-    body: 'Your prescription is automatically routed to our PCAB-accredited pharmacy network. 503A and 503B compounding available. Fulfillment across all 50 states.',
-    bullets: ['PCAB-accredited partners', '503A & 503B compounding', 'All 50 states', 'Real-time order tracking'],
+    body: 'Your prescription is automatically routed to our state-licensed 503A pharmacy network. Fulfillment across all 50 states.',
+    bullets: ['State-licensed 503A pharmacies', 'All 50 states', 'Real-time order tracking'],
     color: '#B85C38', light: '#F5E0D8',
     img: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=700&q=80',
   },
@@ -74,14 +74,14 @@ const CONSULT_TYPES = [
 
 const COMPLIANCE = [
   { label: 'HIPAA Compliant', icon: Shield },
-  { label: 'LegitScript Certified', icon: CheckCircle },
+  { label: 'LegitScript-Ready Platform', icon: CheckCircle },
   { label: 'Surescripts Integrated', icon: FileText },
   { label: 'SOC 2 Type II', icon: Lock },
   { label: 'DEA Compliant', icon: Shield },
   { label: '50-State Licensed', icon: Globe },
   { label: 'ISO 27001 Aligned', icon: Shield },
   { label: 'PCI DSS (Stripe)', icon: Lock },
-  { label: 'PCAB Accredited Pharmacies', icon: CheckCircle },
+  { label: 'State-Licensed 503A Pharmacies', icon: CheckCircle },
   { label: 'GDPR Compliant', icon: CheckCircle },
   { label: 'CCPA Compliant', icon: CheckCircle },
   { label: '503A/B Compounding', icon: Pill },

@@ -15,7 +15,7 @@ const SIGNATURE_HTML = `
     <span style="color:#5A6B5A;font-size:13px;">MedRevolve Corporation</span>
   </div>
   <div style="padding-bottom:8px;">
-    <span style="color:#5A6B5A;font-size:13px;">📞 (234) 567-890 | ✉️ rned@medrevolve.com</span>
+    <span style="color:#5A6B5A;font-size:13px;">📞 (980) 899-6800 | ✉️ rned@medrevolve.com</span>
   </div>
   <div style="padding-top:8px;border-top:1px solid #E8E0D5;padding-bottom:8px;">
     <a href="https://instagram.com/medrevolve" style="text-decoration:none;margin-right:8px;">

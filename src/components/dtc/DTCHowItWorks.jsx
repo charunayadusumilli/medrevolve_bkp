@@ -5,7 +5,7 @@ import { ClipboardList, Video, Package } from 'lucide-react';
 const STEPS = [
   { n: '01', icon: ClipboardList, title: 'Complete Your Assessment', desc: 'Answer a few health questions online. Takes about 5 minutes. No insurance required — simple cash-pay pricing.', color: '#0B8B7A' },
   { n: '02', icon: Video, title: 'Meet Your Provider', desc: 'Connect with a US-licensed physician via video or phone. They review your history and create a personalized plan.', color: '#4A9B6F' },
-  { n: '03', icon: Package, title: 'Get It Delivered', desc: 'Your medication ships from an FDA-compliant, NABP-verified pharmacy — delivered to your door in discreet packaging.', color: '#2D6A9F' },
+  { n: '03', icon: Package, title: 'Get It Delivered', desc: 'Your medication ships from a state-licensed 503A pharmacy — delivered to your door in discreet packaging.', color: '#2D6A9F' },
 ];
 
 const fade = (delay = 0) => ({

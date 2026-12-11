@@ -23,7 +23,7 @@ export const GOALS = [
   { id: 'weight_loss', label: 'Weight loss', blurb: 'GLP-1 programs, provider-guided', from: 399, image: V2_IMAGES.jogging, bg: 'bg-mr-sage', categories: ['weight_loss'] },
   { id: 'mens_health', label: "Men's health", blurb: 'Testosterone & vitality', from: 149, image: V2_IMAGES.heroMan, bg: 'bg-mr-sand', categories: ['mens_health'] },
   { id: 'womens_health', label: "Women's health", blurb: 'Hormone balance & BHRT', from: 199, image: V2_IMAGES.pilates, bg: 'bg-mr-blush', categories: ['womens_health'] },
-  { id: 'longevity', label: 'Longevity', blurb: 'NAD+ & research peptides', from: 79, image: V2_IMAGES.hiker, bg: 'bg-mr-sage', categories: ['longevity', 'peptides'] },
+  { id: 'longevity', label: 'Longevity', blurb: 'NAD+ and lab-guided support', from: 79, image: V2_IMAGES.hiker, bg: 'bg-mr-sage', categories: ['longevity'] },
   { id: 'hair_loss', label: 'Hair loss', blurb: 'Finasteride, provider-guided', from: 29, image: V2_IMAGES.hairLoss, bg: 'bg-mr-sand', categories: ['hair_loss'] },
   { id: 'sexual_health', label: 'Sexual health', blurb: 'ED treatment, on-demand or daily', from: 32, image: V2_IMAGES.sexualHealth, bg: 'bg-mr-blush', categories: ['sexual_health'] },
 ];

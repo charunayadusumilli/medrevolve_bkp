@@ -21,7 +21,7 @@ export default function Terms() {
             <section>
               <h2 className="text-2xl font-light text-[#2D3A2D] mb-3">1. Agreement to Terms</h2>
               <p className="text-[#5A6B5A] leading-relaxed">
-                By accessing or using MedRevolve.com ("Platform"), you agree to be bound by these Terms of Service ("Terms"), our <Link to="/Privacy" className="text-[#4A6741] underline">Privacy Policy</Link>, our <Link to="/HIPAANotice" className="text-[#4A6741] underline">HIPAA Notice of Privacy Practices</Link>, our <Link to="/TelehealthConsent" className="text-[#4A6741] underline">Telehealth Informed Consent</Link>, and all applicable laws. If you do not agree, do not use the Platform. MedRevolve LLC reserves the right to update these Terms at any time.
+                By accessing or using MedRevolve.com ("Platform"), you agree to be bound by these Terms of Service ("Terms"), our <Link to="/Privacy" className="text-[#4A6741] underline">Privacy Policy</Link>, our <Link to="/HIPAANotice" className="text-[#4A6741] underline">HIPAA Notice of Privacy Practices</Link>, our <Link to="/TelehealthConsent" className="text-[#4A6741] underline">Telehealth Informed Consent</Link>, and all applicable laws. If you do not agree, do not use the Platform. MedRevolve Corporation reserves the right to update these Terms at any time.
               </p>
             </section>
 
@@ -49,7 +49,7 @@ export default function Terms() {
                 <li>Prescriptions are issued solely at the clinical discretion of the treating licensed provider. No prescription is guaranteed.</li>
                 <li>Providers comply with all applicable federal (DEA) and state prescribing laws.</li>
                 <li>MedRevolve does not facilitate the prescribing of Schedule I controlled substances. Schedule II-IV controlled substances are only prescribed in compliance with the Ryan Haight Online Pharmacy Consumer Protection Act and applicable DEA exceptions.</li>
-                <li>Compounded medications are dispensed by PCAB-accredited, 503A/503B-licensed pharmacies with valid prescriber orders.</li>
+                <li>Compounded medications are dispensed by state-licensed 503A pharmacies with valid prescriber orders.</li>
                 <li>You are responsible for accurately disclosing all current medications, allergies, and health conditions to your provider.</li>
               </ul>
             </section>
@@ -100,7 +100,7 @@ export default function Terms() {
             <section>
               <h2 className="text-2xl font-light text-[#2D3A2D] mb-3">8. Intellectual Property</h2>
               <p className="text-[#5A6B5A] leading-relaxed">
-                All content on MedRevolve.com — including text, graphics, logos, software, and platform architecture — is the exclusive property of MedRevolve LLC and is protected by U.S. and international copyright, trademark, and trade secret laws. You may not reproduce, distribute, or create derivative works without express written permission.
+                All content on MedRevolve.com — including text, graphics, logos, software, and platform architecture — is the exclusive property of MedRevolve Corporation and is protected by U.S. and international copyright, trademark, and trade secret laws. You may not reproduce, distribute, or create derivative works without express written permission.
               </p>
             </section>
 
@@ -121,7 +121,7 @@ export default function Terms() {
             <section>
               <h2 className="text-2xl font-light text-[#2D3A2D] mb-3">11. Indemnification</h2>
               <p className="text-[#5A6B5A] leading-relaxed">
-                You agree to indemnify, defend, and hold harmless MedRevolve LLC, its officers, directors, employees, agents, and affiliates from any claims, damages, losses, costs, and expenses (including reasonable attorneys' fees) arising from your use of the Platform, violation of these Terms, or infringement of any third-party rights.
+                You agree to indemnify, defend, and hold harmless MedRevolve Corporation, its officers, directors, employees, agents, and affiliates from any claims, damages, losses, costs, and expenses (including reasonable attorneys' fees) arising from your use of the Platform, violation of these Terms, or infringement of any third-party rights.
               </p>
             </section>
 

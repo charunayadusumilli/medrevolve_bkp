@@ -9,7 +9,7 @@ const partnerTypes = [
     icon: FlaskConical,
     label: 'PHARMACY NETWORK',
     title: 'NABP-Certified Compounding Pharmacies',
-    body: 'Every pharmacy in our network is NABP-certified and PCAB-accredited. Your patients receive medications that meet the highest compounding standards, shipped in 24–48 hours.',
+    body: 'Every pharmacy in our network is state-licensed to compound. Your patients receive medications prepared under a patient-specific prescription, shipped in 24–48 hours.',
     stat: '40+',
     statLabel: 'Partner Pharmacies',
     img: 'https://images.unsplash.com/photo-1585435557343-3b092031a831?w=700&q=80',

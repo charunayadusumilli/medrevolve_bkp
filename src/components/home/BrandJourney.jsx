@@ -25,7 +25,7 @@ const milestones = [
     year: '2023',
     tag: 'THE PLATFORM',
     title: 'First partners. Proven model.',
-    body: 'We opened the infrastructure to other entrepreneurs. Telehealth clinics, wellness merchants, lifestyle brands — they plugged into our platform and went from idea to live in under 30 days. What took us 18 months took them 4 weeks.',
+    body: 'We opened the infrastructure to other entrepreneurs. Telehealth clinics, wellness merchants, lifestyle brands — they plugged into our platform and went from idea to live in about 7 days.',
     img: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&q=80',
     stat: { v: '50+', l: 'Early merchant partners' },
   },

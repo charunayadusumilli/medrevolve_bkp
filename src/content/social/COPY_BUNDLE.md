@@ -236,7 +236,7 @@ If you're launching a wellness business, let's talk.
 
 #### Post Type B: Merchant Case Study
 ```
-Title: "[Merchant name]: From idea to $[X] in 30 days"
+Title: "[Merchant name]: From idea to $[X] in about 7 days"
 
 Content:
 [Story excerpt from case study]

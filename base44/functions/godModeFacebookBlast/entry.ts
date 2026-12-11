@@ -4,7 +4,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 const BLAST_CONTENT = [
   // ── B2B MERCHANT (8 posts) ──────────────────────────────────────────────
   {
-    message: `🏥 ATTENTION: Med Spa & Clinic Owners\n\nAre you STILL building your telehealth business from scratch?\n\nMedRevolve gives you a TURNKEY merchant platform:\n✅ White-label telehealth website (YOUR brand)\n✅ GLP-1 & compound Rx fulfillment\n✅ Built-in billing + payment processing\n✅ Licensed provider network (50+ MDs)\n✅ HIPAA-compliant infrastructure\n\nLaunch in 30 days or less.\n\n🔗 BOOK A DEMO: medrevolve.com/ForBusiness\n🌐 medrevolve.com/for-business`,
+    message: `🏥 ATTENTION: Med Spa & Clinic Owners\n\nAre you STILL building your telehealth business from scratch?\n\nMedRevolve gives you a TURNKEY merchant platform:\n✅ White-label telehealth website (YOUR brand)\n✅ GLP-1 & compound Rx fulfillment\n✅ Built-in billing + payment processing\n✅ Licensed provider network (50+ MDs)\n✅ HIPAA-compliant infrastructure\n\nLaunch in about 7 days.\n\n🔗 BOOK A DEMO: medrevolve.com/ForBusiness\n🌐 medrevolve.com/for-business`,
     image_url: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1080&h=1080&fit=crop",
     type: "b2b_static_ad"
   },
@@ -14,12 +14,12 @@ const BLAST_CONTENT = [
     type: "b2b_ugc"
   },
   {
-    message: `🚀 FROM ZERO TO REVENUE IN 30 DAYS\n\nDay 1: Sign merchant agreement\nDay 3: Branded platform goes live\nDay 7: Marketing assets delivered\nDay 14: First patients booking\nDay 30: First revenue check\n\nThis is the MedRevolve merchant timeline.\n\n📞 Start the clock: medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
+    message: `🚀 FROM ZERO TO REVENUE IN 7 DAYS\n\nDay 1: Sign merchant agreement\nDay 2: Branded platform goes live\nDay 4: Marketing assets delivered\nDay 6: First patients booking\nDay 7: First revenue check\n\nThis is the MedRevolve merchant timeline.\n\n📞 Start the clock: medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=1080&h=1080&fit=crop",
     type: "b2b_promo"
   },
   {
-    message: `💰 $2,999/mo vs. $90,000+ building it yourself.\n\nBuilding a telehealth platform alone:\n❌ Attorney: $15,000\n❌ Dev team: $50,000+\n❌ Provider credentialing: 6 months\n❌ Compliance setup: $25,000\n\nMedRevolve merchant account:\n✅ $2,999/mo. Everything included. Live in 30 days.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
+    message: `💰 $2,999/mo vs. $90,000+ building it yourself.\n\nBuilding a telehealth platform alone:\n❌ Attorney: $15,000\n❌ Dev team: $50,000+\n❌ Provider credentialing: 6 months\n❌ Compliance setup: $25,000\n\nMedRevolve merchant account:\n✅ $2,999/mo. Everything included. Live in about 7 days.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1553877615-30c73e63cf53?w=1080&h=1080&fit=crop",
     type: "b2b_static_ad"
   },
@@ -55,7 +55,7 @@ const BLAST_CONTENT = [
     type: "compliance_ugc"
   },
   {
-    message: `📋 COMPLIANCE CHECKLIST for GLP-1 Businesses\n\nBefore you sell ONE prescription:\n☐ Licensed prescribers in every state\n☐ 503A/503B compliant pharmacy\n☐ Patient consent documentation\n☐ HIPAA tech stack\n☐ DEA protocols\n☐ FTC advertising compliance\n\nThis takes months to build alone. MedRevolve has it ALL pre-built.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
+    message: `📋 COMPLIANCE CHECKLIST for GLP-1 Businesses\n\nBefore you sell ONE prescription:\n☐ Licensed prescribers in every state\n☐ State-licensed 503A pharmacy\n☐ Patient consent documentation\n☐ HIPAA tech stack\n☐ DEA protocols\n☐ FTC advertising compliance\n\nThis takes months to build alone. MedRevolve has it ALL pre-built.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1080&h=1080&fit=crop",
     type: "compliance_ad"
   },
@@ -70,7 +70,7 @@ const BLAST_CONTENT = [
     type: "compliance_ad"
   },
   {
-    message: `🚨 Selling compounded medications without proper oversight = federal crime.\n\nThe FDA, DEA, and your state medical board are watching.\n\nMedRevolve keeps you protected:\n✅ 503A/503B compliant pharmacy network\n✅ Provider-supervised prescribing only\n✅ All orders medically supervised\n\nRun a real business. Stay protected.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
+    message: `🚨 Selling compounded medications without proper oversight = federal crime.\n\nThe FDA, DEA, and your state medical board are watching.\n\nMedRevolve keeps you protected:\n✅ State-licensed 503A pharmacy network\n✅ Provider-supervised prescribing only\n✅ All orders medically supervised\n\nRun a real business. Stay protected.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?w=1080&h=1080&fit=crop",
     type: "compliance_warning"
   },
@@ -152,7 +152,7 @@ const BLAST_CONTENT = [
     type: "promo_first_month"
   },
   {
-    message: `🩺 TELEHEALTH IS THE FUTURE.\n\n$500 billion market by 2030.\nGLP-1 alone is a $100 billion industry.\n\nThe question isn't IF you should be in this space.\n\nThe question is: Are you going to build it alone or launch in 30 days with MedRevolve?\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
+    message: `🩺 TELEHEALTH IS THE FUTURE.\n\n$500 billion market by 2030.\nGLP-1 alone is a $100 billion industry.\n\nThe question isn't IF you should be in this space.\n\nThe question is: Are you going to build it alone or launch in about 7 days with MedRevolve?\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1080&h=1080&fit=crop",
     type: "promo_vision"
   }

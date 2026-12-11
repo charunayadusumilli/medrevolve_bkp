@@ -124,7 +124,7 @@ Deno.serve(async (req) => {
       await base44.asServiceRole.functions.invoke('sendGmailNotification', {
         to: callerEmail,
         subject: 'Continue Your Intake - MedRevolve',
-        body: `<p>Hi ${callerName || 'there'},</p><p>Thank you for your interest! Complete your intake: <a href="https://medrevolve.com/CustomerIntake">Click Here</a></p><p>Or book directly: <a href="https://medrevolve.com/BookAppointment">Book Now</a></p><br/><p>Questions? Call (234) 567-890</p><p>MedRevolve Team</p>`
+        body: `<p>Hi ${callerName || 'there'},</p><p>Thank you for your interest! Complete your intake: <a href="https://medrevolve.com/CustomerIntake">Click Here</a></p><p>Or book directly: <a href="https://medrevolve.com/BookAppointment">Book Now</a></p><br/><p>Questions? Call (980) 899-6800</p><p>MedRevolve Team</p>`
       }).catch(e => console.error('Intake email failed:', e.message));
     }
 

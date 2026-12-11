@@ -12,7 +12,7 @@ export default function DTCFinalCTA() {
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
           <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-6">
             <ShieldCheck className="w-4 h-4 text-white" />
-            <span className="text-white text-xs font-bold uppercase tracking-wider">LegiScript Certified · FDA-Compliant · HIPAA Protected</span>
+            <span className="text-white text-xs font-bold uppercase tracking-wider">Licensed US providers · State-licensed 503A pharmacies · HIPAA Protected</span>
           </div>
 
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-4" style={{ letterSpacing: '-0.03em' }}>

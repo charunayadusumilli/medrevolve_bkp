@@ -22,7 +22,7 @@ export default function HIPAANotice() {
             <section>
               <h2 className="text-2xl font-light text-[#2D3A2D] mb-3">1. Who We Are</h2>
               <p className="text-[#5A6B5A] leading-relaxed">
-                MedRevolve LLC ("MedRevolve," "we," "us," or "our") operates as a healthcare technology platform connecting patients with licensed healthcare providers. We are a Business Associate (BA) under HIPAA and work with Covered Entities (licensed providers) who use our platform. This Notice applies to all Protected Health Information (PHI) we create, receive, maintain, or transmit in connection with healthcare services.
+                MedRevolve Corporation ("MedRevolve," "we," "us," or "our") operates as a healthcare technology platform connecting patients with licensed healthcare providers. We are a Business Associate (BA) under HIPAA and work with Covered Entities (licensed providers) who use our platform. This Notice applies to all Protected Health Information (PHI) we create, receive, maintain, or transmit in connection with healthcare services.
               </p>
             </section>
 

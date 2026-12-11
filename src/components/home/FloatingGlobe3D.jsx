@@ -17,15 +17,15 @@ export const GLOBE_SERVICES = [
   { key: 'compliance', label: 'HIPAA Compliance', color: '#B85C38', icon: '🛡️',
     headline: 'Compliance built in — not bolted on.',
     desc: 'BAA management, state law monitoring, FTC/FDA ad compliance, LegitScript certification process, audit-ready documentation.',
-    stats: ['BAA managed', 'FTC/FDA compliant', 'LegitScript ready', 'Audit-ready'] },
+    stats: ['BAA managed', 'FTC/FDA ad review', 'LegitScript ready', 'Audit-ready'] },
   { key: 'payments', label: 'Payment Processing', color: '#0B8B7A', icon: '💳',
     headline: 'High-risk processing — handled.',
     desc: 'US merchant accounts for telehealth, Stripe integration, subscription billing, and high-risk processing support.',
     stats: ['US merchant acct', 'Stripe integrated', 'Subscription billing', 'High-risk OK'] },
   { key: 'marketing', label: 'Marketing & Growth', color: '#D4A537', icon: '📈',
     headline: 'Reach patients — the compliant way.',
-    desc: 'LegitScript-certified ad framework, FTC-compliant copy, TCPA-ready SMS, CAN-SPAM email, and social media automation.',
-    stats: ['LegitScript certified', 'FTC-compliant', 'TCPA-ready', 'Auto-posting'] },
+    desc: 'LegitScript-ready ad framework, FTC-compliant copy, TCPA-ready SMS, CAN-SPAM email, and social media automation.',
+    stats: ['LegitScript ready', 'FTC-compliant', 'TCPA-ready', 'Auto-posting'] },
 ];
 
 function createGlowTexture(hexColor) {

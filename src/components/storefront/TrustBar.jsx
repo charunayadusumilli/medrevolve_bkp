@@ -4,7 +4,7 @@ import { BadgeCheck, Lock, Stethoscope, Building2 } from 'lucide-react';
 const ITEMS = [
   { icon: Stethoscope, title: 'Licensed providers', copy: 'Every prescription is reviewed by a provider licensed in your state.' },
   { icon: Building2, title: 'Licensed pharmacies', copy: 'Dispensed by state-licensed US pharmacies, never gray-market suppliers.' },
-  { icon: BadgeCheck, title: 'LegitScript certified', copy: 'Independently verified for safe, compliant telehealth advertising.' },
+  { icon: BadgeCheck, title: 'LegitScript-ready platform', copy: 'Advertising and disclosures prepared for healthcare compliance review.' },
   { icon: Lock, title: 'HIPAA-secure', copy: 'Your intake and records are encrypted and never sold.' },
 ];
 

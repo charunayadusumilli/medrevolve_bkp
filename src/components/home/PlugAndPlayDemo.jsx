@@ -150,7 +150,7 @@ const DEMO_SCREENS = [
             </div>
           ))}
         </div>
-        <p className="text-white/20 text-[9px] text-center">Twilio SMS + Email + LegitScript Certified</p>
+        <p className="text-white/20 text-[9px] text-center">Twilio SMS + Email + LegitScript-ready platform</p>
       </div>
     ),
   },

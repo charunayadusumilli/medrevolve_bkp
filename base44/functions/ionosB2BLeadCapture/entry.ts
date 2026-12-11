@@ -130,7 +130,7 @@ Deno.serve(async (req) => {
 
 <p>In the meantime, you can review our platform at <a href="https://app.medrevolve.com/ForBusiness">medrevolve.com/ForBusiness</a></p>
 
-<p>Questions? Reply to this email or call us at <a href="tel:+17044263311">(704) 426-3311</a></p>
+<p>Questions? Reply to this email or call us at <a href="tel:+19808996800">(980) 899-6800</a></p>
 
 <p>— The MedRevolve Team</p>
         `.trim(),

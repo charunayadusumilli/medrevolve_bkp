@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { BadgeCheck } from 'lucide-react';
 import { STOREFRONT_CATEGORIES, US_STATES } from '@/lib/storefront/catalog';
-import { LEGITSCRIPT_URL } from './AnnouncementBar';
 
 export default function StoreFooter() {
   return (
@@ -20,15 +19,10 @@ export default function StoreFooter() {
               Consumer telehealth for weight, hormones, hair, skin and everyday wellness — delivered by
               licensed US providers and licensed pharmacies.
             </p>
-            <a
-              href={LEGITSCRIPT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2 rounded-full border border-sf-line px-3 py-1.5 text-[11px] font-semibold text-sf-muted hover:text-sf-ink"
-            >
+            <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-sf-line px-3 py-1.5 text-[11px] font-semibold text-sf-muted">
               <BadgeCheck className="h-3.5 w-3.5 text-sf-accent" />
-              Verify LegitScript certification
-            </a>
+              LegitScript-ready platform
+            </p>
           </div>
 
           <div>

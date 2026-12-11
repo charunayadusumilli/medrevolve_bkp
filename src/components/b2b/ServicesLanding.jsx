@@ -13,14 +13,14 @@ export default function ServicesLanding() {
     <section id="services" className="border-t border-site-line bg-site-cream">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 md:py-20">
         <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-site-rust">
-          Services
+          Platform modules
         </p>
         <h2 className="mt-3 max-w-2xl font-display text-[30px] leading-tight tracking-tight sm:text-[40px]">
-          {SERVICE_CATALOG.length} services. Ballpark on each, own page for the detail.
+          Every module runs on one platform. Fixed prices, one operator account.
         </h2>
         <p className="mt-4 max-w-2xl text-[14px] leading-relaxed text-site-greige">
-          Take one module or the whole stack. Every amount below is the real price, not a placeholder, and
-          each service opens on its own page with what is included and the checkout.
+          Take one module or the whole stack. Every amount below is the real price, and each module opens on
+          its own page with what is included and the checkout.
         </p>
 
         <div className="mt-8">

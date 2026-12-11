@@ -10,7 +10,7 @@
 Are you calling to learn about launching a white-label platform, or do you have an existing account question?"
 
 **[If account question]** → "Let me connect you with our team. Please hold."
-→ *Forward to: (704) 426-3311*
+→ *Forward to: (980) 899-6800*
 
 **[If new platform interest]** → Continue to INTAKE
 
@@ -133,7 +133,7 @@ Options:
 2. You'll receive a platform overview and pricing email at [email]
 3. We'll schedule a personal demo — typically 20–30 minutes
 
-The platform investment is $5,000 for setup and $2,500 per month after your first 30 days. Most merchants are live within 7 days of onboarding.
+The platform investment is a $4,999 one-time setup under the December 2026 launch offer, with ongoing support from about $1,000 a month. Most merchants are live in about 7 days of onboarding.
 
 Is there anything else you'd like me to note for the team before we wrap up?"
 

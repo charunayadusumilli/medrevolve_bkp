@@ -92,11 +92,11 @@ export const COA_CONTENTS = [
 export const PARTNER_SERVICES = [
   {
     slug: 'readiness-audit',
-    name: 'Website and Processing Readiness Audit',
+    name: 'Platform Readiness Audit',
     price: '$500 one-time',
     ballpark: 'Around $500, one time',
     summary:
-      'A written review of your storefront and checkout, done before you apply for card processing.',
+      'The entry product: a written review of your storefront and checkout, done before you apply for card processing.',
     detail:
       'PCI configuration review, required policy and disclosure pages, checkout and cart review, and a written remediation report.',
     included: [
@@ -282,11 +282,18 @@ export const PLATFORM_SERVICES = [
   },
 ];
 
-/** Every service, in landing-page order, with its own page at /services/:slug. */
+/** Implementation work is sold alongside the platform, never as a platform module. */
+const IMPLEMENTATION_SLUGS = ['custom-development', 'development-retainer'];
+
+const groupFor = (service) =>
+  IMPLEMENTATION_SLUGS.includes(service.slug) ? 'Implementation & development' : 'Platform modules';
+
+/** Every module, platform modules first and implementation work last. */
 export const SERVICE_CATALOG = [
-  ...PARTNER_SERVICES.map((service) => ({ ...service, group: 'Partner-referred services' })),
-  ...PLATFORM_SERVICES.map((service) => ({ ...service, group: 'Platform services' })),
-];
+  ...PARTNER_SERVICES.filter((service) => !IMPLEMENTATION_SLUGS.includes(service.slug)),
+  ...PLATFORM_SERVICES,
+  ...PARTNER_SERVICES.filter((service) => IMPLEMENTATION_SLUGS.includes(service.slug)),
+].map((service) => ({ ...service, group: groupFor(service) }));
 
 export function getService(slug) {
   return SERVICE_CATALOG.find((service) => service.slug === slug) || null;

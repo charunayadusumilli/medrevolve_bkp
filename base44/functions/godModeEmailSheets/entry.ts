@@ -79,7 +79,7 @@ const CAMPAIGNS = [
     key: 'pharmacy', segment: 'Pharmacy Partnership', emoji: '💊',
     link: `${BASE_URL}/PharmacyIntake?utm_source=email&utm_medium=pharmacy_outreach&utm_campaign=pharmacy_email`,
     subject: '💊 Compounding Pharmacy Partnership — High-Volume GLP-1 Referrals Available',
-    audience: 'Licensed 503A/503B compounding pharmacies',
+    audience: 'Licensed 503A compounding pharmacies',
     product: 'Pharmacy Partnership Agreement',
     stripe_link: 'https://medrevolve.com/PharmacyIntake',
     booking_link: 'https://medrevolve.com/PharmacyIntake',
@@ -147,7 +147,7 @@ function buildEmailHtml(campaign, sheetUrl) {
     glp1_b2b: `<p>Your clients are already searching for GLP-1 programs. We help you add a physician-supervised weight loss revenue stream to your existing business — under your brand.</p><p><strong>✅ White-label ready · Licensed providers · Average $5K–$22K/mo added revenue</strong></p>`,
     creators: `<p>Health & wellness creators earn competitive commissions for every consultation booked through their referral link. No selling required — just authentic content.</p><p><strong>✅ High commissions · Custom referral codes · Real-time dashboards</strong></p>`,
     provider: `<p>We're looking for licensed MDs, DOs, NPs, and PAs to join our growing telehealth provider network — see patients fully remote, set your own schedule, keep your independence.</p><p><strong>✅ 40+ patients/week potential · Fully remote · Built-in EHR & compliance</strong></p>`,
-    pharmacy: `<p>We're actively partnering with licensed 503A/503B compounding pharmacies for high-volume GLP-1 and hormone therapy compound referrals.</p><p><strong>✅ High-volume referrals · Compliant workflows · Direct platform integration</strong></p>`,
+    pharmacy: `<p>We're actively partnering with licensed 503A compounding pharmacies for high-volume GLP-1 and hormone therapy compound referrals.</p><p><strong>✅ High-volume referrals · Compliant workflows · Direct platform integration</strong></p>`,
   };
 
   const body = segmentBodies[campaign.key] || `<p>MedRevolve is the complete telehealth platform — providers, pharmacy, compliance, and marketing all in one.</p>`;

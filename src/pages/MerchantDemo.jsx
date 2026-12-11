@@ -39,7 +39,7 @@ const GLP_PRODUCTS = [
     price: 349,
     frequency: 'monthly',
     description: 'Dual GLP-1/GIP receptor agonist. Clinically superior weight loss outcomes. Physician-supervised protocol.',
-    specs: ['Compounded by 503B licensed pharmacy', 'Licensed provider supervision', 'Initial + monthly follow-ups', 'Dosage titration included'],
+    specs: ['Compounded by a licensed 503A pharmacy', 'Licensed provider supervision', 'Initial + monthly follow-ups', 'Dosage titration included'],
     badge: 'Premium',
     requiresRx: true,
     warning: null,
@@ -108,7 +108,7 @@ const COMPLIANCE_RULES = {
     'Requires licensed physician consultation before dispensing',
     'No Brand name usage (Ozempic, Wegovy, Mounjaro) — chemical names only',
     'LegitScript certification required on your merchant domain',
-    '503A or 503B licensed pharmacy integration required',
+    '503A licensed pharmacy integration required',
     'Age verification: 18+ only',
     'No before/after transformation images linking to product',
   ],
@@ -212,7 +212,7 @@ function GLPProductCard({ product, onCheckout }) {
           </Button>
         </div>
         <p className="text-[10px] text-[#888] mt-3 border-t border-gray-50 pt-2">
-          Physician consultation required. Prescription dispensed by licensed 503A/503B pharmacy.
+          Physician consultation required. Prescription dispensed by a licensed 503A pharmacy.
         </p>
       </div>
     </div>
@@ -497,7 +497,7 @@ export default function MerchantDemo() {
           </h2>
           <p className="text-sm text-white/40 mb-8 max-w-xl mx-auto">
             Choose GLP/Rx mode, RUO mode, or both on separate domains.
-            MedRevolve handles compliance, LegitScript certification, payment processing, and pharmacy integrations.
+            MedRevolve handles compliance, LegitScript application support, payment processing, and pharmacy integrations.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link to={createPageUrl('MerchantOnboarding')}>

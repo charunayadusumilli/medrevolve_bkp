@@ -67,7 +67,7 @@ const services = [
     step: '04',
     icon: Rocket,
     title: 'Launch Support',
-    tagline: 'From zero to operational in 30 days.',
+    tagline: 'From zero to operational in about 7 days.',
     description: 'Dedicated onboarding team, technical integration support, provider network access, inventory provisioning, domain setup, and go-live coordination. We stay in the foxhole with you.',
     modules: [
       'Dedicated Onboarding Manager',

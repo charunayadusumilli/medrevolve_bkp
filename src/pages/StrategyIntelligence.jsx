@@ -290,7 +290,7 @@ export default function StrategyIntelligence() {
               <div className="bg-orange-500/5 border border-orange-500/20 rounded-xl p-5">
                 <h3 className="font-bold text-orange-400 mb-3 flex items-center gap-2"><AlertCircle className="w-4 h-4" /> Still Needed (from calls)</h3>
                 <ul className="space-y-1.5 text-sm text-white/60">
-                  {['LegitScript API / PepMD crawler integration', 'Master merchant account (Mastercard direct)', 'Bacteriostatic water separate domain/site', 'Sub-merchant account management (payfac)', 'FDA-compliant product labeling system', 'Multiple payment processor redundancy', 'EHR integration (for insurance billing)', 'Medical billing module (Oak Island VMA)', 'Intent data platform integration', 'Mobile wellness tracking app', 'India/US vial sourcing pipeline', 'Provider multi-state credentialing flow'].map(i => (
+                  {['LegitScript API / PepMD crawler integration', 'Master merchant account (Mastercard direct)', 'Bacteriostatic water separate domain/site', 'Sub-merchant account management (payfac)', 'FDA labeling compliance system', 'Multiple payment processor redundancy', 'EHR integration (for insurance billing)', 'Medical billing module (Oak Island VMA)', 'Intent data platform integration', 'Mobile wellness tracking app', 'India/US vial sourcing pipeline', 'Provider multi-state credentialing flow'].map(i => (
                     <li key={i} className="flex gap-2"><AlertCircle className="w-3 h-3 mt-0.5 text-orange-500 flex-shrink-0" />{i}</li>
                   ))}
                 </ul>

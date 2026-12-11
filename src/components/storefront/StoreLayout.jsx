@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, ShoppingBasket, X, User, BadgeCheck } from 'lucide-react';
-import AnnouncementBar, { LEGITSCRIPT_URL } from './AnnouncementBar';
+import AnnouncementBar from './AnnouncementBar';
 import StoreFooter from './StoreFooter';
 import { STOREFRONT_CATEGORIES } from '@/lib/storefront/catalog';
 import { cartCount } from '@/lib/storefront/cart';
@@ -55,16 +55,13 @@ export default function StoreLayout({ children }) {
           </nav>
 
           <div className="flex items-center gap-1.5">
-            <a
-              href={LEGITSCRIPT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mr-1 hidden items-center gap-1.5 rounded-full border border-sf-line px-3 py-1.5 text-[11px] font-semibold text-sf-muted transition-colors hover:text-sf-ink sm:inline-flex"
-              title="Verify our LegitScript certification"
+            <span
+              className="mr-1 hidden items-center gap-1.5 rounded-full border border-sf-line px-3 py-1.5 text-[11px] font-semibold text-sf-muted sm:inline-flex"
+              title="LegitScript-ready platform"
             >
               <BadgeCheck className="h-3.5 w-3.5 text-sf-accent" />
-              LegitScript
-            </a>
+              LegitScript-ready
+            </span>
 
             <button
               type="button"

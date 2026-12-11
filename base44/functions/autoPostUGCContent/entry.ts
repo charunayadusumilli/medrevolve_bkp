@@ -23,7 +23,7 @@ MedRevolve gives you a TURNKEY merchant platform:
 ✅ Licensed provider network
 ✅ HIPAA-compliant infrastructure
 
-Launch in 30 days or less.
+Launch in about 7 days.
 
 🔗 BOOK A DEMO: medrevolve.com/ForBusiness
 🌐 medrevolve.com/for-business
@@ -283,7 +283,7 @@ We're saying it because we've seen businesses shut down overnight.
 The FDA, DEA, and your state medical board are watching.
 
 MedRevolve keeps you protected:
-✅ 503A/503B compliant pharmacy network
+✅ State-licensed 503A pharmacy network
 ✅ Provider-supervised prescribing only
 ✅ No direct-to-consumer compound sales
 ✅ All orders medically supervised
@@ -293,7 +293,7 @@ Run a real business. Stay protected.
 📞 medrevolve.com/ForBusiness
 🌐 medrevolve.com
 
-#CompoundCompliance #FDACompliance #MedRevolve #TelehealthCompliance #GLP1Legal #503B`,
+#CompoundCompliance #MedRevolve #TelehealthCompliance #GLP1Legal #503A`,
       image_prompt: "Warning/compliance concept, business owner protected under shield, federal building or regulatory imagery in background, serious protective tone",
       content_type: "promo",
       audience: "compliance"
@@ -518,22 +518,22 @@ No new licenses. No new overhead. New revenue stream.
       audience: "b2b_merchant"
     },
     {
-      caption: `⏰ FROM ZERO TO REVENUE IN 30 DAYS
+      caption: `⏰ FROM ZERO TO REVENUE IN 7 DAYS
 
 Day 1: Sign merchant agreement
-Day 3: Branded platform goes live
-Day 7: Marketing assets delivered
-Day 14: First patients booking
-Day 30: First revenue check
+Day 2: Branded platform goes live
+Day 4: Marketing assets delivered
+Day 6: First patients booking
+Day 7: First revenue check
 
 This is the MedRevolve merchant timeline.
 
-Not 6 months. Not 12 months. 30 days.
+Not 6 months. Not 12 months. 7 days.
 
 📞 Start the clock: medrevolve.com/ForBusiness
 🌐 medrevolve.com
 
-#30DayLaunch #TelehealthLaunch #MedRevolve #GLP1Business #QuickLaunch #MerchantAccount`,
+#7DayLaunch #TelehealthLaunch #MedRevolve #GLP1Business #QuickLaunch #MerchantAccount`,
       image_prompt: "Timeline concept, calendar with milestones highlighted, business launch countdown, success journey visualization, clean infographic style",
       content_type: "static_ad",
       audience: "b2b_merchant"
@@ -552,7 +552,7 @@ Building alone:
 
 MedRevolve:
 - Total: $2,999/mo
-- Timeline: 30 days
+- Timeline: about 7 days
 - Everything included
 
 The math isn't complicated.

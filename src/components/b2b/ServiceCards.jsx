@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import PayButtons from './PayButtons';
 
-/** Landing-page content for one service: what it is, its ballpark, its page, its checkout. */
+/** Landing-page content for one module: what it is, its price, its page, its checkout. */
 export default function ServiceCards({ services }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -21,7 +21,7 @@ export default function ServiceCards({ services }) {
           <p className="mt-2 flex-1 text-[13px] leading-relaxed text-site-greige">{service.summary}</p>
 
           <p className="mt-4 border-t border-site-line pt-3 font-mono text-[11px] leading-relaxed text-site-rust">
-            Ballpark: {service.ballpark}
+            Price: {service.ballpark}
           </p>
 
           <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -29,7 +29,7 @@ export default function ServiceCards({ services }) {
               to={`/services/${service.slug}`}
               className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-site-moss underline decoration-site-line underline-offset-4 hover:decoration-site-moss"
             >
-              Service page <ArrowRight className="h-3.5 w-3.5" />
+              Module page <ArrowRight className="h-3.5 w-3.5" />
             </Link>
             {service.slug === 'marketing-engine' && (
               <Link
