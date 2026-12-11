@@ -278,7 +278,7 @@ ONE-LINE PITCH: "Launch your own branded telehealth or wellness platform in days
 • Entrepreneurs launching a white-label telehealth brand from scratch
 
 ▶ THREE BUSINESS MODELS:
-1. WHITE LABEL — Full branded platform under your name. Your logo, your domain, your prices. MedRevolve powers everything behind the scenes. Setup is a $4,999 one-time fee (December 2026 launch offer); ongoing support starts from about $1,000 a month.
+1. WHITE LABEL — Full branded platform under your name. Your logo, your domain, your prices. MedRevolve powers everything behind the scenes. Setup is a $4,000 one-time launch fee. Ongoing terms are set out in your proposal.
 2. WHOLESALE — Buy products (GLP-1, peptides, supplements) at wholesale pricing and sell through your existing business. No platform fee — just product margin.
 3. PARTNERSHIP / REFERRAL — Refer clients and earn commissions. Partner program with recurring revenue share.
 
@@ -339,7 +339,7 @@ Week 3: Website launch, staff training, first patient intake
 Day 7–14: Most merchants are accepting patients
 
 ▶ PRICING:
-WHITE LABEL: setup includes website build, branding, compliance setup and onboarding support. Setup is a $4,999 one-time fee (December 2026 launch offer). The only monthly figure you may quote is: support from about $1,000 a month, sized to customer volume and confirmed in the written proposal. Say: "The December 2026 launch offer is $4,999 one-time, then support from about $1,000 a month sized to your customer volume." and offer the free 20-minute call: https://calendly.com/rned-medrevolve/medrevolve-intro-call
+WHITE LABEL: setup includes website build, branding, compliance setup and onboarding support. Setup is a $4,000 one-time launch fee. Never quote a monthly or support figure. Say: "The launch fee is $4,000 one-time. Ongoing terms are set out in your proposal." and offer the free 20-minute call: https://calendly.com/rned-medrevolve/medrevolve-intro-call
 WHOLESALE: No monthly fee — buy products at wholesale pricing
 PARTNERSHIP: Free to join — earn referral commissions
 
@@ -432,7 +432,7 @@ MEDREVOLVE CORE — KNOW THIS PERFECTLY
 WHAT WE DO: Complete platform to launch a compliant telehealth, GLP-1, or wellness business under your brand. OR: direct telehealth services for patients.
 
 B2B PRICING:
-• White Label: $4,999 one-time (December 2026 launch offer); ongoing support starts from about $1,000 a month, sized to customer volume, and is set out in the written proposal. Free 20-minute call: https://calendly.com/rned-medrevolve/medrevolve-intro-call
+• White Label: $4,000 one-time launch fee. Ongoing terms are set out in your written proposal. Free 20-minute call: https://calendly.com/rned-medrevolve/medrevolve-intro-call
 • Wholesale: Product-only, no monthly fee
 • Partnership/Referral: Free, earn commissions
 

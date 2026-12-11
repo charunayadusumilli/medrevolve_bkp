@@ -32,22 +32,20 @@ const PAY = {
 export const AUDIT_URL = PAY.audit;
 
 /**
- * December 2026 launch offer. The amount charged is fixed server-side in the
+ * Evergreen launch offer. The amount charged is fixed server-side in the
  * b2bLaunchCheckout function; this object is display copy only.
  */
 export const LAUNCH_OFFER = {
   code: 'launch-2026-12',
-  price: '$4,999',
-  label: 'December launch offer',
-  endsLabel: 'Ends December 31, 2026',
-  endsAt: '2027-01-01T05:00:00Z',
+  price: '$4,000',
+  label: 'Launch offer',
   path: '/launch',
-  headline: 'Every platform feature. One setup fee of $4,999.',
-  support: 'Ongoing support from about $1,000 a month, sized to the customer volume you need us to handle. Quoted before you commit.',
+  headline: 'Every platform feature. One setup fee of $4,000.',
+  support: 'Ongoing terms are set out in your proposal.',
 };
 
-export function launchOfferActive(now = Date.now()) {
-  return now < Date.parse(LAUNCH_OFFER.endsAt);
+export function launchOfferActive() {
+  return true;
 }
 
 export function launchHref(serviceSlug) {
@@ -264,11 +262,11 @@ export const PLATFORM_SERVICES = [
   {
     slug: 'full-platform-bundle',
     name: 'Full Platform Bundle',
-    price: '$4,999 setup (December offer) + support from ~$1,000 / month',
-    ballpark: '$4,999 one-time setup through Dec 31, then support from about $1,000 a month',
+    price: '$4,000 one-time',
+    ballpark: 'Around $4,000, one time. Ongoing terms are set out in your proposal.',
     summary: 'Every module above in one engagement: entity, storefront, providers, pharmacy, payments, catalog and marketing.',
     detail:
-      'December launch offer: every platform module for a single $4,999 setup fee. Ongoing support is billed monthly from about $1,000, sized to the customer volume you need handled.',
+      'Every platform module for a single $4,000 launch fee. Ongoing terms are set out in your proposal.',
     included: [
       'Every platform module in one onboarding',
       'Single point of contact',
@@ -277,7 +275,7 @@ export const PLATFORM_SERVICES = [
       'Monthly support sized to your customer volume',
     ],
     payments: [
-      { label: 'Claim December offer - $4,999', url: '/launch?service=full-platform-bundle', primary: true, internal: true },
+      { label: 'Claim launch offer - $4,000', url: '/launch?service=full-platform-bundle', primary: true, internal: true },
     ],
   },
 ];

@@ -4,7 +4,7 @@ import BookDemoLink from '@/components/BookDemoLink';
 const PACKAGES = [
   {
     name: 'Launch',
-    price: '$4,999',
+    price: '$4,000',
     cadence: 'one-time platform launch fee',
     points: ['Branded storefront and intake', 'Provider roster setup', 'Pharmacy and catalog loading', 'Compliance disclosures and BAAs'],
   },

@@ -17,7 +17,7 @@ export default function Services() {
     applyStoreSeo({
       title: 'Platform modules and prices — MedRevolve',
       description:
-        'Every MedRevolve platform module, priced in full: platform readiness audit $500, LLC formation, payment and pharmacy integration, catalog, marketing, LegitScript buildout and the full platform bundle ($4,999 setup in December), plus implementation and development.',
+        'Every MedRevolve platform module, priced in full: platform readiness audit $500, LLC formation, payment and pharmacy integration, catalog, marketing, LegitScript buildout and the full platform bundle ($4,000 one-time), plus implementation and development.',
       path: '/services',
     });
   }, []);

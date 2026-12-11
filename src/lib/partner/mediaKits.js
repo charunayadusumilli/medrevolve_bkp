@@ -204,17 +204,17 @@ export const MEDIA_KITS = {
     ],
   },
   'full-platform-bundle': {
-    promise: 'Every module in one engagement. December offer: $4,999 setup.',
+    promise: 'Every module in one engagement. Launch fee: $4,000.',
     hooks: [
       'Six vendors or one. The bundle is the shortcut.',
-      'Everything on the platform, one onboarding, $4,999 setup through December 31.',
+      'Everything on the platform, one onboarding, $4,000 launch fee.',
       'Launching from zero? Do not assemble the stack yourself.',
     ],
     captions: {
       short:
-        'Entity, commerce, payments, pharmacy, marketing and catalog in one engagement. December offer: $4,999 setup, then support sized to your customer volume. link in bio',
+        'Entity, commerce, payments, pharmacy, marketing and catalog in one engagement. Launch fee: $4,000. Ongoing terms are set out in your proposal. link in bio',
       long:
-        'The full platform bundle is for operators launching from zero who would rather have one vendor than six. Every platform module is included in one onboarding, with a single point of contact and one setup fee instead of module-by-module billing. December offer: $4,999 setup through December 31, then monthly support from about $1,000, sized to the customer volume you need handled. link in bio',
+        'The full platform bundle is for operators launching from zero who would rather have one vendor than six. Every platform module is included in one onboarding, with a single point of contact and one setup fee instead of module-by-module billing. Launch fee: $4,000 one-time. Ongoing terms are set out in your proposal. link in bio',
     },
     hashtags: ['#telehealthplatform', '#buildonline', '#founderjourney', '#infrastructure', '#medrevolve'],
     talkingPoints: [

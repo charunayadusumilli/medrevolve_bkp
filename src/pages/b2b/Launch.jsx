@@ -65,8 +65,8 @@ export default function Launch() {
   useEffect(() => {
     captureAttribution();
     applyStoreSeo({
-      title: 'December launch offer: every platform feature for $4,999 — MedRevolve',
-      description: `${LAUNCH_OFFER.headline} ${LAUNCH_OFFER.endsLabel}. ${LAUNCH_OFFER.support}`,
+      title: 'Launch offer: every platform feature for $4,000 — MedRevolve',
+      description: `${LAUNCH_OFFER.headline} ${LAUNCH_OFFER.support}`,
       path: '/launch',
     });
     trackEvent('page_view', { service_interest: sourceService || 'launch' });
@@ -110,7 +110,7 @@ export default function Launch() {
       <section className="border-b border-site-line bg-site-moss text-site-cream">
         <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 md:py-16">
           <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-site-rust">
-            {LAUNCH_OFFER.label} · {LAUNCH_OFFER.endsLabel}
+            {LAUNCH_OFFER.label}
           </p>
           <h1 className="mt-3 max-w-3xl font-display text-[34px] leading-[1.08] tracking-tight sm:text-[48px]">
             {LAUNCH_OFFER.headline}
@@ -140,8 +140,8 @@ export default function Launch() {
               ))}
             </ul>
             <p className="mt-8 max-w-md border-l-2 border-site-line pl-4 text-[12px] leading-relaxed text-site-greige">
-              Monthly support starts after launch and is quoted on the customer volume you need us to handle,
-              from about $1,000 a month. You agree to it separately; it is not charged at this checkout.
+              Ongoing terms are set out in your proposal. They are agreed separately and are not charged at this
+              checkout.
               Provider services are delivered by independent licensed clinicians and prescriptions are filled by
               licensed pharmacies. MedRevolve does not guarantee approval by any processor, pharmacy or regulator.
             </p>
@@ -224,7 +224,7 @@ export default function Launch() {
                   className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-site-rust px-5 py-3 text-[14px] font-semibold text-site-cream transition-opacity hover:opacity-90 disabled:opacity-60"
                 >
                   {busy && <Loader2 className="h-4 w-4 animate-spin" />}
-                  Continue to secure checkout · $4,999
+                  Continue to secure checkout · $4,000
                 </button>
                 <p className="text-[10px] leading-relaxed text-site-greige">
                   {STRIPE_DISCLOSURE} By continuing you agree to our{' '}

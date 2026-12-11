@@ -3,16 +3,14 @@ import Stripe from 'npm:stripe@17.5.0';
 
 /**
  * b2bLaunchCheckout
- * December 2026 launch offer on medrevolveb2b.com: Full Platform setup, $4,999 one time.
+ * Evergreen launch offer on medrevolveb2b.com: Full Platform setup, $4,000 one time.
  * The amount is fixed here on the server; the browser cannot change it.
  * Saves the lead first (so we keep it even if checkout is abandoned),
  * then opens a hosted Stripe Checkout session.
  */
 
 const OFFER_CODE = 'launch-2026-12';
-const AMOUNT_CENTS = 499900;
-// Offer ends at midnight US Eastern on Dec 31, 2026.
-const OFFER_ENDS = Date.parse('2027-01-01T05:00:00Z');
+const AMOUNT_CENTS = 400000;
 const ALLOWED_ORIGINS = ['https://medrevolveb2b.com', 'https://www.medrevolveb2b.com'];
 const SITE = 'https://medrevolveb2b.com';
 const STAGES = ['idea', 'entity_formed', 'live_no_rx', 'live_scaling'];
@@ -25,10 +23,6 @@ Deno.serve(async (req) => {
   if (req.method !== 'POST') return Response.json({ error: 'Method not allowed' }, { status: 405 });
 
   try {
-    if (Date.now() >= OFFER_ENDS) {
-      return Response.json({ error: 'The December launch offer has ended. Contact us for current pricing.' }, { status: 410 });
-    }
-
     const body = await req.json();
     const business_name = clean(body.business_name, 160);
     const contact_name = clean(body.contact_name, 120);
@@ -100,7 +94,7 @@ Deno.serve(async (req) => {
             currency: 'usd',
             unit_amount: AMOUNT_CENTS,
             product_data: {
-              name: 'MedRevolve Full Platform Launch (December offer)',
+              name: 'MedRevolve Full Platform Launch',
               description:
                 'One-time setup of every platform module: entity, storefront, providers, pharmacy, payments, product catalog and marketing. Ongoing support is billed monthly, separately, based on the support volume you need.',
             },

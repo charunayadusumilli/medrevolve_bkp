@@ -13,7 +13,7 @@ import {
 const CATALOG = [
   { id: 'consultation', name: 'B2B Strategy Consultation', price: 199, type: 'one-time', desc: '1-on-1 strategy call + personalized launch roadmap', icon: Phone },
   { id: 'platform',    name: 'MedRevolve B2B Platform',    price: 2999, type: 'monthly',  desc: 'Full white-label telehealth platform under your brand', icon: Globe },
-  { id: 'full_bundle', name: 'Full Platform Bundle',        price: 250,  type: 'monthly',  desc: 'Website + compliance + providers + pharmacy network', icon: Package },
+  { id: 'full_bundle', name: 'Full Platform Bundle',        price: 4000, type: 'one-time', desc: 'Website + compliance + providers + pharmacy network', icon: Package },
   { id: 'marketing',   name: 'Marketing Integration',       price: 150,  type: 'monthly',  desc: 'Social media, ads, and email marketing suite', icon: Megaphone },
   { id: 'product',     name: 'Product Integration',         price: 750,  type: 'one-time', desc: 'Product catalog + inventory setup', icon: Pill },
   { id: 'pharmacy',    name: 'Pharmacy Integration',        price: 100,  type: 'monthly',  desc: 'Licensed 503A pharmacy network connection', icon: Truck },

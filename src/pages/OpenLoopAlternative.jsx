@@ -24,7 +24,7 @@ const COMPARISON = [
   { feature: 'Multi-state provider coverage', medrevolve: true, openloop: true },
   { feature: '24/7 support to resolution', medrevolve: true, openloop: false },
   { feature: 'Launch in days to weeks', medrevolve: true, openloop: false },
-  { feature: '$4,999 launch offer stated upfront', medrevolve: true, openloop: false },
+  { feature: '$4,000 launch fee stated upfront', medrevolve: true, openloop: false },
 ];
 
 const OPENLOOP_FAQS = [

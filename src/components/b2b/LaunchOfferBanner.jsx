@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { LAUNCH_OFFER, launchOfferActive, launchHref } from '@/lib/partner/offerings';
 
-/** December launch offer strip. Renders nothing once the offer has ended. */
+/** Evergreen launch offer strip. */
 export default function LaunchOfferBanner({ serviceSlug }) {
   if (!launchOfferActive()) return null;
 
@@ -14,13 +14,13 @@ export default function LaunchOfferBanner({ serviceSlug }) {
           <span className="mr-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em]">
             {LAUNCH_OFFER.label}
           </span>
-          {LAUNCH_OFFER.headline} <span className="opacity-80">{LAUNCH_OFFER.endsLabel}.</span>
+          {LAUNCH_OFFER.headline}
         </p>
         <Link
           to={launchHref(serviceSlug)}
           className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-site-cream px-4 py-2 text-[12px] font-semibold text-site-moss transition-opacity hover:opacity-90"
         >
-          Claim the $4,999 offer <ArrowRight className="h-3.5 w-3.5" />
+          Claim the $4,000 offer <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>
     </div>

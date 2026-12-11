@@ -109,7 +109,7 @@ const CL_KEY = 'mr-launch-checklist-v1';
 const FAQS = [
   ['Do I need my own doctors?', "No. Licensed providers in our network review intake, consult and prescribe within each state's rules. You can also bring your own providers."],
   ['Whose brand do patients see?', 'Yours: your name, logo, colors, domain and programs. MedRevolve runs behind the storefront.'],
-  ['What does it cost?', 'The December 2026 launch offer is $4,999 one-time, covering the build, providers, pharmacy, payments and compliance setup. Ongoing support starts from about $1,000 a month, sized to your customer volume, and is set out in your proposal. Our pricing is built to be competitive. Medication, provider visit fees, payment processing, LegitScript fees, labs, domain and ad spend are third-party costs, and we walk you through each one.'],
+  ['What does it cost?', 'The launch fee is $4,000 one-time, covering the build, providers, pharmacy, payments and compliance setup. Ongoing terms are set out in your proposal. Our pricing is built to be competitive. Medication, provider visit fees, payment processing, LegitScript fees, labs, domain and ad spend are third-party costs, and we walk you through each one.'],
   ['What does setup include?', 'The 14 items in the Telehealth Plan above, from your custom platform and secure video visits to a dedicated project manager and post-launch help.'],
   ['Is it really about 7 days?', 'About 7 days from a signed agreement, with your brand assets and underwriting documents ready. The checklist above lists what to have on hand.'],
   ['Is MedRevolve LegitScript certified?', 'LegitScript certifies each merchant business itself. We prepare your site, policies, pharmacy and provider disclosures for your application and guide you through review.'],
@@ -429,7 +429,7 @@ export default function LaunchHome() {
             <div className="pcard">
               <span className="eyebrow" style={{ color: 'var(--sage)' }}>Setup &amp; costs</span>
               <div className="amount">Your quote</div>
-              <p className="muted">One branded telehealth platform, live in about 7 days, with all 14 items in the plan. The December 2026 launch offer is $4,999 one-time, and ongoing support starts from about $1,000 a month, sized to your customer volume, and is set out in your proposal. Our pricing is built to be competitive.</p>
+              <p className="muted">One branded telehealth platform, live in about 7 days, with all 14 items in the plan. The launch fee is $4,000 one-time. Ongoing terms are set out in your proposal. Our pricing is built to be competitive.</p>
               <Book>Get my setup quote <span className="arrow">→</span></Book>
               <a className="btn btn-ghost" href="#builder">Build your launch plan</a>
             </div>

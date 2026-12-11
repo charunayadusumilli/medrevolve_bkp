@@ -133,7 +133,7 @@ Options:
 2. You'll receive a platform overview and pricing email at [email]
 3. We'll schedule a personal demo — typically 20–30 minutes
 
-The platform investment is a $4,999 one-time setup under the December 2026 launch offer, with ongoing support from about $1,000 a month. Most merchants are live in about 7 days of onboarding.
+The platform investment is a $4,000 one-time launch fee. Ongoing terms are set out in your proposal. Most merchants are live in about 7 days of onboarding.
 
 Is there anything else you'd like me to note for the team before we wrap up?"
 
