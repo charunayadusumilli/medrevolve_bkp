@@ -1,7 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, FlaskConical } from 'lucide-react';
-import { money, statusChip, isPrescription, isCompounded } from '@/lib/storefront/catalog';
+import {
+  priceDisplay,
+  railBadge,
+  isCompounded,
+  statusChip,
+  productUrl,
+} from '@/lib/storefront/catalog';
 import QuickAdd from './QuickAdd';
 
 const BADGES = {
@@ -10,13 +16,22 @@ const BADGES = {
   value: 'Best value',
 };
 
+/**
+ * Whole card is a link to /product/:slug via a stretched overlay; the action
+ * button sits above the overlay so it stays independently clickable.
+ */
 export default function ProductTile({ product }) {
-  const rx = isPrescription(product);
+  const price = priceDisplay(product);
+  const badge = railBadge(product);
   const chip = statusChip(product);
+  const href = productUrl(product);
+  const directBuy = product.rail === 'commerce';
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-sf-line bg-sf-surface transition-all duration-300 hover:-translate-y-0.5 hover:border-sf-ink/25 hover:shadow-[0_18px_40px_-24px_rgba(20,32,28,0.35)]">
-      <Link to={`/product/${product.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-sf-paper">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-sf-line bg-sf-surface transition-all duration-300 hover:-translate-y-0.5 hover:border-sf-ink/25 hover:shadow-[0_18px_40px_-24px_rgba(20,32,28,0.35)]">
+      <Link to={href} aria-label={product.display_name} className="absolute inset-0 z-10" />
+
+      <div className="relative block aspect-[4/3] overflow-hidden bg-sf-paper">
         {product.image_url ? (
           <img
             src={product.image_url}
@@ -32,19 +47,24 @@ export default function ProductTile({ product }) {
             {BADGES[product.badge]}
           </span>
         )}
+        <span className={`absolute right-3 top-3 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${badge.className}`}>
+          {badge.label}
+        </span>
         {product.in_stock === false && (
-          <span className="absolute right-3 top-3 rounded-full bg-sf-ink/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+          <span className="absolute bottom-3 left-3 rounded-full bg-sf-ink/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
             Out of stock
           </span>
         )}
-      </Link>
+      </div>
 
       <div className="flex flex-1 flex-col p-4">
-        <Link to={`/product/${product.slug}`} className="text-[15px] font-semibold leading-snug hover:underline">
-          {product.display_name}
-        </Link>
-        {product.generic_name && (
+        <p className="text-[15px] font-semibold leading-snug">{product.display_name}</p>
+        {product.generic_name && product.generic_name !== product.display_name && (
           <p className="mt-0.5 text-[12px] text-sf-muted">{product.generic_name}</p>
+        )}
+
+        {product.short_pitch && (
+          <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-sf-muted">{product.short_pitch}</p>
         )}
 
         {product.lot_number && (
@@ -55,21 +75,9 @@ export default function ProductTile({ product }) {
         )}
 
         <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-          <span className="text-[17px] font-semibold">
-            {rx
-              ? `Starting at ${money(product.subscription_price ?? product.price)}/mo`
-              : product.subscription_price != null
-                ? `${money(product.subscription_price)}/mo`
-                : `${money(product.price)} one-time`}
-          </span>
+          <span className="text-[17px] font-semibold">{price.primary}</span>
         </div>
-        <p className="mt-1 text-[11px] text-sf-muted">
-          {rx
-            ? 'after provider approval'
-            : product.subscription_price != null
-              ? `or ${money(product.price)} one-time`
-              : 'one-time purchase'}
-        </p>
+        <p className="mt-1 text-[11px] text-sf-muted">{price.secondary}</p>
 
         {isCompounded(product) && (
           <span className={`mt-2 inline-flex w-fit rounded-full px-2 py-0.5 text-[10px] font-semibold ${chip.className}`}>
@@ -77,17 +85,17 @@ export default function ProductTile({ product }) {
           </span>
         )}
 
-        <div className="mt-auto pt-4">
-          {rx ? (
+        <div className="relative z-20 mt-auto pt-4">
+          {directBuy ? (
+            <QuickAdd product={product} className="w-full" />
+          ) : (
             <Link
-              to={`/intake/${product.category}?product=${product.slug}`}
+              to={href}
               className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-sf-ink px-4 py-2 text-[12px] font-semibold text-sf-ink transition-colors hover:bg-sf-ink hover:text-white"
             >
-              Start intake
+              View details
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
-          ) : (
-            <QuickAdd product={product} className="w-full" />
           )}
         </div>
       </div>

@@ -32,7 +32,9 @@
         "mental-health",
         "testosterone",
         "labs",
-        "daily-wellness"
+        "daily-wellness",
+        "peptides",
+        "research-supply"
       ],
       "description": "Storefront category"
     },
@@ -40,22 +42,63 @@
       "type": "string",
       "enum": [
         "prescription",
-        "commerce"
+        "commerce",
+        "research"
       ],
-      "description": "prescription = intake required, no basket. commerce = direct purchase."
+      "description": "prescription = provider review required. commerce = direct purchase. research = laboratory research use only."
+    },
+    "visibility": {
+      "type": "string",
+      "enum": [
+        "public",
+        "unlisted"
+      ],
+      "default": "public",
+      "enumColors": [
+        "green",
+        "gray"
+      ],
+      "description": "unlisted = never linked in navigation, grids or search, but still published at /product/:slug and included in sitemap, llms.txt and productFeed"
+    },
+    "rx_required": {
+      "type": "boolean",
+      "default": false,
+      "description": "Order needs a licensed provider review before dispensing"
+    },
+    "requires_age_gate": {
+      "type": "boolean",
+      "default": false,
+      "description": "Buyer must attest to being 21 or older"
+    },
+    "peptide_class": {
+      "type": "string",
+      "description": "Regulatory grouping, e.g. enforcement_discretion, growth_hormone, metabolic, longevity, cosmetic"
+    },
+    "wholesale_price": {
+      "type": "number",
+      "description": "B2B operator price. Never rendered on consumer surfaces."
+    },
+    "short_pitch": {
+      "type": "string",
+      "description": "One line for cards and machine feeds"
+    },
+    "fulfillment_notes": {
+      "type": "string",
+      "description": "Internal fulfillment note shown only on the admin order queue"
     },
     "fda_status": {
       "type": "string",
       "enum": [
         "fda_approved",
         "compounded_503a",
-        "supplement"
+        "supplement",
+        "research"
       ],
       "description": "Regulatory status shown as a chip next to price"
     },
     "price": {
       "type": "number",
-      "description": "Cash-pay list price (one-time)"
+      "description": "Cash-pay list price (one-time) or the flat monthly price on a subscription rail"
     },
     "compare_at_price": {
       "type": "number",
@@ -63,7 +106,7 @@
     },
     "subscription_price": {
       "type": "number",
-      "description": "Price per shipment on a subscription"
+      "description": "Member price per shipment on a subscription"
     },
     "subscription_cadences": {
       "type": "array",
@@ -153,6 +196,20 @@
     "clinical_notes": {
       "type": "string",
       "description": "Clinical notes shown on the product page"
+    },
+    "stripe_price_id": {
+      "type": "string",
+      "description": "Optional pre-created Stripe price. When empty the checkout uses inline price_data from this record."
+    },
+    "display_order": {
+      "type": "number",
+      "default": 0,
+      "description": "Ordering inside a collection"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Retire a SKU without deleting its history"
     }
   },
   "required": [
@@ -163,5 +220,23 @@
     "rail",
     "fda_status",
     "price"
-  ]
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
 }

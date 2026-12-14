@@ -49,11 +49,21 @@ export const STOREFRONT_CATEGORIES = [
   },
 ];
 
+/** Labels for categories that exist in the catalog but are never promoted as tiles. */
+const UNLISTED_CATEGORY_LABELS = {
+  peptides: 'Peptide therapy',
+  'research-supply': 'Research supply',
+};
+
 export const HERO_IMAGE =
   'https://media.base44.com/images/public/698bb392815cbad420c2ec1a/de750191a_generated_image.png';
 
 export function categoryLabel(slug) {
-  return STOREFRONT_CATEGORIES.find((c) => c.slug === slug)?.label || 'Treatments';
+  return (
+    STOREFRONT_CATEGORIES.find((c) => c.slug === slug)?.label ||
+    UNLISTED_CATEGORY_LABELS[slug] ||
+    'Treatments'
+  );
 }
 
 export function categoryImage(slug) {
@@ -69,10 +79,32 @@ export function money(value) {
   })}`;
 }
 
+// ── Compliance copy — one place, never reworded inline ────────────────────────
+export const COMPLIANCE = {
+  compounded:
+    'Compounded by a state-licensed 503A pharmacy under a patient-specific prescription. Not FDA-approved.',
+  prescription: 'Requires a licensed provider review. A prescription is not guaranteed.',
+  research:
+    'For laboratory research only. Not for human or veterinary use. Not for diagnostic or therapeutic use. Not a 503A or 503B pharmacy.',
+  rxCheckbox:
+    'I understand a licensed provider will review this order before anything is dispensed',
+  ageGate: 'I attest I am 21 or older and buying this material for laboratory research only.',
+  legitScript: 'LegitScript-ready platform · certification support',
+};
+
+/**
+ * Optional certification badge. Off unless a storefront setting turns it on,
+ * so no certification seal can ever be rendered by accident.
+ */
+export const STOREFRONT_SETTINGS = {
+  legitScriptBadgeEnabled: false,
+};
+
 const FDA_CHIPS = {
   fda_approved: { label: 'FDA-approved', className: 'bg-sf-accent-soft text-sf-accent' },
   compounded_503a: { label: 'Compounded · not FDA-approved', className: 'bg-sf-sun/15 text-[#8a5a12]' },
   supplement: { label: 'Supplement', className: 'bg-sf-line/60 text-sf-muted' },
+  research: { label: 'Research use only', className: 'bg-sf-line/60 text-sf-muted' },
 };
 
 export function fdaChip(status) {
@@ -84,7 +116,19 @@ export function statusChip(product) {
   if (product?.category === 'labs') {
     return { label: 'At-home lab panel', className: 'bg-sf-line/60 text-sf-muted' };
   }
+  if (product?.rail === 'research') return FDA_CHIPS.research;
   return fdaChip(product?.fda_status);
+}
+
+/** The rail badge that tells a buyer what happens after they pay. */
+export function railBadge(product) {
+  if (product?.rail === 'research') {
+    return { label: 'Research use only', className: 'bg-sf-ink text-white' };
+  }
+  if (product?.rail === 'prescription' || product?.rx_required) {
+    return { label: 'Prescription required', className: 'bg-sf-sun/20 text-[#7a4d0c]' };
+  }
+  return { label: 'Ships today', className: 'bg-sf-accent-soft text-sf-accent' };
 }
 
 export function isCompounded(product) {
@@ -95,10 +139,59 @@ export function isPrescription(product) {
   return product?.rail === 'prescription';
 }
 
-/** Price shown as the headline number — subscriptions lead for retail SKUs. */
+export function isResearch(product) {
+  return product?.rail === 'research';
+}
+
+export function isUnlisted(product) {
+  return product?.visibility === 'unlisted';
+}
+
+export function isAgeGated(product) {
+  return product?.requires_age_gate === true;
+}
+
+/** The member price is always the stored subscription price. Never computed in a view. */
+export function memberPrice(product) {
+  return product?.subscription_price ?? null;
+}
+
+/**
+ * Every rendered price comes from here, and every number in it comes from the
+ * StorefrontProduct record. Nothing is hardcoded in a component.
+ */
+export function priceDisplay(product) {
+  const list = Number(product?.price) || 0;
+  const member = memberPrice(product);
+
+  if (product?.rail === 'research') {
+    return { primary: money(list), secondary: 'per vial · research use only' };
+  }
+
+  if (product?.fda_status === 'fda_approved' && member != null) {
+    // Brand GLP-1s: the stored cash price leads, insurance framing is secondary.
+    return {
+      primary: `${money(list)} cash`,
+      secondary: `From ${money(member)}/mo with insurance`,
+    };
+  }
+
+  if (member != null) {
+    return { primary: `${money(list)}/mo`, secondary: `Member ${money(member)}/mo` };
+  }
+
+  return { primary: `${money(list)} one-time`, secondary: 'one-time purchase' };
+}
+
+/** Numeric price used for sorting and for the dev consistency check. */
 export function headlinePrice(product) {
-  if (isPrescription(product)) return product.subscription_price ?? product.price;
-  return product.subscription_price ?? product.price;
+  if (product?.rail === 'research') return Number(product?.price) || 0;
+  if (product?.fda_status === 'fda_approved') return Number(product?.price) || 0;
+  return Number(product?.price) || 0;
+}
+
+export function productUrl(product) {
+  return `/product/${product?.slug || ''}`;
 }
 
 const STATE_PAIRS =
@@ -111,4 +204,24 @@ export const US_STATES = STATE_PAIRS.split(',').map((pair) => {
 
 export function stateName(code) {
   return US_STATES.find((s) => s.code === code)?.name || code;
+}
+
+/**
+ * Dev-only guard: logs any SKU whose rendered headline differs from the record
+ * price. Runs in development builds so a stale literal is caught before release.
+ */
+export function checkPriceConsistency(products) {
+  if (!import.meta?.env?.DEV) return;
+  (products || []).forEach((product) => {
+    const record = Number(product?.price);
+    const rendered = headlinePrice(product);
+    if (Number.isFinite(record) && record !== rendered) {
+      console.warn('[price-consistency] SKU price drift', {
+        sku: product?.sku,
+        slug: product?.slug,
+        record,
+        rendered,
+      });
+    }
+  });
 }

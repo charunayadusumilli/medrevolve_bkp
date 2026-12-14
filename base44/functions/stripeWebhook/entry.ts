@@ -27,6 +27,7 @@ Deno.serve(async (req) => {
 
         switch (event.type) {
             case 'checkout.session.completed':
+            case 'checkout.session.async_payment_succeeded':
                 await handleCheckoutComplete(base44, event.data.object);
                 break;
             
@@ -55,11 +56,116 @@ Deno.serve(async (req) => {
     }
 });
 
+/** Best-effort WhatsApp alert to the owner. Never blocks the order record. */
+async function alertOwner(text) {
+    const sid = Deno.env.get('TWILIO_ACCOUNT_SID');
+    const token = Deno.env.get('TWILIO_AUTH_TOKEN');
+    const from = Deno.env.get('TWILIO_PHONE_NUMBER');
+    const to = Deno.env.get('ADMIN_PHONE');
+    if (!sid || !token || !from || !to) return false;
+    try {
+        const res = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${sid}/Messages.json`, {
+            method: 'POST',
+            headers: {
+                Authorization: `Basic ${btoa(`${sid}:${token}`)}`,
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: new URLSearchParams({
+                From: from.startsWith('whatsapp:') ? from : `whatsapp:${from}`,
+                To: to.startsWith('whatsapp:') ? to : `whatsapp:${to}`,
+                Body: text.slice(0, 1500),
+            }),
+            signal: AbortSignal.timeout(10000),
+        });
+        if (!res.ok) console.error('WhatsApp owner alert failed:', res.status, await res.text());
+        return res.ok;
+    } catch (err) {
+        console.error('WhatsApp owner alert error:', err?.message || err);
+        return false;
+    }
+}
+
+/** Storefront order → PaymentRecord + owner alert. */
+async function handleStorefrontOrder(base44, session) {
+    const meta = session.metadata || {};
+    const secret = Deno.env.get('STRIPE_SECRET_KEY');
+    let items = [];
+    try {
+        const stripe = new Stripe(secret);
+        const full = await stripe.checkout.sessions.retrieve(session.id, { expand: ['line_items'] });
+        items = (full.line_items?.data || []).map((li) => ({
+            name: li.description || '',
+            quantity: Number(li.quantity) || 1,
+            unit_price: Number(li.amount_subtotal || 0) / 100 / (Number(li.quantity) || 1),
+        }));
+    } catch (err) {
+        console.error('Could not expand storefront line items:', err?.message || err);
+    }
+
+    const rail = meta.order_rail || 'commerce';
+    const orderStatus = rail === 'prescription' ? 'pending_provider_review' : 'pending_fulfillment';
+    const skus = String(meta.skus || '');
+    const orderNumber = meta.order_number || session.client_reference_id || `MR-${session.id.slice(-6).toUpperCase()}`;
+
+    const alertSent = await alertOwner(
+        `New ${rail} order ${orderNumber} — $${(Number(session.amount_total || 0) / 100).toFixed(2)}\n` +
+        `${meta.patient_name || ''} · ${meta.patient_email || ''}\n` +
+        `${skus}\nStatus: ${orderStatus}`,
+    );
+
+    const record = await base44.asServiceRole.entities.PaymentRecord.create({
+        order_number: orderNumber,
+        patient_name: meta.patient_name || session.customer_details?.name || '',
+        patient_email: meta.patient_email || session.customer_email || session.customer_details?.email || '',
+        patient_phone: meta.patient_phone || '',
+        service_name: `Storefront ${rail} order · ${skus.split(',').length} line(s)`,
+        amount: Number(session.amount_total || 0) / 100,
+        currency: (session.currency || 'usd').toUpperCase(),
+        billing_type: 'one_time',
+        payment_status: session.payment_status === 'paid' ? 'paid' : 'pending',
+        source: 'storefront',
+        rail,
+        order_status: orderStatus,
+        intake_completed: false,
+        clinician_approved: false,
+        whatsapp_alert_sent: alertSent,
+        items,
+        shipping_address: meta.ship_address || '',
+        shipping_city: meta.ship_city || '',
+        shipping_state: meta.ship_state || '',
+        shipping_zip: meta.ship_zip || '',
+        stripe_session_id: session.id,
+        stripe_payment_intent: session.payment_intent || '',
+        notes: [
+            `rails=${meta.rails || rail}`,
+            `skus=${skus}`,
+            `subtotal=${meta.subtotal || ''}`,
+            `shipping=${meta.shipping || ''}`,
+            `tax=${meta.tax || ''}`,
+        ].join('; '),
+    });
+
+    console.log('Storefront PaymentRecord created:', record.id, orderStatus);
+    return record;
+}
+
 async function handleCheckoutComplete(base44, session) {
     console.log('Processing checkout completion:', session.id);
-    
+
+    // Base44 merchant self-test charge — never an order.
+    if (session.metadata?.base44_test_checkout === 'true') {
+        console.log('Skipping Base44 test checkout session:', session.id);
+        return;
+    }
+
     try {
         const customerEmail = session.customer_email || session.customer_details?.email;
+
+        // Storefront (all three rails) — record the paid order for the admin queue.
+        if (session.metadata?.source === 'storefront') {
+            await handleStorefrontOrder(base44, session);
+            return;
+        }
         const bookingId = session.metadata?.booking_id;
         const paymentId = session.metadata?.payment_id;
         const invoiceNumber = session.metadata?.invoice_number;

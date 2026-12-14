@@ -10,9 +10,34 @@
       "type": "string",
       "description": "Service name shown in lists"
     },
+    "price": {
+      "type": "number",
+      "description": "Numeric price in USD \u2014 the single source of truth for every rendered service price"
+    },
     "price_label": {
       "type": "string",
       "description": "Price exactly as it should read, e.g. $380 per 4-hour block"
+    },
+    "billing_type": {
+      "type": "string",
+      "enum": [
+        "one_time",
+        "monthly",
+        "per_block",
+        "from"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "yellow",
+        "gray"
+      ],
+      "default": "one_time",
+      "description": "How the price is charged"
+    },
+    "checkout_url": {
+      "type": "string",
+      "description": "Where the Buy button points, e.g. /payment-intake?service=readiness-audit"
     },
     "category": {
       "type": "string",

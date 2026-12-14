@@ -1,14 +1,23 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
-import { STOREFRONT_CATEGORIES, categoryImage } from '@/lib/storefront/catalog';
+import {
+  STOREFRONT_CATEGORIES,
+  categoryImage,
+  headlinePrice,
+  checkPriceConsistency,
+} from '@/lib/storefront/catalog';
 import { applyStoreSeo } from '@/lib/storefront/seo';
 import ProductTile from '@/components/storefront/ProductTile';
 import ShopFilters from '@/components/storefront/ShopFilters';
 
 const rank = (p) => (p.badge === 'bestseller' ? 0 : p.badge === 'new' ? 1 : p.badge === 'value' ? 2 : 3);
-// Headline price a shopper sees first — subscription where one exists.
-const headline = (p) => p.subscription_price ?? p.price;
+// Every price shown or sorted on comes from the product record.
+const headline = (p) => headlinePrice(p);
+
+/** Internal QA opt-in only — unlisted products are never linked from the site. */
+const includeUnlisted = () =>
+  new URLSearchParams(window.location.search).get('include') === 'unlisted';
 
 export default function StoreShop() {
   const { category } = useParams();
@@ -41,14 +50,27 @@ export default function StoreShop() {
     }
   }, [isCategory, category, meta]);
 
+  // Machine-readable catalog for crawlers, backlinks and AI agents.
+  useEffect(() => {
+    const href = `${window.location.origin}/functions/productFeed`;
+    const link = document.createElement('link');
+    link.rel = 'alternate';
+    link.type = 'application/json';
+    link.href = href;
+    link.title = 'MedRevolve product feed';
+    document.head.appendChild(link);
+    return () => link.remove();
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
     setProducts(null);
 
     const run = async () => {
-      const query = {};
+      const query = { active: { $ne: false } };
       const activeCategory = isCategory ? category : categoryFilter !== 'all' ? categoryFilter : null;
       if (activeCategory) query.category = activeCategory;
+      if (!includeUnlisted()) query.visibility = { $ne: 'unlisted' };
       if (maxPrice) query.price = { $lte: maxPrice };
       if (inStock) query.in_stock = true;
       if (subOnly) query.subscription_price = { $exists: true };
@@ -61,8 +83,9 @@ export default function StoreShop() {
         ];
       }
 
-      const page = await base44.entities.StorefrontProduct.filter(query, { limit: 100 });
+      const page = await base44.entities.StorefrontProduct.filter(query, { limit: 200 });
       if (cancelled) return;
+      checkPriceConsistency(page.items || []);
       setProducts(page.items || []);
     };
 

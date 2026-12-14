@@ -5,10 +5,13 @@ import { base44 } from '@/api/base44Client';
 import {
   money,
   statusChip,
+  railBadge,
   isPrescription,
+  isResearch,
   isCompounded,
   categoryLabel,
   categoryImage,
+  COMPLIANCE,
 } from '@/lib/storefront/catalog';
 import { applyStoreSeo, productJsonLd } from '@/lib/storefront/seo';
 import BuyBox from '@/components/storefront/BuyBox';
@@ -45,9 +48,16 @@ export default function StoreProduct() {
       setActiveImage(found.image_url || categoryImage(found.category));
       setLoading(false);
 
-      const rel = await base44.entities.StorefrontProduct.filter({ category: found.category }, { limit: 6 });
+      const rel = await base44.entities.StorefrontProduct.filter(
+        { category: found.category, active: { $ne: false } },
+        { limit: 12 }
+      );
       if (cancelled) return;
-      setRelated((rel.items || []).filter((p) => p.slug !== found.slug).slice(0, 4));
+      setRelated(
+        (rel.items || [])
+          .filter((p) => p.slug !== found.slug && p.visibility !== 'unlisted')
+          .slice(0, 4)
+      );
     })();
 
     return () => { cancelled = true; };
@@ -96,6 +106,7 @@ export default function StoreProduct() {
   }
 
   const prescription = isPrescription(product);
+  const research = isResearch(product);
 
   // Compliance gate: a prescription PDP without safety information never publishes.
   if (prescription && !product.safety_info) {
@@ -173,11 +184,20 @@ export default function StoreProduct() {
             <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${chip.className}`}>
               {chip.label}
             </span>
+            <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${railBadge(product).className}`}>
+              {railBadge(product).label}
+            </span>
             {product.brand_name && <span className="text-[11px] text-sf-muted">· {product.brand_name}</span>}
           </div>
 
+          {product.short_pitch && (
+            <p className="mt-3 text-[14px] font-medium leading-snug text-sf-ink">{product.short_pitch}</p>
+          )}
+
           {product.description && (
-            <p className="mt-4 text-[13px] leading-relaxed text-sf-muted">{product.description}</p>
+            <p className="mt-3 whitespace-pre-line text-[13px] leading-relaxed text-sf-muted">
+              {product.description}
+            </p>
           )}
 
           <div className="mt-6">
@@ -198,20 +218,50 @@ export default function StoreProduct() {
         <ProductTimeline prescription={prescription} />
 
         {product.clinical_notes && (
-          <section className="rounded-2xl border border-sf-line bg-sf-surface p-6">
-            <h2 className="font-display text-[24px] tracking-tight">Clinical notes</h2>
+          <details className="rounded-2xl border border-sf-line bg-sf-surface p-6" open>
+            <summary className="cursor-pointer font-display text-[24px] tracking-tight">
+              Clinical notes
+            </summary>
             <p className="mt-3 whitespace-pre-line text-[13px] leading-relaxed text-sf-ink/85">
               {product.clinical_notes}
             </p>
-            {product.coa_url && (
+          </details>
+        )}
+
+        {(product.coa_url || product.lot_number) && (
+          <section className="rounded-2xl border border-sf-line bg-sf-surface p-6">
+            <h2 className="font-display text-[24px] tracking-tight">Batch documentation</h2>
+            <dl className="mt-3 grid gap-x-8 gap-y-2 text-[12px] sm:grid-cols-2">
+              {product.lot_number && (
+                <div className="flex justify-between border-b border-sf-line pb-1">
+                  <dt className="text-sf-muted">Lot</dt>
+                  <dd className="font-semibold">{product.lot_number}</dd>
+                </div>
+              )}
+              {product.lab_name && (
+                <div className="flex justify-between border-b border-sf-line pb-1">
+                  <dt className="text-sf-muted">Laboratory</dt>
+                  <dd className="font-semibold">{product.lab_name}</dd>
+                </div>
+              )}
+              {product.purity_pct != null && (
+                <div className="flex justify-between border-b border-sf-line pb-1">
+                  <dt className="text-sf-muted">HPLC purity</dt>
+                  <dd className="font-semibold">{product.purity_pct}%</dd>
+                </div>
+              )}
+            </dl>
+            {product.coa_url ? (
               <a
                 href={product.coa_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-block text-[12px] font-semibold text-sf-accent underline"
+                className="mt-4 inline-block text-[12px] font-semibold text-sf-accent underline"
               >
-                View batch certificate of analysis
+                View lot certificate of analysis
               </a>
+            ) : (
+              <p className="mt-4 text-[12px] text-sf-muted">Report pending for this lot.</p>
             )}
           </section>
         )}
@@ -221,18 +271,16 @@ export default function StoreProduct() {
         <section className="rounded-2xl border border-sf-line bg-sf-paper p-6">
           <h2 className="text-[13px] font-semibold">Regulatory notice</h2>
           <p className="mt-2 text-[11px] leading-relaxed text-sf-muted">
-            {isCompounded(product)
-              ? 'This is a compounded medication prepared by a state-licensed 503A pharmacy. It is not FDA-approved. Compounded drugs are not reviewed by the FDA for safety, effectiveness, or quality, and may not be substituted for an FDA-approved product without your provider\'s guidance.'
-              : product.fda_status === 'fda_approved'
-                ? 'This product is FDA-approved for its labeled indication. A licensed provider determines whether it is appropriate for you. Prescription required.'
-                : 'This product is a dietary supplement. Statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease.'}
+            {research
+              ? COMPLIANCE.research
+              : isCompounded(product)
+                ? COMPLIANCE.compounded
+                : product.fda_status === 'fda_approved'
+                  ? 'This product is FDA-approved for its labeled indication. A licensed provider determines whether it is appropriate for you. Prescription required.'
+                  : 'This product is a dietary supplement. Statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease.'}
           </p>
           {isPrescription(product) && (
-            <p className="mt-2 text-[11px] leading-relaxed text-sf-muted">
-              Prescription products require an online consultation with a licensed provider. Pricing shown is
-              the cash-pay rate if treatment is approved; you will not be charged for medication unless a
-              provider approves it.
-            </p>
+            <p className="mt-2 text-[11px] leading-relaxed text-sf-muted">{COMPLIANCE.prescription}</p>
           )}
         </section>
 

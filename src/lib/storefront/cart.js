@@ -62,8 +62,11 @@ function lineId(sku, purchaseType, cadenceDays, doseLabel) {
 export function addLine(product, options = {}) {
   const { quantity = 1, purchaseType = 'one_time', cadenceDays = 30, doseLabel } = options;
 
-  // Rail guard: prescription products can never enter the basket.
-  if (product.rail === 'prescription') return { blocked: true, category: product.category };
+  // Mixed rails are allowed in one basket. A prescription line still needs the
+  // provider-review attestation, which the buy box enforces before calling this.
+  if (product.rail === 'prescription' && !options.rxAcknowledged) {
+    return { blocked: true, category: product.category };
+  }
 
   const cart = readCart();
   const limit = product.quantity_limit || 6;
@@ -86,6 +89,9 @@ export function addLine(product, options = {}) {
       generic_name: product.generic_name || '',
       image_url: product.image_url || '',
       category: product.category,
+      rail: product.rail || 'commerce',
+      rx_required: product.rx_required === true || product.rail === 'prescription',
+      requires_age_gate: product.requires_age_gate === true,
       purchase_type: type,
       cadence_days: type === 'subscription' ? cadenceDays : null,
       dose_label: doseLabel || '',

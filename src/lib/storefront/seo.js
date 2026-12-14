@@ -48,25 +48,39 @@ export function applyStoreSeo({ title, description, path, jsonLd }) {
 }
 
 export function productJsonLd(product, path) {
+  const url = `${BASE}${path}`;
   return {
     '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: product.display_name,
-    description: product.description || product.clinical_notes || product.display_name,
-    sku: product.sku,
-    image: [product.image_url].filter(Boolean),
-    brand: { '@type': 'Brand', name: product.brand_name || 'MedRevolve' },
-    category: product.category,
-    offers: {
-      '@type': 'Offer',
-      url: `${BASE}${path}`,
-      priceCurrency: 'USD',
-      price: Number(product.price).toFixed(2),
-      availability:
-        product.in_stock === false
-          ? 'https://schema.org/OutOfStock'
-          : 'https://schema.org/InStock',
-      seller: { '@type': 'Organization', name: 'MedRevolve' },
-    },
+    '@graph': [
+      {
+        '@type': 'Product',
+        name: product.display_name,
+        description: product.short_pitch || product.description || product.clinical_notes || product.display_name,
+        sku: product.sku,
+        image: [product.image_url].filter(Boolean),
+        brand: { '@type': 'Brand', name: product.brand_name || 'MedRevolve' },
+        category: product.category,
+        url,
+        offers: {
+          '@type': 'Offer',
+          url,
+          priceCurrency: 'USD',
+          price: Number(product.price).toFixed(2),
+          availability:
+            product.in_stock === false
+              ? 'https://schema.org/OutOfStock'
+              : 'https://schema.org/InStock',
+          seller: { '@type': 'Organization', name: 'MedRevolve' },
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: BASE },
+          { '@type': 'ListItem', position: 2, name: 'Shop', item: `${BASE}/shop` },
+          { '@type': 'ListItem', position: 3, name: product.display_name, item: url },
+        ],
+      },
+    ],
   };
 }

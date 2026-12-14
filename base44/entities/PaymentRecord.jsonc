@@ -1,0 +1,188 @@
+{
+  "name": "PaymentRecord",
+  "type": "object",
+  "properties": {
+    "order_number": {
+      "type": "string",
+      "description": "Human-readable order reference, e.g. MR-8F42A1"
+    },
+    "patient_name": {
+      "type": "string",
+      "description": "Buyer full name"
+    },
+    "patient_email": {
+      "type": "string",
+      "format": "email",
+      "description": "Buyer email used for the receipt"
+    },
+    "patient_phone": {
+      "type": "string",
+      "description": "Buyer phone"
+    },
+    "service_name": {
+      "type": "string",
+      "description": "What was bought, summarised for reporting"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Amount captured in USD"
+    },
+    "currency": {
+      "type": "string",
+      "default": "USD"
+    },
+    "billing_type": {
+      "type": "string",
+      "enum": [
+        "one_time",
+        "subscription"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "one_time"
+    },
+    "payment_status": {
+      "type": "string",
+      "enum": [
+        "paid",
+        "pending",
+        "refunded",
+        "failed"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "gray",
+        "red"
+      ],
+      "default": "paid"
+    },
+    "source": {
+      "type": "string",
+      "description": "Where the order came from, e.g. storefront"
+    },
+    "rail": {
+      "type": "string",
+      "enum": [
+        "prescription",
+        "commerce",
+        "research",
+        "mixed"
+      ],
+      "description": "Highest-touch rail present in the order"
+    },
+    "order_status": {
+      "type": "string",
+      "enum": [
+        "pending_provider_review",
+        "sent_to_pharmacy",
+        "pending_fulfillment",
+        "packed",
+        "shipped",
+        "cancelled",
+        "refunded"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "yellow",
+        "blue",
+        "green",
+        "gray",
+        "red"
+      ],
+      "default": "pending_fulfillment",
+      "description": "Fulfillment state driven from the admin order queue"
+    },
+    "intake_completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "clinician_approved": {
+      "type": "boolean",
+      "default": false
+    },
+    "whatsapp_alert_sent": {
+      "type": "boolean",
+      "default": false
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer"
+          },
+          "unit_price": {
+            "type": "number"
+          },
+          "rail": {
+            "type": "string"
+          },
+          "dose_label": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Line items as charged"
+    },
+    "shipping_address": {
+      "type": "string"
+    },
+    "shipping_city": {
+      "type": "string"
+    },
+    "shipping_state": {
+      "type": "string"
+    },
+    "shipping_zip": {
+      "type": "string"
+    },
+    "stripe_session_id": {
+      "type": "string"
+    },
+    "stripe_payment_intent": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Rail, SKUs and fulfillment context"
+    }
+  },
+  "required": [
+    "patient_email",
+    "amount",
+    "payment_status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
