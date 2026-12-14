@@ -53,7 +53,7 @@ export default function CatalogPackRequest() {
         Request the current catalog and COA pack
       </h3>
       <p className="mt-2 text-[13px] leading-relaxed text-site-greige">
-        Sent as a document set. No cart, no account, no checkout on this site.
+        Sent as a document set. Prefer to buy now? Use the live catalog grid above.
       </p>
 
       <div className="mt-5 grid gap-3 sm:grid-cols-2">

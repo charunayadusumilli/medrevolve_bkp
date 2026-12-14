@@ -1,5 +1,10 @@
 import { base44 } from '@/api/base44Client';
 
+/**
+ * The research storefront reads the SAME StorefrontProduct rows as every other
+ * surface — one catalog, not two. Fields are mapped into the shape the RUO
+ * components already render.
+ */
 export const RESEARCH_AREAS = [
   'Metabolic',
   'Tissue & Recovery',
@@ -30,25 +35,39 @@ export function money(value) {
   })}`;
 }
 
-/** Cart, checkout and order records key every line by the product slug. */
 export function cartKey(product) {
   return product?.slug || '';
 }
 
-/** Public catalog: active records only, grouped by research area then editorial order. */
+/** Map a StorefrontProduct research row onto the RUO catalog shape. */
+function toCatalogRow(p) {
+  const strength = (p.dose_options || [])[0]?.label || '';
+  const mg = parseFloat(String(strength).replace(/[^0-9.]/g, ''));
+  return {
+    ...p,
+    name: p.generic_name || p.display_name,
+    strength_label: strength,
+    mg: Number.isFinite(mg) ? mg : 0,
+    research_area: p.research_area || 'Supplies',
+    retail_price: Number(p.price) || 0,
+    coa_lot: p.lot_number || '',
+    purity: p.purity_pct ? `${p.purity_pct}%` : '',
+    active: p.active !== false,
+  };
+}
+
 export async function loadProducts() {
-  const page = await base44.entities.RuoProduct.filter(
-    { active: true },
-    { sort: 'research_area', limit: 500 },
+  const page = await base44.entities.StorefrontProduct.filter(
+    { rail: 'research', active: { $ne: false } },
+    { limit: 500 },
   );
-  return [...(page?.items ?? [])].sort((a, b) => {
+  return [...(page?.items ?? [])].map(toCatalogRow).sort((a, b) => {
     const area = String(a.research_area || '').localeCompare(String(b.research_area || ''));
     if (area !== 0) return area;
     return (Number(a.display_order) || 0) - (Number(b.display_order) || 0);
   });
 }
 
-/** Same compound at other strengths — drives the strength pill row. */
 export function strengthSiblings(product, all) {
   if (!product?.name) return [];
   const base = String(product.name).trim().toLowerCase();
@@ -59,22 +78,25 @@ export function strengthSiblings(product, all) {
 
 export async function loadProductBySlug(slug) {
   if (!slug) return null;
-  const { items } = await base44.entities.RuoProduct.filter({ slug, active: true }, { limit: 1 });
-  return items?.[0] ?? null;
+  const { items } = await base44.entities.StorefrontProduct.filter(
+    { slug, rail: 'research', active: { $ne: false } },
+    { limit: 1 },
+  );
+  const found = items?.[0];
+  return found ? toCatalogRow(found) : null;
 }
 
 export async function loadProductsByKeys(keys) {
   const list = [...new Set((keys || []).filter(Boolean))];
   if (list.length === 0) return new Map();
-  const { items } = await base44.entities.RuoProduct.filter({ slug: { $in: list } }, { limit: 200 });
-  return new Map((items || []).map((product) => [product.slug, product]));
+  const { items } = await base44.entities.StorefrontProduct.filter(
+    { slug: { $in: list }, rail: 'research' },
+    { limit: 200 },
+  );
+  return new Map((items || []).map((product) => [product.slug, toCatalogRow(product)]));
 }
 
-/**
- * Volume pricing is per line, applied automatically — never a coupon.
- * When a tier price is not set on the record, the published tier badges hold:
- * 3+ saves 5% and 6+ saves 10% off the unit price.
- */
+/** Volume pricing is per line, applied automatically — never a coupon. */
 export function unitPrice(product, quantity) {
   const qty = Math.max(1, Number(quantity) || 1);
   const retail = Number(product?.retail_price) || 0;
@@ -100,7 +122,6 @@ export function lineSavings(product, quantity) {
   return round((retail - unitPrice(product, qty)) * qty);
 }
 
-/** "Add N more to reach the next tier" nudge, or null at the top tier. */
 export function nextTierNudge(product, quantity) {
   const qty = Math.max(1, Number(quantity) || 1);
   if (qty < 3) return { add: 3 - qty, label: '3+ units', price: unitPrice(product, 3) };

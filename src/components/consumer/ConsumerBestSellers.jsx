@@ -9,7 +9,7 @@ export default function ConsumerBestSellers() {
   useEffect(() => {
     let cancelled = false;
     base44.entities.StorefrontProduct
-      .filter({ badge: 'bestseller' }, { limit: 8 })
+      .filter({ badge: 'bestseller', visibility: { $ne: 'unlisted' }, active: { $ne: false } }, { limit: 8 })
       .then((page) => {
         if (!cancelled) setProducts((page.items || []).slice(0, 4));
       });

@@ -104,6 +104,9 @@ import UgcRegistry from './pages/admin/UgcRegistry';
 // ── CONSUMER STOREFRONT (medrevolve.com shop, product, intake) ────────────────
 import StoreShop from './pages/storefront/StoreShop';
 import StoreProduct from './pages/storefront/StoreProduct';
+import ResearchProducts from './pages/storefront/ResearchProducts';
+import ProductDetailRedirect from './pages/storefront/ProductDetailRedirect';
+import AdminOrderQueue from './pages/AdminOrderQueue';
 import IntakeStart from './pages/storefront/IntakeStart';
 import CareCategory from './pages/consumer/CareCategory';
 import Assessment from './pages/consumer/Assessment';
@@ -260,6 +263,7 @@ const AuthenticatedApp = () => {
       <Route path="/ComplianceDashboard" element={<LayoutWrapper currentPageName="ComplianceDashboard"><AuthGate><ComplianceDashboard /></AuthGate></LayoutWrapper>} />
       <Route path="/PartnershipHub" element={<LayoutWrapper currentPageName="PartnershipHub"><PartnershipHub /></LayoutWrapper>} />
       <Route path="/PaymentsDashboard" element={<LayoutWrapper currentPageName="PaymentsDashboard"><AuthGate><PaymentsDashboard /></AuthGate></LayoutWrapper>} />
+      <Route path="/AdminOrderQueue" element={<LayoutWrapper currentPageName="AdminOrderQueue"><AuthGate><AdminOrderQueue /></AuthGate></LayoutWrapper>} />
       <Route path="/InboxDashboard" element={<LayoutWrapper currentPageName="InboxDashboard"><AuthGate><InboxDashboard /></AuthGate></LayoutWrapper>} />
       <Route path="/MailboxBoard" element={<LayoutWrapper currentPageName="MailboxBoard"><AuthGate><MailboxBoard /></AuthGate></LayoutWrapper>} />
       <Route path="/GrowthDashboard" element={<LayoutWrapper currentPageName="GrowthDashboard"><AuthGate><GrowthDashboard /></AuthGate></LayoutWrapper>} />
@@ -347,11 +351,12 @@ const AuthenticatedApp = () => {
       <Route path="/telehealth-services-for-medspa" element={<LayoutWrapper currentPageName="TelehealthServicesForMedSpa"><TelehealthServicesForMedSpa /></LayoutWrapper>} />
       <Route path="/Partnerships" element={<Navigate to="/services" replace />} />
       <Route path="/OrderSuccess" element={<PageNotFound />} />
-      <Route path="/ProductDetail" element={<PageNotFound />} />
+      <Route path="/ProductDetail" element={<ProductDetailRedirect />} />
       <Route path="/ProductsAndServices" element={<PageNotFound />} />
       <Route path="/Programs" element={<PageNotFound />} />
       <Route path="/WaterHome" element={<PageNotFound />} />
-      <Route path="/ResearchProducts" element={<PageNotFound />} />
+      <Route path="/ResearchProducts" element={<ConsumerShell><ResearchProducts /></ConsumerShell>} />
+      <Route path="/research-products" element={<ConsumerShell><ResearchProducts /></ConsumerShell>} />
 
       {/* ── B2B DOMAIN (medrevolveb2b.com) — RUO, services, referral, audit ── */}
       <Route

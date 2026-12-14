@@ -6,7 +6,7 @@ import { detectSite } from '@/lib/siteContext';
 
 export default function CheckoutSuccess() {
   const [params] = useSearchParams();
-  const order = params.get('order') || '';
+  const order = params.get('order') || params.get('session_id') || '';
   const site = detectSite();
   const isRuo = site === 'RUO';
 

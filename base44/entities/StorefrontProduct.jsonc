@@ -74,6 +74,10 @@
       "type": "string",
       "description": "Regulatory grouping, e.g. enforcement_discretion, growth_hormone, metabolic, longevity, cosmetic"
     },
+    "research_area": {
+      "type": "string",
+      "description": "Research grouping used by the /ruo catalog filter"
+    },
     "wholesale_price": {
       "type": "number",
       "description": "B2B operator price. Never rendered on consumer surfaces."
@@ -129,6 +133,14 @@
         }
       },
       "description": "Selectable strengths with price deltas"
+    },
+    "tier_3_price": {
+      "type": "number",
+      "description": "Unit price at 3-5 units (research rail)"
+    },
+    "tier_6_price": {
+      "type": "number",
+      "description": "Unit price at 6+ units (research rail)"
     },
     "quantity_limit": {
       "type": "integer",

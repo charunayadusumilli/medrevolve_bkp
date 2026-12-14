@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import ServicesHero from '@/components/b2b/ServicesHero';
 import PlatformStatement from '@/components/b2b/PlatformStatement';
 import PlatformIsIsNot from '@/components/b2b/PlatformIsIsNot';
@@ -11,8 +11,25 @@ import TelehealthSupport from '@/components/b2b/TelehealthSupport';
 import { SERVICES_PAGE_GROUPS, SERVICES_PAGE_CATALOG } from '@/lib/partner/servicesPage';
 import { PRICE_NOTE } from '@/lib/partner/offerings';
 import { applyStoreSeo } from '@/lib/storefront/seo';
+import useServiceCatalog, { withCatalogPrice } from '@/hooks/useServiceCatalog';
 
 export default function Services() {
+  const catalog = useServiceCatalog();
+
+  // Prices render from the ServiceCatalog entity, never from a literal.
+  const groups = useMemo(
+    () =>
+      SERVICES_PAGE_GROUPS.map((group) => ({
+        ...group,
+        services: group.services.map((service) => withCatalogPrice(service, catalog)),
+      })),
+    [catalog]
+  );
+  const detailCatalog = useMemo(
+    () => SERVICES_PAGE_CATALOG.map((service) => withCatalogPrice(service, catalog)),
+    [catalog]
+  );
+
   useEffect(() => {
     applyStoreSeo({
       title: 'Platform modules and prices — MedRevolve',
@@ -38,7 +55,7 @@ export default function Services() {
       <section className="bg-site-cream">
         <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 md:py-16">
           <div className="space-y-10">
-            {SERVICES_PAGE_GROUPS.map((group) => (
+            {groups.map((group) => (
               <ServicePricingRows key={group.label} label={group.label} services={group.services} />
             ))}
           </div>
@@ -57,7 +74,7 @@ export default function Services() {
           </h2>
 
           <div className="mt-8 space-y-6">
-            {SERVICES_PAGE_CATALOG.map((service) => (
+            {detailCatalog.map((service) => (
               <ServiceDetailBlock key={service.slug} service={service} />
             ))}
           </div>

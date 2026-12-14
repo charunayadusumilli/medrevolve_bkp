@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import RuoLeadHero from '@/components/b2b/RuoLeadHero';
 import RuoSection from '@/components/b2b/RuoSection';
+import FullCatalogSection from '@/components/b2b/FullCatalogSection';
 import { applyStoreSeo } from '@/lib/storefront/seo';
 
 export default function RuoOverview() {
@@ -17,6 +18,7 @@ export default function RuoOverview() {
     <>
       <RuoLeadHero servicesHref="/services" />
       <RuoSection />
+      <FullCatalogSection />
     </>
   );
 }

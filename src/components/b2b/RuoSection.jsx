@@ -5,6 +5,7 @@ import VolumeLadder from './VolumeLadder';
 import DocumentationPanel from './DocumentationPanel';
 import ShippingPanel from './ShippingPanel';
 import CatalogPackRequest from './CatalogPackRequest';
+import ResearchSupplyGrid from './ResearchSupplyGrid';
 import { RUO_CATALOG_URL, RUO_DISCLAIMER } from '@/lib/partner/offerings';
 
 export default function RuoSection() {
@@ -27,6 +28,8 @@ export default function RuoSection() {
         <div className="mt-8">
           <RuoCategories />
         </div>
+
+        <ResearchSupplyGrid />
 
         <div className="mt-12 grid gap-8 lg:grid-cols-2">
           <div>

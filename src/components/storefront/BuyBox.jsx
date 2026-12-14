@@ -22,8 +22,10 @@ export default function BuyBox({ product }) {
   const limit = product.quantity_limit || 6;
   const cadences = product.subscription_cadences?.length ? product.subscription_cadences : [30, 60, 90];
   const [dose, setDose] = useState(product.dose_options?.[0]?.label);
+  // Brand GLP-1s lead with the stored cash price, so they open on one-time.
+  const brandCash = product.fda_status === 'fda_approved' && product.subscription_price != null;
   const [purchaseType, setPurchaseType] = useState(
-    product.subscription_price != null && !research ? 'subscription' : 'one_time'
+    product.subscription_price != null && !research && !brandCash ? 'subscription' : 'one_time'
   );
   const [cadence, setCadence] = useState(cadences[0]);
   const [quantity, setQuantity] = useState(1);
@@ -67,9 +69,13 @@ export default function BuyBox({ product }) {
 
       <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <p className="text-[34px] font-display leading-none">
-          {money(unitPrice)}
+          {money(brandCash ? Number(product.price) : unitPrice)}
           <span className="font-body text-base text-sf-muted">
-            {research ? ' per vial' : purchaseType === 'subscription' ? '/mo' : ' one-time'}
+            {research
+              ? ' per vial'
+              : brandCash || purchaseType === 'subscription'
+                ? '/mo'
+                : ' one-time'}
           </span>
         </p>
         {product.compare_at_price > 0 && Number(product.compare_at_price) > unitPrice && (

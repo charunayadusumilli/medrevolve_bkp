@@ -1,6 +1,17 @@
 import { base44 } from '@/api/base44Client';
 
 /**
+ * Research storefront (medrevolveruo.com) charges through QBI Gateway using the
+ * nonce produced by the hosted card form. Amounts are recalculated server-side.
+ */
+export async function startCheckout(payload) {
+  const response = await base44.functions.invoke('storefrontCheckout', payload);
+  const data = response?.data || {};
+  if (!data.success) throw new Error(data.error || 'Payment could not be completed.');
+  return data;
+}
+
+/**
  * Starts a Stripe Checkout session for the basket. Every amount is recalculated
  * server-side from the StorefrontProduct record.
  *

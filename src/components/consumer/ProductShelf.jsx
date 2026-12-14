@@ -9,7 +9,7 @@ export default function ProductShelf() {
   useEffect(() => {
     let cancelled = false;
     base44.entities.StorefrontProduct
-      .list({ sort: '-created_date', limit: 24 })
+      .filter({ visibility: { $ne: 'unlisted' }, active: { $ne: false } }, { sort: '-created_date', limit: 24 })
       .then((page) => {
         if (cancelled) return;
         const items = page.items || page;
