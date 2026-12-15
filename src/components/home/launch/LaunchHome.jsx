@@ -350,12 +350,12 @@ export default function LaunchHome() {
         </div>
       </section>
 
-      <section id="providers" className="alt">
+      <section id="providers">
         <div className="wrap">
           <div className="sec-head">
             <span className="eyebrow">Provider platforms</span>
             <h2>Clinician networks <em className="i">we connect to.</em></h2>
-            <p className="lead">Licensed clinicians make every clinical decision. You pay a provider network only for consults that are completed.</p>
+            <p className="lead">Licensed clinicians make every clinical decision. We look for networks that bill only for consults that are completed.</p>
           </div>
           <div className="layers">
             {PROVIDER_PLATFORMS.map(([tag, name, line, status]) => (
