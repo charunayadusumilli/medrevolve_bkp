@@ -110,6 +110,7 @@ import AdminOrderQueue from './pages/AdminOrderQueue';
 import IntakeStart from './pages/storefront/IntakeStart';
 import CareCategory from './pages/consumer/CareCategory';
 import Assessment from './pages/consumer/Assessment';
+import ClinicalIntake from './pages/consumer/ClinicalIntake';
 import ToolsPage from './pages/storefront/ToolsPage';
 // ── PROVIDER / PATIENT FLOWS (auth-gated) ─────────────────────────────────────
 import BookAppointment from './pages/BookAppointment';
@@ -211,6 +212,7 @@ const AuthenticatedApp = () => {
       />
       <Route path="/care/:slug" element={<ConsumerShell><CareCategory /></ConsumerShell>} />
       <Route path="/assessment/:slug" element={<ConsumerShell><Assessment /></ConsumerShell>} />
+      <Route path="/intake" element={<ConsumerShell><ClinicalIntake /></ConsumerShell>} />
       <Route path="/intake/:category" element={<ConsumerShell><IntakeStart /></ConsumerShell>} />
       <Route path="/tools/:slug" element={<ConsumerShell><ToolsPage /></ConsumerShell>} />
 
