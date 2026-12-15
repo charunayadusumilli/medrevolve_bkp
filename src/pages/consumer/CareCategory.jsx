@@ -26,7 +26,7 @@ export default function CareCategory() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-site-rust">{care.label}</p>
           <h1 className="mt-4 font-display text-[42px] leading-[1.04] tracking-tight text-site-moss sm:text-[60px]">{care.headline}</h1>
           <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-site-greige">{care.sub}</p>
-          <Link reloadDocument to={`/assessment/${care.slug}`} className="mt-8 inline-flex rounded-full bg-site-rust px-8 py-4 text-[15px] font-semibold text-site-cream transition-opacity hover:opacity-90">
+          <Link reloadDocument to={`/intake?program=${care.slug}`} className="mt-8 inline-flex rounded-full bg-site-rust px-8 py-4 text-[15px] font-semibold text-site-cream transition-opacity hover:opacity-90">
             Am I eligible?
           </Link>
           <p className="mt-4 text-[12px] text-site-greige">A prescription is not guaranteed · No insurance required · US residents 18+</p>
