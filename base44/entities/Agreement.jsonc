@@ -1,0 +1,130 @@
+{
+  "name": "Agreement",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Agreement title"
+    },
+    "folder": {
+      "type": "string",
+      "description": "Folder path mirroring the MedRevolve folder, e.g. 04-Agreements/Provider"
+    },
+    "party_type": {
+      "type": "string",
+      "enum": [
+        "provider",
+        "pharmacy",
+        "merchant",
+        "vendor",
+        "other"
+      ],
+      "description": "Kind of counterparty"
+    },
+    "party_name": {
+      "type": "string",
+      "description": "Counterparty legal name"
+    },
+    "party_email": {
+      "type": "string",
+      "format": "email",
+      "description": "Where the signing link goes"
+    },
+    "body": {
+      "type": "string",
+      "description": "Full agreement text shown to the signer"
+    },
+    "version": {
+      "type": "string",
+      "default": "1",
+      "description": "Version label"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "sent",
+        "viewed",
+        "signed",
+        "declined",
+        "void"
+      ],
+      "default": "draft"
+    },
+    "sign_token": {
+      "type": "string",
+      "description": "Unguessable token used in the signing link"
+    },
+    "sent_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "viewed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "signed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "signer_name": {
+      "type": "string"
+    },
+    "signer_title": {
+      "type": "string"
+    },
+    "signer_ip": {
+      "type": "string",
+      "description": "Network address seen by the server when signing"
+    },
+    "consent_text": {
+      "type": "string",
+      "description": "Exact electronic-signature consent the signer accepted"
+    },
+    "signed_body_sha256": {
+      "type": "string",
+      "description": "Fingerprint of the exact text that was signed"
+    },
+    "counter_signer_name": {
+      "type": "string"
+    },
+    "counter_signer_title": {
+      "type": "string"
+    },
+    "counter_signed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "party_name",
+    "party_email",
+    "body"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
