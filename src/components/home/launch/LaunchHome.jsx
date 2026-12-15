@@ -100,6 +100,12 @@ const BIZ = {
   pharmacy: ['Pharmacy', 'pharmacy', 'You have fulfilment. Your launch adds the storefront, providers and compliant checkout.'],
   founder: ['Founder', 'founder', 'You have an audience. Your launch gives you the full stack in one place.'],
 };
+const PROVIDER_PLATFORMS = [
+  ['Integrated', 'Qualiphy', 'Telehealth exams and consults, with an API for exam invites and results.', 'Integration built into the platform. Pay-per-consult agreement in progress.'],
+  ['In discussions', 'OpenLoop Health', 'White-label telehealth and clinician network.', 'In talks about terms. No agreement yet.'],
+  ['In discussions', 'Beluga Health', 'Clinician network and pharmacy routing for brands, with an API.', 'Partner inquiry submitted. No agreement yet.'],
+  ['In discussions', 'DrCare247', 'Telehealth platform with open APIs for white-label brands.', 'Inquiry sent. No agreement yet.'],
+];
 const PROG_CHOICES = ['Weight care', 'Hormone health', 'Skin & aesthetics', 'Wellness'];
 const REACH = [['one', 'One state'], ['region', 'A region'], ['national', 'Nationwide']];
 
@@ -341,6 +347,23 @@ export default function LaunchHome() {
                 <dl><dt>Connected</dt><dd>{conn}</dd><dt>We publish</dt><dd>{pub}</dd></dl></div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="providers" className="alt">
+        <div className="wrap">
+          <div className="sec-head">
+            <span className="eyebrow">Provider platforms</span>
+            <h2>Clinician networks <em className="i">we connect to.</em></h2>
+            <p className="lead">Licensed clinicians make every clinical decision. You pay a provider network only for consults that are completed.</p>
+          </div>
+          <div className="layers">
+            {PROVIDER_PLATFORMS.map(([tag, name, line, status]) => (
+              <div className="layer" key={name}><span className="tag">{tag}</span><h3>{name}</h3>
+                <dl><dt>What it is</dt><dd>{line}</dd><dt>Status</dt><dd>{status}</dd></dl></div>
+            ))}
+          </div>
+          <p className="lead" style={{ fontSize: 13, marginTop: 20 }}>Each platform is a separate company. Listing one here is not an endorsement or a claim that an agreement is signed; a platform is shown as a partner only once its agreement is signed and allows it. A clinician decides whether any treatment is appropriate.</p>
         </div>
       </section>
 
