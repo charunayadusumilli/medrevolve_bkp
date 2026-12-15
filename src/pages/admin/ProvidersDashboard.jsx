@@ -5,11 +5,12 @@ const unwrap = (page) => page?.items ?? page ?? [];
 
 // Partners to approach. Status is tracked here until a signed agreement exists.
 const NETWORKS = [
-  { name: 'Qualiphy', role: 'Pay-per-exam network + API ($27.99 listed)', status: 'Email sent Dec 9; awaiting reply' },
-  { name: 'MD Integrations', role: 'White-label network + API', status: 'Web form sent Dec 9; reply within 1 business day' },
-  { name: 'OpenLoop Health', role: 'Clinician network + platform', status: 'Web form sent Dec 9' },
-  { name: 'Beluga Health', role: 'Async physician network (code already built)', status: 'Draft email saved; no address yet' },
-  { name: 'Wheel', role: 'Clinician network + platform', status: 'Draft email saved; no address yet' },
+  { name: 'Qualiphy', role: 'Pay-per-exam network + API ($27.99 listed)', status: 'Emailed Dec 9 and Dec 15 with draft agreement; clinic account exists; no reply' },
+  { name: 'MD Integrations', role: 'White-label network + API', status: 'Quoted $5,000 onboarding + $3,000 minimum: fails no-upfront rule' },
+  { name: 'OpenLoop Health', role: 'Clinician network + platform', status: 'Sales replied; waiting on launch and funding answers' },
+  { name: 'Beluga Health', role: 'Async physician network (code already built)', status: 'Form and email sent Dec 15; scoping call pending' },
+  { name: 'DrCare247', role: 'Platform with open APIs', status: 'Email with draft agreement sent Dec 15' },
+  { name: 'Wheel', role: 'Clinician network + platform', status: 'Skipped: enterprise form, poor fit' },
   { name: 'DoseSpot / Weno', role: 'E-prescribing API (own prescribers only)', status: 'Not started' },
 ];
 
