@@ -21,7 +21,7 @@ const CSS = `
 @media (prefers-reduced-motion: reduce) { .ci-in, .ci-tick, .ci-pulse { animation: none; } }
 `;
 
-const BUILD_LINES = ['Reading your answers', 'Checking state and age rules', 'Deciding whether a clinician visit is needed'];
+const BUILD_LINES = ['Reading your answers', 'Checking your age', 'Deciding whether a clinician visit is needed'];
 
 export default function ClinicalIntake() {
   const { search } = useLocation();
@@ -52,7 +52,7 @@ export default function ClinicalIntake() {
   const result = triage({ programs, ticked, age, sex: basics.sex });
   const withCompound = chosen.filter((p) => p.compound);
 
-  const steps = ['programs', 'goals', 'basics', ...(showJourney ? ['journey'] : []), 'screen', 'plan', ...(result.outcome === 'not_eligible' ? [] : ['contact'])];
+  const steps = ['programs', 'goals', 'basics', ...(showJourney ? ['journey'] : []), ...(screen.length ? ['screen'] : []), 'plan', ...(result.outcome === 'not_eligible' ? [] : ['contact'])];
   const current = steps[step];
   const next = () => setStep((s) => s + 1);
   const toggle = (list, setList, v) => setList(list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
