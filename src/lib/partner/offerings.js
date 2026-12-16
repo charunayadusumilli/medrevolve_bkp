@@ -37,10 +37,10 @@ export const AUDIT_URL = PAY.audit;
  */
 export const LAUNCH_OFFER = {
   code: 'launch-2026-12',
-  price: '$4,000',
+  price: '$4,999',
   label: 'Launch offer',
   path: '/launch',
-  headline: 'Every platform feature. One setup fee of $4,000.',
+  headline: 'Every platform feature. One setup fee of $4,999.',
   support: 'Ongoing terms are set out in your proposal.',
 };
 
@@ -262,11 +262,11 @@ export const PLATFORM_SERVICES = [
   {
     slug: 'full-platform-bundle',
     name: 'Full Platform Bundle',
-    price: '$4,000 one-time',
-    ballpark: 'Around $4,000, one time. Ongoing terms are set out in your proposal.',
+    price: '$4,999 one-time',
+    ballpark: 'Around $4,999, one time. Ongoing terms are set out in your proposal.',
     summary: 'Every module above in one engagement: entity, storefront, providers, pharmacy, payments, catalog and marketing.',
     detail:
-      'Every platform module for a single $4,000 launch fee. Ongoing terms are set out in your proposal.',
+      'Every platform module for a single $4,999 launch fee. Ongoing terms are set out in your proposal.',
     included: [
       'Every platform module in one onboarding',
       'Single point of contact',
@@ -275,7 +275,7 @@ export const PLATFORM_SERVICES = [
       'Monthly support sized to your customer volume',
     ],
     payments: [
-      { label: 'Claim launch offer - $4,000', url: '/launch?service=full-platform-bundle', primary: true, internal: true },
+      { label: 'Claim launch offer - $4,999', url: '/launch?service=full-platform-bundle', primary: true, internal: true },
     ],
   },
 ];

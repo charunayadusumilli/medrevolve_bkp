@@ -3,7 +3,7 @@ import { BOOKING_URL } from '@/lib/contactConfig';
 import { CheckCircle, ArrowRight } from 'lucide-react';
 
 // Public pricing for the B2B platform. One price truth:
-//   $4,000 platform launch fee (one-time). Ongoing terms are set out in the proposal.
+//   $4,999 platform launch fee (one-time). Ongoing terms are set out in the proposal.
 
 const INCLUDED = [
   'Branded telehealth platform built on your domain',
@@ -41,7 +41,7 @@ export default function PricingBundles() {
           <div className="bg-[#1F2D27] rounded-2xl p-8 md:p-10 flex flex-col">
             <p className="text-[#A8C99B] text-xs font-bold uppercase tracking-widest mb-4">Platform launch</p>
             <div className="flex items-end gap-3 mb-2">
-              <span className="text-5xl md:text-6xl font-black text-white leading-none">$4,000</span>
+              <span className="text-5xl md:text-6xl font-black text-white leading-none">$4,999</span>
               <span className="text-white/50 text-sm font-semibold pb-1.5">one-time launch fee</span>
             </div>
             <p className="text-white/60 text-sm leading-relaxed mb-7">

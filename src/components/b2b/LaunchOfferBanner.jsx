@@ -20,7 +20,7 @@ export default function LaunchOfferBanner({ serviceSlug }) {
           to={launchHref(serviceSlug)}
           className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-site-cream px-4 py-2 text-[12px] font-semibold text-site-moss transition-opacity hover:opacity-90"
         >
-          Claim the $4,000 offer <ArrowRight className="h-3.5 w-3.5" />
+          Claim the $4,999 offer <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>
     </div>

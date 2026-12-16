@@ -3,14 +3,14 @@ import Stripe from 'npm:stripe@17.5.0';
 
 /**
  * b2bLaunchCheckout
- * Evergreen launch offer on medrevolveb2b.com: Full Platform setup, $4,000 one time.
+ * Evergreen launch offer on medrevolveb2b.com: Full Platform setup, $4,999 one time.
  * The amount is fixed here on the server; the browser cannot change it.
  * Saves the lead first (so we keep it even if checkout is abandoned),
  * then opens a hosted Stripe Checkout session.
  */
 
 const OFFER_CODE = 'launch-2026-12';
-const AMOUNT_CENTS = 400000;
+const AMOUNT_CENTS = 499900;
 const ALLOWED_ORIGINS = ['https://medrevolveb2b.com', 'https://www.medrevolveb2b.com'];
 const SITE = 'https://medrevolveb2b.com';
 const STAGES = ['idea', 'entity_formed', 'live_no_rx', 'live_scaling'];

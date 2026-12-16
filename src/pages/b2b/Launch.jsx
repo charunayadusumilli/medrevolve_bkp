@@ -65,7 +65,7 @@ export default function Launch() {
   useEffect(() => {
     captureAttribution();
     applyStoreSeo({
-      title: 'Launch offer: every platform feature for $4,000 — MedRevolve',
+      title: 'Launch offer: every platform feature for $4,999 — MedRevolve',
       description: `${LAUNCH_OFFER.headline} ${LAUNCH_OFFER.support}`,
       path: '/launch',
     });
@@ -224,7 +224,7 @@ export default function Launch() {
                   className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-site-rust px-5 py-3 text-[14px] font-semibold text-site-cream transition-opacity hover:opacity-90 disabled:opacity-60"
                 >
                   {busy && <Loader2 className="h-4 w-4 animate-spin" />}
-                  Continue to secure checkout · $4,000
+                  Continue to secure checkout · $4,999
                 </button>
                 <p className="text-[10px] leading-relaxed text-site-greige">
                   {STRIPE_DISCLOSURE} By continuing you agree to our{' '}
