@@ -5,7 +5,9 @@ import ScrollJourney from '@/components/consumer/journey/ScrollJourney';
 import AdaptiveIntake from '@/components/consumer/journey/AdaptiveIntake';
 import GatedPricing from '@/components/consumer/journey/GatedPricing';
 import LaneInfo from '@/components/consumer/journey/LaneInfo';
+import ProofBand from '@/components/consumer/film/ProofBand';
 import { findLane } from '@/lib/consumer/lanes';
+import { worldFor } from '@/lib/consumer/worlds';
 import { applyStoreSeo } from '@/lib/storefront/seo';
 import { captureAttribution } from '@/lib/consumer/care';
 
@@ -30,7 +32,7 @@ export default function CareCategory() {
   return (
     <>
       <LaneHero lane={lane} />
-      <ScrollJourney lane={lane} />
+      <ScrollJourney lane={lane} world={worldFor(lane.slug)} />
 
       <section id="start" className="border-b border-site-line bg-site-cream">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 py-14 sm:px-8 md:grid-cols-[0.85fr_1.15fr] md:py-20">
@@ -54,6 +56,7 @@ export default function CareCategory() {
       </section>
 
       <GatedPricing lane={lane} />
+      <ProofBand lane={lane} />
       <LaneInfo lane={lane} />
     </>
   );

@@ -1,7 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import SceneArt from './SceneArt';
+import WorldScene from '@/components/consumer/film/WorldScene';
+import LineReveal from '@/components/consumer/film/LineReveal';
 import RingProgress from '@/components/consumer/film/RingProgress';
+import { worldFor, shadeFor } from '@/lib/consumer/worlds';
 
 /** Literal classes only — Tailwind cannot see a computed name. */
 const SHADE = { moss: 'bg-site-moss', cream: 'bg-site-cream', surface: 'bg-site-surface' };
@@ -10,14 +13,17 @@ const MUTED = { moss: 'text-site-cream/60', cream: 'text-site-greige', surface: 
 const LINE = { moss: 'border-site-cream/20', cream: 'border-site-line', surface: 'border-site-line' };
 
 /**
- * Scroll film: one chapter per viewport, a sticky animated visual, shades that
- * bleed into each other, slow parallax and a ring that fills as you go.
+ * The scroll film. One chapter per viewport, a sticky scene that evolves with the
+ * chapter, light and shade carrying the arc, ring progress and chapter numbers as
+ * quiet wayfinding. Under reduced-motion the parallax and crossfade stop entirely
+ * and every chapter renders as a calm static frame with the same text.
  */
-export default function ScrollJourney({ lane }) {
+export default function ScrollJourney({ lane, world }) {
   const [active, setActive] = useState(0);
   const refs = useRef([]);
   const film = useRef(null);
   const reduce = useReducedMotion();
+  const theme = world || worldFor(lane.slug);
   const { scrollYProgress } = useScroll({ target: film, offset: ['start end', 'end start'] });
   const drift = useTransform(scrollYProgress, [0, 1], ['-3.5%', '3.5%']);
 
@@ -41,14 +47,15 @@ export default function ScrollJourney({ lane }) {
 
   const total = lane.chapters.length;
   const chapter = lane.chapters[active] || lane.chapters[0];
-  const shade = chapter.shade || 'cream';
+  const shade = shadeFor(lane.slug, active, chapter.shade || 'cream');
   const dark = shade === 'moss';
+  const slate = `${lane.label} · ${theme.tone}`;
 
   return (
     <section ref={film} className={`relative transition-colors duration-[900ms] ease-out ${SHADE[shade] || SHADE.cream}`}>
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="lg:grid lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          {/* Sticky visual */}
+          {/* Sticky scene — desktop only; mobile gets it inline per chapter */}
           <div className="hidden lg:block">
             <div className="sticky top-20 py-14">
               <div className="flex items-center justify-between">
@@ -65,13 +72,24 @@ export default function ScrollJourney({ lane }) {
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.9, ease: 'easeOut' }}
                 >
-                  <SceneArt step={chapter.key} className="aspect-[4/5] w-full" />
+                  {world ? (
+                    <WorldScene
+                      scene={theme.scene}
+                      accent={theme.accent}
+                      step={active}
+                      className="aspect-[4/5] w-full"
+                      label={`Chapter ${chapter.num}: ${chapter.title}. Illustration, not a patient.`}
+                    />
+                  ) : (
+                    <SceneArt step={chapter.key} className="aspect-[4/5] w-full" />
+                  )}
                 </motion.div>
               </motion.div>
 
               <p className={`mt-5 font-display text-[22px] font-light leading-snug tracking-tight ${HEADING[shade]}`}>
                 {chapter.title}
               </p>
+              <p className={`mt-2 font-mono text-[9.5px] uppercase tracking-[0.18em] ${MUTED[shade]}`}>{slate}</p>
             </div>
           </div>
 
@@ -94,12 +112,31 @@ export default function ScrollJourney({ lane }) {
                   </span>
                 </div>
 
-                <h3 className={`mt-4 max-w-xl font-display text-[30px] font-light leading-[1.06] tracking-tight sm:text-[44px] ${HEADING[shade]}`}>
-                  {c.title}
-                </h3>
-                <p className={`mt-4 max-w-md text-[14.5px] leading-relaxed ${MUTED[shade]}`}>{c.body}</p>
+                <LineReveal
+                  as="h3"
+                  text={c.title}
+                  className={`mt-4 max-w-xl font-display text-[30px] font-light leading-[1.06] tracking-tight sm:text-[44px] ${HEADING[shade]}`}
+                  lineClassName="block"
+                />
+                <LineReveal
+                  text={c.body}
+                  className={`mt-4 max-w-md text-[14.5px] leading-relaxed ${MUTED[shade]}`}
+                  lineClassName="mb-1"
+                  delay={0.15}
+                />
 
-                <SceneArt step={c.key} className="mt-8 aspect-[16/10] w-full lg:hidden" />
+                {world && (
+                  <div className="mt-8 lg:hidden">
+                    <WorldScene
+                      scene={theme.scene}
+                      accent={theme.accent}
+                      step={i}
+                      className="aspect-[16/10] w-full"
+                      label={`Chapter ${c.num}: ${c.title}. Illustration, not a patient.`}
+                    />
+                  </div>
+                )}
+                {!world && <SceneArt step={c.key} className="mt-8 aspect-[16/10] w-full lg:hidden" />}
               </section>
             ))}
           </div>

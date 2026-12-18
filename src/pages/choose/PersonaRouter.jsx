@@ -2,7 +2,8 @@ import React, { useEffect } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import PersonaPicker from '@/components/personas/PersonaPicker';
 import CircleArrow from '@/components/consumer/film/CircleArrow';
-import { MOTTO, findPersona } from '@/lib/personas';
+import { MOTTO, findPersona, PERSONAS } from '@/lib/personas';
+import { audienceWorld } from '@/lib/consumer/worlds';
 import { applyStoreSeo } from '@/lib/storefront/seo';
 
 /** Entry router: the first screen asks who is here, then sends them somewhere real. */
@@ -41,6 +42,26 @@ export default function PersonaRouter() {
               <CircleArrow href="#doors" label="Pick your door" tone="cream" size={60} />
             </div>
           </div>
+
+          {/* Who arrived: the first screen reads the visitor back to themselves. */}
+          <ul className="mt-10 grid gap-x-8 border-t border-site-cream/20 pt-6 sm:grid-cols-2 lg:grid-cols-3">
+            {PERSONAS.map((p, i) => {
+              const world = audienceWorld(p.id);
+              return (
+                <li key={p.id} className="border-b border-site-cream/10 py-3">
+                  <Link to={p.to} className="group flex items-baseline gap-3">
+                    <span className="font-mono text-[9.5px] font-semibold tracking-[0.18em] text-site-cream/40">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span>
+                      <span className="block text-[12.5px] font-semibold text-site-cream">{p.label}</span>
+                      <span className="mt-0.5 block text-[11.5px] leading-relaxed text-site-cream/60">{world.truth}</span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
 
