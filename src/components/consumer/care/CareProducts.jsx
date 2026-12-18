@@ -28,12 +28,12 @@ export default function CareProducts({ care }) {
       {products.map((p) => {
         const rx = p.rail === 'prescription';
         return (
-          <article key={p.slug} className="flex flex-col rounded-2xl border border-site-line bg-site-surface p-6">
+          <article key={p.slug} className="flex flex-col border-t border-site-line pt-6">
             <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-site-rust">
               {rx ? STATUS[p.fda_status] || 'Prescription' : 'No prescription needed'}
             </p>
-            <h3 className="mt-3 font-display text-[24px] leading-tight text-site-moss">{p.display_name}</h3>
-            <p className="mt-4 text-[30px] font-semibold tracking-tight text-site-moss">
+            <h3 className="mt-3 font-display text-[24px] font-light leading-tight tracking-tight text-site-moss">{p.display_name}</h3>
+            <p className="mt-4 text-[30px] font-light tracking-tight text-site-moss">
               {money(p.subscription_price ?? p.price)}
               {p.subscription_price != null && <span className="text-[13px] font-medium text-site-greige"> /mo on a plan</span>}
             </p>
@@ -43,7 +43,7 @@ export default function CareProducts({ care }) {
             <Link
               reloadDocument={rx}
               to={rx ? `/assessment/${care.slug}?product=${p.slug}` : `/product/${p.slug}`}
-              className="mt-6 inline-flex justify-center rounded-full bg-site-moss px-5 py-3 text-[13px] font-semibold text-site-cream transition-opacity hover:opacity-90"
+              className="mt-6 inline-flex items-center justify-between border-t border-site-line pt-3 text-[13px] font-semibold text-site-moss"
             >
               {rx ? 'Check eligibility' : 'View details'}
             </Link>

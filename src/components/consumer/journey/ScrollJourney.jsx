@@ -1,16 +1,25 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import SceneArt from './SceneArt';
+import RingProgress from '@/components/consumer/film/RingProgress';
 
 /** Literal classes only — Tailwind cannot see a computed name. */
-const SHADE = {
-  moss: 'bg-site-moss',
-  cream: 'bg-site-cream',
-  surface: 'bg-site-surface',
-};
+const SHADE = { moss: 'bg-site-moss', cream: 'bg-site-cream', surface: 'bg-site-surface' };
+const HEADING = { moss: 'text-site-cream', cream: 'text-site-moss', surface: 'text-site-moss' };
+const MUTED = { moss: 'text-site-cream/60', cream: 'text-site-greige', surface: 'text-site-greige' };
+const LINE = { moss: 'border-site-cream/20', cream: 'border-site-line', surface: 'border-site-line' };
 
+/**
+ * Scroll film: one chapter per viewport, a sticky animated visual, shades that
+ * bleed into each other, slow parallax and a ring that fills as you go.
+ */
 export default function ScrollJourney({ lane }) {
   const [active, setActive] = useState(0);
   const refs = useRef([]);
+  const film = useRef(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: film, offset: ['start end', 'end start'] });
+  const drift = useTransform(scrollYProgress, [0, 1], ['-3.5%', '3.5%']);
 
   useEffect(() => {
     const nodes = refs.current.filter(Boolean);
@@ -30,47 +39,39 @@ export default function ScrollJourney({ lane }) {
     return () => io.disconnect();
   }, [lane]);
 
+  const total = lane.chapters.length;
   const chapter = lane.chapters[active] || lane.chapters[0];
-  const dark = chapter.shade === 'moss';
+  const shade = chapter.shade || 'cream';
+  const dark = shade === 'moss';
 
   return (
-    <section className="relative border-y border-site-line">
-      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 md:py-20">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-site-rust">
-              The journey, in six chapters
-            </p>
-            <h2 className="mt-3 font-display text-[30px] leading-tight tracking-tight text-site-moss sm:text-[42px]">
-              What actually happens, step by step
-            </h2>
-          </div>
-          <div className="hidden items-center gap-1.5 md:flex" aria-hidden="true">
-            {lane.chapters.map((c, i) => (
-              <span
-                key={c.key}
-                className={`h-1.5 rounded-full transition-all duration-500 ${i === active ? 'w-8 bg-site-rust' : 'w-3 bg-site-line'}`}
-              />
-            ))}
-          </div>
-        </div>
-
-        <div className="lg:grid lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
-          {/* Sticky visual — the thing that stays while the story moves */}
+    <section ref={film} className={`relative transition-colors duration-[900ms] ease-out ${SHADE[shade] || SHADE.cream}`}>
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="lg:grid lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+          {/* Sticky visual */}
           <div className="hidden lg:block">
-            <div className="sticky top-24">
-              <div className={`rounded-[32px] p-6 transition-colors duration-700 ${SHADE[chapter.shade] || SHADE.cream}`}>
-                <div className="flex items-baseline justify-between">
-                  <span className={`font-mono text-[11px] font-semibold tracking-[0.2em] ${dark ? 'text-site-cream/60' : 'text-site-rust'}`}>
-                    {chapter.num} / {String(lane.chapters.length).padStart(2, '0')}
-                  </span>
-                  <span className={`text-[11px] ${dark ? 'text-site-cream/50' : 'text-site-greige'}`}>{lane.label}</span>
-                </div>
-                <h3 className={`mt-2 font-display text-[26px] leading-tight tracking-tight ${dark ? 'text-site-cream' : 'text-site-moss'}`}>
-                  {chapter.title}
-                </h3>
-                <SceneArt step={chapter.key} className="mt-5 aspect-[4/5] w-full bg-site-surface" />
+            <div className="sticky top-20 py-14">
+              <div className="flex items-center justify-between">
+                <RingProgress value={(active + 1) / total} size={46} label={chapter.num} tone={dark ? 'cream' : 'rust'} />
+                <span className={`font-mono text-[10px] font-semibold uppercase tracking-[0.2em] ${MUTED[shade]}`}>
+                  {lane.label}
+                </span>
               </div>
+
+              <motion.div style={reduce ? undefined : { y: drift }} className="mt-6">
+                <motion.div
+                  key={chapter.key}
+                  initial={reduce ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.9, ease: 'easeOut' }}
+                >
+                  <SceneArt step={chapter.key} className="aspect-[4/5] w-full" />
+                </motion.div>
+              </motion.div>
+
+              <p className={`mt-5 font-display text-[22px] font-light leading-snug tracking-tight ${HEADING[shade]}`}>
+                {chapter.title}
+              </p>
             </div>
           </div>
 
@@ -82,19 +83,23 @@ export default function ScrollJourney({ lane }) {
                 data-index={i}
                 ref={(el) => { refs.current[i] = el; }}
                 aria-current={i === active ? 'step' : undefined}
-                className="flex min-h-[58vh] flex-col justify-center border-b border-site-line py-12 last:border-b-0 md:min-h-[64vh]"
+                className={`flex min-h-[86vh] flex-col justify-center border-t py-16 lg:min-h-screen ${LINE[shade]}`}
               >
-                <div className="flex items-center gap-3">
-                  <span className={`font-mono text-[11px] font-semibold tracking-[0.2em] ${i === active ? 'text-site-rust' : 'text-site-greige'}`}>
+                <div className="flex items-baseline gap-5">
+                  <span className={`font-display text-[52px] font-light leading-none tracking-tight sm:text-[64px] ${dark ? 'text-site-cream/25' : 'text-site-moss/20'}`}>
                     {c.num}
                   </span>
-                  <span className="h-px flex-1 bg-site-line" />
+                  <span className={`font-mono text-[10px] font-semibold uppercase tracking-[0.2em] ${MUTED[shade]}`}>
+                    of {String(total).padStart(2, '0')}
+                  </span>
                 </div>
-                <h3 className="mt-4 font-display text-[27px] leading-tight tracking-tight text-site-moss sm:text-[34px]">
+
+                <h3 className={`mt-4 max-w-xl font-display text-[30px] font-light leading-[1.06] tracking-tight sm:text-[44px] ${HEADING[shade]}`}>
                   {c.title}
                 </h3>
-                <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-site-greige">{c.body}</p>
-                <SceneArt step={c.key} className="mt-6 aspect-[16/10] w-full lg:hidden" />
+                <p className={`mt-4 max-w-md text-[14.5px] leading-relaxed ${MUTED[shade]}`}>{c.body}</p>
+
+                <SceneArt step={c.key} className="mt-8 aspect-[16/10] w-full lg:hidden" />
               </section>
             ))}
           </div>

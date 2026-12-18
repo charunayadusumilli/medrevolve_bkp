@@ -1,9 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { base44 } from '@/api/base44Client';
-import { ArrowLeft, ArrowRight, Check, Loader2 } from 'lucide-react';
+import { ArrowLeft, Loader2 } from 'lucide-react';
+import RingProgress from '@/components/consumer/film/RingProgress';
+import CircleArrow from '@/components/consumer/film/CircleArrow';
 
 /**
- * Adaptive intake: one question at a time, options driven by the lane.
+ * Adaptive intake: one question per screen, options driven by the lane.
  * Health answers are saved to the clinical intake record only — never to analytics.
  */
 export default function AdaptiveIntake({ lane }) {
@@ -17,7 +19,6 @@ export default function AdaptiveIntake({ lane }) {
   const current = questions[index];
   const value = answers[current?.id] ?? '';
   const answered = current?.type === 'scale' ? value !== '' : String(value).trim().length > 0;
-
   const set = (v) => setAnswers((a) => ({ ...a, [current.id]: v }));
 
   const next = async () => {
@@ -46,20 +47,27 @@ export default function AdaptiveIntake({ lane }) {
 
   if (done) {
     return (
-      <div className="rounded-3xl border border-site-line bg-site-surface p-8">
-        <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-site-moss text-site-cream">
-            <Check className="h-4 w-4" />
-          </span>
-          <h3 className="font-display text-[24px] tracking-tight text-site-moss">Your answers are with the clinical team</h3>
+      <div className="border-t border-site-line pt-8">
+        <div className="flex items-center gap-4">
+          <RingProgress value={1} size={48} label="1" />
+          <h3 className="font-display text-[26px] font-light leading-tight tracking-tight text-site-moss">
+            Your answers are with the clinical team
+          </h3>
         </div>
-        <ol className="mt-6 space-y-3 text-[14px] leading-relaxed text-site-greige">
-          <li><span className="font-semibold text-site-moss">1.</span> A coordinator checks that a clinician is licensed in your state.</li>
-          <li><span className="font-semibold text-site-moss">2.</span> If any labs or a video exam are needed, you are told which and why.</li>
-          <li><span className="font-semibold text-site-moss">3.</span> A clinician reviews your history and decides. You are told the answer either way.</li>
-          <li><span className="font-semibold text-site-moss">4.</span> Only if treatment is approved does payment open, and only then is anything charged.</li>
+        <ol className="mt-6 border-t border-site-line">
+          {[
+            'A coordinator checks that a clinician is licensed in your state.',
+            'If any labs or a video exam are needed, you are told which and why.',
+            'A clinician reviews your history and decides. You are told the answer either way.',
+            'Only if treatment is approved does payment open, and only then is anything charged.',
+          ].map((line, i) => (
+            <li key={line} className="flex gap-4 border-b border-site-line py-3">
+              <span className="font-mono text-[10px] font-semibold tracking-[0.18em] text-site-rust">{String(i + 1).padStart(2, '0')}</span>
+              <span className="text-[13.5px] leading-relaxed text-site-greige">{line}</span>
+            </li>
+          ))}
         </ol>
-        <p className="mt-6 rounded-2xl border border-site-line bg-site-cream p-4 text-[12px] leading-relaxed text-site-greige">
+        <p className="mt-5 text-[12px] leading-relaxed text-site-greige">
           Nothing has been charged. A prescription is not guaranteed. If we cannot cover your state yet, you will be
           told before you pay anything.
         </p>
@@ -68,40 +76,36 @@ export default function AdaptiveIntake({ lane }) {
   }
 
   return (
-    <div className="rounded-3xl border border-site-line bg-site-surface p-6 sm:p-8">
+    <div className="border-t border-site-line pt-8">
       <div className="flex items-center justify-between">
-        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-site-rust">
-          {lane.label} · question {index + 1} of {questions.length}
-        </p>
+        <div className="flex items-center gap-3">
+          <RingProgress value={(index + 1) / questions.length} size={44} label={String(index + 1)} />
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-site-greige">
+            of {String(questions.length).padStart(2, '0')} · {lane.label}
+          </span>
+        </div>
         <span className="text-[11px] text-site-greige">Nothing is charged here</span>
       </div>
-      <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-site-line">
-        <div
-          className="h-full rounded-full bg-site-rust transition-all duration-500"
-          style={{ width: `${((index + 1) / questions.length) * 100}%` }}
-        />
-      </div>
 
-      <h3 className="mt-6 font-display text-[24px] leading-snug tracking-tight text-site-moss sm:text-[28px]">
+      <h3 className="mt-6 max-w-lg font-display text-[26px] font-light leading-[1.08] tracking-tight text-site-moss sm:text-[34px]">
         {current.label}
       </h3>
-      {current.note && <p className="mt-2 text-[12.5px] leading-relaxed text-site-greige">{current.note}</p>}
+      {current.note && <p className="mt-2 max-w-md text-[12.5px] leading-relaxed text-site-greige">{current.note}</p>}
 
       <div className="mt-5">
         {current.type === 'choice' && (
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="border-t border-site-line">
             {current.options.map((o) => (
               <button
                 key={o}
                 type="button"
                 aria-pressed={value === o}
                 onClick={() => set(o)}
-                className={`rounded-2xl border px-4 py-3 text-left text-[14px] transition-colors ${
-                  value === o
-                    ? 'border-site-rust bg-site-rust/10 font-semibold text-site-moss'
-                    : 'border-site-line text-site-greige hover:border-site-moss/40'
+                className={`flex w-full items-center gap-3 border-b border-site-line py-3 text-left text-[14px] transition-colors ${
+                  value === o ? 'font-semibold text-site-moss' : 'text-site-greige hover:text-site-moss'
                 }`}
               >
+                <span className={`h-1.5 w-1.5 flex-shrink-0 rounded-full transition-colors ${value === o ? 'bg-site-rust' : 'bg-site-line'}`} />
                 {o}
               </button>
             ))}
@@ -109,7 +113,7 @@ export default function AdaptiveIntake({ lane }) {
         )}
 
         {current.type === 'scale' && (
-          <div className="flex gap-2">
+          <div className="flex items-center gap-3">
             {[1, 2, 3, 4, 5].map((n) => (
               <button
                 key={n}
@@ -117,7 +121,7 @@ export default function AdaptiveIntake({ lane }) {
                 aria-pressed={value === n}
                 aria-label={`${n} out of 5`}
                 onClick={() => set(n)}
-                className={`h-12 flex-1 rounded-2xl border text-[15px] font-semibold transition-colors ${
+                className={`h-12 w-12 rounded-full border text-[14px] font-medium transition-colors ${
                   value === n
                     ? 'border-site-rust bg-site-rust text-site-cream'
                     : 'border-site-line text-site-greige hover:border-site-moss/40'
@@ -126,6 +130,7 @@ export default function AdaptiveIntake({ lane }) {
                 {n}
               </button>
             ))}
+            <span className="ml-1 text-[11px] text-site-greige">1 = not much · 5 = a lot</span>
           </div>
         )}
 
@@ -136,33 +141,36 @@ export default function AdaptiveIntake({ lane }) {
             onChange={(e) => set(e.target.value)}
             aria-label={current.label}
             placeholder={current.id === 'email' ? 'you@example.com' : 'Type your answer'}
-            className="w-full rounded-2xl border border-site-line bg-site-cream px-4 py-3 text-[15px] text-site-moss outline-none focus:border-site-rust"
+            className="w-full border-b border-site-line bg-transparent pb-2 text-[15px] text-site-moss outline-none transition-colors focus:border-site-rust"
           />
         )}
       </div>
 
       {error && <p className="mt-4 text-[12.5px] text-red-600">{error}</p>}
 
-      <div className="mt-6 flex items-center justify-between gap-3">
+      <div className="mt-7 flex items-center justify-between gap-3 border-t border-site-line pt-5">
         <button
           type="button"
           onClick={() => setIndex(Math.max(0, index - 1))}
           disabled={index === 0}
-          className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-site-greige disabled:opacity-30"
+          className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-site-greige disabled:opacity-30"
         >
           <ArrowLeft className="h-4 w-4" /> Back
         </button>
-        <button
-          type="button"
-          onClick={next}
-          disabled={!answered || saving}
-          className="inline-flex items-center gap-2 rounded-full bg-site-moss px-6 py-3 text-[13px] font-semibold text-site-cream transition-opacity hover:opacity-90 disabled:opacity-40"
-        >
-          {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-          {index === questions.length - 1 ? 'Send to the clinical team' : 'Continue'}
-          {!saving && <ArrowRight className="h-4 w-4" />}
-        </button>
+        <div className="flex items-center gap-4">
+          <span className="text-[12.5px] font-semibold text-site-moss">
+            {saving ? 'Sending' : index === questions.length - 1 ? 'Send to the clinical team' : 'Continue'}
+          </span>
+          {saving ? (
+            <span className="flex h-[52px] w-[52px] items-center justify-center">
+              <Loader2 className="h-4 w-4 animate-spin text-site-rust" />
+            </span>
+          ) : (
+            <CircleArrow onClick={next} label="Continue" size={52} />
+          )}
+        </div>
       </div>
+      <span className="sr-only" aria-live="polite">{`Question ${index + 1} of ${questions.length}`}</span>
     </div>
   );
 }
