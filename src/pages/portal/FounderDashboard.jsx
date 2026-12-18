@@ -69,6 +69,9 @@ function Inner() {
           <Link to="/admin/queries" className="border-b border-site-line pb-0.5 text-[12.5px] font-semibold text-site-moss hover:border-site-rust">
             Query queues and document reviews
           </Link>
+          <Link to="/partners/review" className="border-b border-site-line pb-0.5 text-[12.5px] font-semibold text-site-moss hover:border-site-rust">
+            Partner review
+          </Link>
           <Link to="/admin/connectors" className="border-b border-site-line pb-0.5 text-[12.5px] font-semibold text-site-moss hover:border-site-rust">
             Connectors
           </Link>

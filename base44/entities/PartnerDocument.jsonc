@@ -1,0 +1,111 @@
+{
+  "name": "PartnerDocument",
+  "type": "object",
+  "properties": {
+    "application_id": {
+      "type": "string",
+      "description": "PartnerApplication this document belongs to"
+    },
+    "applicant_email": {
+      "type": "string",
+      "format": "email",
+      "description": "Ownership key so the applicant can read their own documents"
+    },
+    "partner_role": {
+      "type": "string",
+      "enum": [
+        "medical_director",
+        "provider",
+        "pharmacy",
+        "clinic"
+      ]
+    },
+    "checklist_key": {
+      "type": "string",
+      "description": "Which checklist item this satisfies, e.g. state_license, malpractice_insurance"
+    },
+    "label": {
+      "type": "string",
+      "description": "Human label for the checklist item"
+    },
+    "filename": {
+      "type": "string"
+    },
+    "file_uri": {
+      "type": "string",
+      "description": "Private storage reference. Never a public URL."
+    },
+    "expires_on": {
+      "type": "string",
+      "format": "date",
+      "description": "Expiry printed on the document. Drives renewal and re-upload."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending_review",
+        "verified",
+        "rejected",
+        "expired"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "red",
+        "gray"
+      ],
+      "default": "pending_review",
+      "description": "Only an admin review moves this to verified or rejected"
+    },
+    "review_note": {
+      "type": "string",
+      "description": "Admin review note shown to the applicant on rejection"
+    },
+    "replaces_document_id": {
+      "type": "string",
+      "description": "Earlier version this upload replaces"
+    },
+    "verified_by": {
+      "type": "string"
+    },
+    "verified_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "application_id",
+    "applicant_email",
+    "checklist_key",
+    "file_uri"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.applicant_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

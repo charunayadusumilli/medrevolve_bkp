@@ -112,6 +112,9 @@ import AskAnything from './pages/ask/AskAnything';
 import QueueConsole from './pages/admin/QueueConsole';
 import ContactCenter from './pages/contact-center/ContactCenter';
 import SecureMessagePage from './pages/contact/SecureMessagePage';
+import PartnerApply from './pages/partner/PartnerApply';
+import PartnerWorkspace from './pages/partner/PartnerWorkspace';
+import PartnerReview from './pages/partner/PartnerReview';
 import Assessment from './pages/consumer/Assessment';
 import ToolsPage from './pages/storefront/ToolsPage';
 // ── PROVIDER / PATIENT FLOWS (auth-gated) ─────────────────────────────────────
@@ -372,6 +375,9 @@ const AuthenticatedApp = () => {
       <Route path="/HowItWorks" element={<Navigate to="/services" replace />} />
       <Route path="/BusinessInquiry" element={<Navigate to="/services" replace />} />
       <Route path="/partners" element={<PartnerLayout><B2BPartners /></PartnerLayout>} />
+      <Route path="/partners/apply" element={<PartnerLayout><PartnerApply /></PartnerLayout>} />
+      <Route path="/partners/workspace" element={<PartnerLayout><PartnerWorkspace /></PartnerLayout>} />
+      <Route path="/partners/review" element={<PartnerLayout><PartnerReview /></PartnerLayout>} />
       <Route path="/clinic" element={<PartnerLayout><ClinicDashboard /></PartnerLayout>} />
       <Route path="/vendor" element={<PartnerLayout><VendorConsole /></PartnerLayout>} />
       <Route path="/audit" element={<PartnerLayout><B2BAudit /></PartnerLayout>} />

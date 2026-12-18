@@ -1,0 +1,244 @@
+{
+  "name": "PartnerApplication",
+  "type": "object",
+  "properties": {
+    "applicant_email": {
+      "type": "string",
+      "format": "email",
+      "description": "Signed-in account that owns the application. Set server-side from the session, never from the form."
+    },
+    "applicant_name": {
+      "type": "string"
+    },
+    "partner_role": {
+      "type": "string",
+      "enum": [
+        "medical_director",
+        "provider",
+        "pharmacy",
+        "clinic"
+      ],
+      "enumColors": [
+        "purple",
+        "blue",
+        "yellow",
+        "green"
+      ],
+      "description": "Which partner track this application is for"
+    },
+    "legal_entity_name": {
+      "type": "string"
+    },
+    "dba_name": {
+      "type": "string"
+    },
+    "entity_type": {
+      "type": "string",
+      "enum": [
+        "Professional Corporation",
+        "LLC",
+        "C-Corporation",
+        "S-Corporation",
+        "Partnership",
+        "Sole Proprietor",
+        "Other"
+      ]
+    },
+    "state_of_formation": {
+      "type": "string",
+      "description": "Two-letter state where the entity is formed"
+    },
+    "ein_last4": {
+      "type": "string",
+      "description": "Last four digits of the EIN only. Full tax identifiers are not stored here."
+    },
+    "contact_phone": {
+      "type": "string"
+    },
+    "website": {
+      "type": "string"
+    },
+    "npi": {
+      "type": "string",
+      "description": "Individual or organisational NPI where applicable"
+    },
+    "licenses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string"
+          },
+          "license_type": {
+            "type": "string"
+          },
+          "license_number": {
+            "type": "string"
+          },
+          "expires_on": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "description": "Licences declared by the applicant. Verified against uploaded documents."
+    },
+    "states_serviced": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "States the applicant is licensed or able to serve"
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Services the partner wants to perform or provide"
+    },
+    "ownership": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "ownership_pct": {
+            "type": "number"
+          },
+          "control_person": {
+            "type": "boolean"
+          }
+        }
+      },
+      "description": "Owners and control persons. Names and percentages only; no identifiers."
+    },
+    "scope_acknowledged": {
+      "type": "boolean",
+      "default": false,
+      "description": "Applicant acknowledges that clinical and patient access unlock only after agreement, credentialing and BAA are verified"
+    },
+    "progress_step": {
+      "type": "integer",
+      "default": 0,
+      "description": "Saved position in the application, so a draft resumes where it stopped"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "submitted",
+        "in_review",
+        "needs_information",
+        "approved",
+        "declined"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "yellow",
+        "yellow",
+        "green",
+        "red"
+      ],
+      "default": "draft",
+      "description": "Only an admin decision moves this to approved or declined"
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "applied",
+        "agreement",
+        "documents",
+        "credentialing_review",
+        "baa",
+        "approved",
+        "declined",
+        "needs_information"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "yellow",
+        "yellow",
+        "purple",
+        "green",
+        "red",
+        "yellow"
+      ],
+      "default": "applied",
+      "description": "Stage computed server-side from agreement, document and BAA state"
+    },
+    "missing_items": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Exactly what the applicant still needs. Recomputed on every gate check."
+    },
+    "workspace_unlocked": {
+      "type": "boolean",
+      "default": false,
+      "description": "Mirror of the server-side gate. Never set by the client."
+    },
+    "submitted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "decided_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "decided_by": {
+      "type": "string"
+    },
+    "decision_reason": {
+      "type": "string",
+      "description": "Reason shown to the applicant on decline or needs-information"
+    },
+    "admin_notes": {
+      "type": "string",
+      "description": "Internal review notes. No patient identifiers."
+    }
+  },
+  "required": [
+    "applicant_email",
+    "partner_role",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.applicant_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

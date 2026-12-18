@@ -1,0 +1,131 @@
+{
+  "name": "PartnerAgreement",
+  "type": "object",
+  "properties": {
+    "application_id": {
+      "type": "string",
+      "description": "PartnerApplication this agreement belongs to"
+    },
+    "applicant_email": {
+      "type": "string",
+      "format": "email",
+      "description": "Ownership key so the applicant can read their own agreement status"
+    },
+    "agreement_type": {
+      "type": "string",
+      "enum": [
+        "service_agreement",
+        "baa",
+        "medical_director_agreement",
+        "pharmacy_agreement",
+        "clinic_agreement"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "pink",
+        "yellow",
+        "green"
+      ],
+      "description": "Which agreement this is"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending_configuration",
+        "awaiting_signature",
+        "submitted",
+        "verified",
+        "declined",
+        "expired"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "blue",
+        "green",
+        "red",
+        "red"
+      ],
+      "default": "pending_configuration",
+      "description": "verified only ever follows a real signing event or an admin-verified signed document"
+    },
+    "verification_method": {
+      "type": "string",
+      "enum": [
+        "none",
+        "esign_webhook",
+        "admin_verified_upload"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "purple"
+      ],
+      "default": "none",
+      "description": "How the signed state was established. Applicant self-attestation is not a method."
+    },
+    "signing_reference": {
+      "type": "string",
+      "description": "E-sign envelope or event reference when the provider is connected"
+    },
+    "file_uri": {
+      "type": "string",
+      "description": "Private storage reference for a countersigned copy"
+    },
+    "signed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "verified_by": {
+      "type": "string"
+    },
+    "verified_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "note": {
+      "type": "string",
+      "description": "Internal note. Never a substitute for the signed document."
+    }
+  },
+  "required": [
+    "application_id",
+    "applicant_email",
+    "agreement_type",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.applicant_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -116,6 +116,9 @@ export default function PartnerLayout({ children }) {
               <BookDemoLink className="inline-flex justify-center rounded-lg bg-site-moss px-5 py-3 text-[13px] font-semibold text-site-cream">
                 Book a demo
               </BookDemoLink>
+              <Link to="/partners/apply" className="text-center text-[12px] font-semibold text-site-moss underline underline-offset-4">
+                Apply as a partner
+              </Link>
               <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="text-center text-[12px] font-semibold text-site-rust">
                 Message us on WhatsApp
               </a>
