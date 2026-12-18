@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import RequireAuth from '@/components/auth/RequireAuth';
 import PhiNotice from '@/components/portal/PhiNotice';
+import RoleContactCard from '@/components/contact/RoleContactCard';
 import { LANES } from '@/lib/consumer/lanes';
 
 const STAGES = [
@@ -178,6 +179,10 @@ function Inner() {
               <p className="mt-1 text-[12.5px] leading-relaxed text-site-greige">{c.body}</p>
             </Link>
           ))}
+        </div>
+
+        <div className="mt-10">
+          <RoleContactCard persona="patient" title="Message the care team" />
         </div>
 
         <p className="mt-8 text-[11px] leading-relaxed text-site-greige">

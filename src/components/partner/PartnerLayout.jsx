@@ -119,6 +119,9 @@ export default function PartnerLayout({ children }) {
               <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="text-center text-[12px] font-semibold text-site-rust">
                 Message us on WhatsApp
               </a>
+              <Link to="/message" className="text-center text-[12px] font-semibold text-site-rust underline underline-offset-4">
+                Secure message the team
+              </Link>
               <a href="https://medrevolve.com" className="text-center text-[12px] text-site-greige underline underline-offset-4">
                 Patient site: medrevolve.com
               </a>

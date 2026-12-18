@@ -1,0 +1,117 @@
+{
+  "name": "ContactChannel",
+  "type": "object",
+  "properties": {
+    "channel_key": {
+      "type": "string",
+      "enum": [
+        "secure_message",
+        "web_chat",
+        "email",
+        "sms",
+        "voice",
+        "whatsapp",
+        "video"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "purple",
+        "yellow",
+        "gray",
+        "green",
+        "blue"
+      ],
+      "description": "Channel identifier"
+    },
+    "label": {
+      "type": "string",
+      "description": "Display name for the channel"
+    },
+    "ecosystem_roles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "patient",
+          "provider",
+          "clinic",
+          "pharmacy_vendor",
+          "investor_media",
+          "general"
+        ]
+      },
+      "description": "Which ecosystem roles this channel serves"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "configured",
+        "pending_configuration",
+        "disabled"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "gray"
+      ],
+      "default": "pending_configuration",
+      "description": "configured = live in this app. pending_configuration = structure exists but the vendor, number or agreement is missing. Never claim live before that."
+    },
+    "requirement_note": {
+      "type": "string",
+      "description": "What is still missing before this channel can take traffic. No credentials, numbers or agreements are stored here."
+    },
+    "carries_health_data": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this channel is permitted to carry clinical content. False channels are screened for health details."
+    },
+    "baa_required": {
+      "type": "boolean",
+      "default": false,
+      "description": "A signed BAA is required before any health data moves on this channel"
+    },
+    "consent_required": {
+      "type": "boolean",
+      "default": false,
+      "description": "Express consent is captured before this channel is used"
+    },
+    "recording_allowed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether recording or transcription is possible on this channel, and only with notice and consent"
+    },
+    "owner": {
+      "type": "string",
+      "description": "Internal team responsible for activating the channel"
+    },
+    "display_order": {
+      "type": "integer",
+      "default": 0
+    }
+  },
+  "required": [
+    "channel_key",
+    "label",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

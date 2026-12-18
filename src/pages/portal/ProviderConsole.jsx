@@ -4,6 +4,7 @@ import { base44 } from '@/api/base44Client';
 import RequireAuth from '@/components/auth/RequireAuth';
 import PhiNotice from '@/components/portal/PhiNotice';
 import SecureUpload from '@/components/portal/SecureUpload';
+import RoleContactCard from '@/components/contact/RoleContactCard';
 
 const STAGES = ['Applied', 'Credentialing', 'Agreement', 'Active'];
 const STAGE_OF = { pending: 0, under_review: 1, approved: 2, rejected: 0 };
@@ -104,6 +105,10 @@ function Inner() {
             <Locked title="Prescription routing status" reason="Unlocks when a licensed pharmacy agreement and e-prescribing connection exist. No routing is simulated." />
           </div>
         </section>
+
+        <div className="mt-10">
+          <RoleContactCard persona="provider" title="Provider network desk" />
+        </div>
 
         <p className="mt-8 text-[11px] leading-relaxed text-site-greige">
           Locked tools say what is missing rather than showing placeholder data. Credentialing is reviewed by the

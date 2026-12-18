@@ -1,0 +1,281 @@
+{
+  "name": "Conversation",
+  "type": "object",
+  "properties": {
+    "reference": {
+      "type": "string",
+      "description": "Short public reference, e.g. CC-8F42A1"
+    },
+    "persona": {
+      "type": "string",
+      "enum": [
+        "patient",
+        "provider",
+        "clinic",
+        "pharmacy_vendor",
+        "investor_media",
+        "general"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "purple",
+        "yellow",
+        "pink",
+        "gray"
+      ],
+      "description": "Which ecosystem role opened the conversation"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "secure_message",
+        "web_chat",
+        "email",
+        "sms",
+        "voice",
+        "whatsapp",
+        "video"
+      ],
+      "description": "Channel the conversation arrived on"
+    },
+    "queue": {
+      "type": "string",
+      "enum": [
+        "patient_support",
+        "clinical_escalation",
+        "provider_recruiting",
+        "partner_sales",
+        "vendor_integration",
+        "investor_relations",
+        "general"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "blue",
+        "purple",
+        "yellow",
+        "pink",
+        "gray"
+      ],
+      "description": "Internal queue the conversation was routed to"
+    },
+    "category": {
+      "type": "string",
+      "description": "Machine category chosen at entry, e.g. billing, credentialing, safety"
+    },
+    "topic": {
+      "type": "string",
+      "description": "Human-readable topic"
+    },
+    "state": {
+      "type": "string",
+      "description": "Two-letter state when the contact supplied one, used for routing"
+    },
+    "contact_name": {
+      "type": "string"
+    },
+    "contact_email": {
+      "type": "string",
+      "format": "email",
+      "description": "Reply address. Also the ownership key for read access."
+    },
+    "contact_phone": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Administrative subject line. Never clinical detail."
+    },
+    "summary": {
+      "type": "string",
+      "description": "Internal administrative summary. No health information."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "triaged",
+        "assigned",
+        "waiting_on_contact",
+        "escalated",
+        "resolved",
+        "closed"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "blue",
+        "gray",
+        "red",
+        "green",
+        "gray"
+      ],
+      "default": "new",
+      "description": "Where the conversation sits"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "routine",
+        "priority",
+        "urgent",
+        "clinical_emergency"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "red",
+        "red"
+      ],
+      "default": "routine",
+      "description": "Triage priority. clinical_emergency always means a human is alerted."
+    },
+    "requires_human": {
+      "type": "boolean",
+      "default": true,
+      "description": "Automation never answers clinical, safety or distress signals"
+    },
+    "clinical_path": {
+      "type": "boolean",
+      "default": false,
+      "description": "True when the conversation must be handled on the clinical path, not by general support"
+    },
+    "emergency_guidance_shown": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether emergency guidance was shown to the contact at submission"
+    },
+    "assigned_to": {
+      "type": "string",
+      "description": "Team member handling the conversation"
+    },
+    "next_step": {
+      "type": "string",
+      "description": "The next step shown to the contact and tracked internally"
+    },
+    "sla_target": {
+      "type": "string",
+      "description": "Admin-set internal target, e.g. '2 business days'. Never published as a guarantee."
+    },
+    "escalation_minutes": {
+      "type": "integer",
+      "description": "Internal minutes before the queue flags this conversation as past target"
+    },
+    "first_response_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "resolved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "callback_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Scheduled callback time requested or set by an agent"
+    },
+    "consent_contact": {
+      "type": "boolean",
+      "default": false,
+      "description": "Contact agreed to be contacted about this conversation"
+    },
+    "consent_status": {
+      "type": "string",
+      "enum": [
+        "granted",
+        "revoked",
+        "unknown"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "gray"
+      ],
+      "default": "unknown",
+      "description": "Opt-out is honoured immediately and blocks further outbound on that channel"
+    },
+    "consent_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recording_consent": {
+      "type": "string",
+      "enum": [
+        "not_applicable",
+        "pending",
+        "granted",
+        "declined"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "green",
+        "red"
+      ],
+      "default": "not_applicable",
+      "description": "Recording or transcription only with notice and consent"
+    },
+    "transcript_access": {
+      "type": "string",
+      "enum": [
+        "admin_only",
+        "care_team",
+        "requester"
+      ],
+      "enumColors": [
+        "red",
+        "yellow",
+        "green"
+      ],
+      "default": "admin_only",
+      "description": "Who may read the transcript or message bodies"
+    },
+    "phi_flag": {
+      "type": "boolean",
+      "default": false,
+      "description": "Set when clinical content is present and the conversation must stay on the secure path"
+    },
+    "secure_only": {
+      "type": "boolean",
+      "default": true,
+      "description": "True when the conversation may only continue in-portal"
+    },
+    "last_event_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "persona",
+    "channel",
+    "queue",
+    "status"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "data.contact_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

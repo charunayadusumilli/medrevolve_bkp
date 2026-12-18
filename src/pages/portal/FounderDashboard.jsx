@@ -63,6 +63,9 @@ function Inner() {
           Admin only. Counts are live from the database. Anything not connected yet says so instead of guessing.
         </p>
         <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+          <Link to="/contact-center" className="border-b border-site-line pb-0.5 text-[12.5px] font-semibold text-site-moss hover:border-site-rust">
+            Contact center
+          </Link>
           <Link to="/admin/queries" className="border-b border-site-line pb-0.5 text-[12.5px] font-semibold text-site-moss hover:border-site-rust">
             Query queues and document reviews
           </Link>

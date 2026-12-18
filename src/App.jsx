@@ -110,6 +110,8 @@ import VendorConsole from './pages/portal/VendorConsole';
 import PersonaRouter from './pages/choose/PersonaRouter';
 import AskAnything from './pages/ask/AskAnything';
 import QueueConsole from './pages/admin/QueueConsole';
+import ContactCenter from './pages/contact-center/ContactCenter';
+import SecureMessagePage from './pages/contact/SecureMessagePage';
 import Assessment from './pages/consumer/Assessment';
 import ToolsPage from './pages/storefront/ToolsPage';
 // ── PROVIDER / PATIENT FLOWS (auth-gated) ─────────────────────────────────────
@@ -208,6 +210,7 @@ const AuthenticatedApp = () => {
       <Route path="/product/:slug" element={<ConsumerShell><StoreProduct /></ConsumerShell>} />
       <Route path="/choose" element={<ConsumerShell><PersonaRouter /></ConsumerShell>} />
       <Route path="/ask" element={<ConsumerShell><AskAnything /></ConsumerShell>} />
+      <Route path="/message" element={<ConsumerShell><SecureMessagePage /></ConsumerShell>} />
       <Route path="/care" element={<ConsumerShell><CareIndex /></ConsumerShell>} />
       <Route path="/care/:slug" element={<ConsumerShell><CareCategory /></ConsumerShell>} />
       <Route path="/assessment/:slug" element={<ConsumerShell><Assessment /></ConsumerShell>} />
@@ -259,6 +262,7 @@ const AuthenticatedApp = () => {
       <Route path="/AdminOrderQueue" element={<LayoutWrapper currentPageName="AdminOrderQueue"><AuthGate><AdminOrderQueue /></AuthGate></LayoutWrapper>} />
       <Route path="/founder" element={<LayoutWrapper currentPageName="FounderDashboard"><FounderDashboard /></LayoutWrapper>} />
       <Route path="/admin/queries" element={<LayoutWrapper currentPageName="QueueConsole"><QueueConsole /></LayoutWrapper>} />
+      <Route path="/contact-center" element={<LayoutWrapper currentPageName="ContactCenter"><ContactCenter /></LayoutWrapper>} />
       <Route path="/InboxDashboard" element={<LayoutWrapper currentPageName="InboxDashboard"><AuthGate><InboxDashboard /></AuthGate></LayoutWrapper>} />
       <Route path="/MailboxBoard" element={<LayoutWrapper currentPageName="MailboxBoard"><AuthGate><MailboxBoard /></AuthGate></LayoutWrapper>} />
       <Route path="/GrowthDashboard" element={<LayoutWrapper currentPageName="GrowthDashboard"><AuthGate><GrowthDashboard /></AuthGate></LayoutWrapper>} />

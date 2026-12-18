@@ -85,7 +85,10 @@ function Inner() {
               {q === 'all' ? 'All queues' : QUEUE_LABEL[q]}
             </button>
           ))}
-          <Link to="/admin/connectors" className="ml-auto text-[12px] font-semibold text-site-moss underline underline-offset-4">
+          <Link to="/contact-center" className="ml-auto text-[12px] font-semibold text-site-moss underline underline-offset-4">
+            Contact center
+          </Link>
+          <Link to="/admin/connectors" className="text-[12px] font-semibold text-site-moss underline underline-offset-4">
             Connectors
           </Link>
           <Link to="/founder" className="text-[12px] font-semibold text-site-moss underline underline-offset-4">

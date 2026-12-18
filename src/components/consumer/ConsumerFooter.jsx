@@ -42,6 +42,7 @@ export default function ConsumerFooter() {
               <li><Link to="/patient-faq" className="hover:text-site-rust">FAQ</Link></li>
               <li><Link to="/Contact" className="hover:text-site-rust">Contact</Link></li>
               <li><Link to="/choose" className="hover:text-site-rust">Who we help</Link></li>
+              <li><Link to="/message" className="hover:text-site-rust">Secure message</Link></li>
               <li><Link to="/ask" className="hover:text-site-rust">Ask a question</Link></li>
               <li><Link to="/PatientPortal" className="hover:text-site-rust">Your portal</Link></li>
               <li><Link to="/Privacy" className="hover:text-site-rust">Privacy</Link></li>

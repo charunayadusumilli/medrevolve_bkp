@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import RequireAuth from '@/components/auth/RequireAuth';
 import PhiNotice from '@/components/portal/PhiNotice';
+import RoleContactCard from '@/components/contact/RoleContactCard';
 
 const ACCESS_COPY = {
   approved: { label: 'Approved', body: 'Your operator access is approved. Launches and ordering are open.' },
@@ -121,6 +122,10 @@ function Inner() {
             ))}
           </div>
         </section>
+
+        <div className="mt-10">
+          <RoleContactCard persona="clinic" title="Your account team" />
+        </div>
 
         <p className="mt-8 text-[11px] leading-relaxed text-site-greige">
           Locked panels are locked on purpose. They fill in from signed agreements and connected systems, not from

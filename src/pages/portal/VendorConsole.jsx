@@ -4,6 +4,7 @@ import { base44 } from '@/api/base44Client';
 import RequireAuth from '@/components/auth/RequireAuth';
 import PhiNotice from '@/components/portal/PhiNotice';
 import SecureUpload from '@/components/portal/SecureUpload';
+import RoleContactCard from '@/components/contact/RoleContactCard';
 
 function Locked({ title, reason }) {
   return (
@@ -100,6 +101,10 @@ function Inner() {
             />
           </div>
         </section>
+
+        <div className="mt-10">
+          <RoleContactCard persona="pharmacy_vendor" title="Vendor and integration desk" />
+        </div>
 
         <p className="mt-8 text-[11px] leading-relaxed text-site-greige">
           Administrative documents only. Do not upload patient records or anything containing health information.
