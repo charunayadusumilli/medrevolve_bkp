@@ -28,22 +28,22 @@ Deno.serve(async (req) => {
       {
         type: 'educational',
         hook: "3 things your doctor won't tell you about weight loss medications",
-        content: "1️⃣ Compounded GLP-1 is the same active ingredient 2️⃣ Telehealth prescriptions are legal in all 50 states 3️⃣ Insurance rarely covers it but cash pay is under $300/mo",
+        content: "1️⃣ Compounded GLP-1 is not the brand product and is not FDA-approved 2️⃣ Telehealth prescribing depends on where your clinician is licensed 3️⃣ Cash-pay pricing is shown before checkout, never promised as a result",
         cta: "Learn more",
         hashtags: ["#weightlossmedication", "#glp1", "#telehealth", "#wellness"]
       },
       {
         type: 'problem_agitate',
         hook: "Tired of spending $1200/month on name brand GLP-1?",
-        content: "There's a legal alternative. Same medication. Compounded pharmacy. Licensed providers. Fraction of the cost. This is what they don't want you to know.",
+        content: "A compounded option can exist where a clinician documents a patient-specific need. It is not the brand product, it is not FDA-approved, and a prescription is never guaranteed.",
         cta: "Get started today",
         hashtags: ["#glp1", "#weightloss", "#affordablehealthcare", "#telehealth"]
       },
       {
         type: 'social_proof',
-        hook: "500+ patients started their GLP-1 journey this month",
-        content: "Average weight loss: 15-20lbs in first 90 days. 100% telehealth. No insurance needed. Licensed providers in all 50 states.",
-        cta: "Join them",
+        hook: "What the process actually looks like",
+        content: "Intake, a clinician review, and a decision in writing. No invented patient counts, no average results, and no promised outcome. Licensed providers, state by state.",
+        cta: "See the process",
         hashtags: ["#glp1community", "#weightloss", "#telehealth", "#results"]
       },
       {
@@ -113,7 +113,7 @@ Deno.serve(async (req) => {
     // Generate Facebook posts (longer form)
     const facebookPosts = selectedAds.map(ad => ({
       platform: 'facebook',
-      caption: `🏥 **${ad.hook}**\n\n${ad.content}\n\n✅ Licensed providers\n✅ All 50 states\n✅ No insurance required\n✅ Affordable pricing\n\n👉 ${ad.cta}: [Link in comments]\n\n${ad.hashtags.map(h => `#${h}`).join(' ')}`,
+      caption: `🏥 **${ad.hook}**\n\n${ad.content}\n\n✅ Licensed providers\n✅ Licensed state by state\n✅ No insurance required\n✅ Affordable pricing\n\n👉 ${ad.cta}: [Link in comments]\n\n${ad.hashtags.map(h => `#${h}`).join(' ')}`,
       image_url: `https://source.unsplash.com/random/1200x630/?${ad.type.replace('_', '-')}`,
       status: 'scheduled',
       scheduled_at: new Date(Date.now() + Math.random() * 3600000).toISOString(),

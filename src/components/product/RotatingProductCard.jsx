@@ -24,7 +24,7 @@ export default function RotatingProductCard({ product }) {
       form: 'Results',
       image: product.lifestyle,
       color: product.gradient?.[1] || '#4A6741',
-      label: 'Real Results',
+      label: 'Product detail',
     },
   ];
 

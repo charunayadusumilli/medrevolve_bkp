@@ -10,7 +10,7 @@ const PROGRAMS = [
 ];
 
 const TRUST_BADGES = [
-  'Licensed physicians in all 50 states',
+  'Licensed physicians, state by state',
   'HIPAA-compliant, state-licensed 503A pharmacies',
   'Pharmacy-dispensed, physician-prescribed',
 ];
@@ -55,7 +55,7 @@ export default function B2CHeroSection() {
               <div className="flex gap-0.5">
                 {[...Array(5)].map((_, i) => <Star key={i} className="w-3 h-3 fill-amber-400 text-amber-400" />)}
               </div>
-              <span className="text-white/60 text-xs font-medium">Licensed physicians. Licensed pharmacies. All 50 states.</span>
+              <span className="text-white/60 text-xs font-medium">Licensed physicians. Licensed pharmacies. Coverage confirmed state by state.</span>
             </motion.div>
 
             {/* Headline */}
@@ -155,7 +155,7 @@ export default function B2CHeroSection() {
               <div className="mt-6 pt-5 border-t border-white/8">
                 <div className="flex items-center gap-2">
                   <Shield className="w-4 h-4 text-[#6B8F5E]" />
-                  <span className="text-white/30 text-xs">HIPAA-compliant · Licensed providers · 50 states</span>
+                  <span className="text-white/30 text-xs">HIPAA-aligned · Licensed providers · state by state</span>
                 </div>
               </div>
             </div>

@@ -5,7 +5,7 @@
 ### **Stripe** ✅
 - **Status:** Live & Processing Payments
 - **Dashboard:** https://dashboard.stripe.com/
-- **Products:** GLP-1 ($399/mo), Consultations ($199), B2B ($2,999/mo)
+- **Products:** GLP-1 and consultations (pricing shown at checkout), B2B platform (pricing confirmed on a scoping call)
 
 ### **Twilio** ⚠️
 - **Status:** Trial Account ($15 credit)

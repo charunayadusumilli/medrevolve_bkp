@@ -13,7 +13,7 @@ export const SOCIAL_GRAPHICS = [
   },
   {
     id: '02-seven-day-launch', type: 'Educational', link: '/#walkthrough', linkLabel: 'See the 7-day plan',
-    title: 'The 7-day launch, day by day',
+    title: 'The launch sequence, step by step',
     alt: 'Vertical timeline of the seven launch days, from brand and discovery to go live and announce.',
     caption: 'Day 1 brand. Day 2 storefront. Day 3 providers. Day 4 pharmacy. Day 5 payments. Day 6 compliance check. Day 7 go live. Every day shows what you do and what we do. See the full plan at medrevolve.com.',
   },

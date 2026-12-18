@@ -11,7 +11,7 @@ export default function HeroV2() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
           <div className="flex items-center gap-2 mb-6">
             <div className="flex">{[0, 1, 2, 3, 4].map((i) => <Star key={i} className="w-4 h-4 fill-mr-ink text-dtc-text" />)}</div>
-            <span className="text-sm text-dtc-text/70">Loved by members nationwide</span>
+            <span className="text-sm text-dtc-text/70">Care in the states where a clinician is licensed</span>
           </div>
           <h1 className="font-display text-5xl sm:text-6xl xl:text-7xl leading-[0.95] text-dtc-text">
             Feel like<br /><em className="text-mr-forest">yourself</em> again.

@@ -17,7 +17,7 @@ const SERVICES = [
     key: 'glp1',
     name: 'GLP-1 Weight Loss',
     emoji: '⚖️',
-    hook: 'Clinically proven GLP-1 treatments. No wait. No hassle.',
+    hook: 'GLP-1 treatment where a licensed clinician determines it is appropriate.',
     pain: 'Struggling with weight and nothing is working?',
     cta: 'Get your personalized plan',
     utm: 'utm_source=instagram&utm_medium=paid_social&utm_campaign=glp1_static&utm_content=ad1',
@@ -89,7 +89,7 @@ const SERVICES = [
     key: 'ugc_testimonial',
     name: 'UGC Patient Success Story',
     emoji: '🌟',
-    hook: 'Real patient. Real results. 47 lbs in 6 months.',
+    hook: 'A real review process. No invented results.',
     pain: 'Still waiting for something that actually works?',
     cta: 'See how they did it — medrevolve.com',
     utm: 'utm_source=instagram&utm_medium=ugc&utm_campaign=patient_success&utm_content=testimonial1',
@@ -151,7 +151,7 @@ ${service.hashtags.join('  ')}`;
 ${service.pain}
 
 Here's what MedRevolve offers:
-✅ Licensed providers in 50 states
+✅ Licensed providers, state by state
 ✅ Same-day consultations available  
 ✅ Medications shipped to your door
 ✅ 100% HIPAA compliant

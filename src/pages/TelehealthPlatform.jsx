@@ -25,7 +25,7 @@ const JOURNEY = [
     step: '02', icon: Video, tag: 'Consultation',
     title: 'Meet Your Provider', subtitle: 'Same-day or next-day appointments.',
     body: 'Connect via secure video or phone with a licensed MD, NP, or PA. Your provider reviews your intake, takes clinical notes, and builds a personalized protocol.',
-    bullets: ['Licensed in all 50 states', 'Video, phone, or async', 'AI-assisted clinical notes', 'Full EMR access'],
+    bullets: ['Licensed state by state', 'Video, phone, or async', 'AI-assisted clinical notes', 'Full EMR access'],
     color: '#2D6A9F', light: '#D0E8F5',
     img: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=700&q=80',
   },
@@ -39,17 +39,17 @@ const JOURNEY = [
   },
   {
     step: '04', icon: Pill, tag: 'Pharmacy',
-    title: 'Routed to a Verified Pharmacy', subtitle: 'Compounding, commercial, specialty — nationwide.',
-    body: 'Your prescription is automatically routed to our state-licensed 503A pharmacy network. Fulfillment across all 50 states.',
-    bullets: ['State-licensed 503A pharmacies', 'All 50 states', 'Real-time order tracking'],
+    title: 'Routed to a Verified Pharmacy', subtitle: 'Compounding, commercial, specialty — where the partner is licensed.',
+    body: 'Your prescription is routed to a state-licensed 503A pharmacy. Fulfillment happens only where that partner is licensed to dispense.',
+    bullets: ['State-licensed 503A pharmacies', 'State-by-state coverage', 'Real-time order tracking'],
     color: '#B85C38', light: '#F5E0D8',
     img: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=700&q=80',
   },
   {
     step: '05', icon: Truck, tag: 'Delivery',
-    title: 'Delivered to Your Door', subtitle: '2–5 day nationwide delivery.',
+    title: 'Delivered to Your Door', subtitle: 'Tracked delivery where shipping is permitted.',
     body: 'Medications ship direct with cold-chain handling, temperature logs, and custom-branded packaging. Real-time tracking updates sent via SMS and email.',
-    bullets: ['Cold-chain compliant', 'Custom branded packaging', 'SMS + email tracking', '2–5 day nationwide'],
+    bullets: ['Cold-chain compliant', 'Custom branded packaging', 'SMS + email tracking', 'State eligibility confirmed at checkout'],
     color: '#2D7D6B', light: '#C8EAE4',
     img: 'https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?w=700&q=80',
   },
@@ -78,7 +78,7 @@ const COMPLIANCE = [
   { label: 'Surescripts Integrated', icon: FileText },
   { label: 'SOC 2 Type II', icon: Lock },
   { label: 'DEA Compliant', icon: Shield },
-  { label: '50-State Licensed', icon: Globe },
+  { label: 'State-Licensed', icon: Globe },
   { label: 'ISO 27001 Aligned', icon: Shield },
   { label: 'PCI DSS (Stripe)', icon: Lock },
   { label: 'State-Licensed 503A Pharmacies', icon: CheckCircle },
@@ -88,7 +88,7 @@ const COMPLIANCE = [
 ];
 
 const FAQS = [
-  { q: 'Are your providers licensed in my state?', a: 'Yes. All providers are licensed to practice telemedicine across all 50 states. We match you to a licensed provider in your state automatically.' },
+  { q: 'Are your providers licensed in my state?', a: 'Coverage is confirmed state by state, not promised nationwide. You are matched only to a provider licensed where you live, and if we cannot cover your state yet you are told before anything is charged.' },
   { q: 'How quickly can I get an appointment?', a: 'Most patients can book same-day or next-day. Emergency slots are often available within hours.' },
   { q: 'Is this covered by insurance?', a: 'Currently we operate as a direct-pay model. We do not bill insurance, but we can provide superbills for out-of-network reimbursement.' },
   { q: 'What happens if I need a prescription?', a: 'If your provider determines a prescription is appropriate, it is issued digitally via Surescripts and routed to our verified pharmacy network — no additional steps needed.' },
@@ -135,7 +135,7 @@ export default function TelehealthPlatform() {
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-5 py-2 mb-8">
               <Shield className="w-3.5 h-3.5 text-[#A8C99B]" />
-              <span className="text-[#A8C99B] text-xs font-bold tracking-widest uppercase">HIPAA-Compliant · 50 States · Same-Day Available</span>
+              <span className="text-[#A8C99B] text-xs font-bold tracking-widest uppercase">HIPAA-Aligned · Coverage Confirmed State by State</span>
             </div>
             <h1 className="text-5xl md:text-7xl font-black text-white mb-5 leading-none" style={{ letterSpacing: '-0.03em' }}>
               Real Doctors.<br />
@@ -348,7 +348,7 @@ export default function TelehealthPlatform() {
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-black text-white mb-2" style={{ letterSpacing: '-0.02em' }}>Meet Your Providers</h2>
-              <p className="text-white/35">Board-certified. Licensed in all 50 states. Dedicated to your results.</p>
+              <p className="text-white/35">Board-certified where listed. Licensed state by state. No promised outcomes.</p>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
               {providers.map((provider, i) => (
@@ -473,7 +473,7 @@ export default function TelehealthPlatform() {
               </Button>
             </Link>
           </div>
-          <p className="text-white/30 text-xs mt-6">HIPAA-compliant · All 50 states · No setup fees · Cancel anytime</p>
+          <p className="text-white/30 text-xs mt-6">HIPAA-aligned · Coverage confirmed state by state · Cancel anytime</p>
         </div>
       </section>
 

@@ -7,7 +7,7 @@ const BADGES = [
   { icon: Lock, text: 'HIPAA Protected', sub: 'Your data is secure' },
   { icon: Stethoscope, text: 'US-Licensed Providers', sub: 'Board-certified physicians' },
   { icon: Pill, text: 'NABP-Verified Pharmacy', sub: 'Safe, regulated medications' },
-  { icon: MapPin, text: 'All 50 States', sub: 'Coverage nationwide' },
+  { icon: MapPin, text: 'State by state', sub: 'Coverage confirmed before booking' },
 ];
 
 export default function DTCTrustStrip() {

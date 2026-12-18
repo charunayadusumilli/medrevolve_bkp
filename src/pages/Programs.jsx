@@ -69,10 +69,10 @@ const treatmentCategories = [
     tag: 'Most Popular',
     tagColor: '#D97706',
     headline: 'GLP-1 Weight Loss Programs',
-    sub: 'Semaglutide & Tirzepatide programs — clinically proven to reduce body weight by up to 22%.',
+    sub: 'Semaglutide and tirzepatide programs with eligibility review, a licensed provider decision and follow-up. Results vary; no prescription or outcome is guaranteed.',
     image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700&q=85&fm=webp',
     includes: ['Semaglutide or Tirzepatide Rx', 'Weekly provider check-ins', 'Nutrition coaching', 'Unlimited care team messaging'],
-    price: 'From $299/mo',
+    price: 'Cash-pay · priced at checkout',
     href: 'Products?category=weight_loss',
   },
   {
@@ -85,7 +85,7 @@ const treatmentCategories = [
     sub: 'Testosterone optimization, metabolic health, and energy protocols prescribed by real physicians.',
     image: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=700&q=85&fm=webp',
     includes: ['Testosterone & hormone panel', 'TRT or natural protocol', 'Monthly provider check-in', 'Sexual health consultation'],
-    price: 'From $249/mo',
+    price: 'Cash-pay · priced at checkout',
     href: 'Products?category=mens_health',
   },
   {
@@ -98,7 +98,7 @@ const treatmentCategories = [
     sub: 'Hormone balance, weight management, and longevity — designed entirely around your biology.',
     image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700&q=85&fm=webp',
     includes: ['Full female hormone panel', 'BHRT or natural support', 'Thyroid & adrenal evaluation', 'Monthly specialist consultation'],
-    price: 'From $279/mo',
+    price: 'Cash-pay · priced at checkout',
     href: 'Products?category=womens_health',
   },
   {
@@ -111,7 +111,7 @@ const treatmentCategories = [
     sub: 'NAD+, Sermorelin, BPC-157 — precision peptide protocols backed by cutting-edge cellular science.',
     image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=85&fm=webp',
     includes: ['Full longevity biomarker panel', 'Hormone & peptide optimization', 'Biological age tracking', 'Personalized supplement stack'],
-    price: 'From $399/mo',
+    price: 'Cash-pay · priced at checkout',
     href: 'Products?category=longevity',
   },
   {
@@ -124,7 +124,7 @@ const treatmentCategories = [
     sub: 'Balance your hormones for energy, mood, weight, and vitality. Physician-guided from day one.',
     image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=700&q=85&fm=webp',
     includes: ['Comprehensive hormone panel', 'Bioidentical HRT protocols', 'Thyroid optimization', 'Quarterly reviews'],
-    price: 'From $229/mo',
+    price: 'Cash-pay · priced at checkout',
     href: 'Products?category=hormone',
   },
   {
@@ -137,7 +137,7 @@ const treatmentCategories = [
     sub: 'Clarity, focus, and deep sleep protocols. Cortisol testing, adaptogens, and cognitive support.',
     image: 'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=700&q=85&fm=webp',
     includes: ['Cortisol & stress hormone panel', 'Adaptogen & nootropic protocol', 'CBT-I sleep therapy', 'Weekly mindfulness coaching'],
-    price: 'From $199/mo',
+    price: 'Cash-pay · priced at checkout',
     href: 'Programs',
   },
 ];
@@ -147,7 +147,7 @@ const faqs = [
   { q: 'How is this different from a regular diet or gym program?', a: 'Every MedRevolve program is medically supervised by licensed providers — not a generic app or fitness influencer. We combine prescription therapy (when appropriate), lab testing, and personalized coaching that adapts to your biology.' },
   { q: 'Do I need insurance?', a: 'No insurance needed. Our programs are transparent, flat-rate monthly memberships. Some lab tests may be covered depending on your plan — we\'ll help you check.' },
   { q: 'Are prescriptions included in the price?', a: 'Yes — for programs that include medication, the prescription and pharmacy fulfillment are included in the monthly price. No surprise costs.' },
-  { q: 'How quickly will I see results?', a: 'Many members notice improvements in energy, mood, and wellbeing within the first 2-4 weeks. Clinical outcomes like weight loss or hormone optimization typically show measurable results within 60-90 days.' },
+  { q: 'How quickly will I see results?', a: 'We do not promise a timeline or an outcome. Your clinician will explain what is known about a specific treatment and what follow-up will look like for you. Individual results vary.' },
   { q: 'What if I want to switch programs?', a: 'You can switch programs at any time with no penalty. Your care team will guide the transition to make sure it aligns with your goals.' },
 ];
 

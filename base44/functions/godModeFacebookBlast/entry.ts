@@ -1,158 +1,121 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
-// 30 posts across all content types
+/**
+ * Facebook blast copy. Rules for this array, non-negotiable:
+ * no patient or merchant quotes, no invented revenue, no average results,
+ * no scarcity, no price, no launch date, no coverage footprint, no efficacy claim.
+ * Compounded products are never described as FDA-approved.
+ */
 const BLAST_CONTENT = [
-  // ── B2B MERCHANT (8 posts) ──────────────────────────────────────────────
+  // ── B2B MERCHANT ────────────────────────────────────────────────────────
   {
-    message: `🏥 ATTENTION: Med Spa & Clinic Owners\n\nAre you STILL building your telehealth business from scratch?\n\nMedRevolve gives you a TURNKEY merchant platform:\n✅ White-label telehealth website (YOUR brand)\n✅ GLP-1 & compound Rx fulfillment\n✅ Built-in billing + payment processing\n✅ Licensed provider network (50+ MDs)\n✅ HIPAA-compliant infrastructure\n\nLaunch in about 7 days.\n\n🔗 BOOK A DEMO: medrevolve.com/ForBusiness\n🌐 medrevolve.com/for-business`,
+    message: `🏥 For med spa and clinic owners\n\nBuilding telehealth from scratch means attorney time, engineering, credentialing and compliance — in that order.\n\nMedRevolve builds it with you:\n✅ White-label platform under your brand\n✅ Clinicians licensed state by state\n✅ Prescription routing where a pharmacy partner is licensed\n✅ Billing and payment processing\n✅ Compliance structure and audit trail\n\nCoverage and launch timing are confirmed per state, never promised as a footprint.\n\n🔗 Book a demo: medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1080&h=1080&fit=crop",
     type: "b2b_static_ad"
   },
   {
-    message: `💼 I make $30K/month with my MedRevolve white-label store.\n\nI resell GLP-1, RUO compounds, and supplements under MY brand.\nMedRevolve handles compliance, providers, and fulfillment.\n\nReady to start your business?\n\n📞 Call: medrevolve.com/ForBusiness\n🌐 medrevolve.com/for-business`,
+    message: `💼 What a white-label telehealth store actually needs before it can treat anyone\n\n→ An entity and a professional corporation structure\n→ Clinicians licensed in each state you serve\n→ A pharmacy partner with a signed agreement\n→ Intake, consent and a BAA with every vendor\n→ Payment rails that keep each clinic's funds separate\n\nThat is the order. We build it in that order.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1551434678-e076c223a69c?w=1080&h=1080&fit=crop",
-    type: "b2b_ugc"
+    type: "b2b_static_ad"
   },
   {
-    message: `🚀 FROM ZERO TO REVENUE IN 7 DAYS\n\nDay 1: Sign merchant agreement\nDay 2: Branded platform goes live\nDay 4: Marketing assets delivered\nDay 6: First patients booking\nDay 7: First revenue check\n\nThis is the MedRevolve merchant timeline.\n\n📞 Start the clock: medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
+    message: `🚀 The launch sequence, honestly\n\n1. Entity and agreements\n2. Clinicians licensed in your states\n3. Pharmacy agreement and dispensing rules\n4. Platform, intake and consent\n5. Payment setup per entity\n6. Then patients\n\nWe do not publish a launch date. Timing depends on your states, your agreements and your credentialing.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=1080&h=1080&fit=crop",
     type: "b2b_promo"
   },
   {
-    message: `💰 $2,999/mo vs. $90,000+ building it yourself.\n\nBuilding a telehealth platform alone:\n❌ Attorney: $15,000\n❌ Dev team: $50,000+\n❌ Provider credentialing: 6 months\n❌ Compliance setup: $25,000\n\nMedRevolve merchant account:\n✅ $2,999/mo. Everything included. Live in about 7 days.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
-    image_url: "https://images.unsplash.com/photo-1553877615-30c73e63cf53?w=1080&h=1080&fit=crop",
-    type: "b2b_static_ad"
-  },
-  {
-    message: `🔑 3 MYTHS stopping you from owning a telehealth business:\n\n❌ "I need a medical license" — FALSE. MedRevolve provides licensed providers.\n❌ "HIPAA is too complex" — FALSE. It's built in.\n❌ "I can't afford startup costs" — FALSE. $2,999/mo, zero build costs.\n\nThe only thing stopping you is this post.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com/for-business`,
+    message: `🔑 3 things operators get wrong about launching telehealth\n\n❌ Assuming one clinician covers every state — licensure is state by state.\n❌ Treating compliance as a website banner — it is a BAA, an audit trail and signed agreements.\n❌ Buying ads before a provider and a pharmacy can actually serve the patient.\n\nWe build in that order. Pricing is confirmed on a scoping call.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?w=1080&h=1080&fit=crop",
     type: "b2b_static_ad"
   },
   {
-    message: `🤝 PARTNER PROGRAM: Earn $500 per merchant you refer\n\nKnow someone who should own a MedRevolve telehealth business?\n\nRefer them → they sign → you earn $500.\nNo cap. Top partners earn $5,000–$10,000/month.\n\n📞 Get your referral code: medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
+    message: `🤝 Partner referrals\n\nIf you refer an operator who signs, we pay a referral fee under a written agreement. Terms, eligibility and timing are set in that agreement — not in a post.\n\nWe do not publish earnings figures or projections.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1080&h=1080&fit=crop",
     type: "b2b_promo"
   },
   {
-    message: `⚡ LIVE DEMO: See a MedRevolve merchant platform in action\n\nWhat's included:\n→ Custom-branded telehealth website\n→ Automated GLP-1 consultation booking\n→ Built-in e-commerce (supplements + Rx)\n→ Provider dashboard + SOAP notes\n→ Automated billing & compliance\n\n📞 Book your demo: medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
+    message: `⚡ LIVE DEMO: a MedRevolve platform in action\n\nWhat you will see:\n→ Custom-branded site\n→ Intake and eligibility checks\n→ Provider review queue\n→ Prescription routing rules\n→ Billing, audit log and reporting\n\n📞 Book a demo: medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1576091160550-217358c7db81?w=1080&h=1080&fit=crop",
     type: "b2b_promo"
   },
   {
-    message: `🏆 If you're a gym owner, chiropractor, nurse practitioner, med spa owner, or health coach —\n\nYou can ADD telehealth GLP-1 revenue to your existing business with MedRevolve.\n\nNo new licenses. No overhead. New revenue stream.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
+    message: `🏆 Gym owners, chiropractors, nurse practitioners, med spa owners, health coaches\n\nAdding telehealth services means adding a clinical structure: licensed clinicians, a physician-owned practice, a pharmacy partner and the agreements behind each.\n\nWe build that structure. We do not promise a revenue stream.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1080&h=1080&fit=crop",
     type: "b2b_static_ad"
   },
-  // ── COMPLIANCE (6 posts) ────────────────────────────────────────────────
+
+  // ── COMPLIANCE ──────────────────────────────────────────────────────────
   {
-    message: `⚠️ Is your telehealth business HIPAA compliant?\n\nMost new telehealth businesses fail their first audit.\n\nCommon violations:\n❌ No BAA with vendors\n❌ Unencrypted patient data\n❌ Missing consent forms\n❌ No breach policy\n\nMedRevolve merchants are FULLY covered — compliance built in.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
+    message: `⚠️ Is your telehealth business HIPAA-aligned?\n\nThe usual gaps:\n❌ No BAA with vendors\n❌ Unencrypted patient data\n❌ Missing consent forms\n❌ No breach policy\n❌ No audit trail for access changes\n\nMedRevolve ships the structure: BAAs, consent, encryption and an audit log.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=1080&h=1080&fit=crop",
     type: "compliance_ad"
   },
   {
-    message: `🔒 I almost lost my telehealth business to a DEA audit.\n\nNo compliance framework. Just hope.\n\nThen MedRevolve walked me through everything:\n✅ State-by-state prescribing laws\n✅ Compound pharmacy documentation\n✅ Provider credentialing\n✅ Patient record encryption\n\nOne year later. Zero violations. $40K/month.\n\n📞 Don't learn the hard way: medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
+    message: `🔒 What a compliance framework actually contains\n\n✅ State-by-state prescribing rules\n✅ Compounding pharmacy documentation\n✅ Provider credentialing files\n✅ Patient record encryption\n✅ Access changes written to an audit log\n\nNo one can promise you zero violations. What you can have is evidence that you built it properly.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1080&h=1080&fit=crop",
-    type: "compliance_ugc"
+    type: "compliance_ad"
   },
   {
-    message: `📋 COMPLIANCE CHECKLIST for GLP-1 Businesses\n\nBefore you sell ONE prescription:\n☐ Licensed prescribers in every state\n☐ State-licensed 503A pharmacy\n☐ Patient consent documentation\n☐ HIPAA tech stack\n☐ DEA protocols\n☐ FTC advertising compliance\n\nThis takes months to build alone. MedRevolve has it ALL pre-built.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
+    message: `📋 CHECKLIST before you take one prescription\n\n☐ Prescriber licensed in the patient's state\n☐ State-licensed 503A pharmacy\n☐ Patient consent documented\n☐ HIPAA-aligned tech stack\n☐ Controlled-substance rules where relevant\n☐ Advertising that makes no efficacy claim\n\nThat is the checklist we run.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1080&h=1080&fit=crop",
     type: "compliance_ad"
   },
   {
-    message: `🏛️ GLP-1 regulations shifted in 14 states this year alone.\n\nAre you keeping up?\n\nMedRevolve monitors:\n→ State telehealth prescribing laws\n→ FDA compound pharmacy guidance\n→ DEA controlled substance rules\n→ HIPAA updates\n\nSo you don't have to. Focus on patients.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
+    message: `🏛️ Telehealth rules keep moving, state by state.\n\nMedRevolve tracks:\n→ State telehealth prescribing rules\n→ Compounding pharmacy guidance\n→ Controlled-substance requirements\n→ HIPAA obligations\n\nSo the platform you launch on does not go stale.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1551434678-e076c223a69c?w=1080&h=1080&fit=crop",
     type: "compliance_ad"
   },
   {
-    message: `✅ Your compliance package includes:\n\n📁 Patient intake forms (state-specific)\n📁 Informed consent templates\n📁 HIPAA privacy notices\n📁 BAA templates for all vendors\n📁 Prescription tracking logs\n📁 Audit response playbooks\n\n$50,000+ in legal work — included in your MedRevolve platform.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
-    image_url: "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=1080&h=1080&fit=crop",
-    type: "compliance_ad"
-  },
-  {
-    message: `🚨 Selling compounded medications without proper oversight = federal crime.\n\nThe FDA, DEA, and your state medical board are watching.\n\nMedRevolve keeps you protected:\n✅ State-licensed 503A pharmacy network\n✅ Provider-supervised prescribing only\n✅ All orders medically supervised\n\nRun a real business. Stay protected.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
+    message: `🚨 Compounded medication, stated plainly\n\nA compounded product is prepared by a state-licensed 503A pharmacy under a patient-specific prescription. It is not FDA-approved as a finished product, and it is never presented as equivalent to a brand medicine.\n\nThat is the language we use, and we audit partner pages for it.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?w=1080&h=1080&fit=crop",
     type: "compliance_warning"
   },
-  // ── UGC PATIENT (8 posts) ───────────────────────────────────────────────
+
+  // ── PATIENT-FACING PROCESS ──────────────────────────────────────────────
   {
-    message: `🔗 I booked a demo on a Tuesday.\n\nBy Thursday I had my GLP-1 prescription.\n\nNo doctor's office. No 6-week waitlist. No insurance battle.\n\nJust a 15-minute video call and done.\n\n🔗 Book a demo: medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
+    message: `🔗 How care works here\n\nA short intake. A clinician licensed in your state reads it. You get a decision in writing — a plan, or the reason a plan is not appropriate.\n\nNothing is charged before that decision.\n\n📞 medrevolve.com\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1576091160550-217358c7db81?w=1080&h=1080&fit=crop",
-    type: "ugc_patient"
+    type: "patient_process"
   },
   {
-    message: `💉 67 days. 22 pounds. One phone call.\n\nI called MedRevolve after seeing them on social media.\n\nWeek 2: Semaglutide arrived at my door\nWeek 8: Down 22 lbs, energy through the roof\n\nGLP-1 changed the equation completely.\n\n📞 Your consult is FREE: medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
-    image_url: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1080&h=1080&fit=crop",
-    type: "ugc_patient"
-  },
-  {
-    message: `⚡ Men — your energy CAN come back.\n\nTRT through MedRevolve:\n→ Bloodwork ordered online\n→ Men's health specialist consult\n→ Testosterone shipped to your door\n→ Ongoing monitoring\n\nI wish I called sooner.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
+    message: `⚡ Men: the afternoon wall is a reason to look at numbers, not to buy a supplement.\n\nLabs where a clinician needs them. A review of sleep, training and stress. Testosterone is a controlled substance and is never prescribed on a hunch.\n\n📞 medrevolve.com\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1080&h=1080&fit=crop",
-    type: "ugc_mens_health"
+    type: "patient_process"
   },
   {
-    message: `🌸 Finally — a platform that takes women's health seriously.\n\nBHRT, hormone balance, menopause support. Licensed female providers. Actual answers.\n\nNo "just take birth control" dismissal.\n\nBook today:\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
+    message: `🌸 Perimenopause is not a personality change.\n\nSleep, mood, cycles and temperature reviewed together by a clinician who treats this stage as its own thing. Hormone therapy is not right for everyone, and the risks are named in writing.\n\n📞 medrevolve.com\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=1080&h=1080&fit=crop",
-    type: "ugc_womens_health"
+    type: "patient_process"
   },
   {
-    message: `🙋 Honest review after 3 months with MedRevolve:\n\n✅ Prescription in 48 hours\n✅ Provider actually answers messages\n✅ Discreet packaging\n✅ Monthly follow-ups included\n✅ WAY cheaper than my old clinic\n\n10/10. Recommend to everyone.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
-    image_url: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1080&h=1080&fit=crop",
-    type: "ugc_review"
-  },
-  {
-    message: `🔬 Peptides. GLP-1. TRT. HGH. All online.\n\nMedRevolve connects you to licensed providers who understand optimization — not just symptom management.\n\nReady to perform at 100%?\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
+    message: `🔬 What we will not do\n\nWe will not publish patient quotes, before-and-after images or average results. We will not promise a prescription, a timeline or an outcome.\n\nWe will show you the process, the credentials and the safety steps.\n\n📞 medrevolve.com\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1553877615-30c73e63cf53?w=1080&h=1080&fit=crop",
-    type: "ugc_biohacking"
+    type: "patient_process"
   },
   {
-    message: `📦 My GLP-1 kit arrived in 3 days.\n\nDiscreet packaging. Everything labeled. Provider already scheduled my follow-up.\n\nThis is what healthcare SHOULD look like.\n\n📞 Start today: medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
-    image_url: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1080&h=1080&fit=crop",
-    type: "ugc_patient"
-  },
-  {
-    message: `🚨 TIRED OF BEING IGNORED BY YOUR DOCTOR?\n\nMedRevolve providers actually listen. Same-day telehealth consults for GLP-1, TRT, hormones, peptides.\n\nNo insurance drama. No gatekeeping. Real results.\n\n📞 Call NOW: medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
+    message: `🚨 Tired of being rushed through a seven-minute visit?\n\nHere the intake is written, the review is by a clinician licensed in your state, and the decision comes back in writing. Some people are told no, and that is a real answer.\n\n📞 medrevolve.com\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1576091160550-217358c7db81?w=1080&h=1080&fit=crop",
-    type: "ugc_patient"
+    type: "patient_process"
   },
-  // ── PROMOS & OFFERS (8 posts) ────────────────────────────────────────────
+
+  // ── B2B OFFERS ──────────────────────────────────────────────────────────
   {
-    message: `🎁 FREE: 60-Min Merchant Strategy Session ($500 value)\n\nThis week only — book a FREE session with our merchant success team:\n→ Full platform demo\n→ Custom revenue projections\n→ No pressure, no obligation\n\nOnly 5 spots per week.\n\n📞 Book yours NOW: medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
+    message: `🎁 A merchant strategy session\n\nBook a session with our team: platform walkthrough, the agreements your launch needs, and the states you can actually serve first.\n\nNo projections, no pressure. Pricing is confirmed on a scoping call.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?w=1080&h=1080&fit=crop",
-    type: "promo_free_offer"
+    type: "promo_offer"
   },
   {
-    message: `💊 GLP-1 Consultation — $199\n\nNo insurance needed.\nNo referral needed.\nNo waiting room.\n\nWhat you get:\n→ 1-on-1 video consult with licensed MD\n→ Full health assessment\n→ GLP-1 prescription if appropriate\n→ 30-day supply shipped to your door\n\n📞 Book: medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
-    image_url: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1080&h=1080&fit=crop",
-    type: "promo_patient_offer"
-  },
-  {
-    message: `⚡ FLASH DEAL: GLP-1 Starter Pack — $299\n\n✅ Initial telehealth consultation\n✅ 30-day semaglutide supply\n✅ Injection training guide\n✅ 2 follow-up check-ins\n✅ Nutrition protocol\n\nLimited to 50 patients.\n\n📞 medrevolve.com/ForBusiness — call NOW\n🌐 medrevolve.com`,
-    image_url: "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=1080&h=1080&fit=crop",
-    type: "promo_flash"
-  },
-  {
-    message: `📊 MedRevolve Merchant ROI — Real Numbers\n\nAverage merchant month 1: $12,000\nAverage merchant month 6: $45,000+\nPlatform cost: $2,999/mo\n\nThat's a 15x return on investment.\n\n📞 Run the numbers with us: medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
+    message: `📊 We do not publish merchant revenue figures, and we will not quote one to you.\n\nWhat we will walk through: your state footprint, the clinicians available there, the pharmacy agreement, and what has to be signed before a patient can be treated.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1080&h=1080&fit=crop",
-    type: "promo_roi"
+    type: "promo_process"
   },
   {
-    message: `🎯 LIMITED SPOTS: MedRevolve Merchant Onboarding\n\nWe only accept 10 new merchants per month.\n\n$2,999/mo includes:\n✅ Telehealth platform\n✅ GLP-1 + Rx access\n✅ Full compliance\n✅ Provider network\n✅ Marketing assets\n✅ Dedicated account manager\n\n📞 RESERVE YOUR SPOT: medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
+    message: `🎯 MedRevolve merchant onboarding\n\nWhat a launch includes:\n✅ Telehealth platform under your brand\n✅ Clinicians licensed state by state\n✅ Prescription routing where a partner is licensed\n✅ Compliance structure and document review\n✅ Marketing assets you approve before publishing\n\nNo artificial scarcity. Pricing is confirmed on a scoping call.\n\n📞 Apply: medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1080&h=1080&fit=crop",
-    type: "promo_limited"
+    type: "promo_onboarding"
   },
   {
-    message: `🌐 Q2 BUNDLE — Save $500/mo\n\nTelehealth Platform + Compliance + Marketing Kit\n\nNormal: $3,499/mo\nQ2 price: $2,999/mo\n\nIncludes:\n→ White-label telehealth platform\n→ Full compliance framework\n→ 100 done-for-you social posts/month\n→ Google Ads setup\n→ Patient acquisition funnel\n\n📞 Lock in Q2 pricing: medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
-    image_url: "https://images.unsplash.com/photo-1553877615-30c73e63cf53?w=1080&h=1080&fit=crop",
-    type: "promo_bundle"
-  },
-  {
-    message: `💸 FIRST MONTH FREE — For Qualifying Merchants\n\nOpen 10+ patient accounts in your first 30 days → we credit your first month back.\n\n$2,999 back in your pocket.\n\nMost merchants hit 10 patients in week 1.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
-    image_url: "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=1080&h=1080&fit=crop",
-    type: "promo_first_month"
-  },
-  {
-    message: `🩺 TELEHEALTH IS THE FUTURE.\n\n$500 billion market by 2030.\nGLP-1 alone is a $100 billion industry.\n\nThe question isn't IF you should be in this space.\n\nThe question is: Are you going to build it alone or launch in about 7 days with MedRevolve?\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
+    message: `🩺 Telehealth rewards operators who get the clinical structure right first.\n\nThree questions decide a launch: which states, which clinicians, which pharmacy — with a signed agreement behind each.\n\nThat is what we build. Pricing and timing are confirmed on a scoping call.\n\n📞 medrevolve.com/ForBusiness\n🌐 medrevolve.com`,
     image_url: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1080&h=1080&fit=crop",
     type: "promo_vision"
   }
@@ -236,9 +199,9 @@ Deno.serve(async (req) => {
           directCount++;
           success = true;
           method = `direct_graph_api (${result.page})`;
-          console.log(`[✅ ${i+1}/30] Direct Facebook: ${result.id} | page: ${result.page}`);
+          console.log(`[✅ ${i + 1}/${BLAST_CONTENT.length}] Direct Facebook: ${result.id} | page: ${result.page}`);
         } catch (fbErr) {
-          console.error(`[⚠️ ${i+1}/30] Direct Facebook failed: ${fbErr.message} — trying Zapier...`);
+          console.error(`[⚠️ ${i + 1}/${BLAST_CONTENT.length}] Direct Facebook failed: ${fbErr.message} — trying Zapier...`);
         }
       }
 
@@ -264,12 +227,12 @@ Deno.serve(async (req) => {
             zapierCount++;
             success = true;
             method = 'zapier_relay';
-            console.log(`[✅ ${i+1}/30] Zapier relay OK`);
+            console.log(`[✅ ${i + 1}/${BLAST_CONTENT.length}] Zapier relay OK`);
           } else {
-            console.error(`[❌ ${i+1}/30] Zapier failed: ${zapRes.status}`);
+            console.error(`[❌ ${i + 1}/${BLAST_CONTENT.length}] Zapier failed: ${zapRes.status}`);
           }
         } catch (zapErr) {
-          console.error(`[❌ ${i+1}/30] Zapier error: ${zapErr.message}`);
+          console.error(`[❌ ${i + 1}/${BLAST_CONTENT.length}] Zapier error: ${zapErr.message}`);
         }
       }
 
@@ -284,15 +247,15 @@ Deno.serve(async (req) => {
         status: success ? 'published' : 'failed',
         published_at: success ? new Date().toISOString() : null,
         notes: success
-          ? `God Mode Blast #${i+1}/30 | type:${post.type} | method:${method}`
-          : `God Mode Blast #${i+1}/30 | All methods failed`
+          ? `God Mode Blast #${i + 1}/${BLAST_CONTENT.length} | type:${post.type} | method:${method}`
+          : `God Mode Blast #${i + 1}/${BLAST_CONTENT.length} | All methods failed`
       });
 
       results.push({ post: i + 1, type: post.type, success, method, fbPostId });
 
       // Small delay
       if (i < BLAST_CONTENT.length - 1) {
-        await new Promise(r => setTimeout(r, 600));
+        await new Promise((r) => setTimeout(r, 600));
       }
     }
 

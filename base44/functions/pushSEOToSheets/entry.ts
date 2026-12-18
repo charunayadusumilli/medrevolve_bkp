@@ -57,7 +57,7 @@ const SEO_KEYWORDS = [
   ['hipaa compliant telehealth platform B2B', 580, 'LOW', '/ForBusiness', 'H3'],
   ['legitscript telehealth platform', 380, 'LOW', '/ForBusiness', 'H3'],
   ['503a pharmacy telehealth integration', 260, 'LOW', '/ForBusiness', 'H3'],
-  ['telehealth platform all 50 states', 620, 'LOW', '/ForBusiness', 'H2'],
+  ['telehealth platform state-by-state coverage', 480, 'LOW', '/ForBusiness', 'H2'],
   ['telehealth startup platform', 980, 'MEDIUM', '/HowItWorks', 'H2'],
   ['wellness clinic telehealth software', 740, 'LOW', '/for-med-spas', 'H3'],
   ['entrepreneurial telehealth platform', 360, 'LOW', '/MerchantOnboarding', 'CTA'],

@@ -40,7 +40,7 @@ const COMPLIANCE_BADGES = [
   { label: 'Surescripts Integrated', icon: FileText },
   { label: 'SOC 2 Type II', icon: Lock },
   { label: 'DEA Compliant', icon: Shield },
-  { label: '50-State Licensed', icon: Globe },
+  { label: 'State-Licensed', icon: Globe },
   { label: 'State-Licensed 503A Pharmacies', icon: CheckCircle },
   { label: '503A/B Compounding', icon: Pill },
 ];
@@ -49,8 +49,8 @@ const JOURNEY_STEPS = [
   { step: '01', icon: ClipboardList, tag: 'Intake', title: 'Tell Us About You', subtitle: 'Smart health intake — 3 minutes.', body: 'Complete a dynamic questionnaire tailored to your treatment goal. Upload labs, photos, or documents. Everything is encrypted and HIPAA-compliant.', bullets: ['Condition-specific forms', 'Photo & document upload', 'Insurance verification', 'Secure, private, encrypted'], color: '#4A6741', img: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=700&q=80' },
   { step: '02', icon: Video, tag: 'Consultation', title: 'Meet Your Provider', subtitle: 'Same-day or next-day appointments.', body: 'Connect via secure video or phone with a licensed MD, NP, or PA. Your provider reviews your intake and builds a personalized protocol.', bullets: ['Licensed in your state', 'Video, phone, or async', 'AI-assisted clinical notes', 'Full EMR access'], color: '#2D6A9F', img: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=700&q=80' },
   { step: '03', icon: FileText, tag: 'Prescription', title: 'Your Rx — Issued Instantly', subtitle: 'E-prescribing with full clinical decision support.', body: 'Prescriptions are issued digitally. Drug interaction checks, ICD-10 coding, and dosage guidance happen automatically.', bullets: ['Surescripts certified', 'Drug interaction checks', 'AI ICD-10 coding', 'Digital Rx records'], color: '#7B5EA7', img: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?w=700&q=80' },
-  { step: '04', icon: Pill, tag: 'Pharmacy', title: 'Routed to a Verified Pharmacy', subtitle: 'Compounding, commercial, specialty — nationwide.', body: 'Your prescription is automatically routed to our state-licensed 503A pharmacy network.', bullets: ['State-licensed 503A pharmacies', 'Where partners are licensed', 'Real-time order tracking'], color: '#B85C38', img: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=700&q=80' },
-  { step: '05', icon: Truck, tag: 'Delivery', title: 'Delivered to Your Door', subtitle: '2–5 day nationwide delivery.', body: 'Medications ship direct with cold-chain handling, temperature logs, and custom-branded packaging. Real-time tracking via SMS and email.', bullets: ['Cold-chain compliant', 'Custom branded packaging', 'SMS + email tracking', '2–5 day nationwide'], color: '#2D7D6B', img: 'https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?w=700&q=80' },
+  { step: '04', icon: Pill, tag: 'Pharmacy', title: 'Routed to a Verified Pharmacy', subtitle: 'Compounding, commercial, specialty — where the partner is licensed.', body: 'Your prescription is automatically routed to our state-licensed 503A pharmacy network.', bullets: ['State-licensed 503A pharmacies', 'Where partners are licensed', 'Real-time order tracking'], color: '#B85C38', img: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=700&q=80' },
+  { step: '05', icon: Truck, tag: 'Delivery', title: 'Delivered to Your Door', subtitle: 'Tracked delivery where shipping is permitted.', body: 'Medications ship direct with cold-chain handling where required, temperature logs, and custom-branded packaging. Real-time tracking via SMS and email.', bullets: ['Cold-chain compliant', 'Custom branded packaging', 'SMS + email tracking', 'State eligibility confirmed at checkout'], color: '#2D7D6B', img: 'https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?w=700&q=80' },
   { step: '06', icon: HeartPulse, tag: 'Ongoing Care', title: 'Continued Support & Refills', subtitle: "Your health journey doesn't end at delivery.", body: 'Automatic follow-up check-ins, dosage adjustment consultations, and refill management — all from your patient portal.', bullets: ['Automatic refill reminders', 'Dosage adjustment visits', 'Secure provider messaging', 'Lab result review'], color: '#4A6741', img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&q=80' },
 ];
 
@@ -153,7 +153,7 @@ export default function Platform() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
             <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-5 py-2 mb-6">
               <Shield className="w-3.5 h-3.5 text-[#A8C99B]" />
-              <span className="text-[#A8C99B] text-xs font-bold tracking-widest uppercase">HIPAA-Compliant · 50 States · Same-Day Available</span>
+              <span className="text-[#A8C99B] text-xs font-bold tracking-widest uppercase">HIPAA-Aligned · Coverage Confirmed State by State</span>
             </div>
             <h1 className="text-5xl md:text-7xl font-black text-white mb-4 leading-none" style={{ letterSpacing: '-0.03em' }}>
               MedRevolve<br />

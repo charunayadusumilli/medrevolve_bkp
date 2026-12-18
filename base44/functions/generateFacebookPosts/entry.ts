@@ -16,7 +16,7 @@ Deno.serve(async (req) => {
       - Pain points: Licensing, compliance, EHR, billing ($200k+ startup)
       - Solution: MedRevolve done-for-you platform
       - Features: Custom branded app, Licensed providers, HIPAA compliance
-      - Pricing: $2,999/month all-inclusive
+      - Pricing: never state a price or a launch date; pricing is confirmed on a scoping call
       - CTA: "Book a demo at medrevolve.com/ForBusiness or visit medrevolve.com/for-business"
       - Professional tone, 5-7 hashtags`,
       

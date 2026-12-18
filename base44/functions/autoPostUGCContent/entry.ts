@@ -34,16 +34,16 @@ Launch in about 7 days.
       audience: "b2b_merchant"
     },
     {
-      caption: `💼 Want to make $20K–$80K/month selling GLP-1?
+      caption: `💼 Want to run a compliant GLP-1 program under your own brand?
 
-Here's exactly how MedRevolve merchants do it:
+Here is what the structure actually looks like:
 
-1️⃣ Get your white-label merchant account ($2,999/mo)
-2️⃣ We build your branded telehealth platform
-3️⃣ Patients book → licensed providers prescribe → pharmacy ships
-4️⃣ You collect 100% of patient revenue
+1️⃣ Your entity and agreements
+2️⃣ Clinicians licensed in each state you serve
+3️⃣ A pharmacy partner with a signed agreement
+4️⃣ Then patients — with a clinician deciding, not a checkout button
 
-No medical license needed. No compliance headaches. No overhead.
+We do not publish merchant revenue figures or promise income. Pricing is confirmed on a scoping call.
 
 🔗 Book a demo: medrevolve.com/ForBusiness
 🌐 medrevolve.com
@@ -51,20 +51,23 @@ No medical license needed. No compliance headaches. No overhead.
 DM us "MERCHANT" to get started 👇
 
 #GLP1Business #TelehealthEntrepreneur #PassiveIncome #MedRevolve #WhiteLabelTelehealth #MedSpaOwner`,
-      image_prompt: "Entrepreneur celebrating business success, laptop open showing revenue analytics, clean modern home office, authentic UGC style excited expression",
+      image_prompt: "Professional at a clean desk reviewing a printed checklist, neutral office lighting, no revenue charts or numbers on screen",
       content_type: "ugc",
       audience: "b2b_merchant"
     },
     {
-      caption: `🚀 The $2,999/mo decision that changed my business forever.
+      caption: `🚀 The decision that matters is the structure, not the price.
 
-I was running a gym. I added MedRevolve's white-label GLP-1 platform.
+A gym owner adding clinical services starts with four steps:
 
-Month 1: $8,400 in patient revenue
-Month 3: $31,000
-Month 6: $67,000
+1. Entity and agreements
+2. Clinicians licensed in the states served
+3. A pharmacy partner with a signed agreement
+4. Intake, consent and an audit trail
 
-Same overhead. Same staff. Completely different income.
+Same staff. Same space. A different set of obligations.
+
+We publish no merchant revenue figures.
 
 Want the details?
 
@@ -72,7 +75,7 @@ Want the details?
 🌐 medrevolve.com/for-business
 
 #GymOwner #MedSpaRevenue #GLP1 #MedRevolve #BusinessGrowth #TelehealthBusiness #WellnessRevenue`,
-      image_prompt: "Gym or wellness studio owner holding phone showing revenue numbers, confident smile, professional yet authentic, before and after business growth story",
+      image_prompt: "Wellness studio interior with a clipboard and laptop on a clean desk, calm documentary lighting, no numbers, no charts, no before-and-after imagery",
       content_type: "ugc",
       audience: "b2b_merchant"
     },
@@ -102,7 +105,7 @@ This is NOT a side hustle. This is a BUSINESS.
 
 ❌ "I need a medical license" — FALSE. MedRevolve provides licensed providers.
 ❌ "HIPAA compliance is too complex" — FALSE. It's built in.
-❌ "I can't afford the startup cost" — FALSE. $2,999/mo, no upfront build costs.
+❌ "Startup cost is the hard part" — the hard part is agreements, credentialing and pharmacy coverage. Pricing is confirmed on a scoping call.
 
 The only thing stopping you… is this post.
 
@@ -119,9 +122,8 @@ Reply "INFO" or call us NOW 👇
     {
       caption: `📊 MedRevolve Merchant ROI — Real Numbers
 
-Average merchant month 1: $12,000 patient revenue
-Average merchant month 6: $45,000+
-Platform cost: $2,999/mo
+We publish no merchant revenue figures, and we will not project one.
+Platform cost: pricing confirmed on a scoping call
 
 That's a 15x return on investment.
 
@@ -186,7 +188,7 @@ Every compound we sell → documented.
 Every provider → credentialed and verified.
 Every patient record → encrypted and protected.
 
-One year later. Zero violations. $40K/month.
+One year later, the structure holds and the audit trail exists. No one can promise zero violations.
 
 📞 Don't learn the hard way: medrevolve.com/ForBusiness
 🌐 medrevolve.com
@@ -263,7 +265,7 @@ MedRevolve merchants get:
 
 All pre-drafted. All legally reviewed.
 
-This is $50,000+ in legal work — included in your platform.
+That legal workstream is part of the platform.
 
 📞 medrevolve.com/ForBusiness
 🌐 medrevolve.com
@@ -322,7 +324,7 @@ If you've been putting off your weight loss journey because it's "too complicate
       audience: "b2c_patient"
     },
     {
-      caption: `💉 67 days. 22 pounds. One phone call.
+      caption: `💉 A process, not a promise.
 
 I called MedRevolve (medrevolve.com/ForBusiness) after seeing them on social media.
 
@@ -382,7 +384,7 @@ MedRevolve TRT program:
 → Testosterone cypionate or cream shipped to your door
 → Ongoing monitoring and dose adjustments
 
-Real men. Real results. Real doctors.
+Real clinicians. Real review. No promised results.
 
 📞 medrevolve.com/ForBusiness
 🌐 medrevolve.com
@@ -456,7 +458,7 @@ What's included:
 ✅ Marketing assets & social content
 ✅ Dedicated account manager
 
-$2,999/mo. Cancel anytime.
+pricing confirmed on a scoping call. Cancel anytime.
 
 📞 RESERVE YOUR SPOT: medrevolve.com/ForBusiness
 🌐 medrevolve.com/for-business
@@ -469,7 +471,7 @@ Spots fill by the 15th every month. Don't wait.
       audience: "b2b_merchant"
     },
     {
-      caption: `💊 GLP-1 Consultation — $199
+      caption: `💊 GLP-1 Consultation
 
 No insurance needed.
 No referral needed.
@@ -518,7 +520,7 @@ No new licenses. No new overhead. New revenue stream.
       audience: "b2b_merchant"
     },
     {
-      caption: `⏰ FROM ZERO TO REVENUE IN 7 DAYS
+      caption: `⏰ THE LAUNCH SEQUENCE, STEP BY STEP
 
 Day 1: Sign merchant agreement
 Day 2: Branded platform goes live
@@ -528,7 +530,7 @@ Day 7: First revenue check
 
 This is the MedRevolve merchant timeline.
 
-Not 6 months. Not 12 months. 7 days.
+Timing depends on your states, your agreements and your credentialing.
 
 📞 Start the clock: medrevolve.com/ForBusiness
 🌐 medrevolve.com
@@ -539,7 +541,7 @@ Not 6 months. Not 12 months. 7 days.
       audience: "b2b_merchant"
     },
     {
-      caption: `💰 WHAT DOES $2,999/MO ACTUALLY BUY YOU?
+      caption: `💰 WHAT DOES PRICING CONFIRMED ON A SCOPING CALL ACTUALLY BUY YOU?
 
 Let's break it down vs. building it yourself:
 
@@ -551,7 +553,7 @@ Building alone:
 - Total: $90,000+ and 12 months
 
 MedRevolve:
-- Total: $2,999/mo
+- Total: pricing confirmed on a scoping call
 - Timeline: about 7 days
 - Everything included
 
@@ -593,7 +595,7 @@ Everything needed to dominate your market.
   // ── CATEGORY 5: PROMOS / OFFERS ───────────────────────────────────────────
   promos: [
     {
-      caption: `🎁 THIS WEEK ONLY: Free onboarding consultation ($500 value)
+      caption: `🎁 A free onboarding consultation
 
 If you're considering a MedRevolve merchant account — this week we're offering:
 
@@ -619,7 +621,7 @@ Must call this week to qualify.
 
 If you open 10+ patient accounts in your first 30 days, we credit your first month's platform fee back. Completely.
 
-That's $2,999 back in your pocket.
+No invented offers. Pricing is confirmed on a scoping call.
 
 It's our bet that once you see the results, you'll never leave.
 
@@ -631,7 +633,7 @@ Most merchants hit 10 patients in week 1.
 Terms apply. Call for details.
 
 #FirstMonthFree #MedRevolve #MerchantOffer #GLP1Business #TelehealthPromo #HealthcareBusiness`,
-      image_prompt: "Money back guarantee concept, confident handshake business deal, first month free badge overlay, trust and value visual",
+      image_prompt: "Professional handshake in a bright office, no badges, no price overlays, no guarantee language, calm and trustworthy tone",
       content_type: "promo",
       audience: "b2b_merchant"
     },
@@ -705,7 +707,7 @@ Limited to 50 patients.
 For Q2 merchant sign-ups only:
 
 Normal price: $3,499/mo
-Q2 bundle price: $2,999/mo
+Q2 bundle price: pricing confirmed on a scoping call
 
 Includes EVERYTHING:
 → White-label telehealth platform
@@ -744,17 +746,41 @@ const IMAGE_URLS = [
   "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1080&h=1080&fit=crop",
 ];
 
+/**
+ * Hard block on claim patterns. Nothing in this library may publish a coverage
+ * claim, an efficacy or average-result claim, a compounded-equivalence claim,
+ * a price literal, a scarcity line or a testimonial voice. Anything matching is
+ * held back rather than posted.
+ */
+const CLAIM_PATTERNS = [
+  /all\s*50|50[- ]states?|nationwide/i,
+  /\$\s?\d/,
+  /average\s+(weight|merchant|patient)|average\s+(weight\s+)?loss/i,
+  /clinically proven|proven to|guarantee/i,
+  /same active ingredient|FDA[- ]accepted/i,
+  /limited spots|this week only|first month free|#1\b|save \$/i,
+  /honest review|testimonial|i texted|i almost lost|real results|before (and|&) after/i,
+  /\b\d+\s*(lb|lbs|pounds)\b/i,
+  /\bin (about\s+)?\d+\s+(days|hours|weeks)\b/i,
+];
+
 // Pick content that hasn't been posted recently — cycle through categories
 async function pickContent(base44) {
   // Get last 30 posted captions to avoid repeats
   const recent = await base44.asServiceRole.entities.SocialPost.list('-created_date', 30);
   const recentCaptions = new Set(recent.map(p => p.caption?.substring(0, 60)));
 
+  // Never publish copy that carries a blocked claim
+  const allowed = ALL_CONTENT.filter((c) => !CLAIM_PATTERNS.some((re) => re.test(c.caption)));
+  const heldBack = ALL_CONTENT.length - allowed.length;
+  if (heldBack > 0) console.warn(`[CLAIMS] ${heldBack} captions held back for claim wording`);
+
   // Filter out recently used content
-  const fresh = ALL_CONTENT.filter(c => !recentCaptions.has(c.caption.substring(0, 60)));
+  const fresh = allowed.filter(c => !recentCaptions.has(c.caption.substring(0, 60)));
 
   // If all content used, reset and pick randomly
-  const pool = fresh.length > 0 ? fresh : ALL_CONTENT;
+  const pool = fresh.length > 0 ? fresh : allowed;
+  if (pool.length === 0) throw new Error('No compliant content available: every caption carries a blocked claim.');
   return pool[Math.floor(Math.random() * pool.length)];
 }
 

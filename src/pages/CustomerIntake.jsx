@@ -305,7 +305,7 @@ export default function CustomerIntake() {
                   >
                     <div className="text-center mb-6">
                       <h2 className="text-2xl font-medium text-[#2D3A2D] mb-2">Where should we deliver?</h2>
-                      <p className="text-[#5A6B5A]">We ship nationwide, discreetly</p>
+                      <p className="text-[#5A6B5A]">Shipping eligibility confirmed by state</p>
                     </div>
 
                     <div>

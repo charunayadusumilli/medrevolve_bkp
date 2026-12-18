@@ -37,7 +37,7 @@ export default function DTCFinalCTA() {
             </a>
           </div>
 
-          <p className="text-white/50 text-xs mt-6">No insurance required · Cancel anytime · All 50 states</p>
+          <p className="text-white/50 text-xs mt-6">No insurance required · Cancel anytime · Coverage confirmed state by state</p>
         </motion.div>
       </div>
     </section>

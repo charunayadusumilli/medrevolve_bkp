@@ -98,7 +98,7 @@ All assets follow the format: `[platform]-[type]-[dimensions].[ext]`
 - Keep MedRevolve logotype consistent
 - Use moss green for compliance status (OK)
 - Use rust brown for accents and italic text
-- Display key metrics: 200+ merchants, 50 states, 7-day launch
+- Display key metrics: partner operators, state-by-state coverage, a confirmed launch timeline
 
 ### Don'ts ✗
 - Don't stretch or distort logos
@@ -186,7 +186,7 @@ May 2026
 v2.0 — Updated positioning to white-label telehealth platform (broader than peptide/GLP)
 - Updated all copy to reflect: telehealth, GLP-1, RUO, supplements
 - Added MedRevolve University certification messaging
-- Emphasized 200+ merchants, 200+ providers, 50 states, 7-day launch
+- Emphasized partner operators, 200+ providers, state-by-state coverage, a confirmed launch timeline
 - Removed peptide-only language
 
 v1.0 — Initial launch kit (Facebook, Instagram, LinkedIn, YouTube, Twitter/X)

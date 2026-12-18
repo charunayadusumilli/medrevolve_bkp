@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Zap, Layers, Headphones, ShieldCheck } from 'lucide-react';
 
 const REASONS = [
-  { icon: Zap, title: '7-Day Launch', body: 'Live in a week, not a quarter.' },
+  { icon: Zap, title: 'Launch Sequence', body: 'Agreements, credentialing, pharmacy, then patients. Timing confirmed per state.' },
   { icon: Layers, title: 'One Platform Instead of Five Vendors', body: 'Intake, clinicians, payments, pharmacy, CRM, and compliance in one place.' },
   { icon: Headphones, title: '24/7 Support to Resolution', body: 'A team that stays on the issue until it is closed.' },
   { icon: ShieldCheck, title: 'Compliance as a Feature', body: 'Monitoring and audit-ready documentation built into the platform.' },

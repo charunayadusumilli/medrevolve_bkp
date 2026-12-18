@@ -15,7 +15,7 @@ const OFFERS = [
   },
   {
     title: 'Pharmacy integrations',
-    body: 'Licensed pharmacies can connect to MedRevolve to receive and fulfill orders, with 50-state coverage through our pharmacy partners.',
+    body: 'Licensed pharmacies can connect to MedRevolve to receive and fulfill orders. Coverage is confirmed state by state with each pharmacy partner before any order routes.',
   },
 ];
 

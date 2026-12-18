@@ -35,14 +35,14 @@ const tracks = [
     id: 'providers',
     label: 'Providers & Pharmacies',
     headline: 'Expand Your\nPractice Online',
-    description: 'Licensed physicians, NPs, and compounding pharmacies join our nationwide network. Flexible models, full compliance support.',
+    description: 'Licensed physicians, NPs and compounding pharmacies join our network, licensed state by state. Flexible models, compliance support.',
     cta: 'Apply Now',
     href: 'ProviderIntake',
     icon: Stethoscope,
     accent: 'from-blue-500 to-cyan-600',
     bg: 'bg-blue-50',
     border: 'border-blue-100',
-    tag: 'Nationwide network',
+    tag: 'State-licensed network',
   },
 ];
 

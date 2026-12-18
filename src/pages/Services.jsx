@@ -15,7 +15,7 @@ const MODULES = [
     color: '#2D6A9F',
     light: '#E8F2FB',
     title: 'Website & Storefront',
-    subtitle: 'Your branded telehealth platform, live in 7 days',
+    subtitle: 'Your branded telehealth platform, launched on a confirmed timeline',
     desc: 'A fully white-labeled, HIPAA-compliant telehealth storefront under your domain and brand — optimized for conversion, compliance, and mobile.',
     features: [
       'Custom domain (yourname.com) provisioned',

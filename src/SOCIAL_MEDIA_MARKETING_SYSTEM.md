@@ -32,7 +32,7 @@ All generated content focuses on:
 - 💊 **RUO Research Compounds**
 - 👨‍⚕️ **Provider Network** access
 - 🔒 **HIPAA Compliance**
-- 💼 **Business Opportunities** ($2,999/month)
+- 💼 **Business Opportunities** (pricing confirmed on a scoping call)
 
 ---
 
@@ -63,7 +63,7 @@ All generated content focuses on:
 
 ### **UGC Video Script Example:**
 ```
-🚀 Hook (0-3s): "I launched my own telehealth business in 7 days..."
+🚀 Hook (0-3s): "Here is what launching a telehealth business actually requires..."
 💰 Problem (3-10s): Traditional healthcare = $100k+ startup
 ✅ Solution (10-20s): MedRevolve white-label platform
 📞 CTA (20-30s): "Call medrevolve.com/ForBusiness | medrevolve.com"
@@ -71,10 +71,10 @@ All generated content focuses on:
 
 ### **Static Ad Example:**
 ```
-Headline: "Start Your Own Telehealth Business in 7 Days"
+Headline: "Start Your Own Telehealth Business, Properly"
 ✅ HIPAA Compliant
 ✅ Licensed Providers
-✅ $2,999/mo All-Inclusive
+✅ Pricing confirmed on a scoping call
 📞 medrevolve.com/ForBusiness | medrevolve.com
 ```
 

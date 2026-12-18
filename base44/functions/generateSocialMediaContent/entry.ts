@@ -29,7 +29,7 @@ Deno.serve(async (req) => {
         content_type: 'static_ad',
         prompt: `Create a high-converting static Instagram ad for MedRevolve targeting entrepreneurs. Include:
         - Headline: "Start Your Own Telehealth Business in 7 Days"
-        - Bullet points: ✅ HIPAA Compliant ✅ Licensed Providers ✅ $2,999/mo All-Inclusive
+        - Bullet points: ✅ HIPAA Compliant ✅ Licensed Providers ✅ pricing confirmed on a scoping call All-Inclusive
         - Strong CTA: "Book a demo at medrevolve.com/ForBusiness | medrevolve.com"
         - Visual description for designer (professional, medical, trustworthy)
         - Keep text under 20% of image for Facebook ad rules
@@ -53,7 +53,7 @@ Deno.serve(async (req) => {
         - Pain points: Licensing, compliance, EHR, billing, provider recruitment ($200k+ startup costs)
         - Solution: MedRevolve done-for-you platform
         - Features: Custom branded app/website, Licensed providers, HIPAA compliance, Payment processing, Marketing support
-        - Pricing: Starting at $2,999/month (all-inclusive)
+        - Pricing: Starting at pricing confirmed on a scoping callnth (all-inclusive)
         - Urgency: "Limited spots available for Q2 2026"
         - CTA: "📞 Book a demo at medrevolve.com/ForBusiness for a FREE demo" or "🌐 Visit medrevolve.com/for-business"
         - Professional yet conversational tone
@@ -83,7 +83,7 @@ Deno.serve(async (req) => {
           * 5-8s: "Compliance? ✅ Done"
           * 8-11s: "Providers? ✅ Licensed network"
           * 11-14s: "Tech? ✅ Custom platform"
-          * 14-17s: "Cost? ✅ $2,999/mo all-in"
+          * 14-17s: "Cost? ✅ pricing confirmed on a scoping call all-in"
           * 17-20s: "Ready? Book a demo at medrevolve.com/ForBusiness | medrevolve.com"
         - Include transition suggestions
         - Add on-screen text timing
@@ -97,7 +97,7 @@ Deno.serve(async (req) => {
         - Slide 2: "✅ Custom Branded App & Website" + Features list
         - Slide 3: "✅ HIPAA Compliance & Legal" + Badge icons
         - Slide 4: "✅ Licensed Provider Network" + Doctor icons
-        - Slide 5: "✅ $2,999/mo All-Inclusive" + CTA "Book a demo at medrevolve.com/ForBusiness | medrevolve.com"
+        - Slide 5: "✅ pricing confirmed on a scoping call All-Inclusive" + CTA "Book a demo at medrevolve.com/ForBusiness | medrevolve.com"
         - For each slide: Headline (max 40 chars), Subtext (max 90 chars), Visual description
         - Consistent color scheme (medical blues/greens)
         - Professional, trustworthy aesthetic`

@@ -17,7 +17,7 @@ const DEFAULT_SUBJECT = 'Join the MedRevolve Provider Network — Earn More, See
 
 const DEFAULT_BODY = `Dear Dr. [Name],
 
-We're reaching out to invite you to join MedRevolve — a fast-growing telehealth platform connecting licensed providers with patients across the country seeking personalized wellness care.
+We're reaching out to invite you to join MedRevolve — a telehealth platform connecting licensed providers with patients in the states where they hold a licence.
 
 Why join MedRevolve?
 • Flexible telehealth schedule — set your own hours

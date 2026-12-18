@@ -27,7 +27,7 @@ const INCLUDED = [
   'Automated subscription billing',
   'LegitScript-ready compliance framework',
   'Marketing assets and patient acquisition support',
-  'Dedicated launch team — go live in 7 days',
+  'Dedicated launch team — go live on a confirmed timeline',
 ];
 
 export default function WeightLossClinicPlatform() {

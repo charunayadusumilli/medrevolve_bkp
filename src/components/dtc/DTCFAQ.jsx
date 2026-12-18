@@ -10,7 +10,7 @@ const FAQS = [
   { q: 'What if I\'m not approved for treatment?', a: 'If your provider determines that treatment isn\'t appropriate for you, you\'ll only be charged for the consultation. We never charge for medication that isn\'t prescribed.' },
   { q: 'Can I cancel anytime?', a: 'Yes. All monthly subscriptions can be cancelled anytime — no long-term contracts, no cancellation fees. You\'re in control of your health journey.' },
   { q: 'Is my health information secure?', a: 'Absolutely. Our platform is HIPAA-compliant. Your health data is encrypted, never shared with third parties, and only accessible to your assigned provider and care team.' },
-  { q: 'Which states do you serve?', a: 'We operate in all 50 US states. Our provider network includes physicians licensed in every state, so you can access care wherever you are.' },
+  { q: 'Which states do you serve?', a: 'Coverage is confirmed state by state, not promised nationwide. You are matched only to a clinician licensed where you live, and if we cannot cover your state yet you are told before anything is charged.' },
 ];
 
 export default function DTCFAQ() {

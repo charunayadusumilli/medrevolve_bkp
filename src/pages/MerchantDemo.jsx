@@ -388,7 +388,7 @@ export default function MerchantDemo() {
                 </h1>
                 <p className="text-[#666] text-base max-w-2xl mx-auto mb-6 leading-relaxed">
                   Physician-prescribed, pharmacy-dispensed compounded weight management treatments.
-                  Licensed providers. Real results. No insurance required.
+                  Licensed providers. No promised outcomes. No insurance required.
                 </p>
                 <div className="flex flex-wrap gap-3 justify-center text-xs text-[#555]">
                   {['Physician Consultation Included', '503A/B Licensed Pharmacy', 'Privacy-minded'].map(t => (

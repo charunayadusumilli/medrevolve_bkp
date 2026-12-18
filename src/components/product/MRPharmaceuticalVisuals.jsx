@@ -150,7 +150,7 @@ export function MRProductGallery({ product, autoPlay = true }) {
   const [current, setCurrent] = React.useState(0);
   const visuals = [
     { type: 'pen', label: 'Auto-Injector' },
-    { type: 'lifestyle', label: 'Real Results' },
+    { type: 'lifestyle', label: 'Product detail' },
     { type: 'clinical', label: 'How It Works' },
   ];
   

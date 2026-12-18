@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 
 const METRICS = [
   { value: '7 Days', label: 'Average setup time' },
-  { value: '50 States', label: 'Provider coverage' },
+  { value: 'State', label: 'Provider coverage, confirmed per state' },
   { value: '1K+', label: 'Clinicians network' },
   { value: '503A', label: 'Licensed pharmacy partners' },
 ];

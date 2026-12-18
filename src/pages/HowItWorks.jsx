@@ -149,7 +149,7 @@ export default function HowItWorks() {
           </span>
           <h1 className="text-4xl md:text-6xl font-black text-white leading-tight mb-5">
             From Zero to Operating<br />
-            <span className="text-[#A8C99B]">Telehealth Business in 7 Days</span>
+            <span className="text-[#A8C99B]">Telehealth Business, Launched Properly</span>
           </h1>
           <p className="text-white/40 text-lg max-w-2xl mx-auto mb-8">
             Six structured phases. One infrastructure partner. Everything done for you — so you focus on growing your brand.

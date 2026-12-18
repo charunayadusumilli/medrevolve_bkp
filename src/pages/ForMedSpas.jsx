@@ -25,7 +25,7 @@ const BENEFITS = [
 
 const STATS = [
   { value: '3,600+', label: 'monthly searches for "med spa weight loss program"' },
-  { value: '$399/mo', label: 'average patient revenue per month' },
+  { value: 'Per state', label: 'coverage confirmed before launch' },
   { value: '7 days', label: 'average time to launch' },
   { value: 'Multi-state', label: 'provider network coverage' },
 ];
@@ -34,7 +34,7 @@ export default function ForMedSpas() {
   return (
     <div className="bg-white">
       <SEOHead
-        title="Launch Your Med Spa's Telehealth in 7 Days | MedRevolve"
+        title="Launch Your Med Spa's Telehealth | MedRevolve"
         description="Run your med spa with the white-label telehealth platform built for aesthetic medicine. Multi-state, ready to launch."
       />
 
@@ -134,7 +134,7 @@ export default function ForMedSpas() {
           <div className="mt-6 flex items-center justify-center gap-4 text-xs text-gray-400">
             <span className="flex items-center gap-1"><CheckCircle className="w-3 h-3 text-green-500" /> No setup fees</span>
             <span className="flex items-center gap-1"><CheckCircle className="w-3 h-3 text-green-500" /> Privacy-minded</span>
-            <span className="flex items-center gap-1"><CheckCircle className="w-3 h-3 text-green-500" /> Launch in 7 days</span>
+            <span className="flex items-center gap-1"><CheckCircle className="w-3 h-3 text-green-500" /> Launch timeline confirmed per state</span>
           </div>
         </div>
       </section>

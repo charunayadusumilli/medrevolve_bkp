@@ -29,7 +29,7 @@ ${JSON.stringify(products.map(p => ({
 Instructions:
 1. Match products to user's stated goals
 2. Consider age and gender appropriateness
-3. Prioritize FDA-approved and clinically proven options
+3. Prioritize products with an approved labelled indication; never describe a compounded product as FDA-approved or as equivalent to a brand medicine, and never claim a clinical outcome
 4. Return 3 product IDs in order of best fit
 5. Include a brief 1-sentence reason for each recommendation
 

@@ -1,40 +1,44 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Star, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 
-const stats = [
-  { value: '200+', label: 'Active Merchants', sub: 'Operating on the platform' },
-  { value: '$2.4M+', label: 'GMV Processed', sub: 'Monthly merchant volume' },
-  { value: '50K+', label: 'Patients Served', sub: 'Across all storefronts' },
-  { value: '99.9%', label: 'Uptime SLA', sub: 'Infrastructure reliability' },
-  { value: '7 Days', label: 'Avg. Time to Launch', sub: 'Onboarding to live' },
-  { value: 'HIPAA', label: 'Compliant', sub: 'Full regulatory coverage' },
+/**
+ * Platform proof strip. No merchant quotes, no revenue figures, no uptime SLA and
+ * no invented launch times: what a partner can actually verify is the structure.
+ */
+const facts = [
+  { value: 'Per state', label: 'Coverage', sub: 'Confirmed before launch' },
+  { value: 'Per entity', label: 'Payments', sub: 'Separate MID per clinic' },
+  { value: 'Provider-reviewed', label: 'Prescriptions', sub: 'No approval, no payment' },
+  { value: '503A only', label: 'Compounding', sub: 'Labelled not FDA-approved' },
+  { value: 'Audited', label: 'Access changes', sub: 'Written to the audit log' },
+  { value: 'Manual', label: 'Agreements', sub: 'Verified, never self-attested' },
 ];
 
-const testimonials = [
-  { text: 'MedRevolve gave us everything we needed to go from idea to compliant storefront in under 4 weeks. The compliance walkthrough alone saved us months of legal fees.', name: 'Elite Peptide Solutions', role: 'Merchant Partner' },
-  { text: 'The telehealth infrastructure is exactly what we needed. Patients book, providers prescribe, pharmacy ships — all through one branded experience.', name: 'WellnessFirst Clinic', role: 'Telehealth Merchant' },
-  { text: 'The combination of inventory management + auto-reorder + payment processing is a game-changer. We scaled from 50 to 800 active patients in 90 days.', name: 'NextGen Wellness', role: 'GLP Merchant' },
+const checks = [
+  { title: 'Launch', body: 'Brand, site, intake and payments stood up against your entity and your states.' },
+  { title: 'Clinical', body: 'Licensed clinicians, a physician-owned practice, and oversight by state.' },
+  { title: 'Compliance', body: 'Audit trail, BAA structure and document review before anything goes live.' },
 ];
 
 export default function SocialProofStrip() {
   return (
     <section className="bg-[#060606] border-t border-white/5">
-
-      {/* Stats row */}
       <div className="border-b border-white/5">
         <div className="max-w-7xl mx-auto px-8 lg:px-16 py-14">
           <div className="grid grid-cols-2 lg:grid-cols-6 gap-8 lg:gap-0 lg:divide-x divide-white/5">
-            {stats.map((s, i) => (
-              <motion.div key={i}
+            {facts.map((s, i) => (
+              <motion.div
+                key={s.label}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.07 }}
-                className="lg:px-8 first:pl-0 last:pr-0">
-                <div className="text-2xl lg:text-3xl font-black text-white mb-1">{s.value}</div>
+                className="lg:px-8 first:pl-0 last:pr-0"
+              >
+                <div className="text-xl lg:text-2xl font-black text-white mb-1">{s.value}</div>
                 <div className="text-[11px] font-semibold text-white/50 mb-0.5 tracking-wide">{s.label}</div>
                 <div className="text-[10px] text-white/20 tracking-wide">{s.sub}</div>
               </motion.div>
@@ -43,35 +47,30 @@ export default function SocialProofStrip() {
         </div>
       </div>
 
-      {/* Testimonials */}
       <div className="max-w-7xl mx-auto px-8 lg:px-16 py-20">
         <div className="flex flex-col lg:flex-row gap-6 lg:gap-px bg-transparent lg:bg-white/5">
-          {testimonials.map((t, i) => (
-            <motion.div key={i}
+          {checks.map((c, i) => (
+            <motion.div
+              key={c.title}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="flex-1 bg-[#060606] p-8 lg:p-10 border border-white/5 lg:border-none">
-              <div className="flex gap-0.5 mb-6">
-                {[...Array(5)].map((_, j) => <Star key={j} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />)}
-              </div>
-              <p className="text-white/55 text-[15px] leading-relaxed mb-8 font-light italic">"{t.text}"</p>
-              <div>
-                <p className="text-white/80 text-sm font-semibold">{t.name}</p>
-                <p className="text-white/25 text-[11px] tracking-[0.15em] uppercase mt-0.5">{t.role}</p>
-              </div>
+              className="flex-1 bg-[#060606] p-8 lg:p-10 border border-white/5 lg:border-none"
+            >
+              <span className="text-white/25 text-[10px] tracking-[0.3em] uppercase">{String(i + 1).padStart(2, '0')}</span>
+              <p className="text-white text-lg font-semibold mt-4 mb-3">{c.title}</p>
+              <p className="text-white/50 text-[14px] leading-relaxed">{c.body}</p>
             </motion.div>
           ))}
         </div>
       </div>
 
-      {/* Final CTA banner */}
       <div className="border-t border-white/5">
         <div className="max-w-7xl mx-auto px-8 lg:px-16 py-12 flex flex-col lg:flex-row items-center justify-between gap-6">
           <div>
             <p className="text-[10px] tracking-[0.35em] uppercase text-white/25 mb-2">Ready to build?</p>
-            <h3 className="text-2xl lg:text-3xl font-black text-white">Launch your wellness platform today.</h3>
+            <h3 className="text-2xl lg:text-3xl font-black text-white">Launch your wellness platform.</h3>
           </div>
           <div className="flex flex-wrap gap-4">
             <Link to={createPageUrl('MerchantOnboarding')} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>

@@ -69,7 +69,7 @@ export default function ResultsSection() {
           viewport={{ once: true }}
         >
           <span className="inline-block text-sm font-medium text-[#4A6741] uppercase tracking-wide mb-4">
-            Real Science. Real Results.
+            Real Science. No Promised Results.
           </span>
           <h2 className="text-4xl md:text-5xl font-light text-[#2D3A2D] mb-4">
             Empower & <span className="font-medium text-[#4A6741]">Inspire</span>

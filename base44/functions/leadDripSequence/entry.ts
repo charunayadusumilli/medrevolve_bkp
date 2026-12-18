@@ -38,14 +38,14 @@ const DRIP_EMAILS = [
       <p style="font-size:14px;color:#374151;line-height:1.8;">Here's what's included on Day 1:</p>
       <ul style="font-size:14px;color:#374151;line-height:2;padding-left:20px;">
         <li>✅ Your own white-label telehealth platform (branded to you)</li>
-        <li>✅ Licensed physicians in all 50 states — already credentialed</li>
+        <li>✅ Licensed clinicians, credentialed state by state — coverage confirmed before launch</li>
         <li>✅ 503A pharmacy integration — medications shipped to patients</li>
         <li>✅ HIPAA-compliant intake, consent forms, and EHR</li>
         <li>✅ Payment processing built in</li>
         <li>✅ Full compliance infrastructure (LegitScript-ready)</li>
       </ul>
       <p style="font-size:14px;color:#374151;line-height:1.8;">
-        Most clients are live and processing their first orders within 7 days. No hiring, no licensing headaches.
+        Launch timing depends on your states, your agreements and your credentialing. We do not promise a date, and we do not promise orders.
       </p>
       <div style="margin:24px 0;">
         <a href="${CALENDLY_LINK}" style="background:#0A0A0A;color:#fff;padding:14px 28px;border-radius:6px;text-decoration:none;font-weight:700;font-size:14px;">Book a Free 30-Min Call →</a>
@@ -63,12 +63,12 @@ const DRIP_EMAILS = [
       </p>
       <div style="background:#f0fdf4;border-left:4px solid #16a34a;padding:16px 20px;border-radius:0 8px 8px 0;margin:20px 0;">
         <p style="font-size:14px;color:#166534;margin:0;font-style:italic;line-height:1.8;">
-          "We went live in 6 days. First month we enrolled 18 patients at $399/month. By month 3 we were at 70+ active subscribers. The platform handles everything — I just focus on growing my clientele."
+          No patient quotes and no revenue figures are published in this sequence. What we can show you is the structure: your entity, your states, your clinicians, your pharmacy partner, and the agreements that have to be signed before any of it goes live.
         </p>
-        <p style="font-size:13px;color:#374151;margin:8px 0 0;font-weight:600;">— Med Spa Owner, Austin TX</p>
+        <p style="font-size:13px;color:#374151;margin:8px 0 0;font-weight:600;">MedRevolve Corporation</p>
       </div>
       <p style="font-size:14px;color:#374151;line-height:1.8;">
-        70 patients × $399/month = <strong>$27,930/month in recurring revenue</strong>. Her platform fee is $2,999/month. Net: ~$25K/month added to her existing business.
+        Revenue depends on your market, pricing, patient volume and execution. We make no earnings claim, and we do not quote a platform fee before a scoping call.
       </p>
       <p style="font-size:14px;color:#374151;line-height:1.8;">
         This is exactly what's possible when you have the right infrastructure behind you.
@@ -139,7 +139,7 @@ const DRIP_EMAILS = [
         I've sent a few emails over the past couple weeks and haven't heard back. Totally understand — you're busy, timing might not be right.
       </p>
       <p style="font-size:14px;color:#374151;line-height:1.8;">
-        I'll make this simple: if you're still thinking about launching a telehealth business, adding GLP-1 to your current practice, or building a white-label wellness platform — <strong>we can have you live in 7 days</strong> for $2,999/month.
+        I'll make this simple: if you're still thinking about launching a telehealth business, adding weight-care services to your practice, or building a white-label wellness platform — <strong>we can walk you through what launch actually requires</strong>, state by state, before you commit to anything.
       </p>
       <p style="font-size:14px;color:#374151;line-height:1.8;">
         If the timing is off, no worries. Just reply "not now" and I'll check back in 60 days.

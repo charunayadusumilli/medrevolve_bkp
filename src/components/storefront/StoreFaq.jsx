@@ -22,7 +22,7 @@ const FAQS = [
   },
   {
     q: 'Which states can you ship to?',
-    a: 'We serve all 50 states and Washington, DC. A few compounded preparations — NAD+, glutathione and cold-chain kits — cannot ship to Alaska or Hawaii. Enter your state in the basket to confirm eligibility before checkout.',
+    a: 'Coverage is confirmed state by state, not promised nationwide. Some compounded preparations and cold-chain items are restricted in certain states. Enter your state in the basket to confirm eligibility before checkout.',
   },
   {
     q: 'How fast is shipping?',

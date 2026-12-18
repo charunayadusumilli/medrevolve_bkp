@@ -66,7 +66,7 @@ export default function StoreFooter() {
         <div className="mt-12 rounded-2xl border border-sf-line bg-sf-paper p-5">
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-sf-muted">State availability</p>
           <p className="mt-2 text-[11px] leading-relaxed text-sf-muted">
-            We serve patients in all 50 states and Washington, DC. NAD+, glutathione and cold-chain shipping
+            Coverage is confirmed state by state before checkout. NAD+, glutathione and cold-chain shipping
             kits cannot ship to Alaska or Hawaii. Confirm your state in the basket before checkout.
           </p>
           <div className="mt-3 flex flex-wrap gap-1">

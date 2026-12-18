@@ -25,7 +25,7 @@ const AUDIT_CHANGES = [
     risk: 'LOW',
     type: 'Social Proof Copy',
     original: '"Trusted by patients nationwide"',
-    updated: '"Licensed physicians. Licensed pharmacies. All 50 states."',
+    updated: '"Licensed physicians. Licensed pharmacies. Coverage confirmed state by state."',
     reason: 'Unverifiable social proof claim; replaced with factual, verifiable compliance statement',
   },
   {

@@ -18,7 +18,7 @@
 
 ### Short description (255 chars)
 > White-label telehealth platform for wellness merchants. Launch your compliant
-> GLP-1, RUO, or supplement business in days. 200+ merchants. 50 states.
+> GLP-1, RUO, or supplement business in days. partner operators. state-by-state coverage.
 > Complete stack: storefront, providers, pharmacy, payments, compliance.
 
 ### About / company overview (long)
@@ -34,7 +34,7 @@
 > — LegitScript-ready compliance stack
 > — MedRevolve University certification
 >
-> Launch in days, not months. 200+ merchants. 50 states. Zero compliance flags.
+> Launch in days, not months. partner operators. state-by-state coverage. An audit trail you can show.
 
 ### Website field
 `medrevolve.com/forbusiness`
@@ -50,7 +50,7 @@ MedRevolve is the complete white-label platform for wellness merchants:
 → 200+ credentialed providers ready
 → 503A/B pharmacy fulfillment
 → Payment processing + LegitScript
-→ 50-state compliance built-in
+→ state-by-state compliance built-in
 
 No dev work. No compliance guesswork. Just infrastructure.
 
@@ -61,7 +61,7 @@ medrevolve.com/forbusiness
 ```
 Meet [merchant name]. They run [med spa / wellness clinic / fitness brand].
 
-In 7 days with MedRevolve, they:
+With MedRevolve, they:
 — Launched a branded telehealth storefront
 — Onboarded 3 licensed providers
 — Processed first 50 patient consultations
@@ -74,7 +74,7 @@ Learn their story: medrevolve.com/forbusiness
 
 #### Post Type C: Compliance Anchor
 ```
-LegitScript-ready. HIPAA-compliant. 50-state coverage.
+LegitScript-ready. HIPAA-compliant. state-by-state coverage.
 
 At MedRevolve, every merchant gets:
 ✓ Live compliance ledger
@@ -83,7 +83,7 @@ At MedRevolve, every merchant gets:
 ✓ Payment processor for telehealth
 ✓ Built-in audit trail
 
-200+ merchants. 50 states. Zero flags.
+partner operators. state-by-state coverage. Zero flags.
 
 medrevolve.com/forbusiness
 ```
@@ -107,7 +107,7 @@ medrevolve.com/forbusiness
 #### Post Type A: Platform Overview (Carousel)
 Slide 1: "YOUR TELEHEALTH BUSINESS. LIVE IN DAYS."
 Slide 2: Checklist (Storefront OK, Providers OK, Pharmacy OK, Payments OK, Compliance OK)
-Slide 3: "200+ merchants. 50 states. Zero compliance flags."
+Slide 3: "partner operators. state-by-state coverage. An audit trail you can show."
 
 Caption:
 ```
@@ -165,7 +165,7 @@ medrevolve.com/forbusiness
 
 ### Headline (120 chars max)
 ```
-White-label telehealth platform | 200+ merchants, 50 states, complete wellness commerce OS
+White-label telehealth platform | partner operators, state-by-state coverage, complete wellness commerce OS
 ```
 
 ### About section (2,000 chars)
@@ -184,10 +184,10 @@ What every merchant gets:
 — MedRevolve University certification (included)
 
 The numbers:
-200+ merchants
+partner operators
 200+ providers
 40+ pharmacies
-50 states covered
+state-by-state coverage covered
 7-day average launch time
 
 Three product tracks:
@@ -200,7 +200,7 @@ Why merchants choose MedRevolve:
 ✓ White-label — your brand on everything
 ✓ Launch in days — LLC, storefront, inventory, compliance in one session
 ✓ Built by operators — we run our own telehealth business on this
-✓ 50-state coverage — all licensing, all pharmacy networks
+✓ state-by-state coverage — all licensing, all pharmacy networks
 
 For founders, med spa owners, clinic operators, and wellness entrepreneurs: medrevolve.com/forbusiness
 ```
@@ -227,7 +227,7 @@ At MedRevolve, everything is built-in from day one:
 — Payments (telehealth-ready)
 — Compliance (LegitScript-ready)
 
-200+ merchants. 50 states. 7-day launch.
+partner operators. state-by-state coverage. a confirmed launch timeline.
 
 If you're launching a wellness business, let's talk.
 
@@ -242,7 +242,7 @@ Content:
 [Story excerpt from case study]
 
 What MedRevolve gave them:
-→ Branded storefront live in 7 days
+→ Branded storefront live on a confirmed timeline
 → 3 providers onboarded same week
 → First 50 consultations completed
 → LegitScript certification in progress
@@ -262,11 +262,11 @@ Most platforms charge you for features.
 We include compliance in the base stack.
 
 Here's why:
-[Explanation of LegitScript, HIPAA, 50-state licensing]
+[Explanation of LegitScript, HIPAA, state-by-state licensing]
 
 At MedRevolve, every merchant is audit-ready from day one.
 
-200 merchants. 50 states. Zero flags.
+200 merchants. state-by-state coverage. Zero flags.
 
 medrevolve.com/forbusiness
 
@@ -280,7 +280,7 @@ medrevolve.com/forbusiness
 ### Bio (160 chars max)
 ```
 White-label telehealth platform for wellness merchants.
-200+ merchants. 50 states. 7-day launch.
+partner operators. state-by-state coverage. a confirmed launch timeline.
 Complete stack: storefront, providers, pharmacy, payments, compliance.
 ```
 
@@ -294,7 +294,7 @@ your telehealth business. live in days.
 → 200+ licensed providers
 → 503A/B pharmacy fulfillment
 → payments + LegitScript
-→ 50-state compliance
+→ state-by-state compliance
 
 no dev work. no compliance guesswork.
 
@@ -309,7 +309,7 @@ at medrevolve, telehealth is infrastructure.
 
 every merchant gets providers, pharmacy, payments, compliance — built in.
 
-200 merchants. 50 states. zero flags.
+200 merchants. state-by-state coverage. zero flags.
 ```
 
 #### Type C: Founder note (280 chars)
@@ -340,7 +340,7 @@ We run MedRevolve—a white-label telehealth platform built on complete infrastr
 
 On this channel:
 — Founder notes & behind-the-scenes
-— Compliance deep-dives (LegitScript, HIPAA, 50-state)
+— Compliance deep-dives (LegitScript, HIPAA, state-by-state)
 — Merchant stories & case studies
 — MedRevolve University (certification tracks)
 — Platform demos & module releases
@@ -384,7 +384,7 @@ Thumbnail: Compliance card visual + title
 
 #### Type C: Merchant Story (6–10 min)
 ```
-Title: "[Merchant name]: How they launched in 7 days"
+Title: "[Merchant name]: How they launched on a confirmed timeline"
 
 Structure:
 0:00 – Who they are & their background
@@ -406,7 +406,7 @@ Thumbnail: Merchant photo + "7 days" text
 ✓ **Transparent about compliance.** It's our differentiator.
 ✓ **Merchant-first.** We talk to operators, not about them.
 ✓ **B2B only.** No consumer pitches. No patient language.
-✓ **Data-backed.** Numbers, not adjectives. 200+ merchants, 7 days, 50 states.
+✓ **Data-backed.** Numbers, not adjectives. partner operators, 7 days, state-by-state coverage.
 
 ---
 

@@ -42,12 +42,12 @@ const NICHES = {
     tagline: 'Personalized Hormone Replacement Programs',
     subtitle: 'BHRT, TRT, and hormone optimization — physician-prescribed and pharmacy-dispensed.',
     heroHeadline: (biz) => `${biz} Hormone Clinic`,
-    heroSub: 'Restore balance. Optimize vitality. Physician-supervised hormone therapy for men and women.',
+    heroSub: 'Symptoms, labs and history reviewed by a licensed clinician. Treatment only where it is appropriate.',
     badge: 'Board-Certified Physicians · Licensed Compounding Pharmacy',
     products: [
       { name: "Men's TRT Program", desc: 'Testosterone replacement therapy with comprehensive lab panel. Physician-supervised monthly protocol.', price: 199, freq: 'mo', tag: 'Most Popular', specs: ['Full hormone panel included', 'Physician consultation', 'Licensed compounding Rx', 'Monthly follow-ups'] },
-      { name: "Women's BHRT", desc: 'Bioidentical hormone replacement therapy. Estrogen, progesterone, and more — personalized to your labs.', price: 229, freq: 'mo', tag: 'Top Rated', specs: ['Comprehensive labs included', 'Female hormone specialist', '503A pharmacy', 'Ongoing monitoring'] },
-      { name: 'Hormone Optimization+', desc: 'Advanced panel: testosterone, thyroid, adrenal, growth hormone optimization for peak performance.', price: 349, freq: 'mo', tag: null, specs: ['12-panel lab workup', 'Anti-aging physician', 'Custom compounding', 'Quarterly reassessment'] },
+      { name: "Women's BHRT", desc: 'Bioidentical hormone therapy, personalized to your labs and history, where a clinician determines it is appropriate.', price: 229, freq: 'mo', tag: null, specs: ['Comprehensive labs included', 'Female hormone specialist', '503A pharmacy', 'Ongoing monitoring'] },
+      { name: 'Hormone Optimization+', desc: 'A broader panel with a clinician review of what the results do and do not show.', price: 349, freq: 'mo', tag: null, specs: ['12-panel lab workup', 'Clinician review', 'Compounded only where appropriate', 'Quarterly reassessment'] },
     ],
     ctaLabel: 'Get My Hormone Panel',
     ctaSub: 'Requires physician consultation and valid prescription.',
@@ -81,9 +81,9 @@ const NICHES = {
     heroSub: 'Feel like yourself again. Physician-supervised women\'s health programs tailored to your biology.',
     badge: 'Female Health Specialists · Licensed Compounding Pharmacy',
     products: [
-      { name: 'BHRT Hormone Balance', desc: 'Bioidentical hormone replacement for menopause, perimenopause, and hormone optimization.', price: 229, freq: 'mo', tag: 'Top Rated', specs: ['Full hormone panel', 'Female health specialist', 'Compounded BHRT Rx', 'Monthly monitoring'] },
-      { name: 'GLP-1 Weight Loss', desc: 'Physician-prescribed semaglutide for sustainable, medically supervised weight management.', price: 299, freq: 'mo', tag: 'Most Popular', specs: ['Physician consultation', '503A pharmacy', 'Monthly titration', 'Nutrition guidance'] },
-      { name: 'Complete Wellness Plan', desc: 'Hormones + weight + thyroid optimization. Full-spectrum women\'s health in one physician-managed plan.', price: 399, freq: 'mo', tag: 'Best Value', specs: ['Complete lab panel', 'Dedicated physician', 'Multi-protocol Rx', 'Quarterly labs'] },
+      { name: 'BHRT Hormone Balance', desc: 'Bioidentical hormone therapy for menopause and perimenopause symptoms, where a clinician determines it is appropriate.', price: 229, freq: 'mo', tag: null, specs: ['Full hormone panel', 'Female health specialist', 'Compounded BHRT Rx', 'Monthly monitoring'] },
+      { name: 'GLP-1 Weight Loss', desc: 'Semaglutide where a clinician determines it is appropriate, with supervised titration and follow-up. Results vary.', price: 299, freq: 'mo', tag: null, specs: ['Physician consultation', '503A pharmacy', 'Monthly titration', 'Nutrition guidance'] },
+      { name: 'Complete Wellness Plan', desc: 'Hormones, weight and thyroid reviewed together by one clinician, with a plan that is re-measured.', price: 399, freq: 'mo', tag: null, specs: ['Complete lab panel', 'Dedicated physician', 'Multi-protocol Rx', 'Quarterly labs'] },
     ],
     ctaLabel: 'Start My Consultation',
     ctaSub: 'Physician consultation required. Prescription dispensed by licensed pharmacy.',
@@ -94,14 +94,14 @@ const NICHES = {
   longevity: {
     label: 'Longevity & Anti-Aging',
     tagline: 'Longevity & Performance Medicine',
-    subtitle: 'NAD+, peptides, and precision longevity protocols — physician-prescribed and science-backed.',
+    subtitle: 'Longevity programs with labs, a clinician review and a plan that is re-measured.',
     heroHeadline: (biz) => `${biz} Longevity`,
-    heroSub: 'Optimize your healthspan. Evidence-based longevity protocols with board-certified physicians.',
+    heroSub: 'Baseline labs, a clinician read, and follow-up. No medicine is approved to reverse ageing.',
     badge: 'Longevity Physicians · 503A Licensed Pharmacy',
     products: [
-      { name: 'NAD+ IV Protocol', desc: 'Physician-ordered NAD+ therapy. Energy, cognitive performance, and cellular repair.', price: 349, freq: 'mo', tag: 'Signature', specs: ['Physician consultation', 'Licensed compounding pharmacy', 'Monthly supply', 'Provider monitored'] },
+      { name: 'NAD+ IV Protocol', desc: 'Physician-ordered NAD+ therapy. Not proven to treat disease or slow ageing.', price: 349, freq: 'mo', tag: null, specs: ['Physician consultation', 'Licensed compounding pharmacy', 'Monthly supply', 'Provider monitored'] },
       { name: 'Peptide Optimization', desc: 'BPC-157, TB-500, and longevity peptide protocols. Physician supervised. Pharmacy dispensed.', price: 279, freq: 'mo', tag: 'Most Popular', specs: ['Multi-peptide protocol', 'Board-certified physician', 'COA included', 'Monthly adjustment'] },
-      { name: 'Elite Longevity Bundle', desc: 'NAD+ + peptides + hormone optimization. Complete physician-supervised longevity program.', price: 549, freq: 'mo', tag: 'Best Value', specs: ['Full panel included', 'Dedicated longevity MD', 'Quarterly reassessment', 'Priority support'] },
+      { name: 'Elite Longevity Bundle', desc: 'Labs, a clinician review and a plan built from what the results show. No anti-ageing claim.', price: 549, freq: 'mo', tag: null, specs: ['Full panel included', 'Dedicated longevity MD', 'Quarterly reassessment', 'Priority support'] },
     ],
     ctaLabel: 'Start My Protocol',
     ctaSub: 'Physician consultation required. Not available in all states.',
@@ -323,7 +323,7 @@ export default function PersonalizedDemo() {
                 <h3 className="font-bold text-gray-900 text-xl mb-2">{niche.tagline}</h3>
                 <p className="text-gray-500 text-sm leading-relaxed mb-6">{niche.subtitle}</p>
                 <div className="grid grid-cols-3 gap-4 mt-4">
-                  {[['10K+', 'Patients Served'], ['50', 'States Covered'], ['4.9★', 'Avg Rating']].map(([n, l]) => (
+                  {[['01', 'Intake'], ['02', 'Provider review'], ['03', 'Decision']].map(([n, l]) => (
                     <div key={l} className="text-center">
                       <div className="text-xl font-black" style={{ color: mainColor }}>{n}</div>
                       <div className="text-xs text-gray-400">{l}</div>

@@ -18,7 +18,7 @@ const categories = [
 // Featured products for each category
 const featuredByCategory = {
   weight: [
-    { id: 1, name: 'Semaglutide', tag: 'Most Popular', price: 299, tagColor: '#2D3A2D', promise: 'Lose up to 15% body weight', form: 'Auto-Injector Pen', customers: '12,400+', image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80' },
+    { id: 1, name: 'Semaglutide', tag: 'Provider review required', price: 0, tagColor: '#2D3A2D', promise: 'Eligibility and pricing confirmed after review', form: 'Prescription', customers: '', image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80' },
     { id: 2, name: 'Tirzepatide', tag: 'Strongest', price: 399, tagColor: '#4C3D6B', promise: 'Up to 22% weight loss', form: 'Auto-Injector Pen', customers: '8,200+', image: 'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=400&q=80' },
     { id: 3, name: 'Oral Drops', tag: 'Needle-Free', price: 249, tagColor: '#2D6B4C', promise: 'No injections required', form: 'Oral Drops', customers: '6,800+', image: 'https://images.unsplash.com/photo-1550572017-4fcdbb59cc32?w=400&q=80' },
   ],

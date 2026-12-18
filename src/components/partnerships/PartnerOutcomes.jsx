@@ -11,7 +11,7 @@ const CARDS = [
   {
     icon: Zap,
     title: '7-Day Implementation',
-    body: 'AI-powered intake, CRM, payment rails, and pharmacy setup launched in 7 days. Clear your rollout backlog without waiting on hiring.',
+    body: 'AI-powered intake, CRM, payment rails and pharmacy setup, stood up on a timeline confirmed per state. Clear your rollout backlog without waiting on hiring.',
   },
   {
     icon: Cpu,

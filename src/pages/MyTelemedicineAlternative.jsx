@@ -15,7 +15,7 @@ const fade = (delay = 0) => ({
 const COMPARISON = [
   { feature: 'Full white-label (your brand, domain)', medrevolve: true, other: false },
   { feature: 'Pharmacy fulfillment network included', medrevolve: true, other: false },
-  { feature: 'Launch in 7 days', medrevolve: true, other: false },
+  { feature: 'Launch timeline confirmed per state', medrevolve: true, other: false },
   { feature: 'No per-patient transaction fees', medrevolve: true, other: false },
   { feature: 'LegitScript compliance support', medrevolve: true, other: true },
   { feature: 'Multi-state licensed provider network', medrevolve: true, other: true },
@@ -39,7 +39,7 @@ export default function MyTelemedicineAlternative() {
             <span className="text-purple-400">MedRevolve Is the Full-Stack Solution</span>
           </motion.h1>
           <motion.p {...fade(0.2)} className="text-white/60 text-lg max-w-2xl mx-auto mb-8">
-            If you've been evaluating MyTelemedicine for your clinic or wellness business, here's what MedRevolve adds: true white-labeling, pharmacy integration, LegitScript compliance support, and a dedicated 7-day launch process — all in one platform.
+            If you've been evaluating MyTelemedicine for your clinic or wellness business, here's what MedRevolve adds: true white-labeling, pharmacy integration, compliance support, and a launch sequence with timing confirmed per state — all in one platform.
           </motion.p>
           <motion.div {...fade(0.3)} className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/MerchantOnboarding">

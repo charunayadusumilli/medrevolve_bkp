@@ -140,7 +140,7 @@ export default function ThemePreviewBuilder({ mode }) {
             </p>
             <div className="flex items-center justify-between">
               <span className="text-sm font-black" style={{ color: selectedTheme.text }}>
-                {isGLP ? '$299/mo' : '$89/vial'}
+                {isGLP ? 'Monthly' : 'Per vial'}
               </span>
               <span
                 className="text-[9px] px-2 py-1 rounded font-bold"

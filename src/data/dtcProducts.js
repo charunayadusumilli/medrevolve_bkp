@@ -31,7 +31,7 @@ export const DTC_PRODUCTS = [
     badge: 'Most Prescribed',
     icon: '🔥',
     tagline: 'The peptide that made America rethink weight loss',
-    humor: 'It doesn\'t burn fat. It just makes your brain stop yelling "EAT." Subtle, but effective.',
+    humor: 'It is not a fat burner. It changes appetite signalling, which is why a clinician has to decide whether it fits.',
     description: 'Semaglutide is a GLP-1 receptor agonist that mimics a naturally occurring hormone to regulate appetite and blood sugar. Injected weekly, it tells your pancreas to stabilize glucose, your stomach to slow down, and your brain to stop sending so many hunger signals. The result? You simply eat less — without the white-knuckle willpower.',
     research: {
       mechanism: 'Activates GLP-1 receptors in the pancreas (insulin regulation), stomach (slowed emptying), and brain (reduced hunger signals).',
@@ -117,7 +117,7 @@ export const DTC_PRODUCTS = [
     billing: 'one-time',
     badge: 'Telomere Support',
     icon: '⏳',
-    tagline: 'The anti-aging peptide that targets telomeres — the caps on your DNA',
+    tagline: 'A research peptide studied in relation to telomeres — the caps on your DNA',
     humor: 'Your telomeres are like the plastic tips on shoelaces — they keep your DNA from fraying. Epitalon is studied for keeping them long. You\'ll still age, just... maybe more gracefully.',
     description: 'Epitalon (Epithalamin) is a synthetic tetrapeptide studied for its potential to support telomere length and regulate the pineal gland. Short telomeres are associated with cellular aging, and research suggests epitalon may help maintain telomerase activity. It\'s one of the more intriguing longevity peptides — though "anti-aging" is a strong word for something still in the research phase.',
     research: {

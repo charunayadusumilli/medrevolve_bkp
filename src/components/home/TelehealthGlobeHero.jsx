@@ -12,11 +12,11 @@ const US_TRUST_STRIP = [
   { icon: CheckCircle2, text: 'DEA-Licensed' },
   { icon: Star, text: 'NABP-Verified' },
   { icon: Zap, text: 'FTC & FDA Ads' },
-  { icon: Globe, text: 'All 50 States' },
+  { icon: Globe, text: 'State-Licensed' },
 ];
 
 const FLOATING_BADGES = [
-  { text: '50 States', top: '18%', left: '6%', delay: 0, dur: 3 },
+  { text: 'State-Licensed', top: '18%', left: '6%', delay: 0, dur: 3 },
   { text: 'HIPAA', top: '28%', right: '8%', delay: 0.5, dur: 3.5 },
   { text: '7 Days Live', bottom: '32%', left: '4%', delay: 1, dur: 4 },
   { text: '24/7 Support', bottom: '22%', right: '6%', delay: 1.5, dur: 3.2 },

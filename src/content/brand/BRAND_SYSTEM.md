@@ -41,7 +41,7 @@ Not "supplement bro." Not a SaaS-purple gradient.
 - **Typography:** Serif (headlines), sans-serif (body) — editorial, adult
 - **Imagery:** Compliance cards, operator workspaces, clean product shots, provider networks
 - **Compliance ledger:** Always visible. Part of the brand. DK/flag icons for status.
-- **Key metrics:** 200+ merchants, 200+ providers, 50 states, 7-day launch
+- **Key metrics:** partner operators, 200+ providers, state-by-state coverage, a confirmed launch timeline
 
 ---
 
@@ -50,7 +50,7 @@ Not "supplement bro." Not a SaaS-purple gradient.
 1. **White-label infrastructure** — Your brand, your storefront, your rules
 2. **Complete platform** — Telehealth, products, pharmacy, payments, compliance in one stack
 3. **Launch in days** — Not months. Same-day LLC, instant storefront, live fast
-4. **Compliance built-in** — LegitScript-ready, HIPAA-compliant, 50-state coverage
+4. **Compliance built-in** — LegitScript-ready, HIPAA-compliant, state-by-state coverage
 5. **Three product tracks** — GLP-1 telehealth, RUO research, supplements & wellness
 6. **Full ecosystem** — 200+ providers, 40+ pharmacies, creator network, B2B partners
 
@@ -74,7 +74,7 @@ Not "supplement bro." Not a SaaS-purple gradient.
 - Async + video consultations
 - E-prescribing engine (503A/B)
 - Patient CRM & portal
-- 50-state compliance
+- state-by-state compliance
 
 ### Website & Marketing
 - White-label domain + storefront
@@ -110,7 +110,7 @@ Not "supplement bro." Not a SaaS-purple gradient.
 ✓ **White-label** — Your brand on everything. No "powered by MedRevolve."
 ✓ **Day-one launch** — LLC, storefront, inventory, compliance in one session
 ✓ **Built by operators** — We run our own telehealth business on this
-✓ **50-state coverage** — All licensing, all pharmacy networks, all compliance
+✓ **state-by-state coverage** — All licensing, all pharmacy networks, all compliance
 ✓ **MedRevolve University** — Certification included, not upsold
 
 ---
@@ -122,4 +122,4 @@ Not "supplement bro." Not a SaaS-purple gradient.
 ✓ **Transparent about compliance** — It's our differentiator, not a burden
 ✓ **Operator-first** — We talk to merchants, not about them
 ✓ **B2B only** — No consumer pitches. No patient language.
-✓ **Data-backed** — Numbers, not adjectives. 200+ merchants, 7 days, 50 states.
+✓ **Data-backed** — Numbers, not adjectives. partner operators, 7 days, state-by-state coverage.

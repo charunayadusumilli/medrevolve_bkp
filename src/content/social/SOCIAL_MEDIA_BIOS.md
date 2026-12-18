@@ -4,7 +4,7 @@
 
 ### Option 1 - Direct & Clear:
 ```
-🚀 Launch Your Telehealth Business in 7 Days
+🚀 Launch Your Telehealth Business on a confirmed timeline
 ✅ HIPAA Compliant | ✅ Licensed Providers
 💼 100+ Partners Launched
 🔗 Book a demo: medrevolve.com/ForBusiness
@@ -17,7 +17,7 @@ medrevolve.com/for-business
 🩺 Turnkey Telehealth Platform
 💊 GLP-1 • TRT • RUO • Supplements
 🔒 Compliance + Tech + Providers Included
-💰 From $2,999/mo
+💰 From pricing confirmed on a scoping call
 🔗 Book a demo: medrevolve.com/ForBusiness
 medrevolve.com
 ```
@@ -35,7 +35,7 @@ medrevolve.com/partners
 ### Option 4 - Authority Positioning:
 ```
 🌟 #1 White-Label Telehealth Platform
-🏆 HIPAA Compliant | Nationwide Providers
+🏆 HIPAA Compliant | Providers Licensed State by State
 💼 Med Spas • Gyms • Wellness Clinics
 🚀 Start Your Empire
 🔗 Book a demo: medrevolve.com/ForBusiness
@@ -48,7 +48,7 @@ medrevolve.com
 
 ### Option 1 - Comprehensive:
 ```
-🚀 MedRevolve helps entrepreneurs launch profitable telehealth businesses in 7 days. 
+🚀 MedRevolve helps entrepreneurs launch profitable telehealth businesses on a confirmed timeline. 
 
 ✅ Custom Branded App & Website
 ✅ HIPAA Compliance & Legal
@@ -56,7 +56,7 @@ medrevolve.com
 ✅ Payment Processing
 ✅ Marketing Support
 
-💰 All-Inclusive: $2,999/month
+💰 All-Inclusive: pricing confirmed on a scoping call
 🔗 Book a free demo: medrevolve.com/ForBusiness
 🌐 medrevolve.com/for-business
 
@@ -92,7 +92,7 @@ MedRevolve provides everything to launch YOUR branded healthcare business:
 ✅ Telehealth Platform
 ✅ Compliance Handled
 
-💰 $2,999/mo All-Inclusive
+💰 pricing confirmed on a scoping call All-Inclusive
 🔗 Book a demo: medrevolve.com/ForBusiness
 🌐 medrevolve.com/for-business
 ```
@@ -115,7 +115,7 @@ MedRevolve's turnkey white-label platform includes everything:
 
 🔹 Custom-branded mobile app & website
 🔹 HIPAA compliance & legal framework
-🔹 Licensed provider network (MDs, NPs, PAs nationwide)
+🔹 Licensed provider network (MDs, NPs, PAs state by state)
 🔹 Telehealth technology platform
 🔹 Payment processing & billing
 🔹 EHR & practice management
@@ -131,13 +131,13 @@ MedRevolve's turnkey white-label platform includes everything:
 • Entrepreneurs entering healthcare
 
 💰 INVESTMENT:
-Starting at $2,999/month (all-inclusive)
+Starting at pricing confirmed on a scoping call (all-inclusive)
 No long-term contracts
 Launch in 7-14 days
 
 📊 RESULTS:
 ✅ 100+ successful partners launched
-✅ Nationwide provider network (all 50 states)
+✅ Nationwide provider network (state by state)
 ✅ Full compliance with HIPAA, DEA, state regulations
 ✅ Integrated pharmacy fulfillment
 ✅ GLP-1, TRT, BHRT, RUO compounds available
@@ -151,7 +151,7 @@ Visit medrevolve.com/for-business
 
 ### Short LinkedIn Tagline (120 characters):
 ```
-🚀 Turnkey Telehealth Platform | Launch Your Healthcare Business in 7 Days | HIPAA Compliant | 100+ Partners | 🔗 Book a demo: medrevolve.com/ForBusiness
+🚀 Turnkey Telehealth Platform | Launch Your Healthcare Business on a confirmed timeline | HIPAA Compliant | 100+ Partners | 🔗 Book a demo: medrevolve.com/ForBusiness
 ```
 
 ---
@@ -160,7 +160,7 @@ Visit medrevolve.com/for-business
 
 ### Option 1:
 ```
-🚀 Launch Telehealth Biz in 7 Days
+🚀 Launch Telehealth Biz on a confirmed timeline
 💊 GLP-1 • TRT • RUO
 🔗 Book a demo: medrevolve.com/ForBusiness
 medrevolve.com 👇
@@ -170,7 +170,7 @@ medrevolve.com 👇
 ```
 🏥 Your Branded Telehealth Platform
 ✅ Compliance + Providers + Tech
-💰 $2,999/mo
+💰 pricing confirmed on a scoping call
 Start ⬇️
 medrevolve.com
 ```
@@ -190,12 +190,12 @@ medrevolve.com
 
 ### Option 1:
 ```
-🚀 Turnkey telehealth platform for entrepreneurs. Launch your branded healthcare business in 7 days. HIPAA compliant. 100+ partners. 🔗 Book a demo: medrevolve.com/ForBusiness | medrevolve.com
+🚀 Turnkey telehealth platform for entrepreneurs. Launch your branded healthcare business on a confirmed timeline. HIPAA compliant. 100+ partners. 🔗 Book a demo: medrevolve.com/ForBusiness | medrevolve.com
 ```
 
 ### Option 2:
 ```
-🏥 White-label telehealth solutions. GLP-1, TRT, RUO, supplements. Compliance + tech + providers included. 💰 $2,999/mo. 🔗 Book a demo: medrevolve.com/ForBusiness | medrevolve.com/for-business
+🏥 White-label telehealth solutions. GLP-1, TRT, RUO, supplements. Compliance + tech + providers included. 💰 pricing confirmed on a scoping call. 🔗 Book a demo: medrevolve.com/ForBusiness | medrevolve.com/for-business
 ```
 
 ### Option 3:
@@ -217,16 +217,16 @@ Welcome to MedRevolve, the #1 white-label telehealth platform for entrepreneurs 
 ✅ GLP-1 weight loss program insights
 ✅ Telehealth industry trends & opportunities  
 ✅ Passive income strategies for med spas & wellness clinics
-✅ Behind-the-scenes: How we launch businesses in 7 days
+✅ Behind-the-scenes: How we launch businesses on a confirmed timeline
 ✅ Testimonials from thriving MedRevolve partners
 
 💡 WHY MEDREVOLVE?
 Traditional healthcare startup costs: $200,000+
-MedRevolve all-inclusive: $2,999/month
+MedRevolve all-inclusive: pricing confirmed on a scoping call
 
 We handle:
 🔹 HIPAA compliance & legal
-🔹 Licensed provider network (nationwide)
+🔹 Licensed provider network (state by state)
 🔹 Custom-branded app & website
 🔹 Payment processing & billing
 🔹 EHR & practice management
@@ -258,7 +258,7 @@ Visit medrevolve.com/for-business
 ## 📌 **Pinterest Bio**
 
 ```
-🚀 Telehealth Business Opportunities | MedRevolve helps entrepreneurs launch profitable healthcare businesses in 7 days. GLP-1 • TRT • RUO • Wellness. 🔗 Book a demo: medrevolve.com/ForBusiness | medrevolve.com
+🚀 Telehealth Business Opportunities | MedRevolve helps entrepreneurs launch profitable healthcare businesses on a confirmed timeline. GLP-1 • TRT • RUO • Wellness. 🔗 Book a demo: medrevolve.com/ForBusiness | medrevolve.com
 ```
 
 ---
@@ -281,7 +281,7 @@ Visit medrevolve.com/for-business
 
 ✅ **Phone Number:** medrevolve.com/ForBusiness (consistent across all)
 ✅ **Website:** medrevolve.com (or medrevolve.com/for-business for B2B)
-✅ **Core Benefit:** "Launch in 7 days" or "Turnkey platform"
+✅ **Core Benefit:** "Launch on a confirmed timeline" or "Turnkey platform"
 ✅ **Social Proof:** "100+ partners" where space allows
 ✅ **Keywords:** Telehealth, HIPAA, GLP-1, Licensed Providers
 ✅ **Call-to-Action:** "Call for demo" or "Start now"

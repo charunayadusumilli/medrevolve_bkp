@@ -123,8 +123,8 @@ All files are stored in:
 ✓ 200+ merchants
 ✓ 200+ providers
 ✓ 40+ pharmacies
-✓ 50 states covered
-✓ 7-day launch time
+✓ Coverage confirmed state by state
+✓ Launch timeline confirmed per state
 ✓ $0 setup fee
 
 ---

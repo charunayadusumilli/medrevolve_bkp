@@ -101,7 +101,7 @@ const BIZ = {
   founder: ['Founder', 'founder', 'You have an audience. Your launch gives you the full stack in one place.'],
 };
 const PROG_CHOICES = ['Weight care', 'Hormone health', 'Skin & aesthetics', 'Wellness'];
-const REACH = [['one', 'One state'], ['region', 'A region'], ['national', 'Nationwide']];
+const REACH = [['one', 'One state'], ['region', 'A region'], ['national', 'Multiple states']];
 
 const CHECKLIST = ['Business name, logo and brand colors', 'A domain you own, or one to buy', 'Your programs and the states you want to serve', 'Business details for underwriting', 'Owner ID', 'Business bank account for payouts', 'Program pricing you want to charge', 'Website policies you want to keep, if any', 'Who answers patient messages and calls', 'Your launch announcement list: email, SMS and social'];
 const CL_KEY = 'mr-launch-checklist-v1';
@@ -195,7 +195,7 @@ export default function LaunchHome() {
       intro: b[2],
       items: [
         `Your site with ${n} program page${n > 1 ? 's' : ''}, intake, checkout and patient portal`,
-        reach === 'national' ? 'Providers connected for patients nationwide, with visit types set per state' : reach === 'region' ? 'Providers connected across your region, with visit types set per state' : 'Providers connected in your state',
+        reach === 'national' ? 'Providers connected state by state, with coverage confirmed before a patient is booked' : reach === 'region' ? 'Providers connected across your region, with visit types set per state' : 'Providers connected in your state',
         biz === 'pharmacy' ? 'Your pharmacy connected, or our 503A pharmacy partner' : '503A pharmacy fulfilment with shipping and tracking',
         'A healthcare-ready merchant account with refills and payouts',
         'CRM, contact center and audience boards switched on',
@@ -519,7 +519,7 @@ export default function LaunchHome() {
         <div className="wrap">
           <div className="sec-head"><span className="eyebrow">Learn</span><h2>Straight answers <em className="i">before you buy.</em></h2></div>
           <div className="arts">
-            <article className="art"><span className="tg">Guide · coming soon</span><h3>How to launch a telehealth brand in 7 days</h3><p>The day-by-day plan, what to prepare, and where launches usually stall.</p></article>
+            <article className="art"><span className="tg">Guide · coming soon</span><h3>How to launch a telehealth brand</h3><p>The sequence, what to prepare, and where launches usually stall.</p></article>
             <article className="art"><span className="tg">Checklist · coming soon</span><h3>The telehealth compliance checklist for owners</h3><p>HIPAA, LegitScript, state rules and advertising claims, in plain language.</p></article>
             <article className="art"><span className="tg">Explainer · coming soon</span><h3>503A pharmacies, explained</h3><p>What a 503A pharmacy is, how fulfilment works, and what you can say about it.</p></article>
           </div>

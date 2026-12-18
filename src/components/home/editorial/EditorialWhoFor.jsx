@@ -7,7 +7,7 @@ const WHO = [
   { title: 'Gym & Fitness Operators', desc: 'Offer members a physician-supervised wellness track, fully white-labeled.', img: 'https://images.unsplash.com/photo-1534438327275-e1773db1c8dc?w=600&q=80' },
   { title: 'Entrepreneurs & Startups', desc: 'Launch from zero. We handle everything technical, legal, and operational.', img: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=600&q=80' },
   { title: 'Wellness Centers', desc: 'Expand your menu with programs that generate recurring subscription revenue.', img: 'https://images.unsplash.com/photo-1545205597-3d9d02c29297?w=600&q=80' },
-  { title: 'Digital Health Founders', desc: 'Skip the 2-year build. Get a compliant platform under your brand in 7 days.', img: 'https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=600&q=80' },
+  { title: 'Digital Health Founders', desc: 'Skip the two-year build. Get a compliant platform under your brand, with launch timing confirmed per state.', img: 'https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=600&q=80' },
   { title: 'Healthcare Professionals', desc: 'Monetize your expertise with your own brand and our business infrastructure.', img: 'https://images.unsplash.com/photo-155983973-d018a6d3a8f0?w=600&q=80' },
 ];
 

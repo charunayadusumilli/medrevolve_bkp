@@ -12,7 +12,7 @@ const SCREENS = [
       </div>
       <div className="bg-white/5 border border-white/10 rounded-lg p-4">
         <p className="text-green-400 text-base font-bold mb-1">Your Brand Name</p>
-        <p className="text-white/50 text-[11px] mb-3">Physician-Supervised Wellness • All 50 States</p>
+        <p className="text-white/50 text-[11px] mb-3">Physician-Supervised Wellness • State-Licensed</p>
         <div className="grid grid-cols-2 gap-2">
           {['Weight Management', 'Hormone Health', "Men's Wellness", 'Longevity'].map(s => (
             <div key={s} className="bg-white/8 border border-white/10 rounded p-2 text-[10px] text-white/60">{s}</div>

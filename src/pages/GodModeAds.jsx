@@ -12,9 +12,9 @@ const SERVICES = [
   { key: 'longevity', name: 'Longevity & Anti-Aging', type: 'Static', emoji: '⚡', audience: 'Biohackers 40-65' },
   { key: 'white_label', name: 'White Label B2B', type: 'Static', emoji: '🏢', audience: 'Clinic & spa owners' },
   { key: 'pharmacy', name: 'Compounding Pharmacy', type: 'Static', emoji: '💊', audience: 'Medication seekers' },
-  { key: 'ugc_testimonial', name: 'Patient Success UGC', type: 'UGC', emoji: '🌟', audience: 'Social proof seekers' },
-  { key: 'ugc_provider', name: 'Provider Testimonial UGC', type: 'UGC', emoji: '👨‍⚕️', audience: 'Healthcare providers' },
-  { key: 'ugc_merchant', name: 'Merchant Success UGC', type: 'UGC', emoji: '📈', audience: 'Business owners' },
+  { key: 'ugc_testimonial', name: 'Opt-in patient story (consented)', type: 'UGC', emoji: '🌟', audience: 'Consented only, no invented quotes' },
+  { key: 'ugc_provider', name: 'Provider profile (credentialed)', type: 'UGC', emoji: '👨‍⚕️', audience: 'Verified credentials only' },
+  { key: 'ugc_merchant', name: 'Partner profile (consented)', type: 'UGC', emoji: '📈', audience: 'Consented only, no revenue claims' },
 ];
 
 const EMAIL_SEGMENTS = [

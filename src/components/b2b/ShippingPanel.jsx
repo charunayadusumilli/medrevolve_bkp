@@ -3,7 +3,7 @@ import React from 'react';
 const ROWS = [
   { label: 'Dispatch window', value: 'Orders placed before 12:00 ET dispatch the next business day. Bulk orders ship in 2-3 business days.' },
   { label: 'Carrier', value: 'FedEx, tracked, signature required on delivery. Packaging is selected per material.' },
-  { label: 'States served', value: 'All 50 U.S. states and Washington, D.C. We do not ship internationally.' },
+  { label: 'States served', value: 'Coverage is confirmed state by state before an order is accepted. We do not ship internationally.' },
 ];
 
 export default function ShippingPanel() {

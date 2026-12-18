@@ -432,7 +432,7 @@ export default function ForCreators() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-[#2D3A2D] mb-4">
-              Real Creators, Real Results
+              Real Creators, Clear Terms
             </h2>
           </div>
 

@@ -17,7 +17,7 @@ export default function PlatformHero() {
             <span className="text-[#A66B3C]">Telehealth Platform</span>
           </h1>
           <p className="text-white/55 text-lg max-w-3xl mx-auto leading-relaxed mb-10">
-            MedRevolve builds and operates the complete infrastructure for your telehealth brand: AI-powered intake, a licensed 50-state clinician network, payment processing built for healthcare, pharmacy fulfillment, a unified CRM, and real-time compliance monitoring — live in 7 days.
+            MedRevolve builds and operates the infrastructure for your telehealth brand: AI-powered intake, a clinician network licensed state by state, payment processing built for healthcare, pharmacy fulfillment, a unified CRM and compliance monitoring. Coverage and launch timing are confirmed per state, never promised as a footprint.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/ForBusiness">

@@ -185,7 +185,7 @@ export default function VisitTypeSelector() {
             { icon: '🏥', title: 'Licensed Providers', desc: 'Board-certified physicians & NPs' },
             { icon: '⚡', title: 'Fast Turnaround', desc: 'Review within 24 hours' },
             { icon: '🔒', title: 'Privacy-minded', desc: 'Your data is always secure' },
-            { icon: '💊', title: 'Partner Pharmacies', desc: 'Compounding & retail nationwide' },
+            { icon: '💊', title: 'Partner Pharmacies', desc: 'Compounding & retail, state by state' },
           ].map((item, i) => (
             <div key={i}>
               <div className="text-3xl mb-2">{item.icon}</div>

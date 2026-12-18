@@ -13,7 +13,7 @@ const programs = [
     tag: 'Most Popular',
     tagColor: '#D97706',
     desc: 'GLP-1 protocols with ongoing physician support and nutrition coaching.',
-    price: 'From $299/mo',
+    price: 'Cash-pay · priced at checkout',
     image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80',
     includes: ['Semaglutide or Tirzepatide Rx', 'Weekly provider check-ins', 'Nutrition coaching', 'Unlimited care messaging'],
     journey: [
@@ -31,7 +31,7 @@ const programs = [
     title: "Men's Health",
     tag: 'Performance',
     tagColor: '#4338CA',
-    desc: 'TRT, ED, and men\'s vitality protocols — real physicians, real results.',
+    desc: 'TRT, ED and men\'s health protocols — real clinicians, no promised results.',
     price: 'From $89/mo',
     image: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=80',
     includes: ['Testosterone or ED protocol', 'Physician consultation', 'Monthly check-in', 'Discreet delivery'],
@@ -104,7 +104,7 @@ const programs = [
     tag: 'New',
     tagColor: '#0891B2',
     desc: 'Structured 12-week metabolic reset with AI coaching and physician oversight.',
-    price: 'From $199/mo',
+    price: 'Cash-pay · priced at checkout',
     image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600&q=80',
     includes: ['12-week metabolic reset', 'AI nutrition coaching', 'Physician oversight', 'Lab tracking included'],
     journey: [

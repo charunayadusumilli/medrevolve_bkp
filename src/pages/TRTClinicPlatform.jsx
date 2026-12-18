@@ -71,7 +71,7 @@ export default function TRTClinicPlatform() {
           <div className="grid grid-cols-3 gap-6">
             {[
               { icon: <Shield className="w-6 h-6" />, label: 'Fully Compliant', sub: 'HIPAA, DEA-licensed physicians, state-by-state coverage' },
-              { icon: <Zap className="w-6 h-6" />, label: '7-Day Launch', sub: 'From contract to live portal in under a week' },
+              { icon: <Zap className="w-6 h-6" />, label: 'Launch Sequence', sub: 'Timing confirmed per state and per agreement' },
               { icon: <DollarSign className="w-6 h-6" />, label: 'Recurring Revenue', sub: 'Monthly subscriptions — you set your own pricing' },
             ].map((f, i) => (
               <motion.div key={f.label} {...fade(i * 0.1)} className="bg-white rounded-xl p-6 shadow-sm text-center">

@@ -28,7 +28,7 @@ const INCLUDED = [
   '503A pharmacy network for compound medications',
   'Automated patient scheduling and intake',
   'Monthly subscription billing infrastructure',
-  'Launch support — go live in 7 days',
+  'Launch support — go live on a confirmed timeline',
   'Marketing assets and patient acquisition templates',
 ];
 

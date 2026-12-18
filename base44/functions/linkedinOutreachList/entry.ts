@@ -31,13 +31,13 @@ const PERSONAS = [
     type: 'TRT / Men\'s Health Clinic',
     searchQuery: '"TRT clinic" OR "testosterone" OR "men\'s health clinic" founder OR operator',
     painPoint: 'telehealth infrastructure and physician access in multiple states',
-    hook: 'expand your TRT clinic to all 50 states without hiring more providers',
+    hook: 'expand your TRT clinic into additional states, one licence at a time',
   },
   {
     type: 'Weight Loss Clinic Entrepreneur',
     searchQuery: '"weight loss clinic" OR "GLP-1" OR semaglutide clinic owner OR founder',
     painPoint: 'building compliant clinical infrastructure from scratch',
-    hook: 'launch a medical weight loss clinic in 7 days — physicians and pharmacy included',
+    hook: 'launch a medical weight loss clinic with physicians and pharmacy in place',
   },
   {
     type: 'Wellness / Gym Owner',
@@ -61,14 +61,14 @@ Deno.serve(async (req) => {
     // Generate 10 LinkedIn DM scripts using AI (2 per persona)
     const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
 
-    const prompt = `You are a B2B sales expert for MedRevolve, a white-label telehealth infrastructure platform for $2,999/month.
+    const prompt = `You are a B2B sales expert for MedRevolve, a white-label telehealth infrastructure platform. Never state a price, a launch date or a coverage footprint: pricing is confirmed on a scoping call, and launch timing and states are confirmed per launch.
 
 MedRevolve gives clients:
 - White-label telehealth platform (branded to them)
-- Licensed physicians in all 50 states (already credentialed)
-- 503A pharmacy integration — medications shipped to patients
-- HIPAA compliance and LegitScript certification
-- Can launch in 7 days
+- Licensed clinicians, credentialed state by state
+- 503A pharmacy integration — dispensing only where the partner is licensed
+- HIPAA-aligned operations and compliance support
+- Launch timing confirmed per state and per agreement
 
 Generate exactly 10 LinkedIn cold outreach DM scripts — 2 per persona below. Each message must:
 - Be under 150 words (LinkedIn DM limit)
@@ -120,7 +120,7 @@ Generate all 10 now. Make 2 different angle versions per persona.`;
     <div style="margin-top:24px;padding:16px 20px;background:#fef9f0;border:1px solid #fed7aa;border-radius:8px;">
       <p style="font-size:13px;font-weight:700;color:#92400e;margin:0 0 6px;">⚡ DAILY LINKEDIN GOAL</p>
       <p style="font-size:13px;color:#374151;margin:0;line-height:1.7;">
-        Send <strong>10 connection requests + DMs per day</strong>. At a 30% acceptance rate, that's 3 conversations. At a 30% booking rate, that's 1 demo call every 3 days. At a 25% close rate, that's ~$2,999/month added every ~12 days — <strong>for free</strong>.
+        Send <strong>10 connection requests + DMs per day</strong>. Track conversations, demo calls and applications in the CRM. Do not project revenue or close rates in outreach: outcomes depend on the operator's market and execution, and no earnings figure is promised.
       </p>
     </div>
 

@@ -7,7 +7,7 @@ import { ArrowRight, Zap, Globe, Shield, Pill, Truck, HeartPulse } from 'lucide-
 
 const FEATURES = [
   { icon: Globe, label: 'Website & Domain', desc: 'Custom branded storefront' },
-  { icon: Shield, label: 'Compliance Ready', desc: 'All 50 states covered' },
+  { icon: Shield, label: 'Compliance Ready', desc: 'Coverage confirmed state by state' },
   { icon: Pill, label: 'Product Catalog', desc: 'GLP-1, RUO, Wellness' },
   { icon: Truck, label: 'Fulfillment', desc: 'Pharmacy network included' },
   { icon: HeartPulse, label: 'Provider Network', desc: 'Licensed doctors ready' },

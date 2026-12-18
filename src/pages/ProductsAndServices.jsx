@@ -18,7 +18,7 @@ const SEGMENTS = [
     badgeColor: 'bg-blue-500',
     title: 'White-Label Merchant Platform',
     subtitle: 'Launch your own telehealth or GLP-1 business',
-    price: '$2,999/month',
+    price: 'Quoted per engagement',
     priceType: 'Recurring Subscription',
     paymentLink: '/MerchantOnboarding',
     targetAudience: ['Med spa owners', 'Wellness clinic owners', 'Fitness centers / gyms', 'Healthcare providers', 'Entrepreneurs', 'Pharmacies', 'Chiropractors / nutritionists'],
@@ -26,7 +26,7 @@ const SEGMENTS = [
       { name: 'Custom Branded Website', desc: 'Domain included or bring your own', included: true },
       { name: 'Payment Processing Setup', desc: 'Licensed high-risk healthcare merchant account, fully configured', included: true },
       { name: 'Patient Portal + Booking', desc: 'Scheduling, intake, telehealth rooms', included: true },
-      { name: 'Licensed Provider Network', desc: 'MDs, NPs, PAs — all 50 states', included: true },
+      { name: 'Licensed Provider Network', desc: 'MDs, NPs, PAs — licensed state by state', included: true },
       { name: 'Pharmacy Fulfillment', desc: 'Discreet shipping under your brand', included: true },
       { name: 'Marketing Automation Suite', desc: 'Social, email, CRM, AI content', included: true },
       { name: 'Compliance Management', desc: 'HIPAA, DEA, state medical boards', included: true },
@@ -39,11 +39,11 @@ const SEGMENTS = [
       'Current revenue stage', 'Primary goal', 'Timeline', 'Has LLC?', 'Main challenge'
     ],
     objections: [
-      { q: '"Too expensive"', a: 'Partners recoup $2,999 with just 7–10 patients/month. Traditional setup costs $50k+. You\'re live in 2 weeks.' },
+      { q: '"Too expensive"', a: 'Pricing is confirmed on a scoping call, not on this page. We do not quote a launch date or a revenue figure: both depend on your state footprint, agreements and credentialing.' },
       { q: '"Need to think about it"', a: 'What specific concern can I address? Can connect you with an existing partner or schedule a free demo.' },
       { q: '"Compliance worries"', a: 'Compliance is our core product — HIPAA, DEA, state boards, pharmacy regs. You focus on growth.' },
     ],
-    callScript: 'Great! Our white-label platform lets you launch a complete telehealth business under your own brand. Everything included — website, payment processing, licensed providers, pharmacy network, and compliance management. The platform is $2,999/month and most partners launch within 2 weeks. Want to schedule a free demo or shall I send you the details?',
+    callScript: 'Great! Our white-label platform lets you launch a telehealth business under your own brand. Everything included — website, payment processing, state-licensed providers, pharmacy partners, and compliance management. Pricing is confirmed on a scoping call, and launch timing depends on your states, agreements and credentialing. Want to schedule a free demo or shall I send you the details?',
   },
   {
     id: 'b2c',
@@ -53,13 +53,13 @@ const SEGMENTS = [
     badgeColor: 'bg-green-500',
     title: 'Patient / Consumer Health',
     subtitle: 'Telehealth consultations + prescription fulfillment',
-    price: '$199 consultation / $399/mo plans',
+    price: 'Consultation and plan pricing shown at checkout',
     priceType: 'One-time + Subscription',
     paymentLink: '/BookAppointment',
     targetAudience: ['Adults 25–65 seeking weight loss', 'Men seeking TRT/ED treatment', 'Women seeking BHRT/menopause care', 'Biohackers & longevity enthusiasts', 'People without insurance or preferring privacy'],
     products: [
-      { name: 'GLP-1 Weight Management Program (injectable)', desc: 'From $399/mo — weekly injectable, physician-supervised', included: true },
-      { name: 'GLP-1 Weight Management Program (dual-action)', desc: 'From $399/mo — weekly injectable, dosage adjustments', included: true },
+      { name: 'GLP-1 Weight Management Program (injectable)', desc: 'Weekly injectable, clinician-supervised. Priced at checkout after review.', included: true },
+      { name: 'GLP-1 Weight Management Program (dual-action)', desc: 'Weekly injectable with dosage adjustments, clinician-supervised. Priced at checkout after review.', included: true },
       { name: "Men's Hormone Optimization Program", desc: 'Contact for pricing — physician-supervised', included: true },
       { name: "Women's Health / Hormone Program", desc: 'Contact for pricing — physician-supervised', included: true },
       { name: 'Longevity & Wellness Programs', desc: 'Contact for pricing — physician-supervised', included: true },
@@ -106,7 +106,7 @@ const SEGMENTS = [
       { q: '"What is RUO?"', a: 'Research Use Only means the product is sold for laboratory/research purposes and not intended for human use. This is a regulatory designation.' },
       { q: '"Do you have bulk pricing?"', a: 'Yes — significant discounts at 50+ unit orders. Let me connect you with our sales team for a custom quote.' },
     ],
-    callScript: 'We offer pharmaceutical-grade bacteriostatic water vials in 5mL, 10mL, and 30mL sizes, with bulk wholesale pricing available. All products are USP-grade and ship nationwide. These are sold for research purposes only. Are you looking for retail quantities or wholesale for your clinic or research facility?',
+    callScript: 'We offer bacteriostatic water vials in 5mL, 10mL, and 30mL sizes, with bulk wholesale pricing available. Shipping eligibility is confirmed state by state. Are you looking for retail quantities or wholesale for your clinic or research facility?',
     disclaimer: '⚠️ RUO products are for research purposes only — not for human administration. Always state this clearly.',
   },
   {
@@ -134,16 +134,16 @@ const SEGMENTS = [
     ],
     objections: [
       { q: '"Do you have wholesale pricing?"', a: 'Yes — 30–50% below retail for qualifying orders of 100+ units. Let me get your contact details for a custom quote.' },
-      { q: '"How fast do you ship?"', a: 'Standard 2–5 business days nationwide. Express options available.' },
+      { q: '"How fast do you ship?"', a: 'Shipping times are confirmed at checkout for eligible states. Express options are shown where available.' },
     ],
-    callScript: 'We carry sterile bacteriostatic water vials in 5mL, 10mL, and 30mL sizes with fast nationwide shipping. We also offer bulk wholesale pricing for larger orders. Are you looking for a retail order or wholesale quantities?',
+    callScript: 'We carry sterile bacteriostatic water vials in 5mL, 10mL, and 30mL sizes. Shipping eligibility is confirmed state by state. We also offer bulk wholesale pricing for larger orders. Are you looking for a retail order or wholesale quantities?',
   },
 ];
 
 const STRIPE_TABLE = [
-  { service: 'B2B Merchant Platform', price: '$2,999/month', type: 'Subscription', link: '/MerchantOnboarding' },
+  { service: 'B2B Merchant Platform', price: 'Quoted per engagement', type: 'Subscription', link: '/MerchantOnboarding' },
   { service: 'B2C Initial Consultation', price: '$199', type: 'One-time', link: '/BookAppointment' },
-  { service: 'B2C GLP-1 Monthly Plan', price: '$399/month', type: 'Subscription', link: '/Checkout' },
+  { service: 'B2C GLP-1 Monthly Plan', price: 'Shown at checkout', type: 'Subscription', link: '/Checkout' },
   { service: 'RUO Products (retail)', price: 'Varies', type: 'One-time', link: '/ResearchProducts' },
   { service: 'Water Vials (retail)', price: 'Varies', type: 'One-time', link: '/WaterHome' },
   { service: 'Bulk / Wholesale', price: 'Custom', type: 'Contact', link: null },

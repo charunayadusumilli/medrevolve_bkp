@@ -12,7 +12,7 @@ const products = [
     id: 1, 
     name: 'Semaglutide', 
     category: 'Weight Loss',
-    description: 'Lose up to 15% body weight with once-weekly dosing',
+    description: 'A once-weekly prescription option, where a clinician determines it is appropriate. Results vary.',
     tag: 'Best Seller',
     image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=85',
     lifestyle: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=85',

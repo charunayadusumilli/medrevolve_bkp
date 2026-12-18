@@ -29,7 +29,7 @@ const SEO_TOPICS = [
   {
     topic: "Weight Loss Without Surgery",
     keywords: ["non-surgical weight loss", "medical weight loss", "prescription weight loss"],
-    hook: "Medical weight loss without the surgery. FDA-approved medications, licensed providers, delivered to your door.",
+    hook: "Medical weight loss without surgery. Prescription options only where a licensed clinician determines they are appropriate, with cash-pay pricing shown before checkout.",
     cta: "See if you qualify → medrevolve.com",
   }
 ];

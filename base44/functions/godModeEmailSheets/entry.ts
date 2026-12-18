@@ -6,7 +6,7 @@ const CAMPAIGNS = [
   {
     key: 'glp1', segment: 'B2C — GLP-1 Weight Loss', emoji: '⚖️',
     link: `${BASE_URL}?utm_source=email&utm_medium=outreach&utm_campaign=glp1_email`,
-    subject: '🩺 Clinically Proven Weight Loss — GLP-1 Programs Starting at $399/mo',
+    subject: '🩺 Clinician-Reviewed Weight Care — Eligibility First, Price After Review',
     audience: 'Adults seeking medically supervised weight loss',
     product: 'GLP-1 Monthly Subscription',
     stripe_link: 'https://medrevolve.com/BookAppointment',
@@ -42,9 +42,9 @@ const CAMPAIGNS = [
   {
     key: 'white_label', segment: 'B2B — White Label Platform', emoji: '🏢',
     link: `${BASE_URL}/ForBusiness?utm_source=email&utm_medium=b2b_outreach&utm_campaign=white_label_email`,
-    subject: '🚀 Launch Your Own Telehealth Brand in 48 Hours — White Label Platform',
+    subject: '🚀 Launch Your Own Telehealth Brand — White Label Platform',
     audience: 'Med spa owners, clinic operators, wellness entrepreneurs',
-    product: 'MedRevolve B2B Merchant Platform ($2,999/mo)',
+    product: 'MedRevolve B2B Merchant Platform (pricing confirmed on a scoping call)',
     stripe_link: 'https://medrevolve.com/MerchantOnboarding',
     booking_link: 'https://medrevolve.com/MerchantOnboarding',
   },
@@ -139,11 +139,11 @@ const OPEN_REQUESTS = [
 
 function buildEmailHtml(campaign, sheetUrl) {
   const segmentBodies = {
-    glp1: `<p>Our physician-supervised weight loss program uses FDA-accepted GLP-1 therapies, tailored by licensed providers — no office visits required. Medications delivered directly to your door.</p><p><strong>✅ Licensed providers in 50 states · Same-day consults · No insurance needed</strong></p>`,
+    glp1: `<p>Our physician-supervised weight loss program uses GLP-1 therapy where a licensed clinician determines it is appropriate. Compounded products are not FDA-approved. No outcome is guaranteed.</p><p><strong>✅ Licensed providers, state by state · No insurance needed</strong></p>`,
     mens_health: `<p>MedRevolve offers discreet, physician-supervised hormone therapy, ED treatment, and men's wellness programs — fully remote, fully compliant.</p><p><strong>✅ TRT · ED Protocols · Hair Health · 100% Confidential</strong></p>`,
     womens_health: `<p>Our licensed providers specialize in hormone balancing, BHRT, and women's wellness — available via telehealth from the comfort of home.</p><p><strong>✅ BHRT · Hormone Panels · Women's Health Protocols · Licensed Providers</strong></p>`,
-    longevity: `<p>From peptide protocols to longevity panels, our providers build individualized programs for health optimization and anti-aging — all via telehealth.</p><p><strong>✅ Peptide Protocols · NAD+ · Longevity Panels · Biohacker-Friendly</strong></p>`,
-    white_label: `<p>We give clinics, med spas, gyms, and wellness businesses a fully-branded telehealth storefront — with built-in compliance, providers, pharmacy, payments, and marketing.</p><p><strong>✅ 48-hour launch · Full white-label · $2,999/mo · Provider network included</strong></p>`,
+    longevity: `<p>From baseline labs to clinician-reviewed wellness plans, our providers interpret results with you. No medicine is approved to reverse ageing.</p><p><strong>✅ Baseline Panels · Clinician Review · Follow-Up Testing</strong></p>`,
+    white_label: `<p>We give clinics, med spas, gyms, and wellness businesses a fully-branded telehealth storefront — with built-in compliance, providers, pharmacy, payments, and marketing.</p><p><strong>✅ Full white-label · State-by-state coverage · Pricing confirmed on a scoping call</strong></p>`,
     glp1_b2b: `<p>Your clients are already searching for GLP-1 programs. We help you add a physician-supervised weight loss revenue stream to your existing business — under your brand.</p><p><strong>✅ White-label ready · Licensed providers · Average $5K–$22K/mo added revenue</strong></p>`,
     creators: `<p>Health & wellness creators earn competitive commissions for every consultation booked through their referral link. No selling required — just authentic content.</p><p><strong>✅ High commissions · Custom referral codes · Real-time dashboards</strong></p>`,
     provider: `<p>We're looking for licensed MDs, DOs, NPs, and PAs to join our growing telehealth provider network — see patients fully remote, set your own schedule, keep your independence.</p><p><strong>✅ 40+ patients/week potential · Fully remote · Built-in EHR & compliance</strong></p>`,

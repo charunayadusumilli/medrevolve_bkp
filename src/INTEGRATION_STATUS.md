@@ -4,7 +4,7 @@
 
 ### **1. Stripe Payments** ✅
 - **Status:** Live, accepting real payments
-- **Products:** GLP-1 ($399/mo), Consultations ($199), B2B ($2,999/mo)
+- **Products:** GLP-1 and consultations (pricing shown at checkout), B2B platform (pricing confirmed on a scoping call)
 - **HIPAA:** N/A (payment processor)
 
 ### **2. Instagram/Facebook** ✅

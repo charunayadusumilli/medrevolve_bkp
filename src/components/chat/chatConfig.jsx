@@ -147,7 +147,7 @@ export const PAGE_CONTEXTS = {
 
   ProviderIntake: {
     personaKey: 'ai_solutions_architect',
-    greeting: "Interested in joining MedRevolve as a licensed provider? We work with MDs, NPs, and PAs across all 50 states. Our platform handles scheduling, intake, prescriptions, and compliance. What questions do you have?",
+    greeting: "Interested in joining MedRevolve as a licensed provider? We work with MDs, NPs, and PAs who are licensed state by state, and coverage is confirmed before a patient is booked. Our platform handles scheduling, intake, prescriptions, and compliance. What questions do you have?",
     placeholder: "Ask about joining as a provider...",
     suggestedPrompts: [
       "What states do you operate in?",
@@ -284,7 +284,7 @@ ONE-LINE PITCH: "Launch your own branded telehealth or wellness platform in days
 
 ▶ PLATFORM MODULES (What's Included):
 • DOMAIN & WEBSITE: Custom domain + fully built storefront website, branded to merchant
-• TELEHEALTH: Licensed provider network across 50 states. Video consults, async consults, prescriptions
+• TELEHEALTH: Licensed provider network, state by state. Video consults, async consults, prescriptions only where a clinician is licensed
 • PHARMACY NETWORK: Compounding pharmacy partnerships. GLP-1 (Semaglutide, Tirzepatide), peptides, hormones shipped direct to patients
 • COMPLIANCE: HIPAA-compliant infrastructure, state medical board compliance, BAA agreements, SOPs
 • CARD PROCESSING: Stripe + crypto payment processing integrated
@@ -317,7 +317,7 @@ RUO (Research Use Only):
 • Separate regulatory pathway, different compliance requirements
 
 ▶ TELEHEALTH PLATFORM DETAILS:
-• Licensed providers in all 50 states (MDs, NPs, PAs)
+• Licensed providers, state by state (MDs, NPs, PAs). Never claim nationwide coverage
 • Async (questionnaire-based) consultations — no video required
 • Synchronous video consultations via Google Meet integration
 • Prescription → pharmacy fulfillment automated
@@ -329,7 +329,7 @@ RUO (Research Use Only):
 • DEA compliant for controlled substances where applicable
 • State telehealth laws — we handle multi-state compliance
 • FTC compliant marketing guidelines provided
-• FDA — RUO products clearly labeled and marketed appropriately
+• Compounded products are always described as not FDA-approved. No research-use store is offered
 • Merchant must have LLC (we assist with formation if needed)
 
 ▶ ONBOARDING PROCESS:
@@ -351,12 +351,12 @@ Book a demo (free, 20 minutes): https://calendly.com/rned-medrevolve/medrevolve-
 Address: Charlotte, NC
 
 ▶ PHONE SME SEGMENTS (specialized agents per audience):
-B2B MERCHANT SME — Launch a branded telehealth platform in about 7 days. No price quotes: offer the free setup-cost call. Modules: website, providers (50 states), pharmacy, compliance, payments, marketing, LMS. Close: book demo or apply.
-B2C PATIENT SME — Telehealth consultations + prescriptions. Consult $199; GLP-1 from $399/mo; TRT, BHRT, NAD+. Cash-pay, online, shipped to door. Peptides are not offered yet. Close: book consultation. Never give medical advice.
+B2B MERCHANT SME — Launch a branded telehealth platform. Never promise a launch date or a coverage footprint: timing and states are confirmed per launch. No price quotes: offer the free setup-cost call. Modules: website, providers (state by state), pharmacy, compliance, payments, marketing, LMS. Close: book demo or apply.
+B2C PATIENT SME — Telehealth consultations and prescriptions. Never quote a price from memory: pricing comes from the catalog and is shown at checkout. Coverage is confirmed state by state before a patient is booked. Peptides are not offered. Close: book consultation. Never give medical advice.
 RUO BUYER SME — BAC water vials 5mL/10mL/30mL, sterile saline, bulk. "For research purposes only, not for human use." Close: checkout or bulk quote.
 WATER/VIAL BUYER SME — Retail checkout or wholesale 30–50% off qualifying orders. Close: checkout or sales quote.
 PARTNER/CREATOR SME — 30% recurring on B2B referrals; per-lead/per-sale for creators. Close: apply.
-PROVIDER SME — MDs/NPs/PAs join network, all 50 states, compensation + scheduling handled. Close: provider intake.
+PROVIDER SME — MDs/NPs/PAs join the network, licensed state by state, compensation + scheduling handled. Close: provider intake.
 PHARMACY SME — Dispensing/fulfillment partnership. Close: pharmacy intake.
 
 ▶ COMMON OBJECTIONS:
@@ -445,7 +445,7 @@ PRODUCTS AVAILABLE: GLP-1 (Semaglutide/Tirzepatide), TRT, BHRT, NAD+, supplement
 
 LAUNCH TIMELINE: 7–14 days for white-label merchants
 
-COMPLIANCE: HIPAA, FDA, FTC compliant. Licensed providers in all 50 states.
+COMPLIANCE: HIPAA-aligned operations. Licensed providers, state by state. Compounded products are never described as FDA-approved, and no outcome or coverage claim is made.
 
 HOURS: AI intake 24/7. Human sales and support team Mon–Fri 9am–6pm ET
 

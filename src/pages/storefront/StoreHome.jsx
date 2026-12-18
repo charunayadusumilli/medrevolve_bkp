@@ -17,7 +17,7 @@ export default function StoreHome() {
     applyStoreSeo({
       title: 'MedRevolve — Care that fits your life | Weight loss, hair, skin & wellness',
       description:
-        'Licensed-provider telehealth for weight loss, sexual health, hair, skin, testosterone and daily wellness. FDA-approved options, transparent cash-pay pricing, free shipping over $50.',
+        'Licensed-provider telehealth for weight loss, sexual health, hair, skin, testosterone and daily wellness. FDA-approved products are labelled as such; compounded products are not FDA-approved. Cash-pay pricing, with shipping eligibility confirmed at checkout.',
       path: '/',
     });
   }, []);

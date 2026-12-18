@@ -42,7 +42,7 @@ const milestones = [
 const proofPoints = [
   { icon: Stethoscope, label: 'Same telehealth infrastructure we use to run our own platform' },
   { icon: Package, label: 'Same provider network and credentialing we built for our own patients' },
-  { icon: CheckCircle2, label: 'Same compliance framework we used to get licensed in 50 states' },
+  { icon: CheckCircle2, label: 'The same compliance framework we run our own launches on' },
   { icon: TrendingUp, label: 'Same payment rails we battle-tested for high-risk wellness' },
 ];
 

@@ -34,13 +34,13 @@ A complete turnkey system to launch and run a compliant telehealth or GLP-1 busi
 - Pharmacies adding delivery/dispensing services
 - Chiropractors, nutritionists, coaches expanding into telehealth
 
-### Core Package — $2,999/month
+### Core Package — pricing confirmed on a scoping call
 **Everything included:**
 - Custom branded website (domain included or bring your own)
 - Licensed high-risk healthcare merchant account setup
 - Inventory management system
 - Patient portal + booking/scheduling system
-- Licensed provider network access (MDs, NPs, PAs — all 50 states)
+- Licensed provider network access (MDs, NPs, PAs — licensed state by state)
 - Pharmacy fulfillment integration (discreet shipping under your brand)
 - Marketing automation suite (social media, email, CRM)
 - Compliance management (HIPAA, DEA, state medical boards)
@@ -60,7 +60,7 @@ A complete turnkey system to launch and run a compliant telehealth or GLP-1 busi
 - Dedicated compliance officer
 
 ### Pricing & Payment
-- **Monthly:** $2,999/month (recurring subscription)
+- **Monthly:** pricing confirmed on a scoping call (recurring subscription)
 - **Setup/Onboarding Fee:** Quote-based (typically $997–$4,997 depending on complexity)
 - **Free Demo:** Available — book at medrevolve.com/MerchantOnboarding
 - **Payment Link:** medrevolve.com/MerchantOnboarding (Stripe checkout)
@@ -85,7 +85,7 @@ When a B2B prospect calls, capture:
 12. Preferred next step (demo call, email info, speak to sales, purchase now)
 
 ### B2B Objection Handling
-- **"Too expensive"** → "Our partners recoup the $2,999 with just 7–10 patients per month. Compare to $50,000+ to build from scratch. Plus you're live in 2 weeks, not 6 months."
+- **"Too expensive"** → "Pricing is confirmed on a scoping call, not in a document. What we will walk through is the launch sequence: entity, states, clinicians, pharmacy agreement, then patients. We do not quote revenue or a launch date."
 - **"Need to think about it"** → "What specific concern can I help address? I can connect you with an existing partner to share their experience, or schedule a free demo."
 - **"Compliance worries"** → "Compliance is our core product. We handle HIPAA, DEA, state boards, pharmacy regs — you focus on growth."
 - **"I only need part of it"** → "We can discuss modular arrangements. Let me connect you with partnerships for a custom quote."
@@ -105,7 +105,7 @@ When a B2B prospect calls, capture:
 ## SEGMENT 2 — B2C: PATIENT / CONSUMER HEALTH SERVICES
 
 ### What We Offer
-Licensed telehealth consultations with board-certified providers (MDs, NPs, PAs) plus prescription fulfillment shipped directly to patients. All virtual, all cash-pay, all 50 states.
+Licensed telehealth consultations with board-certified providers (MDs, NPs, PAs) plus prescription fulfillment shipped directly to patients. All virtual, all cash-pay, coverage confirmed state by state.
 
 ### Service Menu
 
@@ -148,7 +148,7 @@ Licensed telehealth consultations with board-certified providers (MDs, NPs, PAs)
 | Service | Price |
 |---|---|
 | Initial Physician Consultation | $199 (one-time) |
-| GLP-1 Physician-Supervised Monthly Program | From $399/month |
+| GLP-1 Physician-Supervised Monthly Program | Shown at checkout |
 | Men's Health Monthly Program | Contact for current pricing |
 | Women's Health / BHRT Monthly Program | Contact for current pricing |
 | Longevity & Wellness Programs | Contact for current pricing |
@@ -275,7 +275,7 @@ Direct retail and wholesale sales of sterile bacteriostatic water and injection-
 - All through Stripe checkout — medrevolve.com/WaterHome
 - Retail: Competitive market pricing (see site for current rates)
 - Wholesale: 30–50% below retail for qualifying orders
-- Shipping: Fast nationwide, 2–5 business days
+- Shipping: Eligibility and timing confirmed at checkout for each state
 
 ### Water Intake — Required Information
 1. Full name
@@ -379,9 +379,9 @@ Direct retail and wholesale sales of sterile bacteriostatic water and injection-
 
 | Product / Service | Price | Type | Link |
 |---|---|---|---|
-| B2B Merchant Platform | $2,999/month | Subscription | medrevolve.com/MerchantOnboarding |
+| B2B Merchant Platform | pricing confirmed on a scoping call | Subscription | medrevolve.com/MerchantOnboarding |
 | B2C Initial Consultation | $199 | One-time | medrevolve.com/BookAppointment |
-| B2C Monthly GLP-1 Plan | $399/month | Subscription | medrevolve.com/Checkout |
+| B2C Monthly GLP-1 Plan | Shown at checkout | Subscription | medrevolve.com/Checkout |
 | RUO Products (retail) | Varies | One-time | medrevolve.com/ResearchProducts |
 | Water Vials (retail) | Varies | One-time | medrevolve.com/WaterHome |
 | Bulk/Wholesale Pricing | Custom | Contact | Call medrevolve.com/ForBusiness |
@@ -462,12 +462,12 @@ Direct retail and wholesale sales of sterile bacteriostatic water and injection-
 
 | Metric | Value |
 |---|---|
-| B2B Platform Price | $2,999/month |
+| B2B Platform Price | pricing confirmed on a scoping call |
 | B2C Consultation | $199 |
-| B2C Monthly Plan | From $399/month |
+| B2C Monthly Plan | Shown at checkout |
 | Partner Commission | 30% recurring |
 | Launch Time | 7–14 days |
-| Coverage | All 50 states |
+| Coverage | Confirmed state by state |
 | Support | 24/7/365 |
 | Phone | medrevolve.com/ForBusiness |
 | Website | medrevolve.com |

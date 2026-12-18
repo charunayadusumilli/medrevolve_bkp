@@ -117,7 +117,7 @@ export default function PartnerSignup() {
             </div>
             
             <p className="text-sm text-white/60 mt-6">
-              $299/month • No contracts • Cancel anytime
+              Pricing confirmed on a scoping call • No contracts • Cancel anytime
             </p>
           </motion.div>
 

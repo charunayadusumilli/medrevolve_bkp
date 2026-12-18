@@ -4,9 +4,9 @@ import { Cpu, Stethoscope, CreditCard, Package, Users, Activity } from 'lucide-r
 
 const CAPABILITIES = [
   { icon: Cpu, title: 'AI Intake', body: '24/7 patient intake, eligibility, and triage — no human needed in the first five minutes.' },
-  { icon: Stethoscope, title: 'Licensed Clinician Network', body: 'US-licensed physicians contracted across all 50 states.' },
+  { icon: Stethoscope, title: 'Licensed Clinician Network', body: 'US-licensed physicians contracted state by state, with coverage confirmed before launch.' },
   { icon: CreditCard, title: 'Payment Processing', body: 'High-risk merchant accounts, LegitScript-ready, automated retries and subscription billing.' },
-  { icon: Package, title: 'Pharmacy Fulfillment', body: '50-state licensed pharmacy partners, delivery in 2–3 days.' },
+  { icon: Package, title: 'Pharmacy Fulfillment', body: 'State-licensed pharmacy partners, with delivery times confirmed at checkout.' },
   { icon: Users, title: 'Unified CRM', body: 'Every lead, patient, and follow-up in one pipeline with automation.' },
   { icon: Activity, title: 'Compliance Monitoring', body: 'Real-time FDA and regulatory tracking with audit-ready documentation.' },
 ];
