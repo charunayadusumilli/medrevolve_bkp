@@ -6,7 +6,7 @@ import BestSellers from '@/components/storefront/BestSellers';
 import FdaStrip from '@/components/storefront/FdaStrip';
 import CompoundedSection from '@/components/storefront/CompoundedSection';
 import ToolsStrip from '@/components/storefront/ToolsStrip';
-import Testimonials from '@/components/storefront/Testimonials';
+// Testimonials removed: consumer surfaces carry no fabricated patient quotes.
 import StoreFaq from '@/components/storefront/StoreFaq';
 import { applyStoreSeo } from '@/lib/storefront/seo';
 
@@ -38,7 +38,7 @@ export default function StoreHome() {
       <FdaStrip products={products} />
       <CompoundedSection products={products} />
       <ToolsStrip />
-      <Testimonials />
+      {/* Testimonials removed: consumer surfaces carry no fabricated patient quotes. */}
       <StoreFaq />
     </>
   );

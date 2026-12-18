@@ -1,0 +1,93 @@
+{
+  "name": "AuditLog",
+  "type": "object",
+  "properties": {
+    "actor_email": {
+      "type": "string",
+      "format": "email",
+      "description": "Account that performed the action"
+    },
+    "actor_role": {
+      "type": "string",
+      "enum": [
+        "admin",
+        "user",
+        "system"
+      ],
+      "enumColors": [
+        "purple",
+        "blue",
+        "gray"
+      ],
+      "default": "user",
+      "description": "Role held at the time of the action"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "create",
+        "update",
+        "delete",
+        "export",
+        "view",
+        "access_change",
+        "approval_decision",
+        "sign_in"
+      ],
+      "enumColors": [
+        "blue",
+        "blue",
+        "red",
+        "yellow",
+        "gray",
+        "purple",
+        "green",
+        "gray"
+      ],
+      "description": "What happened"
+    },
+    "target_type": {
+      "type": "string",
+      "description": "Entity or area touched, e.g. RxApproval"
+    },
+    "target_id": {
+      "type": "string",
+      "description": "Record id, when there is one"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Short description. Never include patient identifiers, diagnoses or other PHI here."
+    },
+    "patient_related": {
+      "type": "boolean",
+      "default": false,
+      "description": "True when a patient record was touched, so the entry can be reviewed under the BAA"
+    }
+  },
+  "required": [
+    "action",
+    "actor_email"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
