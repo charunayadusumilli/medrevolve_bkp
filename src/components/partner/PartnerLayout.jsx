@@ -11,7 +11,6 @@ const NAV = [
   { label: 'Home', to: '/' },
   { label: 'Platform modules', to: '/services' },
   { label: 'Marketing services', to: '/marketing' },
-  { label: 'RUO', to: '/ruo' },
   { label: 'Partners', to: '/partners' },
   { label: 'Blog', to: '/Blog' },
   { label: 'Contact', to: '/Contact' },

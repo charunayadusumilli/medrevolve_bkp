@@ -49,11 +49,11 @@ const MODULES = [
     color: '#7B5EA7',
     light: '#F3EEF9',
     title: 'Provider Network',
-    subtitle: 'Board-certified physicians across all 50 states',
+    subtitle: 'Board-certified clinicians, licensed state by state',
     desc: 'Access our credentialed, licensed provider network or integrate your own. We handle contracting, scheduling, EMR, e-prescribing, and clinical workflows.',
     features: [
       'Board-certified MD/NP/PA network',
-      'Licensed in all 50 states',
+      'Licensed state by state, confirmed before launch',
       'E-prescribing & EMR integration',
       'Google Calendar scheduling',
       'Telehealth video call infrastructure',

@@ -4,7 +4,7 @@ import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import NavigationTracker from '@/lib/NavigationTracker'
 import { pagesConfig } from './pages.config'
-import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
@@ -66,7 +66,7 @@ import OperatorFAQ from './pages/OperatorFAQ';
 import ForBusiness from './pages/ForBusiness';
 // ── B2B DOMAIN PAGES (medrevolveb2b.com) ─────────────────────────────────────
 import PartnerLayout from './components/partner/PartnerLayout';
-import RuoOverview from './pages/b2b/RuoOverview';
+
 import B2BServices from './pages/b2b/Services';
 import B2BPartners from './pages/b2b/Partners';
 import B2BAudit from './pages/b2b/Audit';
@@ -85,26 +85,18 @@ import { SiteProvider, detectSite } from './lib/siteContext';
 import {
   SiteHome, SiteCart, SiteCheckout, SiteCheckoutSuccess, SiteContact, ConsumerShell,
 } from './components/site/VariantRoutes';
-import StoreShell from './components/ruo/store/StoreShell';
-import RuoCatalogPage from './pages/ruo/store/RuoCatalogPage';
-import RuoProductPage from './pages/ruo/store/RuoProductPage';
-import RuoVerifyPage from './pages/ruo/store/RuoVerifyPage';
-import RuoCoasPage from './pages/ruo/store/RuoCoasPage';
-import RuoWholesalePage from './pages/ruo/store/RuoWholesalePage';
 import WholesaleShell from './components/b2b/wholesale/WholesaleShell';
 import WholesaleLanding from './pages/b2b/wholesale/WholesaleLanding';
 import WholesaleRequest from './pages/b2b/wholesale/WholesaleRequest';
 import WholesalePortal from './pages/b2b/wholesale/WholesalePortal';
 import WholesaleAdmin from './pages/b2b/wholesale/WholesaleAdmin';
-import RuoDocumentationPage from './pages/ruo/store/RuoDocumentationPage';
-import RuoContactPage from './pages/ruo/store/RuoContactPage';
-import RuoCaseCartPage from './pages/ruo/store/RuoCaseCartPage';
-import RuoCheckoutPage from './pages/ruo/store/RuoCheckoutPage';
 import UgcRegistry from './pages/admin/UgcRegistry';
+import ConnectorsRegistry from './pages/admin/ConnectorsRegistry';
+import RuoSunset from './pages/RuoSunset';
+import SiteBoundary from './components/site/SiteBoundary';
 // ── CONSUMER STOREFRONT (medrevolve.com shop, product, intake) ────────────────
 import StoreShop from './pages/storefront/StoreShop';
 import StoreProduct from './pages/storefront/StoreProduct';
-import ResearchProducts from './pages/storefront/ResearchProducts';
 import ProductDetailRedirect from './pages/storefront/ProductDetailRedirect';
 import AdminOrderQueue from './pages/AdminOrderQueue';
 import IntakeStart from './pages/storefront/IntakeStart';
@@ -167,12 +159,12 @@ const LayoutWrapper = ({ children, currentPageName }) => Layout ?
 // Domain-aware home: patient app on app.medrevolve.com, B2B platform site everywhere else
 const DomainHome = () => detectDomain() === 'APP' ? <DTCHome /> : <MainPage />;
 
-// Hostname check for the research store: medrevolveruo.com (and ?site=ruo) owns the root and
-// /product/:slug. Every other hostname keeps its existing homepage and consumer product route.
+// medrevolveruo.com is sunset: the research store is not served on any domain.
 const isRuoHost = () => (typeof window === 'undefined' ? false : detectSite() === 'RUO');
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
+  const location = useLocation();
 
   // Show loading spinner while checking app public settings or auth
   if (isLoadingPublicSettings || isLoadingAuth) {
@@ -191,24 +183,20 @@ const AuthenticatedApp = () => {
     // For auth_required, don't redirect globally — let individual pages handle their own auth gates
   }
 
+  // medrevolveruo.com no longer serves anything.
+  if (isRuoHost()) return <RuoSunset />;
+
   // Render the main app
   return (
+    <SiteBoundary pathname={location.pathname}>
     <Routes>
-      {/* ── HOME — RUO hostname opens the research catalog, others keep their site ── */}
-      <Route
-        path="/"
-        element={isRuoHost() ? <StoreShell><RuoCatalogPage /></StoreShell> : <SiteHome />}
-      />
+      {/* ── HOME — hostname decides: patient site or operator site ── */}
+      <Route path="/" element={<SiteHome />} />
 
       {/* ── CONSUMER CATALOG (medrevolve.com) ─────────────────────────────── */}
       <Route path="/shop" element={<ConsumerShell><StoreShop /></ConsumerShell>} />
       <Route path="/shop/:category" element={<ConsumerShell><StoreShop /></ConsumerShell>} />
-      <Route
-        path="/product/:slug"
-        element={isRuoHost()
-          ? <StoreShell><RuoProductPage /></StoreShell>
-          : <ConsumerShell><StoreProduct /></ConsumerShell>}
-      />
+      <Route path="/product/:slug" element={<ConsumerShell><StoreProduct /></ConsumerShell>} />
       <Route path="/care/:slug" element={<ConsumerShell><CareCategory /></ConsumerShell>} />
       <Route path="/assessment/:slug" element={<ConsumerShell><Assessment /></ConsumerShell>} />
       <Route path="/intake/:category" element={<ConsumerShell><IntakeStart /></ConsumerShell>} />
@@ -219,31 +207,22 @@ const AuthenticatedApp = () => {
       <Route path="/checkout" element={<SiteCheckout />} />
       <Route path="/checkout/success" element={<SiteCheckoutSuccess />} />
 
-      {/* ── RUO RESEARCH STORE (medrevolveruo.com) — 21+ gate, institutional ── */}
-      <Route path="/ruo/catalog" element={<StoreShell><RuoCatalogPage /></StoreShell>} />
-      <Route path="/ruo/p/:slug" element={<StoreShell><RuoProductPage /></StoreShell>} />
-      <Route path="/ruo/verify" element={<StoreShell><RuoVerifyPage /></StoreShell>} />
-      <Route path="/ruo/coas" element={<StoreShell><RuoCoasPage /></StoreShell>} />
-      <Route path="/ruo/wholesale" element={<StoreShell><RuoWholesalePage /></StoreShell>} />
+      {/* ── RESEARCH STORE — retired. Legacy paths redirect home. ────────── */}
+      {['/ruo', '/ruo/catalog', '/ruo/verify', '/ruo/coas', '/ruo/wholesale', '/ruo/documentation',
+        '/ruo/contact', '/ruo/cart', '/ruo/checkout', '/catalog', '/lab-results',
+        '/bulk-orders', '/how-to-order', '/track-order', '/compliance',
+        '/ResearchProducts', '/research-products'].map((p) => (
+        <Route key={p} path={p} element={<Navigate to="/" replace />} />
+      ))}
+      <Route path="/ruo/*" element={<Navigate to="/" replace />} />
+      <Route path="/catalog/:category" element={<Navigate to="/" replace />} />
       {/* Gated B2B wholesale and pharmacy integration service (medrevolveb2b.com/wholesale) */}
       <Route path="/wholesale" element={<WholesaleShell><WholesaleLanding /></WholesaleShell>} />
       <Route path="/wholesale/request" element={<WholesaleShell><WholesaleRequest /></WholesaleShell>} />
       <Route path="/wholesale/portal" element={<WholesaleShell><WholesalePortal /></WholesaleShell>} />
       <Route path="/wholesale/admin" element={<WholesaleShell><WholesaleAdmin /></WholesaleShell>} />
-      <Route path="/ruo/documentation" element={<StoreShell><RuoDocumentationPage /></StoreShell>} />
-      <Route path="/ruo/contact" element={<StoreShell><RuoContactPage /></StoreShell>} />
-      <Route path="/ruo/cart" element={<StoreShell><RuoCaseCartPage /></StoreShell>} />
-      <Route path="/ruo/checkout" element={<StoreShell><RuoCheckoutPage /></StoreShell>} />
       <Route path="/admin/ugc" element={<LayoutWrapper currentPageName="UgcRegistry"><AuthGate><UgcRegistry /></AuthGate></LayoutWrapper>} />
-      {/* legacy RUO entry points → the same storefront */}
-      <Route path="/catalog" element={<StoreShell><RuoCatalogPage /></StoreShell>} />
-      <Route path="/catalog/:category" element={<StoreShell><RuoCatalogPage /></StoreShell>} />
-      <Route path="/ruo/:slug" element={<StoreShell><RuoCatalogPage /></StoreShell>} />
-      <Route path="/lab-results" element={<StoreShell><RuoCoasPage /></StoreShell>} />
-      <Route path="/bulk-orders" element={<StoreShell><RuoWholesalePage /></StoreShell>} />
-      <Route path="/how-to-order" element={<StoreShell><RuoDocumentationPage /></StoreShell>} />
-      <Route path="/track-order" element={<StoreShell><RuoDocumentationPage /></StoreShell>} />
-      <Route path="/compliance" element={<StoreShell><RuoDocumentationPage /></StoreShell>} />
+      <Route path="/admin/connectors" element={<LayoutWrapper currentPageName="ConnectorsRegistry"><AuthGate><ConnectorsRegistry /></AuthGate></LayoutWrapper>} />
       <Route path="/contact" element={<SiteContact />} />
       <Route path="/dtc-cart" element={<LayoutWrapper currentPageName="DTCCart"><DTCCart /></LayoutWrapper>} />
       <Route path="/start" element={<LayoutWrapper currentPageName="GetStarted"><GetStarted /></LayoutWrapper>} />
@@ -355,16 +334,9 @@ const AuthenticatedApp = () => {
       <Route path="/ProductsAndServices" element={<PageNotFound />} />
       <Route path="/Programs" element={<PageNotFound />} />
       <Route path="/WaterHome" element={<PageNotFound />} />
-      <Route path="/ResearchProducts" element={<ConsumerShell><ResearchProducts /></ConsumerShell>} />
-      <Route path="/research-products" element={<ConsumerShell><ResearchProducts /></ConsumerShell>} />
+
 
       {/* ── B2B DOMAIN (medrevolveb2b.com) — RUO, services, referral, audit ── */}
-      <Route
-        path="/ruo"
-        element={isRuoHost()
-          ? <StoreShell><RuoCatalogPage /></StoreShell>
-          : <PartnerLayout><RuoOverview /></PartnerLayout>}
-      />
       <Route path="/services" element={<PartnerLayout><B2BServices /></PartnerLayout>} />
       <Route path="/services/:slug" element={<PartnerLayout><B2BServiceDetail /></PartnerLayout>} />
       <Route path="/launch" element={<PartnerLayout><B2BLaunch /></PartnerLayout>} />
@@ -385,6 +357,7 @@ const AuthenticatedApp = () => {
       {/* ── CATCH-ALL — removed/consumer pages → 404 ──────────────────────── */}
       <Route path="*" element={<PageNotFound />} />
     </Routes>
+    </SiteBoundary>
   );
 };
 

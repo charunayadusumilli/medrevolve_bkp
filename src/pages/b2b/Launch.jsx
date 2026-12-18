@@ -4,6 +4,7 @@ import { Check, Loader2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { captureAttribution, getAttribution, trackEvent } from '@/lib/tracking';
 import { applyStoreSeo } from '@/lib/storefront/seo';
+import BookDemoLink from '@/components/BookDemoLink';
 import {
   LAUNCH_OFFER,
   launchOfferActive,
@@ -56,6 +57,8 @@ export default function Launch() {
   );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [me, setMe] = useState(null);
+  const [authReady, setAuthReady] = useState(false);
 
   const pickable = useMemo(
     () => SERVICE_CATALOG.filter((s) => s.slug !== 'full-platform-bundle'),
@@ -71,6 +74,31 @@ export default function Launch() {
     });
     trackEvent('page_view', { service_interest: sourceService || 'launch' });
   }, [sourceService]);
+
+  // Account first: no checkout without a signed-in business account.
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const ok = await base44.auth.isAuthenticated();
+        if (ok) {
+          const user = await base44.auth.me();
+          if (!cancelled && user) {
+            setMe(user);
+            setForm((f) => ({
+              ...f,
+              email: f.email || user.email || '',
+              contact_name: f.contact_name || user.full_name || '',
+            }));
+          }
+        }
+      } catch {
+        if (!cancelled) setMe(null);
+      }
+      if (!cancelled) setAuthReady(true);
+    })();
+    return () => { cancelled = true; };
+  }, []);
 
   const set = (key) => (e) =>
     setForm((f) => ({ ...f, [key]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }));
@@ -161,9 +189,37 @@ export default function Launch() {
                   Call {B2B_CONTACT.phoneDisplay} or email {B2B_CONTACT.email} for current pricing.
                 </p>
               </div>
+            ) : !authReady ? (
+              <p className="py-10 text-center text-[13px] text-site-greige">Checking your account…</p>
+            ) : !me ? (
+              <div>
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-site-rust">Step 1 of 2</p>
+                <h2 className="mt-2 text-[20px] font-semibold text-site-moss">Create your account</h2>
+                <p className="mt-2 text-[13px] leading-relaxed text-site-greige">
+                  Your launch is set up under your own business account — entity, portal, payouts and
+                  support all attach to it. Create the account or sign in, then you come straight back
+                  here to complete the $4,999 setup.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => base44.auth.redirectToLogin(window.location.href)}
+                  className="mt-5 inline-flex w-full items-center justify-center rounded-lg bg-site-rust px-5 py-3 text-[14px] font-semibold text-site-cream transition-opacity hover:opacity-90"
+                >
+                  Create account or sign in
+                </button>
+                <p className="mt-4 text-[12px] leading-relaxed text-site-greige">
+                  Prefer to talk it through first?{' '}
+                  <BookDemoLink className="font-semibold text-site-moss underline underline-offset-4">
+                    Book a 20-minute call
+                  </BookDemoLink>
+                  .
+                </p>
+              </div>
             ) : (
               <form onSubmit={submit} className="space-y-4" noValidate>
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-site-rust">Step 2 of 2</p>
                 <h2 className="text-[20px] font-semibold text-site-moss">Claim your launch</h2>
+                <p className="text-[12px] text-site-greige">Signed in as {me.email}</p>
                 {canceled && (
                   <p className="rounded-lg border border-site-line bg-site-cream px-3 py-2 text-[12px] text-site-greige">
                     Checkout was canceled. Your details are saved; you can try again below.

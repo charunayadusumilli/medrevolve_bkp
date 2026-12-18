@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import CareHero from '@/components/consumer/care/CareHero';
+import JourneyLanding from '@/components/consumer/journey/JourneyLanding';
 import CategorySections from '@/components/consumer/care/CategorySections';
 import CareProducts from '@/components/consumer/care/CareProducts';
 import MomentCards from '@/components/consumer/care/MomentCards';
@@ -36,7 +36,7 @@ export default function ConsumerHome() {
 
   return (
     <>
-      <CareHero />
+      <JourneyLanding />
       <MomentCards />
       <CategorySections />
 

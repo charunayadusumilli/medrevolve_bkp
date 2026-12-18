@@ -23,7 +23,6 @@ import {
 const B2B_NAV = [
   { label: 'Home',           path: '/' },
   { label: 'Platform modules', path: '/services' },
-  { label: 'RUO',            path: '/ruo' },
   { label: 'Partners',       path: '/partners' },
   { label: 'Blog',           path: '/Blog' },
   { label: 'Contact',        path: '/Contact' },
@@ -308,7 +307,6 @@ export default function Layout({ children }) {
                 ) : (
                   <>
                     <li><Link to="/services" className="text-sm text-white/40 hover:text-white transition-colors">Platform modules &amp; pricing</Link></li>
-                    <li><Link to="/ruo" className="text-sm text-white/40 hover:text-white transition-colors">RUO Supply</Link></li>
                     <li><Link to="/partners" className="text-sm text-white/40 hover:text-white transition-colors">Partners</Link></li>
                     <li><Link to="/Blog" className="text-sm text-white/40 hover:text-white transition-colors">Blog</Link></li>
                     <li><Link to="/faq" className="text-sm text-white/40 hover:text-white transition-colors">FAQ</Link></li>

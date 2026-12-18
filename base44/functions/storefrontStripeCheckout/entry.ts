@@ -84,12 +84,51 @@ Deno.serve(async (req) => {
       });
     }
 
-    const needsAge = resolved.some((l) => l.requiresAgeGate);
-    if (needsAge && body.ageConfirmed !== true) {
+    // ── Research rail is retired: nothing research-use-only can be bought ──
+    const researchLines = resolved.filter((l) => l.rail === 'research');
+    if (researchLines.length > 0) {
       return Response.json(
-        { error: 'Confirm you are 21 or older and buying for laboratory research.' },
-        { status: 400 },
+        { error: 'Research-use products are no longer sold.', code: 'RESEARCH_RAIL_RETIRED' },
+        { status: 403 },
       );
+    }
+
+    // ── Prescription gate: no clinician approval, no payment ────────────────
+    const rxLines = resolved.filter((l) => l.rxRequired);
+    if (rxLines.length > 0) {
+      const approvalId = String(body.rxApprovalId || '').trim();
+      if (!approvalId) {
+        return Response.json(
+          {
+            error: 'Prescription treatment needs a completed provider review before payment. Start your intake first.',
+            code: 'RX_APPROVAL_REQUIRED',
+          },
+          { status: 403 },
+        );
+      }
+
+      const approval = await base44.asServiceRole.entities.RxApproval
+        .get(approvalId)
+        .catch((e) => (e.status === 404 ? null : Promise.reject(e)));
+
+      const expired = approval?.expires_at ? Date.parse(approval.expires_at) <= Date.now() : false;
+      const approvedSkus = new Set(Array.isArray(approval?.approved_skus) ? approval.approved_skus : []);
+      const samePatient =
+        String(approval?.patient_email || '').toLowerCase() === String(customer.email).toLowerCase();
+      const coversBasket = rxLines.every((l) => approvedSkus.has(l.sku));
+
+      if (!approval || approval.status !== 'approved' || expired || !samePatient || !coversBasket) {
+        console.error(
+          `storefrontStripeCheckout: Rx gate blocked order — approval=${approvalId} status=${approval?.status || 'missing'} expired=${expired} patient=${samePatient} covers=${coversBasket}`,
+        );
+        return Response.json(
+          {
+            error: 'This basket is not covered by a current provider approval. Please complete your intake or contact support.',
+            code: 'RX_APPROVAL_REQUIRED',
+          },
+          { status: 403 },
+        );
+      }
     }
 
     const gross = round(resolved.reduce((sum, l) => sum + l.unit * l.quantity, 0));

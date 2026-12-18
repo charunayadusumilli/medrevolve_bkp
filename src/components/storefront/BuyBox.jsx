@@ -207,18 +207,6 @@ export default function BuyBox({ product }) {
         <p className="text-[11px] text-sf-muted">Max {limit} per order</p>
       </div>
 
-      {rx && (
-        <label className="mt-4 flex items-start gap-2.5 rounded-xl bg-sf-paper p-3">
-          <input
-            type="checkbox"
-            checked={acknowledged}
-            onChange={(e) => setAcknowledged(e.target.checked)}
-            className="mt-0.5 h-4 w-4 accent-sf-ink"
-          />
-          <span className="text-[11px] leading-relaxed text-sf-ink/80">{COMPLIANCE.rxCheckbox}</span>
-        </label>
-      )}
-
       {research && isAgeGated(product) && (
         <label className="mt-4 flex items-start gap-2.5 rounded-xl bg-sf-paper p-3">
           <input
@@ -237,24 +225,41 @@ export default function BuyBox({ product }) {
         </label>
       )}
 
-      <button
-        type="button"
-        onClick={() => commit(false)}
-        disabled={!inStock || needsAck}
-        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-sf-ink px-5 py-3.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:bg-sf-line disabled:text-sf-muted"
-      >
-        {added ? <Check className="h-4 w-4" /> : null}
-        {inStock ? (added ? 'Added to basket' : 'Add to basket') : 'Out of stock'}
-      </button>
+      {rx ? (
+        <>
+          <Link
+            to={`/intake/${product.category || 'care'}`}
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-sf-ink px-5 py-3.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+          >
+            Start medical intake
+          </Link>
+          <p className="mt-2.5 text-center text-[11px] leading-relaxed text-sf-muted">
+            Payment unlocks only after a licensed provider approves treatment. Until our prescriber
+            and exam partners are active in your state, your intake joins the waitlist.
+          </p>
+        </>
+      ) : (
+        <>
+          <button
+            type="button"
+            onClick={() => commit(false)}
+            disabled={!inStock || needsAck}
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-sf-ink px-5 py-3.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:bg-sf-line disabled:text-sf-muted"
+          >
+            {added ? <Check className="h-4 w-4" /> : null}
+            {inStock ? (added ? 'Added to basket' : 'Add to basket') : 'Out of stock'}
+          </button>
 
-      <button
-        type="button"
-        onClick={() => commit(true)}
-        disabled={!inStock || needsAck}
-        className="mt-2 inline-flex w-full items-center justify-center rounded-full border border-sf-ink px-5 py-3 text-sm font-semibold text-sf-ink transition-colors hover:bg-sf-ink hover:text-white disabled:border-sf-line disabled:text-sf-muted"
-      >
-        Buy now
-      </button>
+          <button
+            type="button"
+            onClick={() => commit(true)}
+            disabled={!inStock || needsAck}
+            className="mt-2 inline-flex w-full items-center justify-center rounded-full border border-sf-ink px-5 py-3 text-sm font-semibold text-sf-ink transition-colors hover:bg-sf-ink hover:text-white disabled:border-sf-line disabled:text-sf-muted"
+          >
+            Buy now
+          </button>
+        </>
+      )}
 
       {added && (
         <Link to="/cart" className="mt-3 block text-center text-[12px] font-semibold text-sf-accent underline">

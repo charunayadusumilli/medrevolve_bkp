@@ -1,0 +1,143 @@
+{
+  "name": "RxApproval",
+  "type": "object",
+  "properties": {
+    "patient_email": {
+      "type": "string",
+      "format": "email",
+      "description": "Email of the patient the approval was issued to. Checkout must match it."
+    },
+    "patient_name": {
+      "type": "string",
+      "description": "Patient name as reviewed"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending_gfe",
+        "gfe_complete",
+        "in_review",
+        "approved",
+        "declined",
+        "expired"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "blue",
+        "green",
+        "red",
+        "gray"
+      ],
+      "default": "pending_gfe",
+      "description": "Only status=approved unlocks prescription checkout."
+    },
+    "approved_skus": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "SKUs the prescriber approved. Checkout rejects any Rx line outside this list."
+    },
+    "state": {
+      "type": "string",
+      "description": "Two-letter patient state used for the eligibility gate and prescriber routing"
+    },
+    "gfe_vendor": {
+      "type": "string",
+      "enum": [
+        "spakinect",
+        "goodfaithexams",
+        "gfease"
+      ],
+      "description": "Good-faith exam vendor that produced the consult"
+    },
+    "gfe_reference": {
+      "type": "string",
+      "description": "Vendor order/consult reference from the GFE adapter"
+    },
+    "gfe_completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "prescriber_name": {
+      "type": "string",
+      "description": "Lead NP or physician who reviewed the case"
+    },
+    "prescriber_npi": {
+      "type": "string",
+      "description": "NPI of the reviewing prescriber"
+    },
+    "pc_entity": {
+      "type": "string",
+      "description": "Professional corporation (PC) that employs the prescriber"
+    },
+    "review_type": {
+      "type": "string",
+      "enum": [
+        "sync",
+        "async"
+      ],
+      "description": "Whether the prescriber reviewed live or asynchronously"
+    },
+    "controlled": {
+      "type": "boolean",
+      "default": false,
+      "description": "True for controlled substances (testosterone). Routes to the 503A pharmacy only."
+    },
+    "pharmacy": {
+      "type": "string",
+      "description": "Pharmacy the prescription routes to. Controlled items: 503A only. Non-controlled: AffinityRx only."
+    },
+    "decline_reason": {
+      "type": "string",
+      "description": "Clinical or eligibility reason when status=declined"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Approval expiry. Checkout rejects expired approvals."
+    },
+    "intake_reference": {
+      "type": "string",
+      "description": "Medical intake questionnaire record this approval belongs to"
+    },
+    "audit_note": {
+      "type": "string",
+      "description": "Immutable note written when the approval state changes"
+    }
+  },
+  "required": [
+    "patient_email",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.patient_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
