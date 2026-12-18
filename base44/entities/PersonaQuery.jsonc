@@ -1,0 +1,127 @@
+{
+  "name": "PersonaQuery",
+  "type": "object",
+  "properties": {
+    "persona": {
+      "type": "string",
+      "enum": [
+        "patient",
+        "provider",
+        "clinic",
+        "vendor",
+        "investor",
+        "general"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "purple",
+        "yellow",
+        "pink",
+        "gray"
+      ],
+      "description": "Who is asking. Drives the internal queue."
+    },
+    "topic": {
+      "type": "string",
+      "description": "Topic chosen on the form, e.g. intake, credentialing, launch, integration"
+    },
+    "name": {
+      "type": "string",
+      "description": "Name, when given"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Reply address"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Optional phone"
+    },
+    "organization": {
+      "type": "string",
+      "description": "Business or practice, when relevant"
+    },
+    "message": {
+      "type": "string",
+      "description": "What they asked. Administrative only \u2014 the form warns against health information."
+    },
+    "queue": {
+      "type": "string",
+      "enum": [
+        "patient_support",
+        "provider_recruiting",
+        "partner_sales",
+        "vendor_integration",
+        "investor_relations",
+        "general"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "purple",
+        "yellow",
+        "pink",
+        "gray"
+      ],
+      "description": "Internal queue the query was routed to"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "routed",
+        "answered",
+        "closed"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "green",
+        "gray"
+      ],
+      "default": "new",
+      "description": "Where the query sits"
+    },
+    "response_target": {
+      "type": "string",
+      "description": "Admin-set internal target only, e.g. '2 business days'. Never published as a guaranteed response time."
+    },
+    "consent_contact": {
+      "type": "boolean",
+      "default": false,
+      "description": "Visitor agreed to be contacted about this query"
+    },
+    "assigned_to": {
+      "type": "string",
+      "description": "Team member handling it"
+    },
+    "admin_note": {
+      "type": "string",
+      "description": "Internal note. No patient identifiers."
+    }
+  },
+  "required": [
+    "persona",
+    "message"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

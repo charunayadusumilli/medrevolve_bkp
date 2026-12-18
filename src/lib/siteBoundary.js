@@ -14,7 +14,7 @@ export const CONSUMER_PREFIXES = [
   '/cart', '/checkout', '/dtc-cart', '/start',
   '/PatientPortal', '/PatientOnboarding', '/BookAppointment', '/MyAppointments',
   '/VisitTypeSelector', '/WaitingRoom', '/VideoCall', '/Questionnaire',
-  '/Messages', '/Consultations', '/patient-faq', '/portal',
+  '/Messages', '/Consultations', '/patient-faq', '/portal', '/provider',
 ];
 
 export const PARTNER_PREFIXES = [
@@ -23,7 +23,7 @@ export const PARTNER_PREFIXES = [
   '/for-med-spas', '/trt-clinic-platform', '/weight-loss-clinic-platform',
   '/mytelemedicine-alternative', '/iv-therapy-clinic-platform',
   '/for-creators', '/for-entrepreneurs', '/telehealth-services-for-medspa',
-  '/MerchantOnboardingIntake', '/MerchantDocuments', '/clinic',
+  '/MerchantOnboardingIntake', '/MerchantDocuments', '/clinic', '/vendor',
 ];
 
 export const SITE_URLS = {

@@ -105,6 +105,11 @@ import CareIndex from './pages/consumer/CareIndex';
 import PatientJourneyDashboard from './pages/portal/PatientJourneyDashboard';
 import ClinicDashboard from './pages/portal/ClinicDashboard';
 import FounderDashboard from './pages/portal/FounderDashboard';
+import ProviderConsole from './pages/portal/ProviderConsole';
+import VendorConsole from './pages/portal/VendorConsole';
+import PersonaRouter from './pages/choose/PersonaRouter';
+import AskAnything from './pages/ask/AskAnything';
+import QueueConsole from './pages/admin/QueueConsole';
 import Assessment from './pages/consumer/Assessment';
 import ToolsPage from './pages/storefront/ToolsPage';
 // ── PROVIDER / PATIENT FLOWS (auth-gated) ─────────────────────────────────────
@@ -201,11 +206,14 @@ const AuthenticatedApp = () => {
       <Route path="/shop" element={<ConsumerShell><StoreShop /></ConsumerShell>} />
       <Route path="/shop/:category" element={<ConsumerShell><StoreShop /></ConsumerShell>} />
       <Route path="/product/:slug" element={<ConsumerShell><StoreProduct /></ConsumerShell>} />
+      <Route path="/choose" element={<ConsumerShell><PersonaRouter /></ConsumerShell>} />
+      <Route path="/ask" element={<ConsumerShell><AskAnything /></ConsumerShell>} />
       <Route path="/care" element={<ConsumerShell><CareIndex /></ConsumerShell>} />
       <Route path="/care/:slug" element={<ConsumerShell><CareCategory /></ConsumerShell>} />
       <Route path="/assessment/:slug" element={<ConsumerShell><Assessment /></ConsumerShell>} />
       <Route path="/intake/:category" element={<ConsumerShell><IntakeStart /></ConsumerShell>} />
       <Route path="/portal" element={<ConsumerShell><PatientJourneyDashboard /></ConsumerShell>} />
+      <Route path="/provider" element={<ConsumerShell><ProviderConsole /></ConsumerShell>} />
       <Route path="/tools/:slug" element={<ConsumerShell><ToolsPage /></ConsumerShell>} />
 
       {/* ── CART + CHECKOUT — rail-scoped by hostname ─────────────────────── */}
@@ -250,6 +258,7 @@ const AuthenticatedApp = () => {
       <Route path="/PaymentsDashboard" element={<LayoutWrapper currentPageName="PaymentsDashboard"><AuthGate><PaymentsDashboard /></AuthGate></LayoutWrapper>} />
       <Route path="/AdminOrderQueue" element={<LayoutWrapper currentPageName="AdminOrderQueue"><AuthGate><AdminOrderQueue /></AuthGate></LayoutWrapper>} />
       <Route path="/founder" element={<LayoutWrapper currentPageName="FounderDashboard"><FounderDashboard /></LayoutWrapper>} />
+      <Route path="/admin/queries" element={<LayoutWrapper currentPageName="QueueConsole"><QueueConsole /></LayoutWrapper>} />
       <Route path="/InboxDashboard" element={<LayoutWrapper currentPageName="InboxDashboard"><AuthGate><InboxDashboard /></AuthGate></LayoutWrapper>} />
       <Route path="/MailboxBoard" element={<LayoutWrapper currentPageName="MailboxBoard"><AuthGate><MailboxBoard /></AuthGate></LayoutWrapper>} />
       <Route path="/GrowthDashboard" element={<LayoutWrapper currentPageName="GrowthDashboard"><AuthGate><GrowthDashboard /></AuthGate></LayoutWrapper>} />
@@ -360,6 +369,7 @@ const AuthenticatedApp = () => {
       <Route path="/BusinessInquiry" element={<Navigate to="/services" replace />} />
       <Route path="/partners" element={<PartnerLayout><B2BPartners /></PartnerLayout>} />
       <Route path="/clinic" element={<PartnerLayout><ClinicDashboard /></PartnerLayout>} />
+      <Route path="/vendor" element={<PartnerLayout><VendorConsole /></PartnerLayout>} />
       <Route path="/audit" element={<PartnerLayout><B2BAudit /></PartnerLayout>} />
 
       {/* ── CATCH-ALL — removed/consumer pages → 404 ──────────────────────── */}

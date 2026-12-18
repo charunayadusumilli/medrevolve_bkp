@@ -14,6 +14,7 @@ const NAV = [
   { label: 'Partners', to: '/partners' },
   { label: 'Blog', to: '/Blog' },
   { label: 'Contact', to: '/Contact' },
+  { label: 'Who we help', to: '/choose' },
 ];
 
 const FOOTER_LEGAL = [

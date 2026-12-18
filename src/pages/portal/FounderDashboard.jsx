@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import RequireAuth from '@/components/auth/RequireAuth';
 import PhiNotice from '@/components/portal/PhiNotice';
@@ -61,6 +62,17 @@ function Inner() {
         <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-site-greige">
           Admin only. Counts are live from the database. Anything not connected yet says so instead of guessing.
         </p>
+        <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+          <Link to="/admin/queries" className="border-b border-site-line pb-0.5 text-[12.5px] font-semibold text-site-moss hover:border-site-rust">
+            Query queues and document reviews
+          </Link>
+          <Link to="/admin/connectors" className="border-b border-site-line pb-0.5 text-[12.5px] font-semibold text-site-moss hover:border-site-rust">
+            Connectors
+          </Link>
+          <Link to="/admin/ugc" className="border-b border-site-line pb-0.5 text-[12.5px] font-semibold text-site-moss hover:border-site-rust">
+            Creative slots
+          </Link>
+        </div>
 
         <div className="mt-6"><PhiNotice /></div>
 
