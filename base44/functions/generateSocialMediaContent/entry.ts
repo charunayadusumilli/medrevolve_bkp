@@ -17,7 +17,7 @@ Deno.serve(async (req) => {
         content_type: 'ugc_video_script',
         prompt: `Create a 30-second UGC (User Generated Content) video script for MedRevolve telehealth platform. Include:
         - Hook (0-3s): "I launched my own telehealth business in 7 days..."
-        - Problem (3-10s): Traditional healthcare business is expensive ($100k+ startup)
+        - Problem (3-10s): Launching healthcare alone means attorney time, engineering and credentialing
         - Solution (10-20s): MedRevolve white-label platform - compliance, providers, tech all included
         - CTA (20-30s): "Book a demo at medrevolve.com/ForBusiness or visit medrevolve.com to start YOUR business"
         - Include visual directions for each scene
@@ -50,10 +50,10 @@ Deno.serve(async (req) => {
         content_type: 'long_form_post',
         prompt: `Create a detailed Facebook post for MedRevolve B2B platform. Include:
         - Opening question: "Thinking about starting your own healthcare business?"
-        - Pain points: Licensing, compliance, EHR, billing, provider recruitment ($200k+ startup costs)
+        - Pain points: Licensing, compliance, EHR, billing, provider recruitment
         - Solution: MedRevolve done-for-you platform
         - Features: Custom branded app/website, Licensed providers, HIPAA compliance, Payment processing, Marketing support
-        - Pricing: Starting at pricing confirmed on a scoping callnth (all-inclusive)
+        - Pricing: confirmed on a scoping call, never stated in a post
         - Urgency: "Limited spots available for Q2 2026"
         - CTA: "📞 Book a demo at medrevolve.com/ForBusiness for a FREE demo" or "🌐 Visit medrevolve.com/for-business"
         - Professional yet conversational tone

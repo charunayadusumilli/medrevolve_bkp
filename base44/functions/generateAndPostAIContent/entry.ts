@@ -100,7 +100,7 @@ RULES — follow every single one:
 2. 2-3 punchy sentences — benefits, results, or business opportunity
 3. ALWAYS end with: "Book a demo: medrevolve.com/ForBusiness" and "🌐 medrevolve.com"
 4. 5-7 hashtags relevant to the content
-5. NO vague wellness fluff — be SPECIFIC (GLP-1, semaglutide, tirzepatide, TRT, peptides, BHRT, white-label, $2,999/mo)
+5. NO vague wellness fluff — be SPECIFIC (GLP-1, semaglutide, tirzepatide, TRT, BHRT, white-label platform). Never state a price, a launch date, a coverage footprint or a result.
 6. Write like a real person, not a corporation
 7. Alternate between: weight loss patients, men's health, women's health, business opportunity, anti-aging
 8. image_prompt MUST be a vivid, specific description (NEVER leave it empty or vague)

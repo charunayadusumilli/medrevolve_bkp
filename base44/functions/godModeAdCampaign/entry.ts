@@ -113,7 +113,7 @@ const SERVICES = [
     key: 'ugc_merchant',
     name: 'UGC Merchant Success',
     emoji: '📈',
-    hook: '"We added $22K/month in recurring revenue by adding telehealth to our gym." — Marcus T.',
+    hook: 'What adding clinical services to a gym actually requires: entity, clinicians, pharmacy agreement, then patients.',
     pain: 'Your gym members want GLP-1. Are you offering it?',
     cta: 'Add telehealth to your business',
     utm: 'utm_source=instagram&utm_medium=ugc&utm_campaign=merchant_ugc&utm_content=testimonial1',

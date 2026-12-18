@@ -56,7 +56,7 @@ Deno.serve(async (req) => {
       {
         type: 'myth_busting',
         hook: "No, GLP-1 isn't just Ozempic. Here's the difference",
-        content: "Ozempic/Wegovy = brand name (expensive, shortage). Compounded semaglutide = same active ingredient (affordable, available). Your choice.",
+        content: "Ozempic/Wegovy are brand products. A compounded semaglutide is a different product prepared by a 503A pharmacy under a patient-specific prescription — not FDA-approved as a finished product, and not interchangeable by default. Your clinician decides whether either is appropriate.",
         cta: "Learn the facts",
         hashtags: ["#glp1", "#ozempic", "#semaglutide", "#weightloss"]
       },

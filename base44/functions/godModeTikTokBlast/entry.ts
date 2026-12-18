@@ -1,44 +1,48 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
-// 30 TikTok-optimized posts (shorter, punchier for the algorithm)
+/**
+ * TikTok blast copy. Rules: no income figures, no testimonials, no average results,
+ * no scarcity, no price, no launch date, no coverage footprint, no efficacy claim.
+ * Compounded products are never described as FDA-approved.
+ */
 const TIKTOK_BLAST = [
-  // B2B MERCHANT (8)
-  { caption: "Med Spa Owner? You could be making $30K/month with MedRevolve telehealth. 7-day setup.", image_url: "https://images.unsplash.com/photo-1576087192825-e56de36c8dec?w=540&h=960&fit=crop" },
-  { caption: "Gym owner here. Added GLP-1 revenue stream with MedRevolve. Already clearing $10K/month.", image_url: "https://images.unsplash.com/photo-1535214304b9-ceb984400910?w=540&h=960&fit=crop" },
-  { caption: "Building a telehealth business solo = $90K in legal fees. MedRevolve = $2,999/mo. Everything included.", image_url: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=540&h=960&fit=crop" },
-  { caption: "HIPAA-compliant telehealth platform built in about 7 days? That's the MedRevolve promise.", image_url: "https://images.unsplash.com/photo-1560169897-fc0cdbdfa4d5?w=540&h=960&fit=crop" },
-  { caption: "Refer someone to MedRevolve = $500 commission. No cap. We've paid $75K to partners this month.", image_url: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=540&h=960&fit=crop" },
-  { caption: "Nurse practitioner? Chiropractor? Coach? Add telehealth revenue. MedRevolve handles everything.", image_url: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=540&h=960&fit=crop" },
-  { caption: "Licensed providers. White-label platform. Billing automation. Rx fulfillment. All $2,999/mo.", image_url: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=540&h=960&fit=crop" },
-  { caption: "Your brand. Your platform. Your revenue. MedRevolve does the heavy lifting.", image_url: "https://images.unsplash.com/photo-1554224311-beee415c15eb?w=540&h=960&fit=crop" },
+  // B2B MERCHANT
+  { caption: "Med spa owner? Launching clinical services starts with agreements and licensure, not ads.", image_url: "https://images.unsplash.com/photo-1576087192825-e56de36c8dec?w=540&h=960&fit=crop" },
+  { caption: "Adding clinical services to a gym: entity, clinicians licensed per state, pharmacy agreement, then patients.", image_url: "https://images.unsplash.com/photo-1535214304b9-ceb984400910?w=540&h=960&fit=crop" },
+  { caption: "Building telehealth solo means attorney time, engineering and credentialing. MedRevolve builds that structure with you.", image_url: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=540&h=960&fit=crop" },
+  { caption: "HIPAA-aligned intake, consent and an audit trail. Built before the first patient, not after.", image_url: "https://images.unsplash.com/photo-1560169897-fc0cdbdfa4d5?w=540&h=960&fit=crop" },
+  { caption: "Partner referrals pay under a written agreement. Terms are in the agreement, not in a post.", image_url: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=540&h=960&fit=crop" },
+  { caption: "Nurse practitioner? Chiropractor? Coach? Clinical services need a clinical structure. That is what we build.", image_url: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=540&h=960&fit=crop" },
+  { caption: "Clinicians licensed state by state. White-label platform. Billing automation. Pharmacy routing where a partner is licensed.", image_url: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=540&h=960&fit=crop" },
+  { caption: "Your brand. Your entity. Your patients. Your clinicians decide, not your checkout page.", image_url: "https://images.unsplash.com/photo-1554224311-beee415c15eb?w=540&h=960&fit=crop" },
 
-  // COMPLIANCE (6)
-  { caption: "Running telehealth without HIPAA compliance = federal crime waiting to happen. MedRevolve covers everything.", image_url: "https://images.unsplash.com/photo-1576091160550-217358c7db81?w=540&h=960&fit=crop" },
-  { caption: "DEA audit almost shut down my telehealth biz. MedRevolve walked me through everything. Zero violations.", image_url: "https://images.unsplash.com/photo-1576091160397-112ba8d25d1d?w=540&h=960&fit=crop" },
-  { caption: "State-by-state prescribing laws? 503A pharmacy compliance? Patient consent docs? MedRevolve has it all.", image_url: "https://images.unsplash.com/photo-1579154204601-01d6cc01ae48?w=540&h=960&fit=crop" },
-  { caption: "GLP-1 regulations changed 14x this year. We're tracking all of them. You're covered.", image_url: "https://images.unsplash.com/photo-1583291165004-7d9d4a9955f6?w=540&h=960&fit=crop" },
-  { caption: "$50K in legal work? Free with MedRevolve. HIPAA. BAA. Consent forms. Audit playbooks. Everything.", image_url: "https://images.unsplash.com/photo-1576091160575-2173dba999ef?w=540&h=960&fit=crop" },
-  { caption: "Is your GLP-1 business compliant? Most aren't. That's why most fail. MedRevolve = zero violations.", image_url: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=540&h=960&fit=crop" },
+  // COMPLIANCE
+  { caption: "Telehealth without BAAs and consent is a liability, not a business.", image_url: "https://images.unsplash.com/photo-1576091160550-217358c7db81?w=540&h=960&fit=crop" },
+  { caption: "The usual gaps: no BAA with vendors, unencrypted records, no consent, no audit trail. We ship the structure.", image_url: "https://images.unsplash.com/photo-1576091160397-112ba8d25d1d?w=540&h=960&fit=crop" },
+  { caption: "State-by-state prescribing rules. 503A pharmacy documentation. Consent records. Audit log. All of it, in order.", image_url: "https://images.unsplash.com/photo-1579154204601-01d6cc01ae48?w=540&h=960&fit=crop" },
+  { caption: "Compounding rules keep moving. Compounded products are not FDA-approved, and we never present them as equivalent.", image_url: "https://images.unsplash.com/photo-1583291165004-7d9d4a9955f6?w=540&h=960&fit=crop" },
+  { caption: "The legal workstream: BAAs, consent forms, audit playbooks, prescription logs. Part of the platform.", image_url: "https://images.unsplash.com/photo-1576091160575-2173dba999ef?w=540&h=960&fit=crop" },
+  { caption: "No one can promise you zero violations. What you can have is evidence that you built it properly.", image_url: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=540&h=960&fit=crop" },
 
-  // UGC PATIENT (8)
-  { caption: "I texted our team on a Tuesday. Had my GLP-1 by Thursday. No doctor's office. No waitlist. That's telehealth.", image_url: "https://images.unsplash.com/photo-1581578731548-c64695c952952?w=540&h=960&fit=crop" },
-  { caption: "67 days. 22 pounds. One phone call to MedRevolve. Changed everything for me.", image_url: "https://images.unsplash.com/photo-1591026373366-2f70d78cc5f6?w=540&h=960&fit=crop" },
-  { caption: "Men's energy back? TRT through MedRevolve. Video call + bloodwork online + testosterone shipped. Simple.", image_url: "https://images.unsplash.com/photo-1552993881-a2e5c8ea79a8?w=540&h=960&fit=crop" },
-  { caption: "Finally a platform that LISTENS to women. BHRT. Hormones. Menopause. Licensed female providers.", image_url: "https://images.unsplash.com/photo-1551217145-2022a4d8d0f2?w=540&h=960&fit=crop" },
-  { caption: "3 months with MedRevolve: prescription in 48hrs, real provider responses, discreet packaging, 10/10 recommend.", image_url: "https://images.unsplash.com/photo-1591026373366-2f70d78cc5f6?w=540&h=960&fit=crop" },
-  { caption: "Peptides. GLP-1. TRT. HGH. Online. Licensed providers who actually understand optimization.", image_url: "https://images.unsplash.com/photo-1576091160575-2173dba999ef?w=540&h=960&fit=crop" },
-  { caption: "GLP-1 kit arrived in 3 days. Everything labeled. Provider already scheduled follow-up. This is healthcare done right.", image_url: "https://images.unsplash.com/photo-1576086213369-97a306d36557?w=540&h=960&fit=crop" },
-  { caption: "Tired of being ignored by your doctor? MedRevolve providers listen. Same-day consultations. Real results.", image_url: "https://images.unsplash.com/photo-1585864299869-592a1cec1dfa?w=540&h=960&fit=crop" },
+  // PATIENT PROCESS
+  { caption: "A written intake. A clinician licensed in your state. A decision in writing. Nothing charged before that.", image_url: "https://images.unsplash.com/photo-1581578731548-c64695c952952?w=540&h=960&fit=crop" },
+  { caption: "Some people are told no. That is a real answer, and it is why the review exists.", image_url: "https://images.unsplash.com/photo-1591026373366-2f70d78cc5f6?w=540&h=960&fit=crop" },
+  { caption: "Testosterone is a controlled substance. It is not prescribed on a hunch — labs and history come first.", image_url: "https://images.unsplash.com/photo-1552993881-a2e5c8ea79a8?w=540&h=960&fit=crop" },
+  { caption: "Perimenopause is not a personality change. Sleep, mood, cycles and temperature, reviewed together.", image_url: "https://images.unsplash.com/photo-1551217145-2022a4d8d0f2?w=540&h=960&fit=crop" },
+  { caption: "We do not publish patient quotes, star averages or before-and-after images.", image_url: "https://images.unsplash.com/photo-1591026373366-2f70d78cc5f6?w=540&h=960&fit=crop" },
+  { caption: "Labs where a clinician needs them. Risks and boxed warnings named in writing. Follow-up scheduled.", image_url: "https://images.unsplash.com/photo-1576091160575-2173dba999ef?w=540&h=960&fit=crop" },
+  { caption: "Discreet packaging, labelled contents, and a clinician you can message. No promised outcome.", image_url: "https://images.unsplash.com/photo-1576086213369-97a306d36557?w=540&h=960&fit=crop" },
+  { caption: "Tired of being rushed through a visit? A written intake, a clinician licensed in your state, and a decision in writing.", image_url: "https://images.unsplash.com/photo-1585864299869-592a1cec1dfa?w=540&h=960&fit=crop" },
 
-  // PROMOS (8)
-  { caption: "FREE 60-min merchant strategy session ($500 value). Platform demo + revenue projections. Book now.", image_url: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=540&h=960&fit=crop" },
-  { caption: "$199 GLP-1 Consultation. Licensed MD. Video call. Script delivered. Same-day. No insurance needed.", image_url: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=540&h=960&fit=crop" },
-  { caption: "FLASH: GLP-1 Starter Pack $299. Consult + 30-day supply + training + 2 check-ins. Only 50 spots.", image_url: "https://images.unsplash.com/photo-1576091160575-2173dba999ef?w=540&h=960&fit=crop" },
-  { caption: "Merchant ROI breakdown: Month 1 avg = $12K. Month 6 avg = $45K+. Platform cost = $2,999. Do the math.", image_url: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=540&h=960&fit=crop" },
-  { caption: "ONLY 10 merchant spots this month. $2,999/mo includes platform + providers + compliance + marketing. Reserve now.", image_url: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=540&h=960&fit=crop" },
-  { caption: "Q2 BUNDLE: Platform + Compliance + Marketing = $2,999/mo (normally $3,499). Lock in pricing now.", image_url: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=540&h=960&fit=crop" },
-  { caption: "First month FREE if you get 10+ patients in 30 days. Most merchants hit 10 in week 1.", image_url: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=540&h=960&fit=crop" },
-  { caption: "$500B telehealth market by 2030. $100B GLP-1 industry. Question: are you in or out?", image_url: "https://images.unsplash.com/photo-1576087192825-e56de36c8dec?w=540&h=960&fit=crop" }
+  // B2B OFFERS
+  { caption: "A merchant strategy session: platform walkthrough, the agreements your launch needs, and the states you can serve first.", image_url: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=540&h=960&fit=crop" },
+  { caption: "Consultation first. A clinician decides whether a prescription is appropriate. Price is shown at checkout.", image_url: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=540&h=960&fit=crop" },
+  { caption: "What a launch includes: platform, clinicians licensed per state, pharmacy partner, compliance structure, marketing assets.", image_url: "https://images.unsplash.com/photo-1576091160575-2173dba999ef?w=540&h=960&fit=crop" },
+  { caption: "We do not publish merchant revenue figures. What we will show you: the launch sequence and the agreements it needs.", image_url: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=540&h=960&fit=crop" },
+  { caption: "Onboarding is reviewed, not automatic. Agreements, credentialing and pharmacy coverage come first.", image_url: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=540&h=960&fit=crop" },
+  { caption: "No invented bundles and no countdown. Pricing is confirmed on a scoping call.", image_url: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=540&h=960&fit=crop" },
+  { caption: "No free-month offers and no patient targets. What we offer is the structure, built properly.", image_url: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=540&h=960&fit=crop" },
+  { caption: "Three questions decide a launch: which states, which clinicians, which pharmacy — each with a signed agreement.", image_url: "https://images.unsplash.com/photo-1576087192825-e56de36c8dec?w=540&h=960&fit=crop" }
 ];
 
 Deno.serve(async (req) => {
@@ -58,7 +62,7 @@ Deno.serve(async (req) => {
 
     for (let i = 0; i < TIKTOK_BLAST.length; i++) {
       const post = TIKTOK_BLAST[i];
-      
+
       try {
         const zapRes = await fetch(zapierUrl, {
           method: 'POST',
@@ -75,7 +79,7 @@ Deno.serve(async (req) => {
         });
 
         const ok = zapRes.ok;
-        
+
         // Save record to DB
         await base44.asServiceRole.entities.SocialPost.create({
           platform: 'tiktok',
@@ -84,16 +88,16 @@ Deno.serve(async (req) => {
           status: ok ? 'published' : 'failed',
           published_at: ok ? new Date().toISOString() : null,
           notes: ok
-            ? `TikTok Blast #${i + 1}/30 | Relayed via Zapier`
-            : `TikTok Blast #${i + 1}/30 | Zapier relay failed (${zapRes.status})`
+            ? `TikTok Blast #${i + 1}/${TIKTOK_BLAST.length} | Relayed via Zapier`
+            : `TikTok Blast #${i + 1}/${TIKTOK_BLAST.length} | Zapier relay failed (${zapRes.status})`
         });
 
         if (ok) {
           successCount++;
-          console.log(`[✅ ${i+1}/30] TikTok post relayed | Status: ${zapRes.status}`);
+          console.log(`[✅ ${i + 1}/${TIKTOK_BLAST.length}] TikTok post relayed | Status: ${zapRes.status}`);
         } else {
           failCount++;
-          console.error(`[❌ ${i+1}/30] Failed | Status: ${zapRes.status}`);
+          console.error(`[❌ ${i + 1}/${TIKTOK_BLAST.length}] Failed | Status: ${zapRes.status}`);
         }
 
         results.push({ post: i + 1, success: ok, status: zapRes.status });
@@ -104,7 +108,7 @@ Deno.serve(async (req) => {
 
       } catch (err) {
         failCount++;
-        console.error(`[❌ ${i+1}/30] Error: ${err.message}`);
+        console.error(`[❌ ${i + 1}/${TIKTOK_BLAST.length}] Error: ${err.message}`);
         results.push({ post: i + 1, success: false, error: err.message });
       }
     }
@@ -118,7 +122,8 @@ Deno.serve(async (req) => {
       failed: failCount,
       important_note: failCount > 0
         ? '⚠️ Some posts failed. Verify your Zapier Zap for TikTok is PUBLISHED.'
-        : '✅ All 30 TikTok posts relayed to Zapier! They will post via your Zapier automation.',
+        : '✅ All TikTok posts relayed to Zapier.'
+      ,
       results
     });
 
