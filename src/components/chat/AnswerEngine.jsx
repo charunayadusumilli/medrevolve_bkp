@@ -33,7 +33,7 @@ const ROUTE_CTA = {
   operator: { label: 'Apply for white-label', to: '/ForBusiness', blurb: 'Build your telehealth platform' },
   creator: { label: 'Apply for white-label', to: '/ForBusiness', blurb: 'Turn your audience into a brand' },
   entrepreneur: { label: 'Apply for white-label', to: '/ForBusiness', blurb: 'Launch your self-run platform' },
-  affiliate: { label: 'Visit medrevolveruo.com', to: null, href: 'https://medrevolveruo.com', blurb: 'Explore affiliate & merchant programs' },
+  affiliate: { label: 'Partner and referral programs', to: '/PartnerProgram', href: null, blurb: 'Tracked links, referrals and partner assets' },
 };
 
 const SUGGESTED = [

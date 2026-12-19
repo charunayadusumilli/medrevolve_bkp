@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
+import { base44 } from '@/api/base44Client';
 import {
   ArrowRight, ArrowUpRight, Activity, HeartPulse, Sparkles, Users,
   ClipboardList, FlaskConical, Stethoscope, Truck, CalendarCheck,
@@ -128,7 +129,25 @@ export default function JourneyLanding() {
             transition={{ duration: 0.6, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="mt-10"
           >
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-site-cream/50">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => base44.auth.redirectToLogin('/portal/patient')}
+                className="inline-flex items-center gap-2 rounded-full bg-site-rust px-6 py-3 text-[13.5px] font-semibold text-site-cream transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-site-cream"
+              >
+                Create your account <ArrowRight className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => base44.auth.redirectToLogin('/portal/patient')}
+                className="inline-flex items-center rounded-full border border-site-cream/35 px-6 py-3 text-[13px] font-semibold text-site-cream/85"
+              >
+                Sign in
+              </button>
+              <span className="text-[11.5px] text-site-cream/50">Account first. Nothing is charged before a clinician approves.</span>
+            </div>
+
+            <p className="mt-7 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-site-cream/50">
               Where would you like to start?
             </p>
             <div className="mt-3 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
@@ -213,12 +232,19 @@ export default function JourneyLanding() {
           </div>
 
           <motion.div {...reveal(0.1)} className="mt-8 flex flex-wrap items-center gap-3">
-            <Link
-              to={journey ? `/care/${journey.slug}` : '/shop'}
+            <button
+              type="button"
+              onClick={() => base44.auth.redirectToLogin(journey ? `/portal/patient?segment=${journey.key}` : '/portal/patient')}
               className="inline-flex items-center gap-2 rounded-full bg-site-moss px-6 py-3 text-[13px] font-semibold text-site-cream transition-opacity hover:opacity-90"
             >
-              {journey ? 'Start with intake' : 'Browse care'}
+              {journey ? 'Create account and start intake' : 'Create your account'}
               <ArrowRight className="h-4 w-4" />
+            </button>
+            <Link
+              to={journey ? `/care/${journey.slug}` : '/shop'}
+              className="inline-flex items-center rounded-full border border-site-line px-6 py-3 text-[13px] font-semibold text-site-moss"
+            >
+              {journey ? 'Read about this program' : 'Browse care'}
             </Link>
             <Link
               to="/patient-faq"

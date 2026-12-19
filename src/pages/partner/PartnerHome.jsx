@@ -5,7 +5,6 @@ import PlatformStatement from '@/components/b2b/PlatformStatement';
 import PlatformIsIsNot from '@/components/b2b/PlatformIsIsNot';
 import ServicesLanding from '@/components/b2b/ServicesLanding';
 import ComplianceMonitoring from '@/components/b2b/ComplianceMonitoring';
-import RuoSection from '@/components/b2b/RuoSection';
 import ProofPoints from '@/components/b2b/ProofPoints';
 import ContactBand from '@/components/b2b/ContactBand';
 import LaunchOfferBanner from '@/components/b2b/LaunchOfferBanner';
@@ -30,7 +29,6 @@ export default function PartnerHome() {
       <ServicesLanding />
       <TelehealthSupport />
       <ComplianceMonitoring />
-      <RuoSection />
       <ProofPoints />
       <ContactBand />
     </>

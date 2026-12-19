@@ -67,7 +67,7 @@ export default function StoreShop() {
     setProducts(null);
 
     const run = async () => {
-      const query = { active: { $ne: false } };
+      const query = { active: { $ne: false }, rail: { $ne: 'research' } };
       const activeCategory = isCategory ? category : categoryFilter !== 'all' ? categoryFilter : null;
       if (activeCategory) query.category = activeCategory;
       if (!includeUnlisted()) query.visibility = { $ne: 'unlisted' };

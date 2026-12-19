@@ -4,7 +4,7 @@ import { AUDIT_URL, PARTNER_SERVICES, STRIPE_DISCLOSURE } from '@/lib/partner/of
 
 const SCANS = [
   'Claims language that reads as a drug or treatment claim',
-  'Missing research-use-only labeling and 21+ gating',
+  'Missing age gating and consent records on intake',
   'Required disclosures, disclaimers and policy pages',
   'Checkout, refund and subscription terms',
   'Processor and LegitScript readiness checklist',
@@ -30,7 +30,7 @@ export default function ComplianceMonitoring() {
           We scan your site and keep it compliant.
         </h2>
         <p className="mt-4 max-w-2xl text-[14px] leading-relaxed text-site-greige">
-          RUO sellers get shut down over the words on the page, not just the product. We review your
+          Operators get shut down over the words on the page, not just the product. We review your
           storefront against what processors, payment sponsors and compliance reviewers look for, tell you
           exactly what is wrong, and then keep watching it.
         </p>

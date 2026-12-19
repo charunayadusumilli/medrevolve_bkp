@@ -17,7 +17,7 @@ export const EmailSignatureHTML = `
       <table cellpadding="0" cellspacing="0" border="0">
         <tr>
           <td style="padding-right: 12px;">
-            <a href="tel:+19808996800" style="color: #5A6B5A; text-decoration: none; font-size: 13px;">📞 (980) 899-6800</a>
+            <a href="tel:+18336337385" style="color: #5A6B5A; text-decoration: none; font-size: 13px;">📞 833-MED-REV5</a>
           </td>
           <td>
             <a href="mailto:rned@medrevolve.com" style="color: #5A6B5A; text-decoration: none; font-size: 13px;">✉️ rned@medrevolve.com</a>
@@ -61,7 +61,7 @@ export const EmailSignatureHTML = `
   </tr>
   <tr>
     <td style="padding-top: 8px; font-size: 11px; color: #8B9A8B;">
-      MedRevolve Corporation | Launch a compliant telehealth, GLP-1, or RUO business under your own brand
+      MedRevolve Corporation | Launch a compliant telehealth or wellness business under your own brand
     </td>
   </tr>
 </table>
@@ -79,7 +79,7 @@ export default function EmailSignature() {
         <p className="text-[#5A6B5A] text-sm">MedRevolve Corporation</p>
       </div>
       <div className="mb-3 text-sm text-[#5A6B5A]">
-        <p>📞 (980) 899-6800 | ✉️ rned@medrevolve.com</p>
+        <p>📞 833-MED-REV5 | ✉️ rned@medrevolve.com</p>
       </div>
       <div className="flex gap-2 mb-3 pt-3 border-t border-[#E8E0D5]">
         <a href="https://instagram.com/medrevolve" target="_blank" rel="noopener noreferrer" className="hover:opacity-70">
@@ -99,7 +99,7 @@ export default function EmailSignature() {
         </a>
       </div>
       <p className="text-xs text-[#8B9A8B]">
-        MedRevolve Corporation | Launch a compliant telehealth, GLP-1, or RUO business under your own brand
+        MedRevolve Corporation | Launch a compliant telehealth or wellness business under your own brand
       </p>
     </div>
   );

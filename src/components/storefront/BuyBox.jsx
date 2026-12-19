@@ -207,22 +207,11 @@ export default function BuyBox({ product }) {
         <p className="text-[11px] text-sf-muted">Max {limit} per order</p>
       </div>
 
-      {research && isAgeGated(product) && (
-        <label className="mt-4 flex items-start gap-2.5 rounded-xl bg-sf-paper p-3">
-          <input
-            type="checkbox"
-            checked={acknowledged}
-            onChange={(e) => setAcknowledged(e.target.checked)}
-            className="mt-0.5 h-4 w-4 accent-sf-ink"
-          />
-          <span className="text-[11px] leading-relaxed text-sf-ink/80">
-            {COMPLIANCE.ageGate}{' '}
-            <Link to="/ruo/documentation" className="font-semibold underline">
-              Read the research-use documentation
-            </Link>
-            .
-          </span>
-        </label>
+      {rx && (
+        <p className="mt-4 rounded-xl bg-sf-paper px-3 py-2.5 text-[11px] leading-relaxed text-sf-ink/80">
+          Prescription items unlock only after a signed-in intake and a licensed provider's approval. Nothing is
+          charged before that decision, and a decline is a real outcome.
+        </p>
       )}
 
       {rx ? (

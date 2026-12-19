@@ -33,7 +33,7 @@ const milestones = [
     year: '2024–Now',
     tag: 'THE SCALE',
     title: 'The complete telehealth platform.',
-    body: 'Today, MedRevolve powers 200+ active merchants — telehealth clinics, GLP-1 platforms, RUO businesses, wellness brands, and more. Every infrastructure component we use to run our own business, you get to white-label. Same platform. Your brand.',
+    body: 'Today MedRevolve runs telehealth clinics, weight-care programs and wellness brands on one infrastructure stack. Every component we use to run our own operation, you can white-label. Same platform. Your brand.',
     img: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&q=80',
     stat: { v: '200+', l: 'Active partner platforms' },
   },

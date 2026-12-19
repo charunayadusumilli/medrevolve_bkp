@@ -9,7 +9,7 @@ const pillars = [
     index: '01',
     category: 'TELEHEALTH',
     title: 'White-Label Clinical Platform',
-    description: 'Full telehealth infrastructure under your brand. Credentialed providers, e-prescribing, async/sync consultations, patient management, and 503A pharmacy integrations — for GLP-1, RUO, hormones, or any clinical vertical.',
+    description: 'Full telehealth infrastructure under your brand. Credentialed providers, e-prescribing, async/sync consultations, patient management, and 503A pharmacy integrations — for weight care, hormones, or any clinical vertical you are licensed to serve.',
     items: ['Provider Credentialing', 'Async + Video Consultations', 'E-Prescribe Engine', 'Patient CRM', 'Licensed Pharmacy Network'],
     icon: Stethoscope,
     href: 'TelehealthPlatform',
@@ -21,7 +21,7 @@ const pillars = [
     index: '02',
     category: 'WEBSITE & MARKETING',
     title: 'Integrated Website Builder & Marketing',
-    description: 'Done-for-you white-label website, SEO, email campaigns, CRM, and funnel automation — purpose-built for GLP-1, RUO, and wellness brands with built-in compliance controls.',
+    description: 'Done-for-you white-label website, SEO, email campaigns, CRM, and funnel automation — purpose-built for clinical and wellness brands with built-in compliance controls.',
     items: ['White-Label Domain + Website', 'Email & SMS Marketing Automation', 'CRM & Lead Capture', 'SEO & Ad Campaign Ready', 'Compliant Content Templates'],
     icon: Rocket,
     href: 'ForBusiness',
@@ -57,7 +57,7 @@ export default function PillarsSection() {
             </h2>
           </div>
           <p className="text-white/35 text-base max-w-sm leading-relaxed lg:text-right">
-            MedRevolve is the complete operating platform for telehealth, GLP-1, RUO, and wellness businesses — from day one to scale.
+            MedRevolve is the complete operating platform for clinical and wellness businesses — from day one to scale.
           </p>
         </div>
       </div>

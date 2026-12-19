@@ -132,7 +132,7 @@ export default function ThemePreviewBuilder({ mode }) {
                 {isGLP ? 'Semaglutide Weight Program' : 'BPC-157 (5mg)'}
               </p>
               <span className="text-[8px] font-bold px-1.5 py-0.5 rounded" style={{ background: selectedTheme.accent, color: '#fff' }}>
-                {isGLP ? 'Rx Only' : 'RUO'}
+                {isGLP ? 'Rx Only' : 'Non-Rx'}
               </span>
             </div>
             <p className="text-[9px] mb-2" style={{ color: selectedTheme.subtext }}>

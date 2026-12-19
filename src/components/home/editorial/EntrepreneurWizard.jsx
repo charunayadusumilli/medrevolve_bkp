@@ -21,7 +21,6 @@ const GOALS = [
   ['Launch a B2B telehealth platform', 'Launch B2B Platform'],
   ['White-label telehealth', 'White Label Telehealth'],
   ['Add GLP-1 to my business', 'Add GLP-1 to Existing Business'],
-  ['RUO research products', 'RUO Research Products'],
   ['Other', 'Other'],
 ];
 

@@ -4,6 +4,7 @@ import { ShoppingBag, Menu, X } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import useStoreCart from '@/hooks/useStoreCart';
 import { cartCount } from '@/lib/storefront/cart';
+import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contactConfig';
 
 const NAV = [
   { label: 'Weight Loss', to: '/care/weight-loss' },
@@ -56,6 +57,13 @@ export default function ConsumerHeader() {
             )}
           </Link>
 
+          <a
+            href={PHONE_TEL}
+            className="hidden rounded-lg px-2 py-2 font-mono text-[12px] font-semibold text-site-moss transition-colors duration-200 hover:text-site-rust lg:inline-flex"
+          >
+            {PHONE_DISPLAY}
+          </a>
+
           <button
             type="button"
             onClick={() => base44.auth.redirectToLogin(window.location.href)}
@@ -64,12 +72,13 @@ export default function ConsumerHeader() {
             Sign In
           </button>
 
-          <Link
-            to="/#programs"
+          <button
+            type="button"
+            onClick={() => base44.auth.redirectToLogin('/portal/patient')}
             className="hidden rounded-lg bg-site-rust px-4 py-2.5 text-[13px] font-semibold text-site-cream transition-opacity duration-200 hover:opacity-90 sm:inline-flex"
           >
-            Get Started
-          </Link>
+            Create account
+          </button>
 
           <button
             type="button"
@@ -90,9 +99,13 @@ export default function ConsumerHeader() {
                 {item.label}
               </Link>
             ))}
-            <Link to="/#programs" onClick={() => setOpen(false)} className="rounded-lg bg-site-rust px-4 py-2.5 text-center text-[13px] font-semibold text-site-cream">
-              Get Started
-            </Link>
+            <button
+              type="button"
+              onClick={() => { setOpen(false); base44.auth.redirectToLogin('/portal/patient'); }}
+              className="rounded-lg bg-site-rust px-4 py-2.5 text-center text-[13px] font-semibold text-site-cream"
+            >
+              Create account
+            </button>
           </div>
         </div>
       )}

@@ -4,7 +4,9 @@ import { ArrowRight, Menu, X } from 'lucide-react';
 import SocialRow from '@/components/site/SocialRow';
 import WhatsAppFloat from '@/components/site/WhatsAppFloat';
 import BookDemoLink from '@/components/BookDemoLink';
+import NovaWidget from '@/components/nova/NovaWidget';
 import { useSite } from '@/lib/siteContext';
+import { base44 } from '@/api/base44Client';
 import { B2B_CONTACT } from '@/lib/partner/offerings';
 
 const NAV = [
@@ -64,12 +66,13 @@ export default function PartnerLayout({ children }) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link
-              to="/services"
+            <button
+              type="button"
+              onClick={() => base44.auth.redirectToLogin('/portal/clinic')}
               className="hidden rounded-lg bg-site-rust px-4 py-2.5 text-[13px] font-semibold text-site-cream transition-opacity duration-200 hover:opacity-90 sm:inline-flex"
             >
-              See pricing
-            </Link>
+              Create account
+            </button>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
@@ -152,6 +155,7 @@ export default function PartnerLayout({ children }) {
         </div>
       </footer>
 
+      <NovaWidget />
       <WhatsAppFloat />
     </div>
   );

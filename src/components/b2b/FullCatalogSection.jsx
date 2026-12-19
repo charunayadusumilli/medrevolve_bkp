@@ -86,8 +86,8 @@ export default function FullCatalogSection() {
                   {price != null && Number.isFinite(price) ? (
                     <span className="font-semibold text-site-rust">from {money(price)}</span>
                   ) : (
-                    <Link to="/wholesale/request" className="font-semibold text-site-rust underline underline-offset-4">
-                      Apply for wholesale pricing
+                    <Link to="/services" className="font-semibold text-site-rust underline underline-offset-4">
+                      See partner services
                     </Link>
                   )}
                 </p>

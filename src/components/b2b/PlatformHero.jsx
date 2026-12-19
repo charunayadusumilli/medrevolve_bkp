@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { base44 } from '@/api/base44Client';
 
 const MODULES = [
   'Storefront & domain',
@@ -44,20 +45,30 @@ export default function PlatformHero() {
           ))}
         </ul>
 
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <Link
-            to="/audit"
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => base44.auth.redirectToLogin('/portal/clinic')}
             className="inline-flex items-center gap-2 rounded-lg bg-site-rust px-6 py-3.5 text-[14px] font-semibold text-site-cream transition-opacity hover:opacity-90"
           >
-            Start with the platform readiness audit <ArrowRight className="h-4 w-4" />
-          </Link>
-          <a
-            href="#services"
+            Create your account <ArrowRight className="h-4 w-4" />
+          </button>
+          <Link
+            to="/services"
             className="inline-flex items-center gap-2 rounded-lg border border-site-cream/30 px-6 py-3.5 text-[14px] font-semibold text-site-cream transition-colors hover:bg-site-cream/10"
           >
-            What we build
-          </a>
+            See the platform modules
+          </Link>
+          <Link
+            to="/audit"
+            className="inline-flex items-center gap-2 rounded-lg px-4 py-3.5 text-[13.5px] font-semibold text-site-cream/75 underline underline-offset-4"
+          >
+            Platform readiness audit
+          </Link>
         </div>
+        <p className="mt-4 text-[11.5px] text-site-cream/50">
+          Account first. Pricing, launch timing and the states you can serve are confirmed in your written quote.
+        </p>
 
         <p className="mt-8 max-w-3xl text-[11px] leading-relaxed text-site-cream/45">
           Clinical care is delivered by independent licensed providers and prescriptions are filled by licensed

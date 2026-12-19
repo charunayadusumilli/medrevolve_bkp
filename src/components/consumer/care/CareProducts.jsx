@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
+import { Lock } from 'lucide-react';
 import { money } from '@/lib/storefront/catalog';
 
 const STATUS = { fda_approved: 'FDA-approved', compounded_503a: 'Compounded · not FDA-approved' };
@@ -11,7 +12,7 @@ export default function CareProducts({ care }) {
   useEffect(() => {
     let live = true;
     const slugs = [...care.brand, ...care.other];
-    base44.entities.StorefrontProduct.filter({ slug: { $in: slugs } }, { limit: 20 })
+    base44.entities.StorefrontProduct.filter({ slug: { $in: slugs }, rail: { $ne: 'research' } }, { limit: 20 })
       .then((page) => {
         const items = page.items || page || [];
         if (live) setProducts(slugs.map((s) => items.find((p) => p.slug === s)).filter(Boolean));
@@ -39,6 +40,12 @@ export default function CareProducts({ care }) {
             </p>
             {p.subscription_price != null && (
               <p className="text-[12px] text-site-greige">{money(p.price)} one-time</p>
+            )}
+            {rx && (
+              <p className="mt-3 flex items-start gap-1.5 rounded-lg bg-site-surface px-2.5 py-2 text-[11px] leading-snug text-site-greige">
+                <Lock className="mt-0.5 h-3 w-3 shrink-0" />
+                Locked until a licensed provider reviews your intake. No purchase, no checkout before that decision.
+              </p>
             )}
             <Link
               reloadDocument={rx}

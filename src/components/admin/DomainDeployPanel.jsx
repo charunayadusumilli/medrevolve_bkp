@@ -17,14 +17,14 @@ import {
 const DOMAIN_COLORS = {
   B2C:   { bg: 'bg-green-500/10',  text: 'text-green-400',  border: 'border-green-500/25',  accent: '#4ade80' },
   B2B:   { bg: 'bg-blue-500/10',   text: 'text-blue-400',   border: 'border-blue-500/25',   accent: '#60a5fa' },
-  RUO:   { bg: 'bg-purple-500/10', text: 'text-purple-400', border: 'border-purple-500/25', accent: '#c084fc' },
+  WATER: { bg: 'bg-sky-500/10', text: 'text-sky-400', border: 'border-sky-500/25', accent: '#38bdf8' },
   WATER: { bg: 'bg-cyan-500/10',   text: 'text-cyan-400',   border: 'border-cyan-500/25',   accent: '#22d3ee' },
 };
 
 const DOMAIN_META = {
   B2C:   { label: 'Consumer Telehealth', emoji: '🏥', url: 'medrevolve.com',          home: '/',               compliance: ['HIPAA', 'LegitScript Required', 'Telehealth Consent'] },
   B2B:   { label: 'Merchant Platform',   emoji: '🏢', url: 'medrevolveb2b.com',        home: '/ForBusiness',    compliance: ['B2B SaaS', 'White-Label', 'Partner Agreements'] },
-  RUO:   { label: 'Research Catalog',    emoji: '🔬', url: 'medrevolveruo.com',        home: '/ResearchProducts', compliance: ['RUO FDA Disclaimer', 'Age Gate Required', 'No Rx Claims'] },
+  WATER: { label: 'Water & Vial Supply', emoji: '💧', url: 'medrevolve.com',           home: '/shop', compliance: ['Label Accuracy', 'Age Gate Required', 'No Rx Claims'] },
   WATER: { label: 'Wellness Products',   emoji: '💧', url: 'medrevolvewater.com',      home: '/WaterHome',      compliance: ['Standard Ecommerce', 'FTC Guidelines'] },
 };
 
@@ -264,7 +264,7 @@ export default function DomainDeployPanel() {
       </div>
 
       {/* Domain Cards */}
-      {['B2C', 'B2B', 'RUO', 'WATER'].map(dk => (
+      {['B2C', 'B2B', 'WATER'].map(dk => (
         <DomainCard key={dk} domainKey={dk} />
       ))}
     </div>

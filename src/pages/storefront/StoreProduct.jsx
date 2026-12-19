@@ -37,7 +37,7 @@ export default function StoreProduct() {
     setRelated([]);
 
     (async () => {
-      const page = await base44.entities.StorefrontProduct.filter({ slug }, { limit: 1 });
+      const page = await base44.entities.StorefrontProduct.filter({ slug, rail: { $ne: 'research' } }, { limit: 1 });
       if (cancelled) return;
       const found = (page.items || [])[0];
       if (!found) {
@@ -49,7 +49,7 @@ export default function StoreProduct() {
       setLoading(false);
 
       const rel = await base44.entities.StorefrontProduct.filter(
-        { category: found.category, active: { $ne: false } },
+        { category: found.category, active: { $ne: false }, rail: { $ne: 'research' } },
         { limit: 12 }
       );
       if (cancelled) return;

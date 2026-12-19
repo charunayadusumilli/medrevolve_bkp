@@ -11,8 +11,7 @@ const SEGMENTS = [
   { value: "consumer_womens_health", label: "Consumer — Women's health", scope: "consumer" },
   { value: "consumer_longevity", label: "Consumer — Longevity & peptides", scope: "consumer" },
   { value: "consumer_skincare", label: "Consumer — Skin & hair", scope: "consumer" },
-  { value: "b2b_operator", label: "B2B — Clinic / med spa operators", scope: "ruo" },
-  { value: "ruo_professional", label: "RUO — Research professionals", scope: "ruo" },
+  { value: "b2b_operator", label: "B2B — Clinic / med spa operators", scope: "consumer" },
 ];
 
 const inputClass = "w-full rounded-sm border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-900/10";
@@ -40,7 +39,7 @@ export default function CampaignComposer({ products, onSaved }) {
     setSku("");
     setCampaign(null);
     setAudience(null);
-    setSegment(next === "ruo" ? "ruo_professional" : "consumer_weight_loss");
+    setSegment("consumer_weight_loss");
   };
 
   const save = async () => {
@@ -50,7 +49,7 @@ export default function CampaignComposer({ products, onSaved }) {
     setBusy("save");
     try {
       const code = crypto.randomUUID().replace(/-/g, "").slice(0, 8);
-      const host = scope === "ruo" ? "https://medrevolveruo.com" : "https://medrevolve.com";
+      const host = "https://medrevolve.com";
       const created = await base44.entities.MarketingCampaign.create({
         name: name.trim(), channel, segment, product_scope: scope,
         product_sku: product.value, product_name: product.name,
@@ -88,7 +87,7 @@ export default function CampaignComposer({ products, onSaved }) {
       </div>
 
       <div className="flex gap-2">
-        {[["consumer", "medrevolve.com"], ["ruo", "medrevolveruo.com"]].map(([value, label]) => (
+        {[["consumer", "medrevolve.com"]].map(([value, label]) => (
           <button key={value} onClick={() => changeScope(value)}
             className={`px-4 py-2 text-sm rounded-sm border ${scope === value ? "bg-gray-900 text-white border-gray-900" : "bg-white text-gray-600 border-gray-200 hover:border-gray-400"}`}>
             {label}

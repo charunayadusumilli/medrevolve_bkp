@@ -329,7 +329,7 @@ export const PROOF_POINTS = [
 ];
 
 export const B2B_CONTACT = {
-  phoneDisplay: '(980) 899-6800',
-  phoneTel: '+19808996800',
+  phoneDisplay: '833-MED-REV5',
+  phoneTel: '+18336337385',
   email: 'rned@medrevolve.com',
 };

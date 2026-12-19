@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import ConsumerHeader from './ConsumerHeader';
 import ConsumerFooter from './ConsumerFooter';
 import WhatsAppFloat from '@/components/site/WhatsAppFloat';
+import NovaWidget from '@/components/nova/NovaWidget';
 
 export default function ConsumerLayout({ children }) {
   const location = useLocation();
@@ -16,6 +17,7 @@ export default function ConsumerLayout({ children }) {
       <ConsumerHeader />
       <main className="flex-1">{children}</main>
       <ConsumerFooter />
+      <NovaWidget />
       <WhatsAppFloat />
     </div>
   );

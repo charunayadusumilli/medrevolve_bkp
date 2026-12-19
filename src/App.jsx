@@ -85,11 +85,7 @@ import { SiteProvider, detectSite } from './lib/siteContext';
 import {
   SiteHome, SiteCart, SiteCheckout, SiteCheckoutSuccess, SiteContact, ConsumerShell,
 } from './components/site/VariantRoutes';
-import WholesaleShell from './components/b2b/wholesale/WholesaleShell';
-import WholesaleLanding from './pages/b2b/wholesale/WholesaleLanding';
-import WholesaleRequest from './pages/b2b/wholesale/WholesaleRequest';
-import WholesalePortal from './pages/b2b/wholesale/WholesalePortal';
-import WholesaleAdmin from './pages/b2b/wholesale/WholesaleAdmin';
+// Research-use wholesale pages retired with the research rail.
 import UgcRegistry from './pages/admin/UgcRegistry';
 import ConnectorsRegistry from './pages/admin/ConnectorsRegistry';
 import RuoSunset from './pages/RuoSunset';
@@ -115,6 +111,9 @@ import SecureMessagePage from './pages/contact/SecureMessagePage';
 import PartnerApply from './pages/partner/PartnerApply';
 import PartnerWorkspace from './pages/partner/PartnerWorkspace';
 import PartnerReview from './pages/partner/PartnerReview';
+import PortalHome from './pages/portal/PortalHome';
+import PharmacyConsole from './pages/portal/PharmacyConsole';
+import CreatorConsole from './pages/portal/CreatorConsole';
 import Assessment from './pages/consumer/Assessment';
 import ToolsPage from './pages/storefront/ToolsPage';
 // ── PROVIDER / PATIENT FLOWS (auth-gated) ─────────────────────────────────────
@@ -218,7 +217,13 @@ const AuthenticatedApp = () => {
       <Route path="/care/:slug" element={<ConsumerShell><CareCategory /></ConsumerShell>} />
       <Route path="/assessment/:slug" element={<ConsumerShell><Assessment /></ConsumerShell>} />
       <Route path="/intake/:category" element={<ConsumerShell><IntakeStart /></ConsumerShell>} />
-      <Route path="/portal" element={<ConsumerShell><PatientJourneyDashboard /></ConsumerShell>} />
+      <Route path="/portal" element={<PortalHome />} />
+      <Route path="/portal/patient" element={<ConsumerShell><PatientJourneyDashboard /></ConsumerShell>} />
+      <Route path="/portal/clinic" element={<PartnerLayout><ClinicDashboard /></PartnerLayout>} />
+      <Route path="/portal/provider" element={<PartnerLayout><ProviderConsole /></PartnerLayout>} />
+      <Route path="/portal/pharmacy" element={<PharmacyConsole />} />
+      <Route path="/portal/creator" element={<CreatorConsole />} />
+      <Route path="/portal/admin" element={<LayoutWrapper currentPageName="FounderDashboard"><FounderDashboard /></LayoutWrapper>} />
       <Route path="/provider" element={<ConsumerShell><ProviderConsole /></ConsumerShell>} />
       <Route path="/tools/:slug" element={<ConsumerShell><ToolsPage /></ConsumerShell>} />
 
@@ -231,16 +236,15 @@ const AuthenticatedApp = () => {
       {['/ruo', '/ruo/catalog', '/ruo/verify', '/ruo/coas', '/ruo/wholesale', '/ruo/documentation',
         '/ruo/contact', '/ruo/cart', '/ruo/checkout', '/catalog', '/lab-results',
         '/bulk-orders', '/how-to-order', '/track-order', '/compliance',
-        '/ResearchProducts', '/research-products'].map((p) => (
+        '/ResearchProducts', '/research-products', '/RuoOverview', '/RuoCatalog',
+        '/RuoProduct', '/RuoCart', '/RuoCheckout', '/RuoContact', '/RuoInfo'].map((p) => (
         <Route key={p} path={p} element={<Navigate to="/" replace />} />
       ))}
       <Route path="/ruo/*" element={<Navigate to="/" replace />} />
       <Route path="/catalog/:category" element={<Navigate to="/" replace />} />
-      {/* Gated B2B wholesale and pharmacy integration service (medrevolveb2b.com/wholesale) */}
-      <Route path="/wholesale" element={<WholesaleShell><WholesaleLanding /></WholesaleShell>} />
-      <Route path="/wholesale/request" element={<WholesaleShell><WholesaleRequest /></WholesaleShell>} />
-      <Route path="/wholesale/portal" element={<WholesaleShell><WholesalePortal /></WholesaleShell>} />
-      <Route path="/wholesale/admin" element={<WholesaleShell><WholesaleAdmin /></WholesaleShell>} />
+      {/* Research-use wholesale retired with the rest of the research rail. */}
+      <Route path="/wholesale" element={<Navigate to="/services" replace />} />
+      <Route path="/wholesale/*" element={<Navigate to="/services" replace />} />
       <Route path="/admin/ugc" element={<LayoutWrapper currentPageName="UgcRegistry"><AuthGate><UgcRegistry /></AuthGate></LayoutWrapper>} />
       <Route path="/admin/connectors" element={<LayoutWrapper currentPageName="ConnectorsRegistry"><AuthGate><ConnectorsRegistry /></AuthGate></LayoutWrapper>} />
       <Route path="/contact" element={<SiteContact />} />

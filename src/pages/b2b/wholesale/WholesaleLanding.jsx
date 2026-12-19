@@ -43,7 +43,7 @@ export default function WholesaleLanding() {
           Wholesale and pharmacy integrations, by approval
         </h1>
         <p className="mt-4 text-[14px] leading-relaxed text-ruo-muted">
-          One service for pharmacies, distributors, clinics and research buyers. Share a few details about your business,
+          One service for pharmacies, distributors and clinics. Share a few details about your business,
           and once your account is approved you see wholesale pricing, certificates of analysis and bulk ordering.
         </p>
         <div className="mt-7 flex flex-wrap items-center gap-3">
