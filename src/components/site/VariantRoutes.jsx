@@ -33,7 +33,9 @@ export function SiteCheckoutSuccess() {
 }
 
 export function SiteContact() {
-  return <Layout currentPageName="Contact"><Contact /></Layout>;
+  const { site } = useSite();
+  if (site === 'PARTNER') return <PartnerLayout><Contact /></PartnerLayout>;
+  return <ConsumerLayout><Contact /></ConsumerLayout>;
 }
 
 export function ConsumerShell({ children }) {
