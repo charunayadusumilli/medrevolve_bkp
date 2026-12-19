@@ -31,10 +31,10 @@ export default function CareCategory() {
 
   return (
     <>
-      <LaneHero lane={lane} />
+      <LaneHero key={lane.slug} lane={lane} />
       <ScrollJourney lane={lane} world={worldFor(lane.slug)} />
 
-      <section id="start" className="border-b border-site-line bg-site-cream">
+      <section id="start" className="scroll-mt-20 border-b border-site-line bg-site-cream">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 py-14 sm:px-8 md:grid-cols-[0.85fr_1.15fr] md:py-20">
           <div>
             <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-site-rust">Start here</p>
@@ -51,7 +51,7 @@ export default function CareCategory() {
               <li>· If a clinician cannot help in your state, you are told before paying.</li>
             </ul>
           </div>
-          <AdaptiveIntake lane={lane} />
+          <AdaptiveIntake key={lane.slug} lane={lane} />
         </div>
       </section>
 
