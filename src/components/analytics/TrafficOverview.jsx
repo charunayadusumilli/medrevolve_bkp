@@ -143,6 +143,13 @@ export default function TrafficOverview() {
         </Card>
       </div>
 
+      <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-4">
+        {[["Channel (last touch)", byChannel, pageViews.length], ["Why / segment", bySegment, pageViews.length], ["Landing page", byLanding, pageViews.length], ["Conversions by source", byConversionSource, conversions.length]].map(([title, rows, total]) => (
+          <Card key={title}><CardHeader><CardTitle className="text-sm font-semibold">{title}</CardTitle></CardHeader>
+            <CardContent className="space-y-3">{rows.length ? rows.slice(0, 8).map(([label, count]) => <Bar key={label} label={label} count={count} total={total} />) : <p className="text-sm text-gray-400 text-center py-4">No data yet</p>}</CardContent></Card>
+        ))}
+      </div>
+
       <Card>
         <CardHeader>
           <CardTitle className="text-sm font-semibold">Funnel: page view → CTA click → checkout start</CardTitle>
