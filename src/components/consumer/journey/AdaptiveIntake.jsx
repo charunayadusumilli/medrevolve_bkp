@@ -152,28 +152,21 @@ export default function AdaptiveIntake({ lane }) {
       </div>
 
       {error && <p className="mt-4 text-[12.5px] text-red-600">{error}</p>}
+      {hint && <p role="alert" className="mt-4 rounded-xl bg-site-surface px-4 py-3 text-[13px] font-medium text-site-moss">{hint}</p>}
 
       <div className="mt-7 flex items-center justify-between gap-3 border-t border-site-line pt-5">
         <button
           type="button"
           onClick={() => setIndex(Math.max(0, index - 1))}
           disabled={index === 0}
-          className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-site-greige disabled:opacity-30"
+          className="inline-flex min-h-[52px] items-center gap-2 rounded-full border border-site-line px-5 text-[13px] font-semibold text-site-greige disabled:opacity-30"
         >
           <ArrowLeft className="h-4 w-4" /> Back
         </button>
-        <div className="flex items-center gap-4">
-          <span className="text-[12.5px] font-semibold text-site-moss">
-            {saving ? 'Sending' : index === questions.length - 1 ? 'Send to the clinical team' : 'Continue'}
-          </span>
-          {saving ? (
-            <span className="flex h-[52px] w-[52px] items-center justify-center">
-              <Loader2 className="h-4 w-4 animate-spin text-site-rust" />
-            </span>
-          ) : (
-            <CircleArrow onClick={next} label="Continue" size={52} />
-          )}
-        </div>
+        <button type="button" onClick={next} disabled={saving} aria-label={index === questions.length - 1 ? 'Send to the clinical team' : 'Continue'} className={'inline-flex min-h-[56px] flex-1 items-center justify-center gap-3 rounded-full px-7 text-[15px] font-semibold shadow-lg transition-transform active:scale-[0.99] sm:flex-none ' + (answered ? 'bg-site-moss text-site-cream' : 'bg-site-moss/70 text-site-cream')}>
+          {saving ? 'Sending' : index === questions.length - 1 ? 'Send to the clinical team' : 'Continue'}
+          {saving ? <Loader2 className="h-5 w-5 animate-spin" /> : <ArrowRight className="h-5 w-5" aria-hidden="true" />}
+        </button>
       </div>
       <span className="sr-only" aria-live="polite">{`Question ${index + 1} of ${questions.length}`}</span>
     </div>
