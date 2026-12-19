@@ -76,7 +76,7 @@ export default function CareIndex() {
 
       <p className="mx-auto max-w-7xl px-5 py-8 text-[11px] leading-relaxed text-site-greige sm:px-8">
         Eligibility and prescribing are clinical decisions. Not every patient is approved and no outcome is
-        guaranteed. Compounded medications are not FDA-approved. Prices shown apply only where listed.
+        guaranteed. Compounded medications are not FDA-approved. Cash price confirmed first apply only where listed.
       </p>
     </>
   );

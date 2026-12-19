@@ -257,7 +257,7 @@ export default function JourneyLanding() {
           <p className="mt-8 max-w-3xl border-l-2 border-site-line pl-4 text-[11px] leading-relaxed text-site-greige">
             Eligibility and prescribing are clinical decisions made by licensed providers. Not every
             patient is approved, and no outcome is guaranteed. Compounded medications are not
-            FDA-approved. Prices shown anywhere on this site apply only where listed.
+            FDA-approved. Cash price confirmed first anywhere on this site apply only where listed.
           </p>
         </div>
       </section>

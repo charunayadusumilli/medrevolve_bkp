@@ -72,7 +72,7 @@ export default function ConsumerFooter() {
             MedRevolve connects patients with independently licensed US providers and state-licensed
             pharmacies. Compounded medications are not FDA-approved and are prepared by a 503A pharmacy
             under a patient-specific prescription. Prescription products require a provider consultation;
-            a prescription is not guaranteed. Prices shown are cash-pay and exclude taxes.
+            a prescription is not guaranteed. Cash price confirmed first are cash-pay and exclude taxes.
           </p>
           <p className="mt-3 text-[12px] text-site-moss">
             Text us:{' '}

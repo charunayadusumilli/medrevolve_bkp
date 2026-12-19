@@ -6,7 +6,7 @@ import { CARE, IMAGE_NOTE } from '@/lib/consumer/care';
 const MARKS = [
   { icon: Stethoscope, label: 'Licensed providers' },
   { icon: MonitorSmartphone, label: '100% online' },
-  { icon: Tag, label: 'Prices up front' },
+  { icon: Tag, label: 'Cash price confirmed first' },
   { icon: Truck, label: 'Shipped to your door' },
 ];
 

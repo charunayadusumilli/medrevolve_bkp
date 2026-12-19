@@ -8,7 +8,7 @@ const HERO_IMAGE =
 const MARKS = [
   { icon: Stethoscope, label: 'US-licensed clinicians' },
   { icon: FlaskConical, label: 'Safety info up front' },
-  { icon: ShieldCheck, label: 'Prices shown' },
+  { icon: ShieldCheck, label: 'Cash price confirmed first' },
   { icon: Truck, label: 'Discreet delivery' },
 ];
 
@@ -24,7 +24,7 @@ export default function ConsumerHero() {
             Know what you're taking before you start.
           </h1>
           <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-site-greige">
-            A licensed provider reviews your intake before anything is prescribed. Prices, safety information and
+            A licensed provider reviews your intake before anything is prescribed. Your confirmed cash price, safety information and
             dose schedules sit on the same page. Compounded medicines are not FDA-approved.
           </p>
 
@@ -70,7 +70,7 @@ export default function ConsumerHero() {
             <ul className="mt-2 space-y-1.5 text-[12px] leading-snug text-site-moss">
               <li>Safety information before you buy</li>
               <li>A provider review before any prescription</li>
-              <li>Cash prices shown</li>
+              <li>Cash price confirmed before you start</li>
             </ul>
           </div>
         </div>

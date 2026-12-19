@@ -2,9 +2,9 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 const TILES = [
-  { label: 'Compounded semaglutide', price: '$149', cadence: '/mo', to: '/product/compounded-semaglutide' },
-  { label: 'Compounded tirzepatide', price: '$249', cadence: '/mo', to: '/product/compounded-tirzepatide' },
-  { label: 'Brand GLP-1s from', price: '$349', cadence: '/mo', note: 'with insurance check', to: '/shop/weight-loss' },
+  { label: 'Compounded semaglutide', price: 'Cash price confirmed before you start', cadence: '', to: '/product/compounded-semaglutide' },
+  { label: 'Compounded tirzepatide', price: 'Cash price confirmed before you start', cadence: '', to: '/product/compounded-tirzepatide' },
+  { label: 'Brand GLP-1s from', price: 'Cash price confirmed before you start', cadence: '', to: '/shop/weight-loss' },
 ];
 
 export default function PriceProofStrip() {

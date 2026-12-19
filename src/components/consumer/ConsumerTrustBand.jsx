@@ -1,7 +1,7 @@
 import React from 'react';
 
 const ITEMS = [
-  'Prices shown up front',
+  'Cash price confirmed before you start',
   'US-licensed providers',
   'State-licensed pharmacies',
   'Free shipping over $99',
