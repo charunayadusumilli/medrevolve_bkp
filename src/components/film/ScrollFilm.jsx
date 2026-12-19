@@ -71,6 +71,41 @@ function Chapter({ id, bg, dark, orb, word, children, registerRef }) {
   );
 }
 
+const TILE_POSES = [
+  'left-0 top-2 w-[46%] -rotate-3',
+  'right-0 top-0 w-[42%] rotate-2',
+  'left-[8%] top-[36%] w-[44%] rotate-1',
+  'right-[4%] top-[42%] w-[40%] -rotate-2',
+  'left-[26%] bottom-0 w-[46%] -rotate-1',
+];
+
+function MoodTile({ label, index, dark }) {
+  const ref = useRef(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const y = useTransform(scrollYProgress, [0, 1], [26 + index * 9, -26 - index * 9]);
+  return (
+    <motion.div ref={ref} style={reduce ? undefined : { y }} className={`absolute ${TILE_POSES[index % TILE_POSES.length]}`}>
+      <div className={`group rounded-[1.4rem] border p-5 backdrop-blur-md transition-all duration-700 ease-out hover:-translate-y-2 hover:rotate-0 hover:shadow-[0_24px_60px_rgba(34,48,42,0.18)] ${dark ? 'border-[#f3efe4]/25 bg-[#f3efe4]/[0.07]' : 'border-white/50 bg-white/35'}`}>
+        <span className={`grid h-9 w-9 place-items-center rounded-full border font-display text-[13px] italic transition-transform duration-700 group-hover:rotate-[360deg] ${dark ? 'border-[#f3efe4]/40' : 'border-[#22302a]/30'}`}>{String(index + 1).padStart(2, '0')}</span>
+        <p className='mt-8 font-display text-[22px] font-light leading-tight'>{label}</p>
+        <span aria-hidden='true' className={`mt-4 block h-px w-10 transition-all duration-700 group-hover:w-full ${dark ? 'bg-[#d8c49a]/70' : 'bg-[#9a6b3f]/60'}`} />
+      </div>
+    </motion.div>
+  );
+}
+
+function MoodBoard({ id, dark }) {
+  const tiles = TILES[id] || [];
+  return (
+    <div aria-hidden='true' className='relative mx-auto mt-14 h-[430px] w-full max-w-[520px] sm:h-[470px] lg:mt-0'>
+      <span className={`absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full border ${dark ? 'border-[#f3efe4]/20' : 'border-[#22302a]/15'}`} />
+      <span className={`absolute left-1/2 top-1/2 h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed ${dark ? 'border-[#d8c49a]/35' : 'border-[#9a6b3f]/35'}`} />
+      {tiles.map((label, i) => <MoodTile key={label} label={label} index={i} dark={dark} />)}
+    </div>
+  );
+}
+
 function Eyebrow({ children, dark }) {
   return <p className={`flex items-center gap-4 text-[10px] font-medium uppercase tracking-[0.34em] ${dark ? 'text-[#f3efe4]/55' : 'text-[#22302a]/55'}`}><span className={`h-px w-12 ${dark ? 'bg-[#f3efe4]/40' : 'bg-[#22302a]/35'}`} />{children}</p>;
 }
