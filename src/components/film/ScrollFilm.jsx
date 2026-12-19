@@ -111,7 +111,7 @@ function Eyebrow({ children, dark }) {
 }
 
 function CircleLink({ to, href, onClick, children, dark, solid }) {
-  const cls = `group inline-flex items-center gap-3 rounded-full border py-2 pl-6 pr-2 text-[13px] font-medium tracking-wide transition-colors duration-500 ${solid ? 'border-transparent bg-[#22302a] text-[#f3efe4] hover:bg-[#31463a]' : dark ? 'border-[#f3efe4]/35 text-[#f3efe4] hover:border-[#f3efe4]/80' : 'border-[#22302a]/30 text-[#22302a] hover:border-[#22302a]/80'}`;
+  const cls = `group inline-flex items-center gap-3 rounded-full border py-2 pl-6 pr-2 text-[13px] font-medium tracking-wide transition-all duration-500 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] ${solid ? 'border-transparent bg-[#22302a] text-[#f3efe4] hover:bg-[#31463a]' : dark ? 'border-[#f3efe4]/35 text-[#f3efe4] hover:border-[#f3efe4]/80' : 'border-[#22302a]/30 text-[#22302a] hover:border-[#22302a]/80'}`;
   const inner = (<>{children}<span className={`grid h-9 w-9 place-items-center rounded-full border transition-transform duration-500 group-hover:rotate-45 ${solid ? 'border-[#f3efe4]/35' : dark ? 'border-[#f3efe4]/35' : 'border-[#22302a]/25'}`}><ArrowUpRight className="h-4 w-4" strokeWidth={1.25} /></span></>);
   if (href) return <a href={href} target="_blank" rel="noopener noreferrer" className={cls} onClick={onClick}>{inner}</a>;
   if (to) return <Link to={to} className={cls} onClick={onClick}>{inner}</Link>;
