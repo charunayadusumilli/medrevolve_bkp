@@ -354,6 +354,9 @@
     "referrer": {
       "type": "string",
       "description": "First-touch referrer hostname only"
+    },
+    "ref_code": {
+      "type": "string"
     }
   },
   "required": [
