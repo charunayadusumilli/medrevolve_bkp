@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { base44 } from '@/api/base44Client';
 import ConnectNow from '@/components/ConnectNow';
 import { useSite } from '@/lib/siteContext';
+import { captureAttribution, trackConversion } from '@/lib/tracking';
 import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contactConfig';
 import { 
   Mail, Phone, MapPin, Clock, Send, MessageCircle, 
@@ -146,9 +147,11 @@ export default function Contact() {
         phone: formData.phone,
         subject: formData.subject,
         message: formData.message,
+        attribution: captureAttribution(),
       });
 
       if (response.data?.error) throw new Error(response.data.error);
+      trackConversion('lead', { service_interest: 'contact_page' });
       setSubmitted(true);
     } catch (error) {
       console.error('Error submitting contact form:', error);
