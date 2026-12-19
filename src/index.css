@@ -199,7 +199,8 @@ a, button { transition-timing-function: var(--film-ease); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-}@keyframes lane-orbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+}
+@keyframes lane-orbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes lane-breathe { 0%,100% { transform: scale(1); opacity:.55; } 50% { transform: scale(1.08); opacity:.85; } }
 .lane-orbit { animation: lane-orbit 70s linear infinite; transform-origin: center; }
 .lane-orbit-rev { animation: lane-orbit 95s linear infinite reverse; transform-origin: center; }
