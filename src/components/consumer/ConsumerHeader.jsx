@@ -23,9 +23,9 @@ export default function ConsumerHeader() {
   const location = useLocation();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-site-moss/15 bg-site-cream/95 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-site-moss/10 bg-site-cream/80 backdrop-blur-xl">
       <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-        <Link to="/" className="text-[19px] font-semibold tracking-tight text-site-moss" onClick={() => setOpen(false)}>
+        <Link to="/" className="font-display text-[24px] font-light tracking-tight text-site-moss" onClick={() => setOpen(false)}>
           MedRevolve
         </Link>
 
@@ -75,7 +75,7 @@ export default function ConsumerHeader() {
           <button
             type="button"
             onClick={() => base44.auth.redirectToLogin('/portal/patient')}
-            className="hidden rounded-lg bg-site-rust px-4 py-2.5 text-[13px] font-semibold text-site-cream transition-opacity duration-200 hover:opacity-90 sm:inline-flex"
+            className="hidden rounded-full border border-site-moss/30 px-5 py-2.5 text-[13px] font-medium text-site-moss transition-colors duration-500 hover:border-site-moss sm:inline-flex"
           >
             Create account
           </button>
