@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { base44 } from '@/api/base44Client';
 import { Loader2, CheckCircle } from 'lucide-react';
+import { captureAttribution, trackConversion } from '@/lib/tracking';
 
 export default function ContactRequestForm({ onSuccess }) {
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', subject: '', message: '' });
@@ -15,8 +16,9 @@ export default function ContactRequestForm({ onSuccess }) {
     setLoading(true);
 
     try {
-      const response = await base44.functions.invoke('submitContactRequest', formData);
+      const response = await base44.functions.invoke('submitContactRequest', { ...formData, attribution: captureAttribution() });
       if (response.data?.success) {
+        trackConversion('lead', { service_interest: 'contact_request' });
         setSuccess(true);
         setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
         setTimeout(() => {
