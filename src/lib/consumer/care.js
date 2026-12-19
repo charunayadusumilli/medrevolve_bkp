@@ -175,6 +175,6 @@ const UTM_FIELDS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', '
 export function captureAttribution(search) {
   const params = new URLSearchParams(search);
   const found = UTM_FIELDS.filter((k) => params.get(k)).map((k) => `${k}=${params.get(k).slice(0, 120)}`);
-  if (found.length) sessionStorage.setItem(UTM_KEY, found.join(' · '));
+  if (found.length && !sessionStorage.getItem(UTM_KEY)) sessionStorage.setItem(UTM_KEY, found.join(' · '));
   return sessionStorage.getItem(UTM_KEY) || '';
 }

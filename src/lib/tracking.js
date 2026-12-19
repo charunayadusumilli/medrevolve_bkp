@@ -30,7 +30,7 @@ export function captureAttribution() {
   });
   if (!Object.keys(found).length) return getAttribution();
 
-  const merged = { ...getAttribution(), ...found, captured_at: new Date().toISOString() };
+  const existing = getAttribution(); const merged = { ...found, ...existing, captured_at: existing.captured_at || new Date().toISOString() };
   safeSet(ATTRIBUTION_KEY, JSON.stringify(merged));
   return merged;
 }
@@ -97,7 +97,7 @@ export function trackEvent(eventType, extra = {}) {
   base44.entities.TrafficEvent.create(payload).catch(() => {});
 }
 
-const CONVERSION_TARGETS = ['/services', '/audit', '/partners', '/ruo', 'buy.stripe.com'];
+const CONVERSION_TARGETS = ['/services', '/audit', '/partners', 'buy.stripe.com'];
 
 export function isConversionLink(href = '') {
   return CONVERSION_TARGETS.some((target) => href.includes(target));
