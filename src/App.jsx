@@ -72,6 +72,7 @@ import B2BPartners from './pages/b2b/Partners';
 import B2BAudit from './pages/b2b/Audit';
 import B2BServiceDetail from './pages/b2b/ServiceDetail';
 import B2BLaunch from './pages/b2b/Launch';
+import B2BPricing from './pages/b2b/Pricing';
 import B2BQuote from './pages/b2b/Quote';
 import B2BPaymentIntake from './pages/b2b/PaymentIntake';
 import B2BLaunchSuccess from './pages/b2b/LaunchSuccess';
@@ -371,6 +372,7 @@ const AuthenticatedApp = () => {
       <Route path="/services" element={<PartnerLayout><B2BServices /></PartnerLayout>} />
       <Route path="/services/:slug" element={<PartnerLayout><B2BServiceDetail /></PartnerLayout>} />
       <Route path="/launch" element={<PartnerLayout><B2BLaunch /></PartnerLayout>} />
+      <Route path="/pricing" element={<PartnerLayout><B2BPricing /></PartnerLayout>} />
       <Route path="/quote" element={<PartnerLayout><B2BQuote /></PartnerLayout>} />
       <Route path="/payment-intake" element={<PartnerLayout><B2BPaymentIntake /></PartnerLayout>} />
       <Route path="/launch/success" element={<PartnerLayout><B2BLaunchSuccess /></PartnerLayout>} />
