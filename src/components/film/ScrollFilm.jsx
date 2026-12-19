@@ -314,8 +314,10 @@ export default function ScrollFilm({ variant = 'consumer' }) {
         </div>
       </Chapter>
 
-      <Chapter id="closing" registerRef={registerRef} dark bg="linear-gradient(165deg,#14201a 0%,#0e1713 70%,#0a120e 100%)" orb="rgba(201,164,106,.26)" word="Begin">
-        <Eyebrow dark>{partner ? 'Launch' : 'Prices before you start'}</Eyebrow>
+      </>)}
+
+      <Chapter id={partner ? 'contact' : 'closing'} registerRef={registerRef} dark bg="linear-gradient(165deg,#14201a 0%,#0e1713 70%,#0a120e 100%)" orb="rgba(201,164,106,.26)" word={partner ? 'Contact' : 'Begin'}>
+        <Eyebrow dark>{partner ? '07 — Contact' : 'Prices before you start'}</Eyebrow>
         <h2 className="mt-10 max-w-5xl font-display text-[14vw] font-light leading-[0.95] tracking-[-0.03em] sm:text-[9vw] lg:text-[7.5rem]">
           {partner ? <>Begin<br /><em className="font-light italic text-[#d8c49a]">under your name.</em></> : <>Begin<br /><em className="font-light italic text-[#d8c49a]">with a clinician.</em></>}
         </h2>
