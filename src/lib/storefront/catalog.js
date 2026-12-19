@@ -168,6 +168,10 @@ export function priceDisplay(product) {
     return { primary: money(list), secondary: 'not available' };
   }
 
+  if (product?.rail === 'prescription' || product?.category === 'labs') {
+    return { primary: 'Cash price confirmed before you start', secondary: 'Nothing charged before a clinician approves' };
+  }
+
   if (product?.fda_status === 'fda_approved' && member != null) {
     // Brand GLP-1s: the stored cash price leads, insurance framing is secondary.
     return {
