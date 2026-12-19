@@ -63,7 +63,7 @@ export default function NovaWidget({ segment: forcedSegment, context }) {
           className="flex items-center gap-2.5 rounded-full border border-white/25 bg-site-moss py-2 pl-2 pr-4 text-site-cream shadow-2xl transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-site-rust focus-visible:ring-offset-2"
         >
           <NovaAvatar segment={segment} size={38} />
-          <span className="hidden text-left sm:block">
+          <span className="text-left">
             <span className="block text-[12px] font-semibold leading-tight">{segment.short}</span>
             <span className="block text-[10px] leading-tight text-site-cream/60">Ask anything</span>
           </span>
