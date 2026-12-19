@@ -8,7 +8,7 @@ export const RUO_DISCLAIMER =
   'All products are sold for research and laboratory use only. Not for human consumption. Not for diagnostic or therapeutic use. Not FDA-approved.';
 
 export const STRIPE_DISCLOSURE =
-  'Secure checkout hosted by Stripe. Cash-pay, no insurance claims. Prices in USD, excluding taxes.';
+  'Secure checkout hosted by Stripe. Prices in USD, excluding taxes. Cash-pay, insurance and hybrid businesses are all welcome.';
 
 const PAY = {
   audit: 'https://buy.stripe.com/5kQ28r4vk89X7P6dN22ZO00',
@@ -298,7 +298,7 @@ export function getService(slug) {
 }
 
 export const PRICE_NOTE =
-  'All prices in USD, cash-pay, excluding applicable taxes. Development and retainer work is billed against a card on file or invoiced per job.';
+  'All prices in USD, excluding applicable taxes. Cash-pay, insurance and hybrid businesses are all welcome; your model never blocks a quote. Marketing ad spend is separate from service fees. Development and retainer work is billed against a card on file or invoiced per job.';
 
 export const SERVICE_OPTIONS = [
   'Processing readiness audit',
@@ -319,8 +319,8 @@ export const PROOF_POINTS = [
     detail: 'Compounding is fulfilled by licensed 503A pharmacies, never by an unlicensed reseller.',
   },
   {
-    title: 'Cash-pay, no insurance claims',
-    detail: 'Patients pay directly. No claim submission and no payer dependency in the revenue cycle.',
+    title: 'Your business model, your choice',
+    detail: 'Cash-pay, insurance and hybrid businesses are all welcome. Your model never blocks intake or a quote.',
   },
   {
     title: 'Written agreements, documented audit trail',
@@ -332,4 +332,31 @@ export const B2B_CONTACT = {
   phoneDisplay: '833-MED-REV5',
   phoneTel: '+18336337385',
   email: 'rned@medrevolve.com',
+};
+/* Marketing is the main service, by channel. Ad spend per selected channel, separate from service fees. */
+export const AD_SPEND_PER_CHANNEL_USD = 100;
+export const MARKETING_CHANNELS = [
+  { slug: 'meta', name: 'Meta', summary: 'Facebook and Instagram campaigns, audiences and creative testing.' },
+  { slug: 'google', name: 'Google', summary: 'Search and YouTube campaigns for people actively looking.' },
+  { slug: 'tiktok', name: 'TikTok', summary: 'Short-form video campaigns and creator-style creative.' },
+  { slug: 'threads', name: 'Threads', summary: 'Threads posts, conversation and profile growth.' },
+  { slug: 'x', name: 'X', summary: 'X posts, campaigns and conversation.' },
+  { slug: 'email', name: 'Email', summary: 'Lifecycle email flows, campaigns and list follow-up.' },
+  { slug: 'sms', name: 'SMS', summary: 'Consented text campaigns and follow-up flows.' },
+  { slug: 'seo', name: 'SEO', summary: 'Search pages, local visibility and content that ranks.' },
+  { slug: 'creative', name: 'Creative', summary: 'Ad creative, copy, graphics and landing-page assets.' },
+];
+
+export const SERVICE_PRICING_USD = {
+  'readiness-audit': { setup: 500, monthly: 0 },
+  'custom-development': { setup: 380, monthly: 0 },
+  'development-retainer': { setup: 0, monthly: 3420 },
+  'marketing-engine': { setup: 1500, monthly: 2500 },
+  'legitscript-buildout': { setup: 2500, monthly: 0 },
+  'llc-formation': { setup: 1500, monthly: 0 },
+  'payment-integration': { setup: 1000, monthly: 100 },
+  'pharmacy-integration': { setup: 1000, monthly: 100 },
+  'product-integration': { setup: 750, monthly: 0 },
+  'marketing-integration': { setup: 750, monthly: 150 },
+  'full-platform-bundle': { setup: 4999, monthly: 0 },
 };
