@@ -25,10 +25,10 @@ const CONSUMER_WORLDS = [
 ];
 
 const PARTNER_WORLDS = [
-  { id: 'storefront', kicker: '01 — Storefront', word: 'Your brand', title: 'Your name on every door.', body: 'Branded site, program pages, intake, checkout and patient portal — on your domain, in about seven days.', to: '/services', cta: 'See platform modules', bg: 'linear-gradient(160deg,#eef0e4 0%,#dfe5d2 55%,#cbd6bd 100%)', dark: false, orb: 'rgba(122,143,105,.35)' },
+  { id: 'storefront', kicker: '01 — Storefront', word: 'Your brand', title: 'Your name on every door.', body: 'Branded site, program pages, intake, checkout and patient portal — on your domain, on a timeline scoped and signed in writing.', to: '/services', cta: 'See platform modules', bg: 'linear-gradient(160deg,#eef0e4 0%,#dfe5d2 55%,#cbd6bd 100%)', dark: false, orb: 'rgba(122,143,105,.35)' },
   { id: 'providers', kicker: '02 — Providers', word: 'Clinicians', title: 'Licensed providers, never hidden.', body: 'Intake review, consultations and prescribing within each state rule, connected to your programs.', to: '/partners', cta: 'Meet the partner model', bg: 'linear-gradient(160deg,#e7ecec 0%,#cfdbda 55%,#aec2c0 100%)', dark: false, orb: 'rgba(84,116,116,.32)' },
-  { id: 'pharmacy', kicker: '03 — Pharmacy', word: 'Pharmacy', title: '503A fulfilment, end to end.', body: 'Prescription receipt, quality checks, shipping, tracking and refills — tested before you launch.', to: '/launch', cta: 'See the launch path', bg: 'linear-gradient(160deg,#f6ece5 0%,#eeddcf 55%,#e2c9b8 100%)', dark: false, orb: 'rgba(183,128,96,.32)' },
-  { id: 'payments', kicker: '04 — Payments', word: 'Payments', title: 'Healthcare-ready money movement.', body: 'Merchant account, subscriptions, refills and payouts, with a backup processor lined up.', to: '/quote', cta: 'Get a setup quote', bg: 'linear-gradient(160deg,#f2ecd9 0%,#e7dcba 55%,#d8c892 100%)', dark: false, orb: 'rgba(166,139,60,.30)' },
+  { id: 'pharmacy', kicker: '03 — Pharmacy', word: 'Pharmacy', title: 'Pharmacy fulfilment, carefully scoped.', body: 'Prescription receipt, quality checks, shipping, tracking and refills where a pharmacy partner is signed and licensed for the state.', to: '/launch', cta: 'See the launch path', bg: 'linear-gradient(160deg,#f6ece5 0%,#eeddcf 55%,#e2c9b8 100%)', dark: false, orb: 'rgba(183,128,96,.32)' },
+  { id: 'payments', kicker: '04 — Payments', word: 'Payments', title: 'Healthcare-ready money movement.', body: 'Merchant account, subscriptions, refills and payouts, subject to processor approval for your category.', to: '/quote', cta: 'Get a setup quote', bg: 'linear-gradient(160deg,#f2ecd9 0%,#e7dcba 55%,#d8c892 100%)', dark: false, orb: 'rgba(166,139,60,.30)' },
   { id: 'compliance', kicker: '05 — Compliance', word: 'Compliance', title: 'Watched, so you can build.', body: 'Claims, privacy, prescribing and advertising audits, with announcements in one inbox.', to: '/services', cta: 'See compliance monitoring', bg: 'linear-gradient(160deg,#202b25 0%,#16211c 60%,#101915 100%)', dark: true, orb: 'rgba(214,178,122,.28)' },
 ];
 
@@ -157,7 +157,7 @@ export default function ScrollFilm({ variant = 'consumer' }) {
   }, []);
 
   const registerRef = (id, node) => { if (node) refs.current[id] = node; };
-  const goTo = (id) => refs.current[id]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const goTo = (id) => refs.current[id]?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   const remember = (label, to) => {
     const value = { label, to, at: new Date().toISOString() };
     setSaved(value);
@@ -180,13 +180,13 @@ export default function ScrollFilm({ variant = 'consumer' }) {
       </nav>
 
       <Chapter id="opening" registerRef={registerRef} dark bg="linear-gradient(165deg,#1d2a23 0%,#14201a 58%,#0e1713 100%)" orb="rgba(201,164,106,.30)" word="MedRevolve">
-        <Eyebrow dark>{partner ? 'MedRevolve · Partner platform' : 'MedRevolve · US licensed care'}</Eyebrow>
+        <Eyebrow dark>{partner ? 'MedRevolve Corporation · Partner platform' : 'MedRevolve Corporation · Licensed clinician care'}</Eyebrow>
         <h1 className="mt-10 max-w-5xl font-display text-[17vw] font-light leading-[0.92] tracking-[-0.03em] sm:text-[11vw] lg:text-[8.5rem]">
           {partner ? <>Your brand.<br /><em className="font-light italic text-[#d8c49a]">Our quiet engine.</em></> : <>Care,<br /><em className="font-light italic text-[#d8c49a]">quietly.</em></>}
         </h1>
         <p className="mt-10 max-w-xl text-[16px] font-light leading-relaxed text-[#f3efe4]/70 sm:text-[18px]">
           {partner
-            ? 'A white-label telehealth platform — storefront, licensed providers, 503A pharmacy, payments and compliance — live under your name in about seven days.'
+            ? 'A white-label telehealth platform — storefront, licensed providers, 503A pharmacy, payments and compliance — scoped under your name, with licensing, signed partners and state coverage confirmed before launch.'
             : 'Care that starts with a clinician, not a checkout. Intake, any required testing, a licensed provider review, and delivery only if treatment is right for you.'}
         </p>
         <div className="mt-12 flex flex-wrap items-center gap-4">
@@ -194,8 +194,8 @@ export default function ScrollFilm({ variant = 'consumer' }) {
             <CircleLink href={BOOKING_URL} dark>Book a demo</CircleLink>
             <CircleLink to="/services" dark>Platform modules</CircleLink>
           </>) : (<>
-            <CircleLink dark onClick={() => login('/portal/patient')}>Create your account</CircleLink>
-            <CircleLink dark onClick={() => login('/portal/patient')}>Sign in</CircleLink>
+            <CircleLink dark to="/portal/patient">Sign up</CircleLink>
+            <CircleLink dark to="/portal">Sign in</CircleLink>
           </>)}
         </div>
         <p className="mt-8 text-[12px] font-light tracking-wide text-[#f3efe4]/50">{partner ? 'Your patients see your brand. Your B2B portal owns the customers, services and record behind it.' : 'Account first. Nothing is charged before a clinician approves.'}</p>
@@ -243,7 +243,7 @@ export default function ScrollFilm({ variant = 'consumer' }) {
             ))}
           </ol>
           <div className="mt-12 flex flex-wrap gap-3">
-            <CircleLink solid onClick={() => login('/portal/clinic')}>Open the B2B portal</CircleLink>
+            <CircleLink solid to="/portal/clinic">Open the B2B portal</CircleLink>
             <CircleLink to="/services">Services you can run</CircleLink>
             <a href="https://medrevolve.com" className="inline-flex items-center rounded-full px-4 py-3 text-[13px] font-medium underline underline-offset-8 transition-colors duration-500 hover:text-[#9a6b3f]">See the consumer side</a>
           </div>
@@ -331,7 +331,7 @@ export default function ScrollFilm({ variant = 'consumer' }) {
             <CircleLink to="/Contact" dark>Contact</CircleLink>
             {WHATSAPP_URL && <CircleLink href={WHATSAPP_URL} dark>WhatsApp</CircleLink>}
           </>) : (<>
-            <CircleLink dark onClick={() => login('/portal/patient')}>Create your account</CircleLink>
+            <CircleLink dark to="/portal/patient">Sign up</CircleLink>
             <CircleLink to="/shop" dark>Shop care</CircleLink>
             <CircleLink to="/PatientPortal" dark>Patient portal</CircleLink>
           </>)}
