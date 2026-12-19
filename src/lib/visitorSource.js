@@ -25,7 +25,7 @@ export const SEGMENTS = [
   'consumer_womens_health', 'consumer_longevity', 'consumer_skincare',
   'b2b_operator', 'ruo_professional',
 ];
-const SENSITIVE_ROUTE = /^/(assessment|questionnaire|intake|customerintake|patientonboarding|patientportal|portal|admin|checkout|cart|accountsettings|myappointments|appointments|messages|inbox|oauthconsent|providerdashboard|merchantdashboard|clinic|vendor|provider|creator)(/|$)/i;
+const SENSITIVE_ROUTE = new RegExp('^/(assessment|questionnaire|intake|customerintake|patientonboarding|patientportal|portal|admin|checkout|cart|accountsettings|myappointments|appointments|messages|inbox|oauthconsent|providerdashboard|merchantdashboard|clinic|vendor|provider|creator)(/|$)', 'i');
 
 /** Campaign tokens only: no emails, URLs, phone numbers or free text. */
 export function sanitizeToken(value, max = 100) {
