@@ -15,12 +15,12 @@ export default function GatedPricing({ lane }) {
           <div>
             <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-site-rust">Options</p>
             <h2 className="mt-3 max-w-xl font-display text-[32px] font-light leading-[1.04] tracking-tight text-site-moss sm:text-[48px]">
-              What is available, and what it costs
+              What is available, and how pricing works
             </h2>
           </div>
           <div>
             <p className="text-[13px] leading-relaxed text-site-greige">
-              Your clinician decides what, if anything, is prescribed. Prices are cash-pay and are charged only after
+              Your clinician decides what, if anything, is prescribed. Your cash price is confirmed before you start and is charged only after
               a clinician approves treatment.
             </p>
             <p className="mt-3 border-t border-site-line pt-3 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-site-moss">
@@ -35,7 +35,7 @@ export default function GatedPricing({ lane }) {
 
         <p className="mt-8 max-w-3xl border-t border-site-line pt-4 text-[11px] leading-relaxed text-site-greige">
           Compounded medications are not FDA-approved. The FDA does not review them for safety, effectiveness or
-          quality. A clinician may prescribe one only when it is appropriate for you and permitted by law. Prices
+          quality. A clinician may prescribe one only when it is appropriate for you and permitted by law. Your cash price is confirmed before you start. It
           shown apply only where listed and exclude taxes.
         </p>
       </div>
