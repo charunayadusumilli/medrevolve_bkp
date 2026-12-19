@@ -101,11 +101,11 @@ Deno.serve(async (req) => {
 
     const attr = body.attribution && typeof body.attribution === 'object' ? body.attribution : {};
     const utm = {
-      utm_source: clean(attr.utm_source, 100),
-      utm_medium: clean(attr.utm_medium, 100),
-      utm_campaign: clean(attr.utm_campaign, 100),
-      utm_content: clean(attr.utm_content, 100),
-      utm_term: clean(attr.utm_term, 100),
+      utm_source: token(attr.utm_source, 100),
+      utm_medium: token(attr.utm_medium, 100),
+      utm_campaign: token(attr.utm_campaign, 100),
+      utm_content: token(attr.utm_content, 100),
+      utm_term: token(attr.utm_term, 100),
     };
     const src = sourceFields(attr);
     const landingPage = src.first_landing_page;
@@ -146,8 +146,8 @@ Deno.serve(async (req) => {
       utm_campaign: existing?.utm_campaign || utm.utm_campaign || undefined,
       utm_content: existing?.utm_content || utm.utm_content || undefined,
       utm_term: existing?.utm_term || utm.utm_term || undefined,
-      last_utm_source: clean(attr.last_utm_source, 100) || utm.utm_source || existing?.last_utm_source || undefined,
-      last_utm_campaign: clean(attr.last_utm_campaign, 100) || utm.utm_campaign || existing?.last_utm_campaign || undefined,
+      last_utm_source: token(attr.last_utm_source, 100) || utm.utm_source || existing?.last_utm_source || undefined,
+      last_utm_campaign: token(attr.last_utm_campaign, 100) || utm.utm_campaign || existing?.last_utm_campaign || undefined,
       landing_page: existing?.landing_page || landingPage || undefined,
       referrer: existing?.referrer || referrer || undefined,
       // Full first/last source: first touch preserved, last touch refreshed.
