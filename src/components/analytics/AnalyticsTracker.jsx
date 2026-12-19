@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { trackDigestEvent, startDigestTracker } from '@/lib/digestTracker';
+import { trackDigestEvent, startDigestTracker, sanitizeAnalyticsData } from '@/lib/digestTracker';
+import { sanitizePath } from '@/lib/visitorSource';
 import { base44 } from '@/api/base44Client';
 
 let digestStarted = false;
@@ -62,7 +63,7 @@ export default function AnalyticsTracker() {
 
   useEffect(() => {
     const pageName = location.pathname.replace('/', '') || 'Home';
-    trackDigestEvent('page_view', { page: pageName, path: location.pathname, search: location.search });
+    trackDigestEvent('page_view', { page: pageName, path: sanitizePath(location.pathname) });
   }, [location]);
 
   return null;
@@ -70,6 +71,7 @@ export default function AnalyticsTracker() {
 
 // Helper function to track custom events — feeds digest AND backend analytics
 export const trackEvent = (action, pageName, metadata = {}) => {
+  metadata = sanitizeAnalyticsData(metadata);
   trackDigestEvent('button_click', { action, page: pageName, ...metadata });
   // Also persist high-value events to backend analytics db
   const highValue = ['submit', 'onboard', 'book', 'checkout', 'purchase', 'apply', 'signup'];
@@ -86,13 +88,13 @@ export const trackEvent = (action, pageName, metadata = {}) => {
 
 // Track form submissions with full backend persistence
 export const trackFormSubmit = (formName, pageName, data = {}) => {
-  trackDigestEvent(formName, { ...data, page: pageName });
+  const safe = sanitizeAnalyticsData(data);
+  trackDigestEvent(formName, { ...safe, page: pageName });
   base44.functions.invoke('masterAnalytics', {
     eventType: formName,
     pageName,
     action: 'form_submit',
-    userEmail: data.email || null,
-    metadata: data,
+    metadata: safe,
     severity: 'high',
   }).catch(() => {});
 };
