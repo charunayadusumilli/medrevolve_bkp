@@ -4,14 +4,7 @@
   "properties": {
     "event_type": {
       "type": "string",
-      "enum": [
-        "page_view",
-        "button_click",
-        "form_submit",
-        "signup",
-        "booking"
-      ],
-      "description": "Type of analytics event"
+      "description": "Analytics event type (sanitized, allowlisted metadata only)"
     },
     "page_name": {
       "type": "string",
@@ -23,7 +16,7 @@
     },
     "user_email": {
       "type": "string",
-      "description": "User email if authenticated"
+      "description": "Deprecated: identity is no longer attached to analytics records"
     },
     "session_id": {
       "type": "string",
@@ -46,10 +39,6 @@
     "event_type",
     "page_name"
   ],
-  "event_type": {
-    "type": "string",
-    "description": "Analytics event type (sanitized, allowlisted metadata only)"
-  },
   "rls": {
     "create": {},
     "read": {
