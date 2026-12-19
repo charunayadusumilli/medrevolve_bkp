@@ -36,7 +36,7 @@ export default function ConsumerHome() {
       <ScrollFilm variant="consumer" />
 
       <section className="bg-[#f7f3e9] text-[#22302a]">
-        <div className="mx-auto max-w-7xl px-6 py-24 sm:px-10 lg:px-16 lg:py-32">
+        <div className="calm-reveal mx-auto max-w-7xl px-6 py-24 sm:px-10 lg:px-16 lg:py-32">
           <p className="flex items-center gap-4 text-[10px] font-medium uppercase tracking-[0.34em] text-[#22302a]/55"><span className="h-px w-12 bg-[#22302a]/35" />Weight care · Cash prices</p>
           <h2 className="mt-8 max-w-3xl font-display text-[44px] font-light leading-[1.02] tracking-[-0.02em] sm:text-[64px]">Prices, in the open.</h2>
           <p className="mb-12 mt-5 text-[15px] font-light text-[#22302a]/65">A clinician decides what, if anything, is prescribed.</p>
@@ -52,11 +52,11 @@ export default function ConsumerHome() {
       </section>
 
       <section className="bg-[#f7f3e9] text-[#22302a]">
-        <div className="mx-auto max-w-7xl px-6 pb-24 sm:px-10 lg:px-16 lg:pb-32">
+        <div className="calm-reveal mx-auto max-w-7xl px-6 pb-24 sm:px-10 lg:px-16 lg:pb-32">
           <h2 className="font-display text-[40px] font-light leading-tight tracking-[-0.02em] sm:text-[56px]">What you can count on</h2>
           <div className="mt-12">
             {COUNT_ON.map((c, i) => (
-              <div key={c.title} className="grid gap-2 border-t border-[#22302a]/15 py-7 last:border-b sm:grid-cols-[5rem_1fr_1fr] sm:items-baseline">
+              <div key={c.title} className="calm-card grid gap-2 rounded-2xl border-t border-[#22302a]/15 px-4 py-7 last:border-b hover:bg-white/40 sm:grid-cols-[5rem_1fr_1fr] sm:items-baseline">
                 <span className="font-display text-[20px] font-light italic text-[#9a6b3f]">{String(i + 1).padStart(2, '0')}</span>
                 <p className="text-[17px] font-normal">{c.title}</p>
                 <p className="text-[14px] font-light leading-relaxed text-[#22302a]/65">{c.body}</p>
@@ -64,8 +64,8 @@ export default function ConsumerHome() {
             ))}
           </div>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Link to="/PatientPortal" className="rounded-full border border-[#22302a]/40 px-6 py-3 text-[13px] font-medium transition-colors duration-500 hover:border-[#22302a]">Open your patient portal</Link>
-            <Link to="/patient-faq" className="rounded-full border border-[#22302a]/25 px-6 py-3 text-[13px] font-medium transition-colors duration-500 hover:border-[#22302a]">Read the FAQ</Link>
+            <Link to="/PatientPortal" className="calm-link rounded-full border border-[#22302a]/40 px-6 py-3 text-[13px] font-medium hover:border-[#22302a]">Open your patient portal</Link>
+            <Link to="/patient-faq" className="calm-link rounded-full border border-[#22302a]/25 px-6 py-3 text-[13px] font-medium hover:border-[#22302a]">Read the FAQ</Link>
           </div>
         </div>
       </section>
