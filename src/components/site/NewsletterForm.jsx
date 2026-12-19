@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
-import { captureAttribution } from '@/lib/attribution';
+import { captureAttribution, trackConversion } from '@/lib/tracking';
 
 const INTERESTS = [
   { value: 'consumer_general', label: 'General care notes' },
@@ -55,6 +55,7 @@ export default function NewsletterForm({ captureForm = 'footer_newsletter' }) {
         attribution: captureAttribution(),
       });
       if (data?.error) return fail(data.error);
+      trackConversion('subscribe', { segment_interest: segment, service_interest: captureForm });
       setState('done');
       setMessage(data?.status === 'updated'
         ? "You're already on the list — we've updated your subscription."
