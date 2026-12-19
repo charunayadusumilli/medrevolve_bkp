@@ -116,6 +116,7 @@ function sourceFields(attr) {
   out.persona = pick(attr.last_persona || attr.persona, ['patient','provider','clinic','vendor','investor','general']);
   out.segment_interest = token(attr.last_segment_interest || attr.segment_interest, 40);
   out.why = token(attr.last_why || attr.why, 60);
+  out.ref_code = token(attr.last_ref_code || attr.first_ref_code || attr.ref, 60);
   out.journey = String(attr.journey || '').split('>').map((s) => pathOnly(s.trim())).filter(Boolean).join(' > ').slice(0, 1000);
   out.session_id = token(attr.session_id, 80);
   for (const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']) out[k] = out['first_' + k];
