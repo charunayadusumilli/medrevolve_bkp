@@ -9,6 +9,7 @@ import ProofPoints from '@/components/b2b/ProofPoints';
 import ContactBand from '@/components/b2b/ContactBand';
 import LaunchOfferBanner from '@/components/b2b/LaunchOfferBanner';
 import TelehealthSupport from '@/components/b2b/TelehealthSupport';
+import ScrollFilm from '@/components/film/ScrollFilm';
 
 export default function PartnerHome() {
   useEffect(() => {
@@ -22,6 +23,7 @@ export default function PartnerHome() {
 
   return (
     <>
+      <ScrollFilm variant="partner" />
       <LaunchOfferBanner />
       <PlatformHero />
       <PlatformStatement />
