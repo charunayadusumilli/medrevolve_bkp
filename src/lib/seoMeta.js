@@ -54,6 +54,7 @@ export function injectSEO(pathname, overrides) {
   if (!meta.description) meta.description = site === 'PARTNER' ? PARTNER_HOME.description : CONSUMER_HOME.description;
   meta.title = String(meta.title).replace(/MedRevolve(?! Corporation)/g, ORG);
   const wrongHost = (site === 'PARTNER' && owner === 'CONSUMER') || (site === 'CONSUMER' && owner === 'PARTNER') || site === 'RUO' || owner === 'RUO';
+  if (wrongHost) { meta.title = (owner === 'RUO' || site === 'RUO' ? 'Catalog closed' : owner === 'PARTNER' ? 'This is the clinic site' : 'This is the patient site') + ' | ' + ORG; meta.description = 'MedRevolve Corporation keeps patient care on medrevolve.com and clinic services on medrevolveb2b.com.'; }
   const robots = meta.robots || (wrongHost || isNoindexPath(pathname) ? 'noindex, nofollow' : 'index, follow');
   const canonicalBase = owner === 'PARTNER' ? SITE_URLS.PARTNER : owner === 'CONSUMER' ? SITE_URLS.CONSUMER : (site === 'PARTNER' ? SITE_URLS.PARTNER : SITE_URLS.CONSUMER);
   const canonical = meta.canonical || canonicalBase + (pathname === '/' ? '/' : pathname);
