@@ -52,7 +52,7 @@ export const STOREFRONT_CATEGORIES = [
 /** Labels for categories that exist in the catalog but are never promoted as tiles. */
 const UNLISTED_CATEGORY_LABELS = {
   peptides: 'Peptide therapy',
-  'research-supply': 'Research supply',
+  'research-supply': 'Discontinued',
 };
 
 export const HERO_IMAGE =
@@ -85,11 +85,11 @@ export const COMPLIANCE = {
     'Compounded by a state-licensed 503A pharmacy under a patient-specific prescription. Not FDA-approved.',
   prescription: 'Requires a licensed provider review. A prescription is not guaranteed.',
   research:
-    'For laboratory research only. Not for human or veterinary use. Not for diagnostic or therapeutic use. Not a 503A or 503B pharmacy.',
+    'MedRevolve Corporation does not sell research-use-only products. This catalog is closed.',
   rxCheckbox:
     'I understand a licensed provider will review this order before anything is dispensed',
-  ageGate: 'I attest I am 21 or older and buying this material for laboratory research only.',
-  legitScript: 'LegitScript-ready platform · certification support',
+  ageGate: 'I attest I am 18 or older.',
+  legitScript: 'LegitScript application readiness support. No certification is claimed or guaranteed.',
 };
 
 /**
@@ -104,7 +104,7 @@ const FDA_CHIPS = {
   fda_approved: { label: 'FDA-approved', className: 'bg-sf-accent-soft text-sf-accent' },
   compounded_503a: { label: 'Compounded · not FDA-approved', className: 'bg-sf-sun/15 text-[#8a5a12]' },
   supplement: { label: 'Supplement', className: 'bg-sf-line/60 text-sf-muted' },
-  research: { label: 'Research use only', className: 'bg-sf-line/60 text-sf-muted' },
+  research: { label: 'Not available', className: 'bg-sf-line/60 text-sf-muted' },
 };
 
 export function fdaChip(status) {
@@ -123,7 +123,7 @@ export function statusChip(product) {
 /** The rail badge that tells a buyer what happens after they pay. */
 export function railBadge(product) {
   if (product?.rail === 'research') {
-    return { label: 'Research use only', className: 'bg-sf-ink text-white' };
+    return { label: 'Not available', className: 'bg-sf-ink text-white' };
   }
   if (product?.rail === 'prescription' || product?.rx_required) {
     return { label: 'Prescription required', className: 'bg-sf-sun/20 text-[#7a4d0c]' };
@@ -165,7 +165,7 @@ export function priceDisplay(product) {
   const member = memberPrice(product);
 
   if (product?.rail === 'research') {
-    return { primary: money(list), secondary: 'per vial · research use only' };
+    return { primary: money(list), secondary: 'not available' };
   }
 
   if (product?.fda_status === 'fda_approved' && member != null) {
