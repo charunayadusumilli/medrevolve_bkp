@@ -67,8 +67,8 @@ export default function StoreProduct() {
     if (product) {
       const path = `/product/${product.slug}`;
       applyStoreSeo({
-        title: `${product.display_name}${product.generic_name ? ` (${product.generic_name})` : ''} — ${isPrescription(product) ? 'starting at' : ''} ${money(product.price)} | MedRevolve`,
-        description: `${product.display_name} from MedRevolve. ${isPrescription(product) ? 'Start a licensed-provider intake — prices start at ' + money(product.subscription_price ?? product.price) + '/mo after approval.' : 'Cash-pay pricing, free shipping over $50, subscription savings available.'}`,
+        title: `${product.display_name}${product.generic_name ? ` (${product.generic_name})` : ''} — ${isPrescription(product) || product.category === 'labs' ? 'cash price confirmed before you start' : money(product.price)} | MedRevolve`,
+        description: `${product.display_name} from MedRevolve. ${isPrescription(product) || product.category === 'labs' ? 'Sign up and complete your assessment. Your cash price is confirmed before you start, and nothing is charged before a clinician approves.' : 'Cash-pay pricing, free shipping over $50, subscription savings available.'}`,
         path,
         jsonLd: productJsonLd(product, path),
       });
