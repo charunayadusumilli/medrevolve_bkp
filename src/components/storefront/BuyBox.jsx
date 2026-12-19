@@ -18,6 +18,7 @@ import { useToast } from '@/components/ui/use-toast';
 export default function BuyBox({ product }) {
   const navigate = useNavigate();
   const rx = isPrescription(product);
+  const hidePrice = rx || product.category === 'labs';
   const research = isResearch(product);
   const limit = product.quantity_limit || 6;
   const cadences = product.subscription_cadences?.length ? product.subscription_cadences : [30, 60, 90];
@@ -69,7 +70,7 @@ export default function BuyBox({ product }) {
 
       <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <p className="text-[34px] font-display leading-none">
-          {money(brandCash ? Number(product.price) : unitPrice)}
+          {hidePrice ? 'Cash price confirmed before you start' : money(brandCash ? Number(product.price) : unitPrice)}
           <span className="font-body text-base text-sf-muted">
             {research
               ? ' per vial'
@@ -78,12 +79,12 @@ export default function BuyBox({ product }) {
                 : ' one-time'}
           </span>
         </p>
-        {product.compare_at_price > 0 && Number(product.compare_at_price) > unitPrice && (
+        {!hidePrice && product.compare_at_price > 0 && Number(product.compare_at_price) > unitPrice && (
           <span className="text-[13px] text-sf-muted line-through">{money(product.compare_at_price)}</span>
         )}
       </div>
 
-      {member != null && !research && (
+      {member != null && !research && !hidePrice && (
         <p className="mt-1 text-[12px] font-semibold text-sf-accent">
           {product.fda_status === 'fda_approved'
             ? `From ${money(member)}/mo with insurance`
@@ -113,7 +114,7 @@ export default function BuyBox({ product }) {
                 }`}
               >
                 {option.label}
-                {option.price_delta > 0 && (
+                {!hidePrice && option.price_delta > 0 && (
                   <span className="ml-1 opacity-70">+{money(option.price_delta)}</span>
                 )}
               </button>
@@ -133,7 +134,7 @@ export default function BuyBox({ product }) {
           >
             <span className="block text-[12px] font-semibold">One-time</span>
             <span className="block text-[11px] text-sf-muted">
-              {money(resolveUnitPrice(product, 'one_time', dose))}
+              {hidePrice ? 'Confirmed before you start' : money(resolveUnitPrice(product, 'one_time', dose))}
             </span>
           </button>
           <button
@@ -147,7 +148,7 @@ export default function BuyBox({ product }) {
               {rx ? 'Monthly' : 'Subscribe'}
             </span>
             <span className="block text-[11px] text-sf-muted">
-              {money(resolveUnitPrice(product, 'subscription', dose))}/mo
+              {hidePrice ? 'Confirmed before you start' : money(resolveUnitPrice(product, 'subscription', dose)) + '/mo'}
             </span>
           </button>
         </div>
