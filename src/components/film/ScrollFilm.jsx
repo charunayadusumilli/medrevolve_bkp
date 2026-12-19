@@ -168,8 +168,9 @@ export default function ScrollFilm({ variant = 'consumer' }) {
   return (
     <div className="relative">
       {/* Circular chapter navigation + progress */}
-      <nav aria-label="Film chapters" className="fixed right-3 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-3 sm:flex lg:right-6">
-        <RingProgress value={progress} size={44} label={`${String(chapters.indexOf(active) + 1).padStart(2, '0')}`} />
+      <nav aria-label="Film chapters" onMouseEnter={() => setNavAwake(true)} onFocus={() => setNavAwake(true)} className={`fixed right-3 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-3 transition-opacity duration-1000 sm:flex lg:right-6 ${navAwake ? 'opacity-100' : 'opacity-25 hover:opacity-100'}`}>
+        <RingProgress value={progress} size={48} label={`${String(chapters.indexOf(active) + 1).padStart(2, '0')}`} />
+        <span className='max-w-[5rem] text-center text-[9px] font-medium uppercase tracking-[0.22em] text-[#22302a]/70 mix-blend-difference invert'>{active.replace(/-/g, ' ')}</span>
         <span aria-hidden="true" className="h-10 w-px bg-[#22302a]/25" />
         {chapters.map((id) => (
           <button key={id} type="button" onClick={() => goTo(id)} aria-label={`Go to chapter ${id.replace(/-/g, ' ')}`} aria-current={active === id ? 'true' : undefined} className={`grid place-items-center rounded-full border transition-all duration-700 ${active === id ? 'h-8 w-8 border-[#22302a]/70 bg-[#f3efe4]/70 backdrop-blur' : 'h-5 w-5 border-[#22302a]/30 bg-transparent hover:border-[#22302a]/70'}`}>
