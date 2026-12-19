@@ -62,8 +62,8 @@ Deno.serve(async (req) => {
     if (rawPhone && !phone) {
       return Response.json({ error: 'Enter a valid mobile number, or leave it blank.' }, { status: 400 });
     }
-    if (email && !emailConsent && !smsConsent) {
-      return Response.json({ error: 'Please check the email consent box to subscribe by email.' }, { status: 400 });
+    if (email && !emailConsent) {
+      return Response.json({ error: 'Please check the email consent box, or remove your email address.' }, { status: 400 });
     }
     if (phone && !smsConsent) {
       return Response.json({ error: 'Please check the text-message consent box, or remove your phone number.' }, { status: 400 });
