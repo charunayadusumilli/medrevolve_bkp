@@ -359,6 +359,10 @@
     "session_id": {
       "type": "string",
       "description": "Session-scoped anonymous ID (rotates per browser session)"
+    },
+    "ref_code": {
+      "type": "string",
+      "description": "Partner/affiliate referral code"
     }
   },
   "required": [
