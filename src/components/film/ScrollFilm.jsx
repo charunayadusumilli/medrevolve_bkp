@@ -283,37 +283,6 @@ export default function ScrollFilm({ variant = 'consumer' }) {
         </div>
       </Chapter>
 
-      <Chapter id="resume" registerRef={registerRef} bg="linear-gradient(165deg,#eef0e7 0%,#e2e7d8 60%,#d2dbc4 100%)" orb="rgba(122,143,105,.30)" word="Return">
-        <Eyebrow>Resume anywhere</Eyebrow>
-        <h2 className="mt-10 max-w-4xl font-display text-[13vw] font-light leading-[0.98] tracking-[-0.03em] sm:text-[8vw] lg:text-[6.5rem]">Leave.<br /><em className="font-light italic text-[#5c7355]">Return where you left off.</em></h2>
-        <p className="mt-10 max-w-xl text-[16px] font-light leading-relaxed text-[#22302a]/70 sm:text-[18px]">Start on the web, continue in your portal with the same email, or pick the thread up by phone, text or email — the team sees the same journey.</p>
-        {saved?.to && (
-          <div className="mt-10 flex flex-wrap items-center gap-4 border-y border-[#22302a]/20 py-6">
-            <span className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#22302a]/55">On this device</span>
-            <CircleLink to={saved.to} solid>Resume: {saved.label}</CircleLink>
-          </div>
-        )}
-        <div className="mt-12 grid max-w-4xl gap-0">
-          {[
-            ['Web portal', partner ? 'Clinic, provider, pharmacy and creator portals' : 'Your patient portal and journey', null, () => login(partner ? '/portal/clinic' : '/portal/patient')],
-            ['Phone', PHONE_DISPLAY, PHONE_TEL, null],
-            ['Text', 'Message the team from your phone', PHONE_SMS, null],
-            ['Email', EMAIL_SUPPORT, `mailto:${EMAIL_SUPPORT}?subject=${encodeURIComponent('Resume my MedRevolve journey')}`, null],
-          ].map(([label, detail, href, action]) => (
-            <div key={label} className="grid grid-cols-[7rem_1fr_auto] items-center gap-4 border-t border-[#22302a]/20 py-5 last:border-b">
-              <span className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#22302a]/55">{label}</span>
-              <span className="text-[15px] font-light text-[#22302a]/80">{detail}</span>
-              {href ? <a href={href} aria-label={`${label}: ${detail}`} className="grid h-11 w-11 place-items-center rounded-full border border-[#22302a]/30 transition-colors duration-500 hover:border-[#22302a]/80"><ArrowUpRight className="h-4 w-4" strokeWidth={1.25} /></a> : <button type="button" onClick={action} aria-label={`${label}: ${detail}`} className="grid h-11 w-11 place-items-center rounded-full border border-[#22302a]/30 transition-colors duration-500 hover:border-[#22302a]/80"><ArrowUpRight className="h-4 w-4" strokeWidth={1.25} /></button>}
-            </div>
-          ))}
-        </div>
-        <div className="mt-10 flex flex-wrap gap-3 text-[13px] font-light">
-          <Link to="/portal" className="underline underline-offset-8 hover:text-[#5c7355]">All portals</Link>
-          <Link to="/choose" className="underline underline-offset-8 hover:text-[#5c7355]">Who we help</Link>
-          {!partner && <Link to="/patient-faq" className="underline underline-offset-8 hover:text-[#5c7355]">Patient FAQ</Link>}
-        </div>
-      </Chapter>
-
       </>)}
 
       <Chapter id={partner ? 'contact' : 'closing'} registerRef={registerRef} dark bg="linear-gradient(165deg,#14201a 0%,#0e1713 70%,#0a120e 100%)" orb="rgba(201,164,106,.26)" word={partner ? 'Contact' : 'Begin'}>
