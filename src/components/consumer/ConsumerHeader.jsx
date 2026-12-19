@@ -66,21 +66,17 @@ export default function ConsumerHeader() {
             {PHONE_DISPLAY}
           </a>
 
-          <button
-            type="button"
-            onClick={() => base44.auth.redirectToLogin(window.location.href)}
+          <Link to="/portal"
             className="hidden rounded-lg px-3 py-2 text-[13px] font-medium text-site-greige transition-colors duration-200 hover:text-site-moss sm:inline-flex"
           >
-            Sign In
-          </button>
+            Sign in
+          </Link>
 
-          <button
-            type="button"
-            onClick={() => base44.auth.redirectToLogin('/portal/patient')}
+          <Link to="/portal/patient"
             className="hidden rounded-full border border-site-moss/30 px-5 py-2.5 text-[13px] font-medium text-site-moss transition-colors duration-500 hover:border-site-moss sm:inline-flex"
           >
-            Create account
-          </button>
+            Sign up
+          </Link>
 
           <button
             type="button"
