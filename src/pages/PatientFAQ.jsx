@@ -28,7 +28,7 @@ export default function PatientFAQ() {
   return (
     <div className="min-h-screen bg-[#FDFBF7]">
       <SEOHead
-        title="Patient FAQ | Peptide Therapy, GLP-1, Hormones, NAD+ | MedRevolve"
+        title="Patient questions, answered | MedRevolve Corporation"
         description="Answers to common questions about peptide therapy, GLP-1, hormone optimization, and NAD+ at MedRevolve. Clinician-guided, pharmacy-sourced, compliant."
       />
 

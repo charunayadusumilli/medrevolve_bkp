@@ -87,7 +87,7 @@ const FAQS = [
   },
   {
     q: 'What is LegitScript and do I need it?',
-    a: 'LegitScript is an independent certification body that verifies online healthcare businesses as operating safely and legally. Major ad platforms (Google, Meta) require LegitScript certification to run paid health-related ads. MedRevolve initiates and guides the certification process for every merchant partner.',
+    a: 'LegitScript is an independent certification body that verifies online healthcare businesses as operating safely and legally. Major ad platforms (Google, Meta) require LegitScript certification to run paid health-related ads. MedRevolve Corporation can help prepare an application where scoped in a signed agreement. Certification is decided by LegitScript for each merchant and is never guaranteed; no claim of certification is made here.',
   },
   {
     q: 'How does the provider network work?',

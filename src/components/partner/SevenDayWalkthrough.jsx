@@ -5,7 +5,7 @@ const DAYS = [
   { day: 'Day 2', title: 'Clinical build', copy: 'Intake, consent and questionnaire logic mapped to the treatments you will offer.' },
   { day: 'Day 3', title: 'Provider roster', copy: 'Licensed providers assigned by state with scheduling and async review configured.' },
   { day: 'Day 4', title: 'Pharmacy and catalog', copy: '503A fulfillment, pricing and SKU limits loaded against your margins.' },
-  { day: 'Day 5', title: 'Payments and compliance', copy: 'Card processing, refund policy, BAA and LegitScript-ready disclosures in place.' },
+  { day: 'Day 5', title: 'Payments and compliance', copy: 'Payment setup subject to processor approval, refund policy, and disclosure review for a LegitScript application. No certification is claimed.' },
   { day: 'Day 6', title: 'QA and soft launch', copy: 'End-to-end test orders, intake edge cases and mobile checkout verified.' },
   { day: 'Day 7', title: 'Live', copy: 'Launch with tracking, order routing and WhatsApp support switched on.' },
 ];

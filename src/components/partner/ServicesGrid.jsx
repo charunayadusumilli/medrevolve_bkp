@@ -5,7 +5,7 @@ const SERVICES = [
   { title: 'Pharmacy fulfillment', copy: '503A and brand fulfillment with tracking and refill automation.' },
   { title: 'Branded storefront', copy: 'Mobile-first shop, intake and checkout on your domain.' },
   { title: 'Payments', copy: 'Card, wallet and subscription billing with dispute handling.' },
-  { title: 'Compliance', copy: 'BAA, consent flows, LegitScript-ready copy and audit trails.' },
+  { title: 'Compliance', copy: 'Consent flows, claims review and LegitScript application readiness support. No certification is claimed or guaranteed.' },
   { title: 'Growth ops', copy: 'Lifecycle messaging, WhatsApp support and retention reporting.' },
 ];
 

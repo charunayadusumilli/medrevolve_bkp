@@ -3,14 +3,14 @@ import SEOHead from '@/components/SEOHead';
 import FAQSection from '@/components/home/FAQSection';
 
 const OPERATOR_FAQS = [
-  { question: 'What is MedRevolve?', answer: 'MedRevolve Corporation is a white-label telehealth infrastructure company. We build and operate the complete back end behind your brand: AI intake, a licensed clinician network, payment processing, pharmacy fulfillment, a unified CRM, and real-time compliance monitoring.' },
+  { question: 'What is MedRevolve?', answer: 'MedRevolve Corporation is a white-label telehealth infrastructure company. We scope and build infrastructure behind your brand: intake, clinician and pharmacy connections, payments, CRM and compliance support, only where agreements are signed, licensing allows and state coverage is confirmed.' },
   { question: 'Who is MedRevolve for?', answer: 'Entrepreneurs and creators with an audience, clinics and med spas adding service lines, and agencies or partners delivering white-label programs for their clients.' },
-  { question: 'How fast can we launch?', answer: 'The standard is 7 days from a scoped contract — AI intake, CRM, payment rails, and pharmacy setup included.' },
+  { question: 'How fast can we launch?', answer: 'Timing is scoped in writing. It depends on licensing, signed clinician and pharmacy partners, and payment approvals, so no launch date is promised before those are confirmed.' },
   { question: 'Do we keep our own brand?', answer: 'Yes. Your domain, your identity, your pricing, and your customer relationships. MedRevolve is the invisible infrastructure layer.' },
-  { question: 'What is included in the platform?', answer: 'AI intake and triage, a US-licensed clinician network contracted across the states our providers cover, high-risk payment processing with automated retries and subscriptions, multi-state licensed pharmacy fulfillment, a unified CRM with automation, and real-time compliance monitoring with audit-ready documentation.' },
-  { question: 'What happens when a regulation changes?', answer: 'MedRevolve tracks FDA and federal regulatory activity in real time and alerts operators before changes take effect, with continuity plans and audit-ready logging per patient.' },
-  { question: 'What does it cost?', answer: 'Service bundles and pricing are listed on the For Business page. For a scoped quote, talk to us directly.' },
-  { question: 'How do we get started?', answer: 'Start on the For Business page or book a demo. You need one executive sponsor, one 30-day pilot scope, and a decision point at day 30.' },
+  { question: 'What is included in the platform?', answer: 'Modules are scoped per operator: intake, CRM, clinician and pharmacy connections in states where partners are signed and licensed, payment setup subject to processor approval, and compliance support. Nothing unsigned is promised.' },
+  { question: 'What happens when a regulation changes?', answer: 'We monitor relevant regulatory changes and flag items for operator review. Operators remain responsible for their own legal and clinical compliance.' },
+  { question: 'What does it cost?', answer: 'Service modules and pricing are listed on the services page, subject to a scoped written quote. For a scoped quote, talk to us directly.' },
+  { question: 'How do we get started?', answer: 'Start on the services page, apply as a partner, or call 833-MED-REV5. You need one executive sponsor, one 30-day pilot scope, and a decision point at day 30.' },
 ];
 
 export default function OperatorFAQ() {
