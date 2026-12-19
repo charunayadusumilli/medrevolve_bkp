@@ -1,224 +1,70 @@
-/**
- * SEO Meta injection utility — sets document title, meta description,
- * Open Graph, canonical URL, and robots directives per page/domain at runtime.
- *
- * Domain separation rules (LegitScript / payment processor compliance):
- *  - medrevolve.com       → unified telehealth platform (patient + business services)
- *  - medrevolveb2b.com    → same platform, same content, alternate entry point
- *  NOTE: WATER and RUO domains are masked/disabled in this deployment.
- */
+import { detectSite } from '@/lib/siteContext';
+import { routeSite, SITE_URLS } from '@/lib/siteBoundary';
 
-// ── Per-page meta (domain-agnostic, overrideable) ──────────────────────────
+/** Human titles/meta per hostname and route. MedRevolve Corporation everywhere.
+ * Consumer content canonicalises to medrevolve.com, clinic content to
+ * medrevolveb2b.com, wrong-host and private routes are noindex. */
+const ORG = 'MedRevolve Corporation';
+const CONSUMER_HOME = { title: 'Online care, with prices in the open | ' + ORG, description: 'Weight, longevity, men and women health, hair and skin care from licensed clinicians. Cash prices shown before you start. A prescription is never guaranteed. Call 833-MED-REV5 or ask Nova.' };
+const PARTNER_HOME = { title: 'Your brand. Your telehealth business. | ' + ORG, description: 'White-label telehealth infrastructure for clinics, med spas and pharmacies, subject to signed agreements, licensing and state coverage confirmed before launch. Call 833-MED-REV5 or ask Nova.' };
 const META_MAP = {
-  // ── B2C: medrevolve.com ────────────────────────────────────────────────────
-  '/': {
-    title: 'White-Label Telehealth Platform | MedRevolve',
-    description: 'MedRevolve is the white-label telehealth platform for clinics, med spas and wellness businesses. Clinicians licensed state by state, 503A pharmacy partners, privacy tooling and payments — launch under your brand, with timing confirmed per state.',
-    keywords: 'white-label telehealth, telehealth platform for clinics, med spa telehealth, launch telehealth business, telehealth infrastructure, GLP-1 platform, physician network',
-    og_image: 'https://media.base44.com/images/public/698bb392815cbad420c2ec1a/365373e0a_generated_image.png',
-    canonical: 'https://medrevolve.com/',
-  },
-  '/TelehealthPlatform': {
-    title: 'Licensed Telehealth Platform | MedRevolve',
-    description: 'Book a telehealth consultation with a board-certified physician. GLP-1, hormones, and more — all requiring a valid prescription. Compliant, fast, and affordable.',
-    keywords: 'telehealth platform, licensed physician, online consultation, GLP-1, prescription medication',
-    canonical: 'https://medrevolve.com/TelehealthPlatform',
-  },
-  '/BookAppointment': {
-    title: 'Book a Telehealth Appointment | MedRevolve',
-    description: 'Schedule your telehealth consultation with a licensed provider in minutes. Prescription required. GLP-1, hormone therapy, and more.',
-    canonical: 'https://medrevolve.com/BookAppointment',
-  },
-
-  '/HowItWorks': {
-    title: 'How MedRevolve Telehealth Works | MedRevolve',
-    description: 'See how MedRevolve connects you with licensed physicians, licensed 503A compounding pharmacies, and ongoing care — all from home.',
-    canonical: 'https://medrevolve.com/HowItWorks',
-  },
-  '/Programs': {
-    title: 'Physician-Supervised Programs | MedRevolve',
-    description: 'GLP-1 weight management, hormone replacement therapy, and wellness programs — all requiring physician evaluation and valid prescription.',
-    canonical: 'https://medrevolve.com/Programs',
-  },
-
-  // ── B2B: medrevolveb2b.com ─────────────────────────────────────────────────
-  '/ForBusiness': {
-    title: 'Launch a Licensed Telehealth Platform | For Clinics, Med Spas & Wellness Practices | MedRevolve',
-    description: 'Launch your licensed telehealth platform for clinics, med spas, and healthcare practices. Full infrastructure: physician network, licensed 503A pharmacy, compliance, and payments.',
-    keywords: 'white label telehealth, telehealth for clinics, med spa platform, licensed telehealth infrastructure',
-    og_image: 'https://media.base44.com/images/public/698bb392815cbad420c2ec1a/365373e0a_generated_image.png',
-    canonical: 'https://medrevolve.com/ForBusiness',
-  },
-  '/MerchantOnboarding': {
-    title: 'Launch Your Telehealth Platform | MedRevolve B2B',
-    description: 'Onboard your clinic or wellness practice and launch a fully compliant telehealth platform under your own brand. Licensed physicians and pharmacies included.',
-    canonical: 'https://medrevolveb2b.com/MerchantOnboarding',
-  },
-  '/PartnerProgram': {
-    title: 'Estimated Partner Earnings | Referral Compensation Program | MedRevolve B2B',
-    description: 'Refer licensed clinics and wellness practices to MedRevolve\'s telehealth platform. Referral compensation for physician-supervised programs only. See estimated earnings.',
-    canonical: 'https://medrevolveb2b.com/PartnerProgram',
-  },
-  '/ForCreators': {
-    title: 'Creator Referral Program | MedRevolve',
-    description: 'Earn referral compensation by promoting MedRevolve\'s licensed telehealth programs. Unique tracking links, real-time analytics. For physician-supervised programs only.',
-    canonical: 'https://medrevolveb2b.com/ForCreators',
-  },
-  '/BusinessInquiry': {
-    title: 'Business Inquiry | MedRevolve B2B',
-    description: 'Submit a business inquiry to learn about MedRevolve\'s white-label telehealth platform for clinics, med spas, and licensed healthcare operators.',
-    canonical: 'https://medrevolveb2b.com/BusinessInquiry',
-  },
-
-  // ── SEO Landing Pages ─────────────────────────────────────────────────────
-  '/for-med-spas': {
-    title: 'Add a Weight Care Program to Your Med Spa | MedRevolve',
-    description: 'MedRevolve gives med spas a white-label, clinician-supervised weight care program with a licensed pharmacy partner. Eligibility and coverage are confirmed before any patient is treated.',
-    keywords: 'med spa weight loss program, telehealth for med spas, add glp-1 to med spa, med spa telehealth platform',
-    canonical: 'https://medrevolve.com/for-med-spas',
-    og_image: 'https://media.base44.com/images/public/698bb392815cbad420c2ec1a/365373e0a_generated_image.png',
-  },
-  '/trt-clinic-platform': {
-    title: 'Start a TRT Telehealth Company Without Building the Infrastructure | MedRevolve',
-    description: 'Launch a compliant TRT clinic on a timeline confirmed per state. White-label platform with clinicians licensed state by state, a 503A pharmacy partner and privacy tooling.',
-    keywords: 'how to start a TRT company, TRT telehealth platform, testosterone clinic startup, mens health telehealth platform',
-    canonical: 'https://medrevolve.com/trt-clinic-platform',
-    og_image: 'https://media.base44.com/images/public/698bb392815cbad420c2ec1a/365373e0a_generated_image.png',
-  },
-  '/weight-loss-clinic-platform': {
-    title: 'Start a Medical Weight Loss Clinic Without Hiring a Doctor | MedRevolve',
-    description: 'Launch a medical weight care clinic. Clinicians licensed state by state, a 503A pharmacy partner and privacy tooling, inside your white-label platform. Coverage confirmed before launch.',
-    keywords: 'start medical weight loss clinic, how to open a weight loss clinic, weight loss clinic startup, glp-1 clinic platform',
-    canonical: 'https://medrevolve.com/weight-loss-clinic-platform',
-    og_image: 'https://media.base44.com/images/public/698bb392815cbad420c2ec1a/365373e0a_generated_image.png',
-  },
-  '/openloop-alternative': {
-    title: 'OpenLoop Alternative: MedRevolve Includes More — For Less | MedRevolve',
-    description: 'Switching from OpenLoop? MedRevolve is the full-stack telehealth platform alternative with white-label branding, built-in pharmacy, compliance, and payments.',
-    keywords: 'openloop alternative, openloop telehealth competitor, telehealth platform alternative',
-    canonical: 'https://medrevolve.com/openloop-alternative',
-    og_image: 'https://media.base44.com/images/public/698bb392815cbad420c2ec1a/365373e0a_generated_image.png',
-  },
-  '/mytelemedicine-alternative': {
-    title: 'MyTelemedicine Alternative: Full-Stack Platform for Clinic Owners | MedRevolve',
-    description: 'Looking for a MyTelemedicine alternative? MedRevolve is the complete white-label telehealth infrastructure — physicians, pharmacy, compliance, and payments in one platform.',
-    keywords: 'mytelemedicine alternative, mytelemedicine competitor, telehealth platform comparison',
-    canonical: 'https://medrevolve.com/mytelemedicine-alternative',
-    og_image: 'https://media.base44.com/images/public/698bb392815cbad420c2ec1a/365373e0a_generated_image.png',
-  },
-  '/telehealth-franchise': {
-    title: 'Launch a Telehealth Business Without Buying a Franchise | MedRevolve',
-    description: 'Skip the franchise fees. MedRevolve gives you a complete self-run telehealth platform — services, payments, and unified CRM. Book a free call for your setup quote.',
-    keywords: 'telehealth franchise, telehealth business franchise, health clinic franchise alternative',
-    canonical: 'https://medrevolve.com/telehealth-franchise',
-    og_image: 'https://media.base44.com/images/public/698bb392815cbad420c2ec1a/365373e0a_generated_image.png',
-  },
-  '/iv-therapy-clinic-platform': {
-    title: 'Add Telehealth to Your IV Therapy Clinic | MedRevolve',
-    description: 'Add white-label telehealth programs to your IV therapy clinic: weight care, hormone and wellness programs, provider-supervised and pharmacy-fulfilled.',
-    keywords: 'iv therapy clinic telehealth, add telehealth to iv clinic, iv clinic platform',
-    canonical: 'https://medrevolve.com/iv-therapy-clinic-platform',
-    og_image: 'https://media.base44.com/images/public/698bb392815cbad420c2ec1a/365373e0a_generated_image.png',
-  },
-
-  // ── Admin / internal pages — noindex to protect crawl budget ─────────────
-  '/AdminDashboard':         { title: 'Admin Dashboard | MedRevolve', robots: 'noindex, nofollow' },
-  '/ComplianceDashboard':    { title: 'Compliance Dashboard | MedRevolve', robots: 'noindex, nofollow' },
-  '/PartnershipHub':         { title: 'Partnership Hub | MedRevolve', robots: 'noindex, nofollow' },
-  '/PaymentsDashboard':      { title: 'Payments Dashboard | MedRevolve', robots: 'noindex, nofollow' },
-  '/InboxDashboard':         { title: 'Inbox | MedRevolve', robots: 'noindex, nofollow' },
-  '/GrowthDashboard':        { title: 'Growth Dashboard | MedRevolve', robots: 'noindex, nofollow' },
-  '/GodModeAds':             { title: 'Ad Manager | MedRevolve', robots: 'noindex, nofollow' },
-  '/SystemArchitecture':     { title: 'System Architecture | MedRevolve', robots: 'noindex, nofollow' },
-  '/ComplianceAuditReport':  { title: 'Compliance Audit | MedRevolve', robots: 'noindex, nofollow' },
-  '/ProjectManagement':      { title: 'Project Management | MedRevolve', robots: 'noindex, nofollow' },
-  '/MarketingDashboard':     { title: 'Marketing Dashboard | MedRevolve', robots: 'noindex, nofollow' },
-  '/SocialMediaDashboard':   { title: 'Social Media Dashboard | MedRevolve', robots: 'noindex, nofollow' },
-  '/SocialMediaManagement':  { title: 'Social Media Management | MedRevolve', robots: 'noindex, nofollow' },
-  '/TelephonyDashboard':     { title: 'Telephony Dashboard | MedRevolve', robots: 'noindex, nofollow' },
-  '/PhoneIntake':            { title: 'Phone Intake | MedRevolve', robots: 'noindex, nofollow' },
-  '/MerchantInventoryPage':  { title: 'Merchant Inventory | MedRevolve', robots: 'noindex, nofollow' },
-  '/MerchantDomainPage':     { title: 'Merchant Domains | MedRevolve', robots: 'noindex, nofollow' },
-  '/ProviderDashboard':      { title: 'Provider Dashboard | MedRevolve', robots: 'noindex, nofollow' },
-  '/ProviderContracts':      { title: 'Provider Contracts | MedRevolve', robots: 'noindex, nofollow' },
-  '/PharmacyContracts':      { title: 'Pharmacy Contracts | MedRevolve', robots: 'noindex, nofollow' },
-  '/ProviderOutreach':       { title: 'Provider Outreach | MedRevolve', robots: 'noindex, nofollow' },
-  '/EmailAudit':             { title: 'Email Audit | MedRevolve', robots: 'noindex, nofollow' },
-  '/IntegrationsDashboard':  { title: 'Integrations | MedRevolve', robots: 'noindex, nofollow' },
-  '/MDIntegrationsDashboard':{ title: 'MD Integrations | MedRevolve', robots: 'noindex, nofollow' },
-  '/BelugaIntegration':      { title: 'Beluga Integration | MedRevolve', robots: 'noindex, nofollow' },
-  '/MerchantDashboard':      { title: 'Merchant Dashboard | MedRevolve', robots: 'noindex, nofollow' },
-  '/MerchantOnboarding':     { title: 'Launch Your Telehealth Platform | MedRevolve B2B', description: 'Onboard your clinic or wellness practice and launch a fully compliant telehealth platform under your own brand.', robots: 'noindex, nofollow' },
-
-  // ── Shared legal pages ─────────────────────────────────────────────────────
-  '/Privacy':       { title: 'Privacy Policy | MedRevolve', description: 'MedRevolve privacy policy and HIPAA data practices.' },
-  '/Terms':         { title: 'Terms of Service | MedRevolve', description: 'MedRevolve terms of service and user agreement.' },
-  '/HIPAANotice':   { title: 'HIPAA Notice of Privacy Practices | MedRevolve', description: 'Your rights under HIPAA and how MedRevolve uses protected health information.' },
-  '/TelehealthConsent': { title: 'Telehealth Informed Consent | MedRevolve', description: 'Review and acknowledge the telehealth informed consent form before your consultation.' },
-  '/MedicalDisclaimer': { title: 'Medical Disclaimer | MedRevolve', description: 'Important medical disclaimer for MedRevolve telehealth services.' },
-  '/CookiePolicy':  { title: 'Cookie Policy | MedRevolve', description: 'How MedRevolve uses cookies and tracking technologies.' },
-  '/Contact':       { title: 'Contact Us | MedRevolve', description: 'Reach the MedRevolve team for patient support, partnerships, or provider inquiries.' },
+  '/shop': { title: 'Treatments and prices | ' + ORG, description: 'Browse clinician-led treatments with cash prices shown up front. Prescription products require provider review and are not guaranteed.' },
+  '/care': { title: 'Care programs | ' + ORG, description: 'Weight, longevity, hormone, hair and skin programs led by licensed clinicians, with prices before you start.' },
+  '/patient-faq': { title: 'Patient questions, answered | ' + ORG, description: 'How online care works, what a clinician decides, pricing, delivery and follow-up at MedRevolve Corporation. Call 833-MED-REV5.' },
+  '/choose': { title: 'Who we help | ' + ORG, description: 'Patients, clinics, pharmacies and partners: find the right MedRevolve Corporation door.' },
+  '/ask': { title: 'Ask Nova | ' + ORG, description: 'Ask Nova, the MedRevolve Corporation assistant, or call a person at 833-MED-REV5.' },
+  '/subscribe': { title: 'Care notes by email or text | ' + ORG, description: 'Subscribe to MedRevolve Corporation care notes. Separate consent for email and texts; unsubscribe any time.' },
+  '/services': { title: 'Platform modules for clinics | ' + ORG, description: 'Storefront, intake, clinician, pharmacy, payments and compliance modules for operator brands, scoped in a signed proposal before anything is promised.' },
+  '/launch': { title: 'Launch path for your telehealth brand | ' + ORG, description: 'How a launch is scoped, checked state by state, and timed. Timing depends on licensing, signed partners and approvals.' },
+  '/quote': { title: 'Get a setup quote | ' + ORG, description: 'Tell us about your clinic or brand and get a written setup quote. No capability is promised before it is scoped and signed.' },
+  '/partners': { title: 'Partner with MedRevolve Corporation | ' + ORG, description: 'Clinics, pharmacies, providers and creators: how partnering works and how to apply.' },
+  '/audit': { title: 'Readiness audit | ' + ORG, description: 'A readiness review of claims, privacy, prescribing and advertising. It does not guarantee approval by any processor, pharmacy or regulator.' },
+  '/marketing': { title: 'Marketing services for telehealth brands | ' + ORG, description: 'Campaign and content support within prescription advertising rules, with claim limits checked before anything runs.' },
+  '/media-kit': { title: 'Media kit | ' + ORG, description: 'Brand assets and facts about MedRevolve Corporation for partners and press.' },
+  '/faq': { title: 'Operator questions, answered | ' + ORG, description: 'For clinic and operator brands: scope, timing, licensing, pharmacy, payments and compliance readiness, confirmed in writing before launch.' },
+  '/for-med-spas': { title: 'Add a weight care program to your med spa | ' + ORG, description: 'A clinician-supervised weight care program under your med spa brand, subject to licensing, signed partners and state coverage.' },
+  '/trt-clinic-platform': { title: 'Start a TRT telehealth service | ' + ORG, description: 'Infrastructure for a clinician-led TRT service, with lab, licensing and pharmacy requirements confirmed before launch.' },
+  '/weight-loss-clinic-platform': { title: 'Start a medical weight care clinic | ' + ORG, description: 'White-label infrastructure for a clinician-supervised weight care clinic, scoped and signed before capabilities are promised.' },
+  '/iv-therapy-clinic-platform': { title: 'Add telehealth to your IV therapy clinic | ' + ORG, description: 'Add clinician-supervised programs to an IV therapy clinic, subject to licensing and state coverage.' },
+  '/for-creators': { title: 'For creators with a health audience | ' + ORG, description: 'Launch a clinician-led program under your brand, with advertising claims checked and terms signed before launch.' },
+  '/for-entrepreneurs': { title: 'For founders building a telehealth brand | ' + ORG, description: 'Scoped infrastructure for a new telehealth brand: storefront, intake, clinicians, pharmacy and payments where signed and licensed.' },
+  '/telehealth-services-for-medspa': { title: 'Telehealth services for med spas | ' + ORG, description: 'Clinician-supervised programs for med spa brands, confirmed state by state before launch.' },
+  '/Blog': { title: 'Notes for clinic operators | ' + ORG, description: 'Plain-language notes on launching and running a telehealth brand.' },
+  '/Contact': { title: 'Contact MedRevolve Corporation | ' + ORG, description: 'Call 833-MED-REV5 Monday to Friday, 9 AM to 5 PM ET, ask Nova, or send a message.' },
+  '/contact': { title: 'Contact MedRevolve Corporation | ' + ORG, description: 'Call 833-MED-REV5 Monday to Friday, 9 AM to 5 PM ET, ask Nova, or send a message.' },
+  '/Privacy': { title: 'Privacy policy | ' + ORG, description: 'How MedRevolve Corporation handles personal and health information.' },
+  '/Terms': { title: 'Terms of service | ' + ORG, description: 'The terms that apply to MedRevolve Corporation sites and services.' },
+  '/HIPAANotice': { title: 'Notice of privacy practices | ' + ORG, description: 'Your privacy rights and how protected health information is used.' },
+  '/MedicalDisclaimer': { title: 'Medical disclaimer | ' + ORG, description: 'Important limits: online care is not emergency care, prescriptions are not guaranteed, and compounded medicines are not FDA-approved.' },
+  '/CookiePolicy': { title: 'Cookie policy | ' + ORG, description: 'How MedRevolve Corporation uses cookies and similar tools.' },
+  '/RefundPolicy': { title: 'Refund policy | ' + ORG, description: 'When refunds apply at MedRevolve Corporation.' },
+  '/TelehealthConsent': { title: 'Telehealth consent | ' + ORG, description: 'Review telehealth informed consent before a consultation.' },
 };
-
-// ── Domain-level meta overrides (applied on top of page meta) ─────────────
-const DOMAIN_META = {
-  B2C: {
-    site_name: 'MedRevolve',
-    og_image: 'https://media.base44.com/images/public/698bb392815cbad420c2ec1a/365373e0a_generated_image.png',
-  },
-  B2B: {
-    site_name: 'MedRevolve B2B Platform',
-    og_image: 'https://media.base44.com/images/public/698bb392815cbad420c2ec1a/365373e0a_generated_image.png',
-  },
-};
-
-export function injectSEO(pathname, overrides = {}, domain = null) {
-  const pageMeta = META_MAP[pathname] || {};
-  const domainMeta = domain ? (DOMAIN_META[domain] || {}) : {};
-  const meta = { ...pageMeta, ...domainMeta, ...overrides };
-
-  if (!meta || Object.keys(meta).length === 0) return;
-
-  if (meta.title) document.title = meta.title;
-
-  const setMeta = (name, content, prop = 'name') => {
-    if (!content) return;
-    let el = document.querySelector(`meta[${prop}="${name}"]`);
-    if (!el) {
-      el = document.createElement('meta');
-      el.setAttribute(prop, name);
-      document.head.appendChild(el);
-    }
-    el.setAttribute('content', content);
-  };
-
-  setMeta('description', meta.description);
-  if (meta.keywords) setMeta('keywords', meta.keywords);
-
-  // Robots directive — always write so navigating away from noindex clears it
-  setMeta('robots', meta.robots || 'index, follow');
-
-  // Open Graph
-  setMeta('og:title', meta.title, 'property');
-  setMeta('og:description', meta.description, 'property');
-  if (meta.og_image) setMeta('og:image', meta.og_image, 'property');
-  if (meta.site_name) setMeta('og:site_name', meta.site_name, 'property');
-  setMeta('og:url', window.location.href, 'property');
-
-  // Twitter
-  setMeta('twitter:title', meta.title);
-  setMeta('twitter:description', meta.description);
-  if (meta.og_image) setMeta('twitter:image', meta.og_image);
-
-  // Canonical
-  let canonical = document.querySelector('link[rel="canonical"]');
-  if (!canonical) {
-    canonical = document.createElement('link');
-    canonical.setAttribute('rel', 'canonical');
-    document.head.appendChild(canonical);
-  }
-  // Use provided canonical or current URL
-  canonical.setAttribute('href', meta.canonical || window.location.href);
+const NOINDEX = ['/portal','/admin','/audiencecrm','/cart','/checkout','/dtc-cart','/message','/assessment','/intake','/oauth','/go/','/partners/workspace','/partners/review','/clinic','/vendor','/provider','/founder','/contact-center','/accountsettings','/merchantdashboard','/personalizeddemo','/phoneintake','/waitingroom','/videocall','/messages','/consultations','/myappointments','/patientportal','/questionnaire','/ruo','/catalog','/wholesale','/research'];
+const NOINDEX_WORDS = ['dashboard','crm','inbox','mailbox','ads','campaignstudio','systemarchitecture','complianceaudit','projectmanagement','telephony','merchantinventory','merchantdomain','providercontracts','pharmacycontracts','provideroutreach','emailaudit','integrations','beluga','qualiphy','partnerportal','partnercompliance','payment-intake','launch/success'];
+function humanize(pathname) { const last = String(pathname || '/').split('/').filter(Boolean).pop() || 'Home'; const words = last.replace(/[-_]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').trim(); return words.charAt(0).toUpperCase() + words.slice(1); }
+export function isNoindexPath(pathname) { const p = String(pathname || '/').toLowerCase(); return NOINDEX.some((x) => p === x || p.startsWith(x + '/') || p.startsWith(x)) || NOINDEX_WORDS.some((x) => p.includes(x)); }
+export function injectSEO(pathname, overrides) {
+  overrides = overrides || {};
+  const site = detectSite();
+  const owner = routeSite(pathname);
+  const home = pathname === '/' ? (site === 'PARTNER' ? PARTNER_HOME : CONSUMER_HOME) : {};
+  const meta = { ...home, ...(META_MAP[pathname] || {}), ...overrides };
+  if (!meta.title) meta.title = humanize(pathname) + ' | ' + ORG;
+  if (!meta.description) meta.description = site === 'PARTNER' ? PARTNER_HOME.description : CONSUMER_HOME.description;
+  meta.title = String(meta.title).replace(/MedRevolve(?! Corporation)/g, ORG);
+  const wrongHost = (site === 'PARTNER' && owner === 'CONSUMER') || (site === 'CONSUMER' && owner === 'PARTNER') || site === 'RUO' || owner === 'RUO';
+  const robots = meta.robots || (wrongHost || isNoindexPath(pathname) ? 'noindex, nofollow' : 'index, follow');
+  const canonicalBase = owner === 'PARTNER' ? SITE_URLS.PARTNER : owner === 'CONSUMER' ? SITE_URLS.CONSUMER : (site === 'PARTNER' ? SITE_URLS.PARTNER : SITE_URLS.CONSUMER);
+  const canonical = meta.canonical || canonicalBase + (pathname === '/' ? '/' : pathname);
+  document.title = meta.title;
+  const setMeta = (name, content, prop) => { if (!content) return; let el = document.querySelector('meta[' + (prop || 'name') + '="' + name + '"]'); if (!el) { el = document.createElement('meta'); el.setAttribute(prop || 'name', name); document.head.appendChild(el); } el.setAttribute('content', content); };
+  setMeta('description', meta.description); setMeta('robots', robots); setMeta('author', ORG);
+  setMeta('og:title', meta.title, 'property'); setMeta('og:description', meta.description, 'property'); setMeta('og:url', canonical, 'property'); setMeta('og:site_name', ORG, 'property');
+  if (meta.og_image) { setMeta('og:image', meta.og_image, 'property'); setMeta('twitter:image', meta.og_image); }
+  setMeta('twitter:title', meta.title); setMeta('twitter:description', meta.description);
+  let link = document.querySelector('link[rel="canonical"]'); if (!link) { link = document.createElement('link'); link.setAttribute('rel', 'canonical'); document.head.appendChild(link); } link.setAttribute('href', canonical);
+  if (overrides.title || overrides.description) window.__mrSeoOverridePath = pathname;
+  return { title: meta.title, description: meta.description, canonical, robots, site, owner };
 }
-
-export default { injectSEO, META_MAP };
+export default { injectSEO, META_MAP, isNoindexPath };
