@@ -4,7 +4,7 @@ const ITEMS = [
   'Cash price confirmed before you start',
   'US-licensed providers',
   'State-licensed pharmacies',
-  'Free shipping over $99',
+  'Shipping confirmed before you start',
 ];
 
 export default function ConsumerTrustBand() {

@@ -44,7 +44,7 @@ export default function ConsumerHero() {
           </div>
 
           <p className="mt-5 text-[12px] text-site-greige">
-            No insurance required · Free shipping over $99 · A prescription is not guaranteed
+            No insurance required · Shipping confirmed before you start · A prescription is not guaranteed
           </p>
 
           <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-site-line pt-6">
