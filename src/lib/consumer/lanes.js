@@ -35,7 +35,7 @@ export const LANES = [
     kicker: "Men's health · 30–50",
     audience: 'Fatigue, drive, recovery',
     headline: "The energy you had at 30 didn't leave. It got buried.",
-    sub: 'Start with a clinician who looks at labs, sleep, training and stress together — not a supplement aisle.',
+    sub: 'Sign up and complete your assessment. A licensed clinician reviews labs, sleep, training and stress together.',
     products: ['testosterone-cypionate', 'hormone-lab-panel', 'sildenafil', 'tadalafil', 'finasteride'],
     chapters: arc([
       ['The 3pm wall', 'You used to push through the afternoon. Now it pushes back. That shift is the reason to look at numbers instead of guessing.'],
@@ -114,13 +114,13 @@ export const LANES = [
       ['Eligibility, honestly asked', 'History, medications and prior attempts. If a GLP-1 is not appropriate for you, you are told before anything is charged.'],
       ['Baseline before anything', 'Metabolic markers where a clinician needs them, so the plan starts from data rather than a target weight.'],
       ['Reviewed by a licensed clinician', 'A provider licensed in your state decides whether treatment is appropriate and lawful for you.'],
-      ['Brand or compounded, named plainly', 'If a prescription fits, you will know exactly what it is, whether the FDA has approved it, and what it costs before you are charged.'],
+      ['Brand or compounded, named plainly', 'If a prescription fits, you will know exactly what it is, whether the FDA has approved it, and your confirmed cash price before you start.'],
       ['Titration and check-ins', 'Dose changes happen on a schedule with a clinician, not on a whim, and side effects get reviewed rather than ignored.'],
     ]),
     education: [
       { title: "What 'compounded' means", body: 'A 503A pharmacy prepares it under your prescriber order. It is not FDA-approved as a finished product, and the FDA does not review it for safety, effectiveness or quality.' },
       { title: 'Boxed warnings, in plain language', body: 'GLP-1 medicines carry a boxed warning about thyroid C-cell tumours and are not for people with a personal or family history of medullary thyroid carcinoma or MEN 2.' },
-      { title: 'Why the price is cash-pay', body: 'No insurance is billed. The number you see is what you pay, and it is charged only after a clinician approves treatment.' },
+      { title: 'Why the price is cash-pay', body: 'No insurance is billed. Your cash price is confirmed before you start, and it is charged only after a clinician approves treatment.' },
     ],
     safety:
       'GLP-1 medicines carry a boxed warning about thyroid C-cell tumours. Do not use them if you or a family member has had medullary thyroid carcinoma, or if you have MEN 2. Common side effects include nausea, diarrhoea, constipation and vomiting. Serious risks include pancreatitis and gallbladder disease. Not for use during pregnancy.',

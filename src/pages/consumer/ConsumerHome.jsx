@@ -7,7 +7,7 @@ import { CARE, captureAttribution, TRADEMARK_NOTE, LABEL_LINKS } from '@/lib/con
 import { applyStoreSeo } from '@/lib/storefront/seo';
 
 const COUNT_ON = [
-  { title: 'Prices before you start', body: 'Cash prices are listed on every program page.' },
+  { title: 'Cash price confirmed before you start', body: 'Your cash price is confirmed before you start, before any charge.' },
   { title: 'A clinician decides', body: 'Nothing is prescribed because you asked or paid for it.' },
   { title: 'Real people to text', body: 'Message us Monday to Friday, 9 AM to 5 PM ET.' },
 ];
@@ -19,7 +19,7 @@ export default function ConsumerHome() {
     captureAttribution(window.location.search);
     applyStoreSeo({
       title: 'MedRevolve — online care for weight, longevity, men and women',
-      description: 'Online care for weight loss, longevity, men’s and women’s health, hair and skin. Cash prices shown up front.',
+      description: 'Online care for weight loss, longevity, men’s and women’s health, hair and skin. Cash price confirmed before you start.',
       path: '/',
     });
   }, []);
@@ -37,9 +37,9 @@ export default function ConsumerHome() {
 
       <section className="bg-[#f7f3e9] text-[#22302a]">
         <div className="calm-reveal mx-auto max-w-7xl px-6 py-24 sm:px-10 lg:px-16 lg:py-32">
-          <p className="flex items-center gap-4 text-[10px] font-medium uppercase tracking-[0.34em] text-[#22302a]/55"><span className="h-px w-12 bg-[#22302a]/35" />Weight care · Cash prices</p>
-          <h2 className="mt-8 max-w-3xl font-display text-[44px] font-light leading-[1.02] tracking-[-0.02em] sm:text-[64px]">Prices, in the open.</h2>
-          <p className="mb-12 mt-5 text-[15px] font-light text-[#22302a]/65">A clinician decides what, if anything, is prescribed.</p>
+          <p className="flex items-center gap-4 text-[10px] font-medium uppercase tracking-[0.34em] text-[#22302a]/55"><span className="h-px w-12 bg-[#22302a]/35" />Weight care · Assessment first</p>
+          <h2 className="mt-8 max-w-3xl font-display text-[44px] font-light leading-[1.02] tracking-[-0.02em] sm:text-[64px]">Your cash price, confirmed before you start.</h2>
+          <p className="mb-12 mt-5 text-[15px] font-light text-[#22302a]/65">Sign up and complete your assessment. A licensed clinician decides what, if anything, is prescribed, and nothing is charged before a clinician approves.</p>
           <CareProducts care={CARE[0]} />
           <p className="mt-10 max-w-3xl border-t border-[#22302a]/15 pt-6 text-[12px] font-light leading-relaxed text-[#22302a]/60">
             <strong className="font-medium">Important safety information.</strong> {CARE[0].safety} Prescribing information:{' '}

@@ -34,7 +34,7 @@ export const CARE = [
     label: 'Weight Loss',
     image: CARE_IMAGES.weight,
     tile: 'Wegovy® and Zepbound®',
-    headline: 'Weight care that starts with a clinician, not a coupon.',
+    headline: 'Sign up and complete your weight-care assessment.',
     sub: 'Prescription GLP-1 options, including FDA-approved Wegovy® and Zepbound®, with a provider deciding what fits you.',
     brand: ['wegovy', 'zepbound'],
     other: ['metabolic-health-panel'],
@@ -139,7 +139,7 @@ CARE.push(
 
 /** Home page category blocks, in order. `soon` blocks show no button and sell nothing. */
 export const SECTIONS = [
-  { id: 'weight-loss', kicker: 'Weight care', title: 'GLP-1 weight care, led by a clinician', body: 'FDA-approved Wegovy® and Zepbound® are available if a provider finds one appropriate for you.', points: ['Online eligibility check', 'Provider review before any prescription', 'Cash prices listed before you start', 'Metabolic lab panel available'], image: CARE_IMAGES.weight, to: '/care/weight-loss', cta: 'Explore weight care' },
+  { id: 'weight-loss', kicker: 'Weight care', title: 'GLP-1 weight care, led by a clinician', body: 'FDA-approved Wegovy® and Zepbound® are available if a provider finds one appropriate for you.', points: ['Online eligibility check', 'Provider review before any prescription', 'Cash price confirmed before you start', 'Metabolic lab panel available'], image: CARE_IMAGES.weight, to: '/care/weight-loss', cta: 'Explore weight care' },
   { id: 'womens-health', kicker: "Women's health", title: 'Care for weight, skin and hair', body: 'Support built around your history, not a one-size plan.', points: ['Weight care options', 'Skin and hair options', 'Thyroid lab panel'], image: CARE_IMAGES.women, to: '/care/womens-health', cta: "Explore women's health" },
   { id: 'mens-health', kicker: "Men's health", title: 'Erections, hair and hormones', body: 'Private online care for the things that are easy to put off.', points: ['Sildenafil and tadalafil', 'Finasteride for hair loss', 'Hormone lab panel before any testosterone'], image: CARE_IMAGES.men, to: '/care/mens-health', cta: "Explore men's health" },
   { id: 'longevity', kicker: 'Longevity', title: 'Know your numbers first', body: 'Lab panels and clinician-reviewed wellness prescriptions.', points: ['Baseline and metabolic panels', 'Micronutrient panel', 'NAD+, glutathione and B12 injections by prescription'], image: CARE_IMAGES.longevity, to: '/care/longevity', cta: 'Explore longevity' },
