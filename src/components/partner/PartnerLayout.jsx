@@ -68,13 +68,12 @@ export default function PartnerLayout({ children }) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => base44.auth.redirectToLogin('/portal/clinic')}
+            <a href="tel:+18336337385" className="hidden font-mono text-[12px] font-semibold text-site-moss md:inline-flex">833-MED-REV5</a>
+            <Link to="/partners/apply"
               className="hidden rounded-full border border-site-moss/30 px-5 py-2.5 text-[13px] font-medium text-site-moss transition-colors duration-500 hover:border-site-moss sm:inline-flex"
             >
-              Create account
-            </button>
+              Sign up
+            </Link>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
@@ -99,6 +98,9 @@ export default function PartnerLayout({ children }) {
               >
                 See pricing
               </Link>
+              <Link to="/partners/apply" onClick={() => setOpen(false)} className="text-[14px] font-semibold">Sign up</Link>
+              <a href="tel:+18336337385" className="text-[14px] font-semibold">Call 833-MED-REV5</a>
+              <Link to="/faq" onClick={() => setOpen(false)} className="text-[14px]">Operator FAQ</Link>
             </div>
           </div>
         )}
@@ -127,8 +129,8 @@ export default function PartnerLayout({ children }) {
               <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="text-center text-[12px] font-semibold text-site-rust">
                 Message us on WhatsApp
               </a>
-              <Link to="/message" className="text-center text-[12px] font-semibold text-site-rust underline underline-offset-4">
-                Secure message the team
+              <Link to="/Contact" className="text-center text-[12px] font-semibold text-site-rust underline underline-offset-4">
+                Ask Nova / contact the team
               </Link>
               <a href="https://medrevolve.com" className="text-center text-[12px] text-site-greige underline underline-offset-4">
                 Patient site: medrevolve.com
