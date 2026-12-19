@@ -182,6 +182,20 @@ a, button { transition-timing-function: var(--film-ease); }
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: rgb(34 48 42 / 0.28); border-radius: 999px; }
+/* Calm motion, both domains: slow fade-rise on entry (scroll-driven where
+   supported), gentle parallax drift, and soft micro-interactions. */
+@keyframes calm-rise { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes calm-drift { from { transform: translateY(18px); } to { transform: translateY(-18px); } }
+.calm-reveal { animation: calm-rise 1100ms var(--film-ease) both; }
+@supports (animation-timeline: view()) {
+  .calm-reveal { animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  .calm-parallax { animation: calm-drift linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+}
+.calm-card { transition: transform 700ms var(--film-ease), box-shadow 700ms var(--film-ease), background-color 700ms var(--film-ease); }
+.calm-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgb(34 48 42 / 0.14); }
+.calm-link { transition: transform 500ms var(--film-ease), border-color 500ms var(--film-ease), color 500ms var(--film-ease); }
+.calm-link:hover { transform: translateY(-2px); }
+.calm-link:active { transform: translateY(0) scale(0.98); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
