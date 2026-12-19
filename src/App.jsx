@@ -90,6 +90,7 @@ import UgcRegistry from './pages/admin/UgcRegistry';
 import ConnectorsRegistry from './pages/admin/ConnectorsRegistry';
 import RuoSunset from './pages/RuoSunset';
 import SiteBoundary from './components/site/SiteBoundary';
+import { injectSEO } from '@/lib/seoMeta';
 // ── CONSUMER STOREFRONT (medrevolve.com shop, product, intake) ────────────────
 import StoreShop from './pages/storefront/StoreShop';
 import StoreProduct from './pages/storefront/StoreProduct';
@@ -163,6 +164,7 @@ function AuthGate({ children }) {
   return authed ? children : null;
 }
 
+function RouteSeo() { const location = useLocation(); React.useEffect(() => { const id = setTimeout(() => { if (window.__mrSeoOverridePath !== location.pathname) injectSEO(location.pathname); }, 0); return () => clearTimeout(id); }, [location.pathname]); return null; }
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
 const MainPage = mainPageKey ? Pages[mainPageKey] : <></>;
@@ -203,7 +205,7 @@ const AuthenticatedApp = () => {
 
   // Render the main app
   return (
-    <SiteBoundary pathname={location.pathname}>
+    <><RouteSeo /><SiteBoundary pathname={location.pathname}>
     <Routes>
       {/* ── HOME — hostname decides: patient site or operator site ── */}
       <Route path="/" element={<SiteHome />} />
@@ -221,14 +223,14 @@ const AuthenticatedApp = () => {
       <Route path="/care/:slug" element={<ConsumerShell><CareCategory /></ConsumerShell>} />
       <Route path="/assessment/:slug" element={<ConsumerShell><Assessment /></ConsumerShell>} />
       <Route path="/intake/:category" element={<ConsumerShell><IntakeStart /></ConsumerShell>} />
-      <Route path="/portal" element={<PortalHome />} />
-      <Route path="/portal/patient" element={<ConsumerShell><PatientJourneyDashboard /></ConsumerShell>} />
-      <Route path="/portal/clinic" element={<PartnerLayout><ClinicDashboard /></PartnerLayout>} />
-      <Route path="/portal/provider" element={<PartnerLayout><ProviderConsole /></PartnerLayout>} />
-      <Route path="/portal/pharmacy" element={<PharmacyConsole />} />
-      <Route path="/portal/creator" element={<CreatorConsole />} />
-      <Route path="/portal/admin" element={<LayoutWrapper currentPageName="FounderDashboard"><FounderDashboard /></LayoutWrapper>} />
-      <Route path="/provider" element={<ConsumerShell><ProviderConsole /></ConsumerShell>} />
+      <Route path="/portal" element={<AuthGate><PortalHome /></AuthGate>} />
+      <Route path="/portal/patient" element={<ConsumerShell><AuthGate><PatientJourneyDashboard /></AuthGate></ConsumerShell>} />
+      <Route path="/portal/clinic" element={<PartnerLayout><AuthGate><ClinicDashboard /></AuthGate></PartnerLayout>} />
+      <Route path="/portal/provider" element={<PartnerLayout><AuthGate><ProviderConsole /></AuthGate></PartnerLayout>} />
+      <Route path="/portal/pharmacy" element={<AuthGate><PharmacyConsole /></AuthGate>} />
+      <Route path="/portal/creator" element={<AuthGate><CreatorConsole /></AuthGate>} />
+      <Route path="/portal/admin" element={<LayoutWrapper currentPageName="FounderDashboard"><AuthGate><FounderDashboard /></AuthGate></LayoutWrapper>} />
+      <Route path="/provider" element={<ConsumerShell><AuthGate><ProviderConsole /></AuthGate></ConsumerShell>} />
       <Route path="/tools/:slug" element={<ConsumerShell><ToolsPage /></ConsumerShell>} />
 
       {/* ── CART + CHECKOUT — rail-scoped by hostname ─────────────────────── */}
@@ -384,16 +386,16 @@ const AuthenticatedApp = () => {
       <Route path="/BusinessInquiry" element={<Navigate to="/services" replace />} />
       <Route path="/partners" element={<PartnerLayout><B2BPartners /></PartnerLayout>} />
       <Route path="/partners/apply" element={<PartnerLayout><PartnerApply /></PartnerLayout>} />
-      <Route path="/partners/workspace" element={<PartnerLayout><PartnerWorkspace /></PartnerLayout>} />
-      <Route path="/partners/review" element={<PartnerLayout><PartnerReview /></PartnerLayout>} />
-      <Route path="/clinic" element={<PartnerLayout><ClinicDashboard /></PartnerLayout>} />
-      <Route path="/vendor" element={<PartnerLayout><VendorConsole /></PartnerLayout>} />
+      <Route path="/partners/workspace" element={<PartnerLayout><AuthGate><PartnerWorkspace /></AuthGate></PartnerLayout>} />
+      <Route path="/partners/review" element={<PartnerLayout><AuthGate><PartnerReview /></AuthGate></PartnerLayout>} />
+      <Route path="/clinic" element={<PartnerLayout><AuthGate><ClinicDashboard /></AuthGate></PartnerLayout>} />
+      <Route path="/vendor" element={<PartnerLayout><AuthGate><VendorConsole /></AuthGate></PartnerLayout>} />
       <Route path="/audit" element={<PartnerLayout><B2BAudit /></PartnerLayout>} />
 
       {/* ── CATCH-ALL — removed/consumer pages → 404 ──────────────────────── */}
       <Route path="*" element={<PageNotFound />} />
     </Routes>
-    </SiteBoundary>
+    </SiteBoundary></>
   );
 };
 
