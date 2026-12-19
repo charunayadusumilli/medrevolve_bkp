@@ -121,11 +121,14 @@ function CircleLink({ to, href, onClick, children, dark, solid }) {
 export default function ScrollFilm({ variant = 'consumer' }) {
   const partner = variant === 'partner';
   const worlds = partner ? PARTNER_WORLDS : CONSUMER_WORLDS;
-  const chapters = ['opening', ...worlds.map((w) => w.id), 'clinician', 'nova', 'resume', 'closing'];
+  const chapters = partner
+    ? ['opening', ...worlds.map((w) => w.id), 'operations', 'contact']
+    : ['opening', ...worlds.map((w) => w.id), 'clinician', 'nova', 'resume', 'closing'];
   const refs = useRef({});
   const [active, setActive] = useState('opening');
   const [progress, setProgress] = useState(0);
   const [saved, setSaved] = useState(null);
+  const [navAwake, setNavAwake] = useState(true);
   const { scrollYProgress } = useScroll();
   const smooth = useSpring(scrollYProgress, { stiffness: 55, damping: 22, mass: 0.4 });
   useMotionValueEvent(smooth, 'change', (v) => setProgress(v));
@@ -141,6 +144,16 @@ export default function ScrollFilm({ variant = 'consumer' }) {
     chapters.forEach((id) => { const node = refs.current[id]; if (node) observer.observe(node); });
     return () => observer.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Fading navigation: the chapter rail quiets down while you read,
+  // and wakes on scroll, hover or keyboard focus.
+  useEffect(() => {
+    let timer;
+    const wake = () => { setNavAwake(true); window.clearTimeout(timer); timer = window.setTimeout(() => setNavAwake(false), 2400); };
+    wake();
+    window.addEventListener('scroll', wake, { passive: true });
+    return () => { window.removeEventListener('scroll', wake); window.clearTimeout(timer); };
   }, []);
 
   const registerRef = (id, node) => { if (node) refs.current[id] = node; };
