@@ -5,6 +5,7 @@ import { base44 } from '@/api/base44Client';
 import useStoreCart from '@/hooks/useStoreCart';
 import { cartCount } from '@/lib/storefront/cart';
 import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contactConfig';
+import useFadingNav from '@/hooks/useFadingNav';
 
 const NAV = [
   { label: 'Weight Loss', to: '/care/weight-loss' },
@@ -21,9 +22,10 @@ export default function ConsumerHeader() {
   const count = cartCount(cart);
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const { headerProps, headerClass } = useFadingNav();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-site-moss/10 bg-site-cream/80 backdrop-blur-xl">
+    <header {...headerProps} className={`sticky top-0 z-50 border-b border-site-moss/10 bg-site-cream/80 backdrop-blur-xl ${headerClass}`}>
       <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link to="/" className="font-display text-[24px] font-light tracking-tight text-site-moss" onClick={() => setOpen(false)}>
           MedRevolve
