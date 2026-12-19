@@ -261,21 +261,19 @@ const AuthenticatedApp = () => {
           key={path}
           path={`/${path}`}
           element={
-            <LayoutWrapper currentPageName={path}>
-              <Page />
-            </LayoutWrapper>
+            <LayoutWrapper currentPageName={path}>{(path==='AccountSettings' || path==='MerchantDashboard') ? <AuthGate><Page /></AuthGate> : <Page />}</LayoutWrapper>
           }
         />
       ))}
       {/* ── ADMIN-ONLY INTERNAL TOOLS (auth-gated) ────────────────────────────── */}
       <Route path="/AdminDashboard" element={<LayoutWrapper currentPageName="AdminDashboard"><AuthGate><AdminDashboard /></AuthGate></LayoutWrapper>} />
       <Route path="/ComplianceDashboard" element={<LayoutWrapper currentPageName="ComplianceDashboard"><AuthGate><ComplianceDashboard /></AuthGate></LayoutWrapper>} />
-      <Route path="/PartnershipHub" element={<LayoutWrapper currentPageName="PartnershipHub"><PartnershipHub /></LayoutWrapper>} />
+      <Route path="/PartnershipHub" element={<LayoutWrapper currentPageName="PartnershipHub"><AuthGate><PartnershipHub /></AuthGate></LayoutWrapper>} />
       <Route path="/PaymentsDashboard" element={<LayoutWrapper currentPageName="PaymentsDashboard"><AuthGate><PaymentsDashboard /></AuthGate></LayoutWrapper>} />
       <Route path="/AdminOrderQueue" element={<LayoutWrapper currentPageName="AdminOrderQueue"><AuthGate><AdminOrderQueue /></AuthGate></LayoutWrapper>} />
       <Route path="/founder" element={<LayoutWrapper currentPageName="FounderDashboard"><FounderDashboard /></LayoutWrapper>} />
-      <Route path="/admin/queries" element={<LayoutWrapper currentPageName="QueueConsole"><QueueConsole /></LayoutWrapper>} />
-      <Route path="/contact-center" element={<LayoutWrapper currentPageName="ContactCenter"><ContactCenter /></LayoutWrapper>} />
+      <Route path="/admin/queries" element={<LayoutWrapper currentPageName="QueueConsole"><AuthGate><QueueConsole /></AuthGate></LayoutWrapper>} />
+      <Route path="/contact-center" element={<LayoutWrapper currentPageName="ContactCenter"><AuthGate><ContactCenter /></AuthGate></LayoutWrapper>} />
       <Route path="/InboxDashboard" element={<LayoutWrapper currentPageName="InboxDashboard"><AuthGate><InboxDashboard /></AuthGate></LayoutWrapper>} />
       <Route path="/MailboxBoard" element={<LayoutWrapper currentPageName="MailboxBoard"><AuthGate><MailboxBoard /></AuthGate></LayoutWrapper>} />
       <Route path="/GrowthDashboard" element={<LayoutWrapper currentPageName="GrowthDashboard"><AuthGate><GrowthDashboard /></AuthGate></LayoutWrapper>} />
@@ -284,33 +282,33 @@ const AuthenticatedApp = () => {
       <Route path="/CampaignStudio" element={<LayoutWrapper currentPageName="CampaignStudio"><AuthGate><CampaignStudio /></AuthGate></LayoutWrapper>} />
       {/* ── TRACKED CAMPAIGN LINK — public, records the click then redirects ── */}
       <Route path="/go/:code" element={<GoLink />} />
-      <Route path="/SystemArchitecture" element={<LayoutWrapper currentPageName="SystemArchitecture"><SystemArchitecture /></LayoutWrapper>} />
-      <Route path="/ComplianceAuditReport" element={<LayoutWrapper currentPageName="ComplianceAuditReport"><ComplianceAuditReport /></LayoutWrapper>} />
-      <Route path="/ProjectManagement" element={<LayoutWrapper currentPageName="ProjectManagement"><ProjectManagement /></LayoutWrapper>} />
+      <Route path="/SystemArchitecture" element={<LayoutWrapper currentPageName="SystemArchitecture"><AuthGate><SystemArchitecture /></AuthGate></LayoutWrapper>} />
+      <Route path="/ComplianceAuditReport" element={<LayoutWrapper currentPageName="ComplianceAuditReport"><AuthGate><ComplianceAuditReport /></AuthGate></LayoutWrapper>} />
+      <Route path="/ProjectManagement" element={<LayoutWrapper currentPageName="ProjectManagement"><AuthGate><ProjectManagement /></AuthGate></LayoutWrapper>} />
       <Route path="/MarketingDashboard" element={<LayoutWrapper currentPageName="MarketingDashboard"><AuthGate><MarketingDashboard /></AuthGate></LayoutWrapper>} />
       <Route path="/SocialMediaDashboard" element={<LayoutWrapper currentPageName="SocialMediaDashboard"><AuthGate><SocialMediaDashboard /></AuthGate></LayoutWrapper>} />
-      <Route path="/SocialMediaManagement" element={<LayoutWrapper currentPageName="SocialMediaManagement"><SocialMediaManagement /></LayoutWrapper>} />
+      <Route path="/SocialMediaManagement" element={<LayoutWrapper currentPageName="SocialMediaManagement"><AuthGate><SocialMediaManagement /></AuthGate></LayoutWrapper>} />
       <Route path="/TelephonyDashboard" element={<LayoutWrapper currentPageName="TelephonyDashboard"><AuthGate><TelephonyDashboard /></AuthGate></LayoutWrapper>} />
-      <Route path="/MerchantInventoryPage" element={<LayoutWrapper currentPageName="MerchantInventoryPage"><MerchantInventoryPage /></LayoutWrapper>} />
-      <Route path="/MerchantDomainPage" element={<LayoutWrapper currentPageName="MerchantDomainPage"><MerchantDomainPage /></LayoutWrapper>} />
+      <Route path="/MerchantInventoryPage" element={<LayoutWrapper currentPageName="MerchantInventoryPage"><AuthGate><MerchantInventoryPage /></AuthGate></LayoutWrapper>} />
+      <Route path="/MerchantDomainPage" element={<LayoutWrapper currentPageName="MerchantDomainPage"><AuthGate><MerchantDomainPage /></AuthGate></LayoutWrapper>} />
       <Route path="/ProviderDashboard" element={<LayoutWrapper currentPageName="ProviderDashboard"><AuthGate><ProviderDashboard /></AuthGate></LayoutWrapper>} />
-      <Route path="/ProviderContracts" element={<LayoutWrapper currentPageName="ProviderContracts"><ProviderContracts /></LayoutWrapper>} />
-      <Route path="/PharmacyContracts" element={<LayoutWrapper currentPageName="PharmacyContracts"><PharmacyContracts /></LayoutWrapper>} />
-      <Route path="/ProviderOutreach" element={<LayoutWrapper currentPageName="ProviderOutreach"><ProviderOutreach /></LayoutWrapper>} />
-      <Route path="/PartnerPortal" element={<LayoutWrapper currentPageName="PartnerPortal"><PartnerPortal /></LayoutWrapper>} />
-      <Route path="/PartnerCompliance" element={<LayoutWrapper currentPageName="PartnerCompliance"><PartnerCompliance /></LayoutWrapper>} />
+      <Route path="/ProviderContracts" element={<LayoutWrapper currentPageName="ProviderContracts"><AuthGate><ProviderContracts /></AuthGate></LayoutWrapper>} />
+      <Route path="/PharmacyContracts" element={<LayoutWrapper currentPageName="PharmacyContracts"><AuthGate><PharmacyContracts /></AuthGate></LayoutWrapper>} />
+      <Route path="/ProviderOutreach" element={<LayoutWrapper currentPageName="ProviderOutreach"><AuthGate><ProviderOutreach /></AuthGate></LayoutWrapper>} />
+      <Route path="/PartnerPortal" element={<LayoutWrapper currentPageName="PartnerPortal"><AuthGate><PartnerPortal /></AuthGate></LayoutWrapper>} />
+      <Route path="/PartnerCompliance" element={<LayoutWrapper currentPageName="PartnerCompliance"><AuthGate><PartnerCompliance /></AuthGate></LayoutWrapper>} />
       <Route path="/PartnerProgram" element={<Navigate to="/services" replace />} />
       <Route path="/PartnerSignup" element={<LayoutWrapper currentPageName="PartnerSignup"><PartnerSignup /></LayoutWrapper>} />
-      <Route path="/EmailAudit" element={<LayoutWrapper currentPageName="EmailAudit"><EmailAudit /></LayoutWrapper>} />
-      <Route path="/IntegrationsDashboard" element={<LayoutWrapper currentPageName="IntegrationsDashboard"><IntegrationsDashboard /></LayoutWrapper>} />
-      <Route path="/MDIntegrationsDashboard" element={<LayoutWrapper currentPageName="MDIntegrationsDashboard"><MDIntegrationsDashboard /></LayoutWrapper>} />
-      <Route path="/BelugaIntegration" element={<LayoutWrapper currentPageName="BelugaIntegration"><BelugaIntegration /></LayoutWrapper>} />
+      <Route path="/EmailAudit" element={<LayoutWrapper currentPageName="EmailAudit"><AuthGate><EmailAudit /></AuthGate></LayoutWrapper>} />
+      <Route path="/IntegrationsDashboard" element={<LayoutWrapper currentPageName="IntegrationsDashboard"><AuthGate><IntegrationsDashboard /></AuthGate></LayoutWrapper>} />
+      <Route path="/MDIntegrationsDashboard" element={<LayoutWrapper currentPageName="MDIntegrationsDashboard"><AuthGate><MDIntegrationsDashboard /></AuthGate></LayoutWrapper>} />
+      <Route path="/BelugaIntegration" element={<LayoutWrapper currentPageName="BelugaIntegration"><AuthGate><BelugaIntegration /></AuthGate></LayoutWrapper>} />
 
       {/* ── PROVIDER FLOWS (internal/staff-facing — kept on domain) ─────────── */}
-      <Route path="/Messages" element={<LayoutWrapper currentPageName="Messages"><Messages /></LayoutWrapper>} />
-      <Route path="/Consultations" element={<LayoutWrapper currentPageName="Consultations"><Consultations /></LayoutWrapper>} />
-      <Route path="/QualiphyConsult" element={<LayoutWrapper currentPageName="QualiphyConsult"><QualiphyConsult /></LayoutWrapper>} />
-      <Route path="/AutoRxFollowup" element={<LayoutWrapper currentPageName="AutoRxFollowup"><AutoRxFollowup /></LayoutWrapper>} />
+      <Route path="/Messages" element={<LayoutWrapper currentPageName="Messages"><AuthGate><Messages /></AuthGate></LayoutWrapper>} />
+      <Route path="/Consultations" element={<LayoutWrapper currentPageName="Consultations"><AuthGate><Consultations /></AuthGate></LayoutWrapper>} />
+      <Route path="/QualiphyConsult" element={<LayoutWrapper currentPageName="QualiphyConsult"><AuthGate><QualiphyConsult /></AuthGate></LayoutWrapper>} />
+      <Route path="/AutoRxFollowup" element={<LayoutWrapper currentPageName="AutoRxFollowup"><AuthGate><AutoRxFollowup /></AuthGate></LayoutWrapper>} />
       <Route path="/ProviderProfile" element={<LayoutWrapper currentPageName="ProviderProfile"><ProviderProfile /></LayoutWrapper>} />
       <Route path="/ProviderIntake" element={<LayoutWrapper currentPageName="ProviderIntake"><ProviderIntake /></LayoutWrapper>} />
       <Route path="/ProviderOnboarding" element={<LayoutWrapper currentPageName="ProviderOnboarding"><ProviderOnboarding /></LayoutWrapper>} />
@@ -327,21 +325,21 @@ const AuthenticatedApp = () => {
       <Route path="/trt-clinic-platform" element={<LayoutWrapper currentPageName="TRTClinicPlatform"><TRTClinicPlatform /></LayoutWrapper>} />
       <Route path="/weight-loss-clinic-platform" element={<LayoutWrapper currentPageName="WeightLossClinicPlatform"><WeightLossClinicPlatform /></LayoutWrapper>} />
       <Route path="/openloop-alternative" element={<Navigate to="/services" replace />} />
-      <Route path="/mytelemedicine-alternative" element={<LayoutWrapper currentPageName="MyTelemedicineAlternative"><MyTelemedicineAlternative /></LayoutWrapper>} />
+      <Route path="/mytelemedicine-alternative" element={<Navigate to="/services" replace />} />
       <Route path="/telehealth-franchise" element={<Navigate to="/services" replace />} />
       <Route path="/iv-therapy-clinic-platform" element={<LayoutWrapper currentPageName="IVTherapyClinicPlatform"><IVTherapyClinicPlatform /></LayoutWrapper>} />
 
       {/* ── PATIENT-FACING ROUTES — rendered in-app, never redirected off-site ── */}
-      <Route path="/PatientPortal" element={<LayoutWrapper currentPageName="PatientPortal"><PatientPortal /></LayoutWrapper>} />
+      <Route path="/PatientPortal" element={<LayoutWrapper currentPageName="PatientPortal"><AuthGate><PatientPortal /></AuthGate></LayoutWrapper>} />
       <Route path="/PatientOnboarding" element={<LayoutWrapper currentPageName="PatientOnboarding"><PatientOnboarding /></LayoutWrapper>} />
       <Route path="/CustomerIntake" element={<LayoutWrapper currentPageName="CustomerIntake"><CustomerIntake /></LayoutWrapper>} />
       <Route path="/BookAppointment" element={<LayoutWrapper currentPageName="BookAppointment"><BookAppointment /></LayoutWrapper>} />
-      <Route path="/MyAppointments" element={<LayoutWrapper currentPageName="MyAppointments"><MyAppointments /></LayoutWrapper>} />
+      <Route path="/MyAppointments" element={<LayoutWrapper currentPageName="MyAppointments"><AuthGate><MyAppointments /></AuthGate></LayoutWrapper>} />
       <Route path="/VisitTypeSelector" element={<LayoutWrapper currentPageName="VisitTypeSelector"><VisitTypeSelector /></LayoutWrapper>} />
-      <Route path="/WaitingRoom" element={<LayoutWrapper currentPageName="WaitingRoom"><WaitingRoom /></LayoutWrapper>} />
-      <Route path="/VideoCall" element={<LayoutWrapper currentPageName="VideoCall"><VideoCall /></LayoutWrapper>} />
-      <Route path="/Questionnaire" element={<LayoutWrapper currentPageName="Questionnaire"><Questionnaire /></LayoutWrapper>} />
-      <Route path="/PhoneIntake" element={<LayoutWrapper currentPageName="PhoneIntake"><PhoneIntake /></LayoutWrapper>} />
+      <Route path="/WaitingRoom" element={<LayoutWrapper currentPageName="WaitingRoom"><AuthGate><WaitingRoom /></AuthGate></LayoutWrapper>} />
+      <Route path="/VideoCall" element={<LayoutWrapper currentPageName="VideoCall"><AuthGate><VideoCall /></AuthGate></LayoutWrapper>} />
+      <Route path="/Questionnaire" element={<LayoutWrapper currentPageName="Questionnaire"><AuthGate><Questionnaire /></AuthGate></LayoutWrapper>} />
+      <Route path="/PhoneIntake" element={<LayoutWrapper currentPageName="PhoneIntake"><AuthGate><PhoneIntake /></AuthGate></LayoutWrapper>} />
 
       {/* ── CART + FLEXIBLE CHECKOUT ──────────────────────────────────────── */}
       <Route path="/Cart" element={<LayoutWrapper currentPageName="Cart"><Cart /></LayoutWrapper>} />
@@ -352,8 +350,8 @@ const AuthenticatedApp = () => {
       <Route path="/MerchantDocuments" element={<LayoutWrapper currentPageName="MerchantDocuments"><MerchantDocuments /></LayoutWrapper>} />
       {/* ── B2B FOR BUSINESS — explicit route, never left to the stale pagesConfig loop ── */}
       <Route path="/ForBusiness" element={<Navigate to="/services" replace />} />
-      <Route path="/faq" element={<LayoutWrapper currentPageName="OperatorFAQ"><OperatorFAQ /></LayoutWrapper>} />
-      <Route path="/patient-faq" element={<LayoutWrapper currentPageName="PatientFAQ"><PatientFAQ /></LayoutWrapper>} />
+      <Route path="/faq" element={<PartnerLayout><OperatorFAQ /></PartnerLayout>} />
+      <Route path="/patient-faq" element={<ConsumerShell><PatientFAQ /></ConsumerShell>} />
       <Route path="/Blog" element={<LayoutWrapper currentPageName="Blog"><Blog /></LayoutWrapper>} />
       <Route path="/white-label-telehealth-platform" element={<Navigate to="/services" replace />} />
       <Route path="/unified-crm" element={<Navigate to="/services" replace />} />
