@@ -38,10 +38,11 @@ export function captureAttribution() {
   }
 
   return {
+    // First-touch UTM values are what the CRM preserves;
+    // the campaign in the current URL is sent separately as latest touch.
     ...stored,
-    // Latest touch wins for source/campaign reporting on resume;
-    // first-touch values above are what the CRM preserves.
-    ...(current.utm_source ? current : {}),
+    last_utm_source: current.utm_source || stored.utm_source || '',
+    last_utm_campaign: current.utm_campaign || stored.utm_campaign || '',
     landing_page: stored.landing_page || window.location.pathname.slice(0, 500),
     referrer: stored.referrer || (document.referrer || '').slice(0, 500),
   };
