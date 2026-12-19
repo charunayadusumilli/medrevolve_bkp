@@ -164,7 +164,7 @@ function AuthGate({ children }) {
   return authed ? children : null;
 }
 
-function RouteSeo() { const location = useLocation(); React.useEffect(() => { const id = setTimeout(() => { if (window.__mrSeoOverridePath !== location.pathname) injectSEO(location.pathname); }, 0); return () => clearTimeout(id); }, [location.pathname]); return null; }
+function RouteSeo() { const location = useLocation(); React.useEffect(() => { injectSEO(location.pathname); }, [location.pathname]); return null; }
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
 const MainPage = mainPageKey ? Pages[mainPageKey] : <></>;
