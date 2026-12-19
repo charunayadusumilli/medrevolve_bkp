@@ -2,7 +2,7 @@
  * Visitor-source capture — the single source of truth for attribution.
  *
  * Privacy rules (no personal data / no PHI in analytics):
- *  - query strings are never stored; only allowlisted utm_*/ref/persona/segment
+ *  - query strings are never stored; only allowlisted utm, ref, persona and segment
  *    values, sanitized, survive capture
  *  - referrers are reduced to a hostname; raw click IDs (gclid/fbclid/ttclid…)
  *    are reduced to their type and never stored
