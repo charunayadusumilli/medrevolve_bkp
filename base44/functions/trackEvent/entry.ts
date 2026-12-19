@@ -52,9 +52,9 @@ Deno.serve(async (req) => {
                 await base44.asServiceRole.functions.invoke('sendActivityNotification', {
                     eventType,
                     pageName,
-                    userEmail,
+                    userEmail: null,
                     action,
-                    metadata,
+                    metadata: sanitizeMetadata(metadata || {}),
                     severity: 'high'
                 });
             } catch (notifyErr) {
