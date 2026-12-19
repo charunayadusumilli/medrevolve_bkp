@@ -204,16 +204,21 @@ export default function ScrollFilm({ variant = 'consumer' }) {
         </button>
       </Chapter>
 
-      {worlds.map((w) => (
+      {worlds.map((w, wi) => (
         <Chapter key={w.id} id={w.id} registerRef={registerRef} bg={w.bg} dark={w.dark} orb={w.orb} word={w.word}>
-          <Eyebrow dark={w.dark}>{w.kicker}</Eyebrow>
-          <h2 className="mt-10 max-w-4xl font-display text-[13vw] font-light leading-[0.98] tracking-[-0.03em] sm:text-[8vw] lg:text-[6.5rem]">{w.title}</h2>
-          <div className={`mt-12 grid gap-10 border-t pt-10 md:grid-cols-[minmax(0,34rem)_auto] md:items-end md:justify-between ${w.dark ? 'border-[#f3efe4]/25' : 'border-[#22302a]/20'}`}>
-            <p className={`max-w-xl text-[16px] font-light leading-relaxed sm:text-[18px] ${w.dark ? 'text-[#f3efe4]/70' : 'text-[#22302a]/70'}`}>{w.body}</p>
-            <div className="flex flex-wrap gap-3">
-              <CircleLink to={w.to} dark={w.dark} onClick={() => remember(w.cta, w.to)}>{w.cta}</CircleLink>
-              {w.altTo && <CircleLink to={w.altTo} dark={w.dark} onClick={() => remember(w.altCta, w.altTo)}>{w.altCta}</CircleLink>}
+          <div className={`grid items-center gap-6 lg:grid-cols-2 lg:gap-16 ${wi % 2 ? 'lg:[&>*:first-child]:order-2' : ''}`}>
+            <div>
+              <Eyebrow dark={w.dark}>{w.kicker}</Eyebrow>
+              <h2 className="mt-10 font-display text-[13vw] font-light leading-[0.98] tracking-[-0.03em] sm:text-[8vw] lg:text-[5.6rem]">{w.title}</h2>
+              <div className={`mt-12 border-t pt-10 ${w.dark ? 'border-[#f3efe4]/25' : 'border-[#22302a]/20'}`}>
+                <p className={`max-w-xl text-[16px] font-light leading-relaxed sm:text-[18px] ${w.dark ? 'text-[#f3efe4]/70' : 'text-[#22302a]/70'}`}>{w.body}</p>
+                <div className="mt-9 flex flex-wrap gap-3">
+                  <CircleLink to={w.to} dark={w.dark} onClick={() => remember(w.cta, w.to)}>{w.cta}</CircleLink>
+                  {w.altTo && <CircleLink to={w.altTo} dark={w.dark} onClick={() => remember(w.altCta, w.altTo)}>{w.altCta}</CircleLink>}
+                </div>
+              </div>
             </div>
+            <MoodBoard id={w.id} dark={w.dark} />
           </div>
         </Chapter>
       ))}
