@@ -8,6 +8,7 @@ import NovaWidget from '@/components/nova/NovaWidget';
 import { useSite } from '@/lib/siteContext';
 import { base44 } from '@/api/base44Client';
 import { B2B_CONTACT } from '@/lib/partner/offerings';
+import useFadingNav from '@/hooks/useFadingNav';
 
 const NAV = [
   { label: 'Home', to: '/' },
@@ -30,6 +31,7 @@ export default function PartnerLayout({ children }) {
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const site = useSite();
+  const { headerProps, headerClass } = useFadingNav();
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -47,7 +49,7 @@ export default function PartnerLayout({ children }) {
         </div>
       </div>
 
-      <header className="sticky top-0 z-50 border-b border-site-moss/10 bg-site-cream/80 backdrop-blur-xl">
+      <header {...headerProps} className={`sticky top-0 z-50 border-b border-site-moss/10 bg-site-cream/80 backdrop-blur-xl ${headerClass}`}>
         <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
           <Link to="/" className="font-display text-[24px] font-light tracking-tight">MedRevolve</Link>
 
