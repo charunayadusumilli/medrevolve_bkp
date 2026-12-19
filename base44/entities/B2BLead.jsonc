@@ -98,6 +98,244 @@
     "paid_at": {
       "type": "string",
       "format": "date-time"
+    },
+    "first_source_channel": {
+      "type": "string",
+      "enum": [
+        "social",
+        "paid_social",
+        "search",
+        "paid_search",
+        "email",
+        "sms",
+        "direct",
+        "referral",
+        "ai_referral",
+        "display",
+        "other"
+      ],
+      "description": "first_touch channel"
+    },
+    "first_source_platform": {
+      "type": "string",
+      "enum": [
+        "threads",
+        "x",
+        "grok",
+        "meta",
+        "google",
+        "tiktok",
+        "email",
+        "sms",
+        "direct",
+        "search",
+        "bing",
+        "duckduckgo",
+        "yahoo",
+        "brave",
+        "ecosia",
+        "youtube",
+        "linkedin",
+        "reddit",
+        "pinterest",
+        "snapchat",
+        "chatgpt",
+        "perplexity",
+        "claude",
+        "gemini",
+        "copilot",
+        "referral",
+        "other"
+      ],
+      "description": "first_touch platform (threads/x/grok/meta/google/tiktok/email/direct/search...)"
+    },
+    "first_utm_source": {
+      "type": "string",
+      "description": "first_touch utm_source"
+    },
+    "first_utm_medium": {
+      "type": "string",
+      "description": "first_touch utm_medium"
+    },
+    "first_utm_campaign": {
+      "type": "string",
+      "description": "first_touch utm_campaign"
+    },
+    "first_utm_content": {
+      "type": "string",
+      "description": "first_touch utm_content"
+    },
+    "first_utm_term": {
+      "type": "string",
+      "description": "first_touch utm_term"
+    },
+    "first_landing_page": {
+      "type": "string",
+      "description": "first_touch landing pathname (no query string)"
+    },
+    "first_referrer_host": {
+      "type": "string",
+      "description": "first_touch referrer hostname only"
+    },
+    "last_source_channel": {
+      "type": "string",
+      "enum": [
+        "social",
+        "paid_social",
+        "search",
+        "paid_search",
+        "email",
+        "sms",
+        "direct",
+        "referral",
+        "ai_referral",
+        "display",
+        "other"
+      ],
+      "description": "last_touch channel"
+    },
+    "last_source_platform": {
+      "type": "string",
+      "enum": [
+        "threads",
+        "x",
+        "grok",
+        "meta",
+        "google",
+        "tiktok",
+        "email",
+        "sms",
+        "direct",
+        "search",
+        "bing",
+        "duckduckgo",
+        "yahoo",
+        "brave",
+        "ecosia",
+        "youtube",
+        "linkedin",
+        "reddit",
+        "pinterest",
+        "snapchat",
+        "chatgpt",
+        "perplexity",
+        "claude",
+        "gemini",
+        "copilot",
+        "referral",
+        "other"
+      ],
+      "description": "last_touch platform (threads/x/grok/meta/google/tiktok/email/direct/search...)"
+    },
+    "last_utm_source": {
+      "type": "string",
+      "description": "last_touch utm_source"
+    },
+    "last_utm_medium": {
+      "type": "string",
+      "description": "last_touch utm_medium"
+    },
+    "last_utm_campaign": {
+      "type": "string",
+      "description": "last_touch utm_campaign"
+    },
+    "last_utm_content": {
+      "type": "string",
+      "description": "last_touch utm_content"
+    },
+    "last_utm_term": {
+      "type": "string",
+      "description": "last_touch utm_term"
+    },
+    "last_landing_page": {
+      "type": "string",
+      "description": "last_touch landing pathname (no query string)"
+    },
+    "last_referrer_host": {
+      "type": "string",
+      "description": "last_touch referrer hostname only"
+    },
+    "source_channel": {
+      "type": "string",
+      "enum": [
+        "social",
+        "paid_social",
+        "search",
+        "paid_search",
+        "email",
+        "sms",
+        "direct",
+        "referral",
+        "ai_referral",
+        "display",
+        "other"
+      ],
+      "description": "Channel of the touch that produced this record"
+    },
+    "source_platform": {
+      "type": "string",
+      "enum": [
+        "threads",
+        "x",
+        "grok",
+        "meta",
+        "google",
+        "tiktok",
+        "email",
+        "sms",
+        "direct",
+        "search",
+        "bing",
+        "duckduckgo",
+        "yahoo",
+        "brave",
+        "ecosia",
+        "youtube",
+        "linkedin",
+        "reddit",
+        "pinterest",
+        "snapchat",
+        "chatgpt",
+        "perplexity",
+        "claude",
+        "gemini",
+        "copilot",
+        "referral",
+        "other"
+      ],
+      "description": "Platform of the touch that produced this record"
+    },
+    "click_id_type": {
+      "type": "string",
+      "description": "Ad click-ID type only (gclid/fbclid/ttclid...); raw click IDs are never stored"
+    },
+    "persona": {
+      "type": "string",
+      "description": "Coarse visitor persona: patient/provider/clinic/vendor/investor/general"
+    },
+    "segment_interest": {
+      "type": "string",
+      "description": "Coarse interest segment inferred from public page/campaign or chosen by the visitor"
+    },
+    "why": {
+      "type": "string",
+      "description": "Coarse reason for visit inferred from public page/campaign"
+    },
+    "journey": {
+      "type": "string",
+      "description": "Sanitized session journey: pathnames joined with >, private routes redacted"
+    },
+    "session_id": {
+      "type": "string",
+      "description": "Session-scoped anonymous ID (rotates per browser session)"
+    },
+    "utm_term": {
+      "type": "string",
+      "description": "First-touch utm_term"
+    },
+    "landing_page": {
+      "type": "string",
+      "description": "First-touch landing_page"
     }
   },
   "required": [
