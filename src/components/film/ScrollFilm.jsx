@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Mail, MessageCircle, Phone } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
 import RingProgress from '@/components/consumer/film/RingProgress';
 import { BOOKING_URL, EMAIL_SUPPORT, PHONE_DISPLAY, PHONE_SMS, PHONE_TEL, WHATSAPP_URL } from '@/lib/contactConfig';
 
@@ -163,7 +162,6 @@ export default function ScrollFilm({ variant = 'consumer' }) {
     setSaved(value);
     try { localStorage.setItem(RESUME_KEY, JSON.stringify(value)); } catch { /* storage unavailable */ }
   };
-  const login = (path) => base44.auth.redirectToLogin(path);
 
   return (
     <div className="relative">
