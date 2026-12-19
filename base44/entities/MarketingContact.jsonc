@@ -9,15 +9,16 @@
     "email": {
       "type": "string",
       "format": "email",
-      "description": "Email for cross-channel suppression"
+      "description": "Email address (lowercased) for email marketing and cross-channel suppression"
     },
     "phone": {
       "type": "string",
-      "description": "E.164 phone number, e.g. +17145551234"
+      "description": "E.164 phone number, e.g. +17145551234. Only stored with SMS consent."
     },
     "segment": {
       "type": "string",
       "enum": [
+        "consumer_general",
         "consumer_weight_loss",
         "consumer_mens_health",
         "consumer_womens_health",
@@ -28,10 +29,35 @@
       ],
       "description": "Audience segment used for targeting"
     },
+    "subscription_status": {
+      "type": "string",
+      "enum": [
+        "subscribed",
+        "unsubscribed",
+        "pending"
+      ],
+      "default": "subscribed",
+      "description": "Overall audience subscription status"
+    },
+    "email_consent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Express consent to receive marketing email"
+    },
+    "email_consent_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When email consent was last captured"
+    },
     "sms_consent": {
       "type": "boolean",
       "default": false,
       "description": "Express written consent to receive marketing SMS"
+    },
+    "sms_consent_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When SMS consent was last captured"
     },
     "voice_consent": {
       "type": "boolean",
@@ -45,12 +71,61 @@
     "consent_at": {
       "type": "string",
       "format": "date-time",
-      "description": "When consent was captured"
+      "description": "When consent was last captured"
+    },
+    "consent_text_version": {
+      "type": "string",
+      "description": "Version of the consent language shown at capture"
+    },
+    "capture_form": {
+      "type": "string",
+      "description": "Form that captured this contact (footer_newsletter, subscribe_page, import, ...)"
+    },
+    "utm_source": {
+      "type": "string",
+      "description": "First-touch UTM source"
+    },
+    "utm_medium": {
+      "type": "string",
+      "description": "First-touch UTM medium"
+    },
+    "utm_campaign": {
+      "type": "string",
+      "description": "First-touch UTM campaign"
+    },
+    "utm_content": {
+      "type": "string",
+      "description": "First-touch UTM content"
+    },
+    "utm_term": {
+      "type": "string",
+      "description": "First-touch UTM term"
+    },
+    "last_utm_source": {
+      "type": "string",
+      "description": "Most recent UTM source at subscribe/resume"
+    },
+    "last_utm_campaign": {
+      "type": "string",
+      "description": "Most recent UTM campaign at subscribe/resume"
+    },
+    "landing_page": {
+      "type": "string",
+      "description": "First-touch landing page path"
+    },
+    "referrer": {
+      "type": "string",
+      "description": "First-touch referrer"
+    },
+    "last_subscribed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last time this contact subscribed or resumed/updated their subscription"
     },
     "opt_out": {
       "type": "boolean",
       "default": false,
-      "description": "Suppressed from all SMS and voice"
+      "description": "Suppressed from all marketing channels"
     },
     "opt_out_at": {
       "type": "string",
@@ -65,7 +140,6 @@
     }
   },
   "required": [
-    "phone",
     "segment"
   ],
   "rls": {
