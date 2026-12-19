@@ -36,6 +36,9 @@ export default function WorldScene({ scene = 'horizon', accent = 'text-site-rust
                 cx="210" cy="332" r="54" className={accent} stroke="currentColor" opacity="0.55"
                 {...drift({ animate: { cy: [332, 324, 332], opacity: [0.35, 0.6, 0.35] }, transition: { duration: 11, repeat: Infinity, ease: 'easeInOut' } })}
               />
+              {[92, 128, 164].map((r, i) => (
+                <motion.path key={r} d={`M${210 - r} 372a${r} ${r} 0 0 1 ${r * 2} 0`} opacity={0.14 + i * 0.06} strokeDasharray={i === 1 ? '2 9' : undefined} {...drift({ animate: { opacity: [0.08, 0.3, 0.08] }, transition: { duration: 11 + i * 2, repeat: Infinity, ease: 'easeInOut', delay: i * 0.9 } })} />
+              ))}
               <path d="M210 372v-58" opacity="0.3" />
               <path d="M150 372c22-16 98-16 120 0" opacity="0.28" />
             </>
