@@ -24,7 +24,7 @@ const FLAGS = [
 
 const field = 'mt-1.5 w-full rounded-xl border border-site-line bg-site-surface px-4 py-3 text-[15px] outline-none focus:border-site-moss';
 const choice = (on) => `w-full rounded-xl border px-5 py-4 text-left text-[15px] font-medium transition-colors ${on ? 'border-site-moss bg-site-moss text-site-cream' : 'border-site-line bg-site-surface text-site-moss hover:border-site-moss'}`;
-const primary = 'mt-8 w-full rounded-full bg-site-rust px-6 py-4 text-[15px] font-semibold text-site-cream disabled:opacity-40';
+const primary = 'mt-8 min-h-[56px] w-full rounded-full bg-site-rust px-6 py-4 text-[15px] font-semibold text-site-cream disabled:opacity-40';
 
 export default function Assessment() {
   const { slug } = useParams();
@@ -142,6 +142,7 @@ export default function Assessment() {
               {US_STATES.map((s) => <option key={s.code} value={s.code}>{s.name}</option>)}
             </select>
           </label>
+          {(form.adult !== 'Yes' || !form.state) && <p className="mt-4 text-[13px] font-medium text-site-greige">Confirm you are 18 or older and choose your state to continue.</p>}
           <button type="button" className={primary} disabled={form.adult !== 'Yes' || !form.state} onClick={next}>Continue</button>
         </>
       )}
@@ -163,6 +164,7 @@ export default function Assessment() {
               Your BMI is about <strong>{bmi}</strong>. Weight-management medicines are generally labelled for adults with a BMI of 30 or more, or 27 or more with a weight-related condition. Your clinician decides.
             </p>
           )}
+          {!bmi && <p className="mt-4 text-[13px] font-medium text-site-greige">Enter your height and weight to continue.</p>}
           <button type="button" className={primary} disabled={!bmi} onClick={next}>Continue</button>
         </>
       )}
@@ -177,6 +179,7 @@ export default function Assessment() {
             ))}
             <button type="button" aria-pressed={form.noFlags} className={choice(form.noFlags)} onClick={() => setForm((x) => ({ ...x, flags: [], noFlags: true }))}>None of these</button>
           </div>
+          {!form.noFlags && !form.flags.length && <p className="mt-4 text-[13px] font-medium text-site-greige">Choose any that apply, or None of these, to continue.</p>}
           <button type="button" className={primary} disabled={!form.noFlags && !form.flags.length} onClick={next}>Continue</button>
         </>
       )}
