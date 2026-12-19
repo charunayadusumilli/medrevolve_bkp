@@ -35,7 +35,7 @@ function legacyFirstTouch() {
 /**
  * Capture this arrival: first touch is set once (direct/organic included),
  * last touch moves only on a new external signal. Returns flat
- * first_*/last_* fields plus back-compat unprefixed first-touch UTMs.
+ * first and last fields plus back-compat unprefixed first-touch UTMs.
  */
 export function captureAttribution() {
   if (typeof window === 'undefined') return {};
