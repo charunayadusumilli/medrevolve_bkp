@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -159,4 +159,30 @@
 .animate-marquee-left:hover,
 .animate-marquee-right:hover {
   animation-play-state: paused;
+}
+
+/* ── MedRevolve calm film design system ───────────────────────────────
+   Premium calm: oversized light type, hairlines, circular controls,
+   negative space, slow crossfades. Tokens shared by consumer, partner,
+   portal and contact surfaces; functionality and gating are untouched. */
+:root {
+  --film-ink: #22302a;
+  --film-cream: #f3efe4;
+  --film-paper: #f7f3e9;
+  --film-gold: #c9a46a;
+  --film-hairline: rgb(34 48 42 / 0.18);
+  --film-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --film-fade: 900ms;
+}
+html { scroll-behavior: smooth; }
+body { font-weight: 300; letter-spacing: 0.005em; text-rendering: optimizeLegibility; }
+::selection { background: rgb(201 164 106 / 0.35); }
+a, button { transition-timing-function: var(--film-ease); }
+:focus-visible { outline: 1px solid var(--film-gold); outline-offset: 3px; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgb(34 48 42 / 0.28); border-radius: 999px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
