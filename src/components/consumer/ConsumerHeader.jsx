@@ -61,7 +61,7 @@ export default function ConsumerHeader() {
 
           <a
             href={PHONE_TEL}
-            className="hidden rounded-lg px-2 py-2 font-mono text-[12px] font-semibold text-site-moss transition-colors duration-200 hover:text-site-rust lg:inline-flex"
+            className="hidden rounded-lg px-2 py-2 font-mono text-[12px] font-semibold text-site-moss transition-colors duration-200 hover:text-site-rust md:inline-flex"
           >
             {PHONE_DISPLAY}
           </a>
@@ -97,13 +97,13 @@ export default function ConsumerHeader() {
                 {item.label}
               </Link>
             ))}
-            <button
-              type="button"
-              onClick={() => { setOpen(false); base44.auth.redirectToLogin('/portal/patient'); }}
+            <a href={PHONE_TEL} className="text-[14px] font-semibold text-site-moss">Call {PHONE_DISPLAY}</a>
+            <Link to="/ask" onClick={() => setOpen(false)} className="text-[14px] text-site-moss">Ask Nova</Link>
+            <Link to="/portal/patient" onClick={() => setOpen(false)}
               className="rounded-lg bg-site-rust px-4 py-2.5 text-center text-[13px] font-semibold text-site-cream"
             >
-              Create account
-            </button>
+              Sign up
+            </Link>
           </div>
         </div>
       )}
