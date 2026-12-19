@@ -49,7 +49,6 @@ Deno.serve(async (req) => {
     let sessionId = cookies.match(/mr_session=([^;]+)/)?.[1] || crypto.randomUUID();
 
     // Identity is never attached to analytics records.
-    }
 
     // Write analytics record
     await base44.asServiceRole.entities.Analytics.create({
