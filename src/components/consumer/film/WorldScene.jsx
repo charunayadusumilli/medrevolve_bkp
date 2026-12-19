@@ -70,9 +70,20 @@ export default function WorldScene({ scene = 'horizon', accent = 'text-site-rust
 
           {scene === 'orbit' && (
             <>
+              {[150, 118, 86, 54].map((r, i) => (
+                <motion.circle key={r} cx="210" cy="256" r={r} opacity={0.16 + i * 0.07} strokeDasharray={i === 1 ? '2 9' : undefined} {...drift({ animate: { opacity: [0.1, 0.32, 0.1] }, transition: { duration: 10 + i * 2, repeat: Infinity, ease: 'easeInOut', delay: i * 0.8 } })} />
+              ))}
               {[0, 1, 2, 3].map((i) => (
                 <ellipse key={i} cx="210" cy="256" rx={44 + i * 34} ry={20 + i * 16} opacity={0.28 - i * 0.04} />
               ))}
+              <motion.g style={{ originX: '210px', originY: '256px' }} {...drift({ animate: { rotate: 360 }, transition: { duration: 70, repeat: Infinity, ease: 'linear' } })}>
+                <circle cx="210" cy="106" r="4.5" className={accent} fill="currentColor" stroke="none" />
+                <circle cx="328" cy="256" r="3" fill="currentColor" stroke="none" opacity="0.55" />
+              </motion.g>
+              <motion.g style={{ originX: '210px', originY: '256px' }} {...drift({ animate: { rotate: -360 }, transition: { duration: 95, repeat: Infinity, ease: 'linear' } })}>
+                <circle cx="124" cy="256" r="3.5" className={accent} fill="currentColor" stroke="none" opacity="0.8" />
+              </motion.g>
+              {Array.from({ length: 24 }).map((_, i) => { const a = (Math.PI / 12) * i; const r1 = i % 6 === 0 ? 140 : 146; return <path key={i} d={`M${210 + Math.cos(a) * r1} ${256 + Math.sin(a) * r1}L${210 + Math.cos(a) * 154} ${256 + Math.sin(a) * 154}`} opacity={i % 6 === 0 ? 0.45 : 0.2} />; })}
               <motion.circle
                 cx="210" cy="256" r="7" className={accent} stroke="currentColor"
                 {...drift({ animate: { opacity: [0.4, 1, 0.4] }, transition: { duration: 4, repeat: Infinity, ease: 'easeInOut' } })}
