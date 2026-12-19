@@ -145,7 +145,7 @@ export function classifyVisitorSource({ utm_source = '', utm_medium = '', referr
 export function inferWhy({ pathname = '', utm_campaign = '', utm_content = '', persona = '', segment = '' } = {}) {
   const hay = `${pathname} ${utm_campaign} ${utm_content}`.toLowerCase();
   const rules = [
-    [/for-?business|forbusiness|b2b|clinic|med-?spa|launch|white-?label|partners?|quote|audit/, 'clinic', 'b2b_operator', 'launch_clinic'],
+    [/for-?business|forbusiness|b2b|clinic|med-?spa|white-?label|partners?|quote|audit/, 'clinic', 'b2b_operator', 'launch_clinic'],
     [/provider|clinician|physician/, 'provider', 'consumer_general', 'join_provider_network'],
     [/pharmacy|vendor|wholesale/, 'vendor', 'consumer_general', 'vendor_partnership'],
     [/creator|influencer/, 'general', 'consumer_general', 'creator_program'],
