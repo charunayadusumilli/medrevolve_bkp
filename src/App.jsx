@@ -116,6 +116,8 @@ import PharmacyConsole from './pages/portal/PharmacyConsole';
 import CreatorConsole from './pages/portal/CreatorConsole';
 import Assessment from './pages/consumer/Assessment';
 import ToolsPage from './pages/storefront/ToolsPage';
+import Subscribe from './pages/Subscribe';
+import AudienceCRM from './pages/AudienceCRM';
 // ── PROVIDER / PATIENT FLOWS (auth-gated) ─────────────────────────────────────
 import BookAppointment from './pages/BookAppointment';
 import MyAppointments from './pages/MyAppointments';
@@ -212,6 +214,8 @@ const AuthenticatedApp = () => {
       <Route path="/product/:slug" element={<ConsumerShell><StoreProduct /></ConsumerShell>} />
       <Route path="/choose" element={<ConsumerShell><PersonaRouter /></ConsumerShell>} />
       <Route path="/ask" element={<ConsumerShell><AskAnything /></ConsumerShell>} />
+      <Route path="/subscribe" element={<ConsumerShell><Subscribe /></ConsumerShell>} />
+      <Route path="/AudienceCRM" element={<LayoutWrapper currentPageName="AudienceCRM"><AuthGate><AudienceCRM /></AuthGate></LayoutWrapper>} />
       <Route path="/message" element={<ConsumerShell><SecureMessagePage /></ConsumerShell>} />
       <Route path="/care" element={<ConsumerShell><CareIndex /></ConsumerShell>} />
       <Route path="/care/:slug" element={<ConsumerShell><CareCategory /></ConsumerShell>} />
