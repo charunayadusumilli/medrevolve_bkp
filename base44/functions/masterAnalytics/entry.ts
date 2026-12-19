@@ -68,7 +68,7 @@ Deno.serve(async (req) => {
     if (isHighValue || severity === 'high' || severity === 'critical') {
       try {
         const label = eventType.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-        const metaHtml = Object.entries(metadata)
+        const metaHtml = Object.entries(sanitizeMetadata(metadata))
           .filter(([k]) => !['user_agent', 'session_id'].includes(k))
           .map(([k, v]) => `<tr><td style="padding:4px 10px;color:#6b7280;font-size:12px;">${k}</td><td style="padding:4px 10px;font-size:12px;font-weight:600;">${v}</td></tr>`)
           .join('');
