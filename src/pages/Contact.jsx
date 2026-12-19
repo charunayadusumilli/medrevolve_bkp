@@ -8,6 +8,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { base44 } from '@/api/base44Client';
 import ConnectNow from '@/components/ConnectNow';
+import { useSite } from '@/lib/siteContext';
+import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contactConfig';
 import { 
   Mail, Phone, MapPin, Clock, Send, MessageCircle, 
   HelpCircle, ArrowRight, Users, Building2,
@@ -118,6 +120,10 @@ const quickLinks = [
 ];
 
 export default function Contact() {
+  const { site } = useSite(); const partner = site === 'PARTNER';
+  const methods = partner ? contactMethods : [{ icon: Phone, title: 'Call or text', description: 'Monday to Friday, 9 AM to 5 PM ET', value: PHONE_DISPLAY, action: PHONE_TEL }, { icon: MessageCircle, title: 'Ask Nova', description: 'Assistant on every page', value: 'Ask a question', action: '/ask' }, contactMethods[0]];
+  const departments = partner ? departmentEmails : departmentEmails.slice(0, 2);
+  const links = partner ? quickLinks : [{ icon: HelpCircle, title: 'Patient FAQ', description: 'How online care, pricing and delivery work', href: '/patient-faq' }, { icon: HeartPulse, title: 'Sign up', description: 'Create your patient account', href: '/portal/patient' }];
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -163,10 +169,10 @@ export default function Contact() {
             className="text-center max-w-3xl mx-auto mb-16"
           >
             <h1 className="text-4xl md:text-5xl font-light text-[#2D3A2D] mb-4">
-              Talk to a <span className="font-medium text-[#4A6741]">Platform Specialist</span>
+              {partner ? <>Talk to a <span className="font-medium text-[#4A6741]">platform specialist</span></> : <>Talk to <span className="font-medium text-[#4A6741]">a person</span></>}
             </h1>
             <p className="text-lg text-[#5A6B5A]">
-              Whether you're exploring the platform, ready to launch, or have a partnership inquiry — reach the right team directly.
+              {partner ? 'Exploring the platform, ready to launch, or have a partnership inquiry? Reach the right team directly.' : 'Questions about care, pricing, delivery or your account? Call ' + PHONE_DISPLAY + ', ask Nova, or send a message.'}
             </p>
           </motion.div>
 
@@ -177,7 +183,7 @@ export default function Contact() {
 
           {/* Contact Methods */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-            {contactMethods.map((method, index) => {
+            {methods.map((method, index) => {
               const Icon = method.icon;
               return (
                 <motion.a
@@ -211,7 +217,7 @@ export default function Contact() {
             <h2 className="text-2xl font-medium text-[#2D3A2D] mb-2 text-center">Contact the Right Team</h2>
             <p className="text-sm text-[#5A6B5A] text-center mb-8">For faster responses, reach out directly to the relevant department.</p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {departmentEmails.map((d, i) => {
+              {departments.map((d, i) => {
                 const Icon = d.icon;
                 return (
                   <motion.a
@@ -340,7 +346,7 @@ export default function Contact() {
               className="lg:col-span-2 space-y-6"
             >
               {/* Quick Links */}
-              {quickLinks.map((link, index) => {
+              {links.map((link, index) => {
                 const Icon = link.icon;
                 const isExternal = link.href.startsWith('http');
                 const CardLink = isExternal ? 'a' : Link;
