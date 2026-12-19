@@ -55,6 +55,8 @@ function sourceFields(attr) {
   out.why = token(attr.last_why || attr.why, 60);
   out.journey = String(attr.journey || '').split('>').map((s) => pathOnly(s.trim())).filter(Boolean).join(' > ').slice(0, 1000);
   out.session_id = token(attr.session_id, 80);
+  for (const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']) out[k] = out['first_' + k];
+  out.landing_page = out.first_landing_page; out.referrer = out.first_referrer_host;
   return out;
 }
 
