@@ -39,7 +39,7 @@ export default function ServiceCards({ services }) {
                 See what&apos;s included <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             )}
-            <PayButtons payments={service.payments.slice(0, 1)} />
+            <PayButtons payments={service.payments.slice(0, 1)} serviceSlug={service.slug} />
           </div>
         </article>
       ))}

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { AUDIT_URL, PARTNER_SERVICES, STRIPE_DISCLOSURE } from '@/lib/partner/offerings';
+import { PARTNER_SERVICES, STRIPE_DISCLOSURE } from '@/lib/partner/offerings';
 
 const SCANS = [
   'Claims language that reads as a drug or treatment claim',
@@ -68,12 +68,12 @@ export default function ComplianceMonitoring() {
             </p>
           </div>
           <a
-            href={AUDIT_URL}
+            href="/quote?service=readiness-audit"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex justify-center rounded-lg bg-site-rust px-6 py-3 text-[13px] font-semibold text-site-cream transition-opacity hover:opacity-90"
           >
-            Buy now - $500
+            Complete intake - quote the $500 audit first
           </a>
         </div>
 

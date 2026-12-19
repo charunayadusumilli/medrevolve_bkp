@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { applyStoreSeo } from '@/lib/storefront/seo';
-import { PARTNER_SERVICES, B2B_CONTACT, AUDIT_URL, STRIPE_DISCLOSURE } from '@/lib/partner/offerings';
+import { PARTNER_SERVICES, B2B_CONTACT, STRIPE_DISCLOSURE } from '@/lib/partner/offerings';
 
 const SCOPE = [
   'PCI configuration review of the current checkout and payment setup.',
@@ -51,19 +51,19 @@ export default function Audit() {
         <div className="border border-site-line bg-site-surface p-6">
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-site-rust">Next step</p>
           <h3 className="mt-3 font-display text-[24px] leading-tight text-site-moss">
-            Buy the audit.
+            Start with intake.
           </h3>
           <p className="mt-2 text-[13px] leading-relaxed text-site-greige">
             Referred by a partner? Say so in the referral form and the audit is scheduled first, before any
             hourly work is quoted.
           </p>
           <a
-            href={AUDIT_URL}
+            href="/quote?service=readiness-audit"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-5 inline-flex w-full justify-center rounded-lg bg-site-rust px-6 py-4 text-[15px] font-semibold text-site-cream transition-opacity hover:opacity-90"
           >
-            Buy now - $500
+            Complete intake - quote the $500 audit first
           </a>
           <p className="mt-2 text-[11px] leading-relaxed text-site-greige">{CAVEAT}</p>
           <p className="mt-2 text-[10px] leading-relaxed text-site-greige">{STRIPE_DISCLOSURE}</p>

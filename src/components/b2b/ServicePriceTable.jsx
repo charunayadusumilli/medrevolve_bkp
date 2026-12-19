@@ -10,7 +10,7 @@ export default function ServicePriceTable({ label, rows }) {
           <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-site-greige">Service</span>
           <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-site-greige">Price</span>
           <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-site-greige">What it covers</span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-site-greige">Checkout</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-site-greige">Intake first</span>
         </div>
 
         {rows.map((row) => (
@@ -33,7 +33,7 @@ export default function ServicePriceTable({ label, rows }) {
                 </p>
               )}
             </div>
-            <PayButtons payments={row.payments} />
+            <PayButtons payments={row.payments} serviceSlug={row.slug} />
           </div>
         ))}
       </div>
