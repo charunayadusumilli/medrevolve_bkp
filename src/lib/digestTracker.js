@@ -11,12 +11,24 @@ const LAST_SENT_KEY = 'mr_digest_last_sent';
 const INTERVAL_MS = 5 * 60 * 1000; // 5 minutes (was 30)
 const NOTIFY_EMAIL = 'rned@medrevolve.com';
 
+// Analytics allowlist: never store/email personal data or PHI from events.
+const SAFE_KEYS = ['page','path','action','location','platform','interest_type','primary_interest','service_interest','segment','source_channel','source_platform','utm_source','utm_medium','utm_campaign','conversion_type'];
+export function sanitizeAnalyticsData(data = {}) {
+  const out = {};
+  for (const key of SAFE_KEYS) {
+    const v = data?.[key];
+    if (typeof v === 'string' && !v.includes('@')) out[key] = v.split(/[?#]/)[0].slice(0, 120);
+    else if (typeof v === 'number' || typeof v === 'boolean') out[key] = v;
+  }
+  return out;
+}
+
 export function trackDigestEvent(type, data) {
   try {
     const events = getStoredEvents();
     events.push({
-      type,
-      data,
+      type: String(type || '').slice(0, 80),
+      data: sanitizeAnalyticsData(data),
       timestamp: new Date().toISOString(),
     });
     localStorage.setItem(STORAGE_KEY, JSON.stringify(events));
