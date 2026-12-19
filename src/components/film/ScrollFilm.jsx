@@ -198,7 +198,7 @@ export default function ScrollFilm({ variant = 'consumer' }) {
             <CircleLink dark onClick={() => login('/portal/patient')}>Sign in</CircleLink>
           </>)}
         </div>
-        <p className="mt-8 text-[12px] font-light tracking-wide text-[#f3efe4]/50">{partner ? 'Your patients see your brand. MedRevolve runs behind the storefront.' : 'Account first. Nothing is charged before a clinician approves.'}</p>
+        <p className="mt-8 text-[12px] font-light tracking-wide text-[#f3efe4]/50">{partner ? 'Your patients see your brand. Your B2B portal owns the customers, services and record behind it.' : 'Account first. Nothing is charged before a clinician approves.'}</p>
         <button type="button" onClick={() => goTo(worlds[0].id)} aria-label="Scroll to the first chapter" className="mt-16 grid h-14 w-14 place-items-center rounded-full border border-[#f3efe4]/35 text-[#f3efe4]/80 transition-colors duration-500 hover:border-[#f3efe4]/80">
           <ArrowDown className="h-5 w-5 animate-bounce" strokeWidth={1} />
         </button>
@@ -329,12 +329,20 @@ export default function ScrollFilm({ variant = 'consumer' }) {
             <CircleLink href={BOOKING_URL} dark>Book a demo</CircleLink>
             <CircleLink to="/quote" dark>Get a quote</CircleLink>
             <CircleLink to="/Contact" dark>Contact</CircleLink>
+            {WHATSAPP_URL && <CircleLink href={WHATSAPP_URL} dark>WhatsApp</CircleLink>}
           </>) : (<>
             <CircleLink dark onClick={() => login('/portal/patient')}>Create your account</CircleLink>
             <CircleLink to="/shop" dark>Shop care</CircleLink>
             <CircleLink to="/PatientPortal" dark>Patient portal</CircleLink>
           </>)}
         </div>
+        {partner && (
+          <div className="mt-14 flex flex-wrap gap-x-10 gap-y-3 border-t border-[#f3efe4]/25 pt-8 text-[13px] font-light text-[#f3efe4]/70">
+            <a href={PHONE_TEL} className="inline-flex items-center gap-2 transition-colors duration-500 hover:text-white"><Phone className="h-4 w-4" strokeWidth={1.25} />{PHONE_DISPLAY}</a>
+            <a href={`mailto:${EMAIL_SUPPORT}`} className="inline-flex items-center gap-2 transition-colors duration-500 hover:text-white"><Mail className="h-4 w-4" strokeWidth={1.25} />{EMAIL_SUPPORT}</a>
+            <span className="inline-flex items-center gap-2"><MessageCircle className="h-4 w-4" strokeWidth={1.25} />Nova answers around the clock; people Mon–Fri, 9 AM–5 PM ET</span>
+          </div>
+        )}
       </Chapter>
     </div>
   );
