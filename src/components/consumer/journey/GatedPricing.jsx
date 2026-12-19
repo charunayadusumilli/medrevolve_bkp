@@ -36,7 +36,7 @@ export default function GatedPricing({ lane }) {
         <p className="mt-8 max-w-3xl border-t border-site-line pt-4 text-[11px] leading-relaxed text-site-greige">
           Compounded medications are not FDA-approved. The FDA does not review them for safety, effectiveness or
           quality. A clinician may prescribe one only when it is appropriate for you and permitted by law. Your cash price is confirmed before you start. It
-          shown apply only where listed and exclude taxes.
+          excludes taxes.
         </p>
       </div>
     </section>
