@@ -56,16 +56,23 @@ export default function TrafficOverview() {
   const pageViews = events.filter((e) => e.event_type === 'page_view');
   const ctaClicks = events.filter((e) => e.event_type === 'cta_click');
   const checkouts = events.filter((e) => e.event_type === 'checkout_start');
-  const leads = events.filter((e) => e.event_type === 'referral' || e.event_type === 'form_submit');
+  const leads = events.filter((e) => ['referral','form_submit','lead'].includes(e.event_type));
+  const conversions = events.filter((e) => ['subscribe','signup','lead'].includes(e.event_type));
+  const sessions = new Set(events.map((e) => e.session_id).filter(Boolean)).size;
 
-  const bySource = groupCounts(pageViews, (e) => e.utm_source || e.ref_code);
+  const platformOf = (e) => e.last_source_platform || e.source_platform || e.utm_source || e.ref_code || 'direct';
+  const bySource = groupCounts(pageViews, platformOf);
+  const byChannel = groupCounts(pageViews, (e) => e.last_source_channel || e.source_channel || 'direct');
   const byCampaign = groupCounts(pageViews, (e) => e.utm_campaign);
-  const byCtaSource = groupCounts(ctaClicks, (e) => e.utm_source || e.ref_code);
+  const byConversionSource = groupCounts(conversions, (e) => `${e.event_type} · ${platformOf(e)}`);
+  const bySegment = groupCounts(pageViews, (e) => e.segment_interest || e.why || 'general');
+  const byLanding = groupCounts(pageViews, (e) => e.landing_page || e.page_path);
+  const byCtaSource = groupCounts(ctaClicks, platformOf);
 
   const servicesBySource = new Map();
   ctaClicks.forEach((event) => {
     if (!event.service_interest) return;
-    const source = event.utm_source || event.ref_code || 'direct';
+    const source = platformOf(event);
     if (!servicesBySource.has(source)) servicesBySource.set(source, new Map());
     const inner = servicesBySource.get(source);
     inner.set(event.service_interest, (inner.get(event.service_interest) || 0) + 1);
@@ -76,6 +83,8 @@ export default function TrafficOverview() {
     { label: 'CTA clicks', value: ctaClicks.length, icon: MousePointerClick },
     { label: 'Checkout starts', value: checkouts.length, icon: ShoppingCart },
     { label: 'Forms / referrals', value: leads.length, icon: Target },
+    { label: 'Sessions', value: sessions, icon: Globe },
+    { label: 'Subscribe/signup/lead', value: conversions.length, icon: Target },
   ];
 
   return (
