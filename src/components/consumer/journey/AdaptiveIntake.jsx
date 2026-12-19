@@ -1,8 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import RingProgress from '@/components/consumer/film/RingProgress';
-import CircleArrow from '@/components/consumer/film/CircleArrow';
+import { ArrowRight } from 'lucide-react';
 
 /**
  * Adaptive intake: one question per screen, options driven by the lane.
@@ -15,14 +15,18 @@ export default function AdaptiveIntake({ lane }) {
   const [saving, setSaving] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState('');
+  const [hint, setHint] = useState('');
+
+  useEffect(() => { setIndex(0); setAnswers({}); setDone(false); setError(''); setHint(''); }, [lane.slug]);
 
   const current = questions[index];
   const value = answers[current?.id] ?? '';
   const answered = current?.type === 'scale' ? value !== '' : String(value).trim().length > 0;
-  const set = (v) => setAnswers((a) => ({ ...a, [current.id]: v }));
+  const set = (v) => { setHint(''); setAnswers((a) => ({ ...a, [current.id]: v })); };
 
   const next = async () => {
-    if (!answered) return;
+    if (!answered) { setHint(current.type === 'text' ? 'Please type an answer to continue.' : 'Please choose an answer to continue.'); return; }
+    setHint('');
     if (index < questions.length - 1) {
       setIndex(index + 1);
       return;
@@ -76,7 +80,7 @@ export default function AdaptiveIntake({ lane }) {
   }
 
   return (
-    <div className="border-t border-site-line pt-8">
+    <div className="relative z-10 border-t border-site-line pb-28 pt-8 sm:pb-10">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <RingProgress value={(index + 1) / questions.length} size={44} label={String(index + 1)} />
@@ -87,7 +91,7 @@ export default function AdaptiveIntake({ lane }) {
         <span className="text-[11px] text-site-greige">Nothing is charged here</span>
       </div>
 
-      <h3 className="mt-6 max-w-lg font-display text-[26px] font-light leading-[1.08] tracking-tight text-site-moss sm:text-[34px]">
+      <h3 data-intake-focus tabIndex={-1} className="mt-6 max-w-lg font-display outline-none text-[26px] font-light leading-[1.08] tracking-tight text-site-moss sm:text-[34px]">
         {current.label}
       </h3>
       {current.note && <p className="mt-2 max-w-md text-[12.5px] leading-relaxed text-site-greige">{current.note}</p>}
@@ -101,7 +105,7 @@ export default function AdaptiveIntake({ lane }) {
                 type="button"
                 aria-pressed={value === o}
                 onClick={() => set(o)}
-                className={`flex w-full items-center gap-3 border-b border-site-line py-3 text-left text-[14px] transition-colors ${
+                className={`flex min-h-[52px] w-full items-center gap-3 border-b border-site-line py-3 text-left text-[14px] transition-colors ${
                   value === o ? 'font-semibold text-site-moss' : 'text-site-greige hover:text-site-moss'
                 }`}
               >
@@ -139,6 +143,7 @@ export default function AdaptiveIntake({ lane }) {
             type={current.id === 'email' ? 'email' : 'text'}
             value={value}
             onChange={(e) => set(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); next(); } }}
             aria-label={current.label}
             placeholder={current.id === 'email' ? 'you@example.com' : 'Type your answer'}
             className="w-full border-b border-site-line bg-transparent pb-2 text-[15px] text-site-moss outline-none transition-colors focus:border-site-rust"
