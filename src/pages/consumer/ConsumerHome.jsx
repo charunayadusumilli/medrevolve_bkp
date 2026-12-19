@@ -1,10 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import JourneyLanding from '@/components/consumer/journey/JourneyLanding';
-import CategorySections from '@/components/consumer/care/CategorySections';
+import ScrollFilm from '@/components/film/ScrollFilm';
 import CareProducts from '@/components/consumer/care/CareProducts';
-import MomentCards from '@/components/consumer/care/MomentCards';
-import HowItWorks from '@/components/consumer/care/HowItWorks';
 import GoalPicker from '@/components/consumer/care/GoalPicker';
 import { CARE, captureAttribution, TRADEMARK_NOTE, LABEL_LINKS } from '@/lib/consumer/care';
 import { applyStoreSeo } from '@/lib/storefront/seo';
@@ -36,38 +33,40 @@ export default function ConsumerHome() {
 
   return (
     <>
-      <JourneyLanding />
-      <MomentCards />
-      <CategorySections />
+      <ScrollFilm variant="consumer" />
 
-      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-        <h2 className="font-display text-[32px] tracking-tight text-site-moss sm:text-[40px]">Weight care and cash prices</h2>
-        <p className="mb-8 mt-2 text-[13px] text-site-greige">A clinician decides what, if anything, is prescribed.</p>
-        <CareProducts care={CARE[0]} />
-        <p className="mt-6 max-w-3xl text-[12px] leading-relaxed text-site-greige">
-          <strong>Important safety information.</strong> {CARE[0].safety} Prescribing information:{' '}
-          {LABEL_LINKS.map((l) => (
-            <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer" className="mr-3 underline">{l.name}</a>
-          ))}
-          {TRADEMARK_NOTE}
-        </p>
+      <section className="bg-[#f7f3e9] text-[#22302a]">
+        <div className="mx-auto max-w-7xl px-6 py-24 sm:px-10 lg:px-16 lg:py-32">
+          <p className="flex items-center gap-4 text-[10px] font-medium uppercase tracking-[0.34em] text-[#22302a]/55"><span className="h-px w-12 bg-[#22302a]/35" />Weight care · Cash prices</p>
+          <h2 className="mt-8 max-w-3xl font-display text-[44px] font-light leading-[1.02] tracking-[-0.02em] sm:text-[64px]">Prices, in the open.</h2>
+          <p className="mb-12 mt-5 text-[15px] font-light text-[#22302a]/65">A clinician decides what, if anything, is prescribed.</p>
+          <CareProducts care={CARE[0]} />
+          <p className="mt-10 max-w-3xl border-t border-[#22302a]/15 pt-6 text-[12px] font-light leading-relaxed text-[#22302a]/60">
+            <strong className="font-medium">Important safety information.</strong> {CARE[0].safety} Prescribing information:{' '}
+            {LABEL_LINKS.map((l) => (
+              <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer" className="mr-3 underline underline-offset-4">{l.name}</a>
+            ))}
+            {TRADEMARK_NOTE}
+          </p>
+        </div>
       </section>
 
-      <HowItWorks />
-
-      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 md:py-20">
-        <h2 className="font-display text-[32px] tracking-tight text-site-moss sm:text-[40px]">What you can count on</h2>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {COUNT_ON.map((c) => (
-            <div key={c.title} className="rounded-2xl border border-site-line p-6">
-              <p className="text-[17px] font-semibold text-site-moss">{c.title}</p>
-              <p className="mt-2 text-[14px] leading-relaxed text-site-greige">{c.body}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link to="/PatientPortal" className="rounded-full border border-site-moss px-6 py-3 text-[13px] font-semibold text-site-moss">Open your patient portal</Link>
-          <Link to="/patient-faq" className="rounded-full border border-site-line px-6 py-3 text-[13px] font-semibold text-site-moss">Read the FAQ</Link>
+      <section className="bg-[#f7f3e9] text-[#22302a]">
+        <div className="mx-auto max-w-7xl px-6 pb-24 sm:px-10 lg:px-16 lg:pb-32">
+          <h2 className="font-display text-[40px] font-light leading-tight tracking-[-0.02em] sm:text-[56px]">What you can count on</h2>
+          <div className="mt-12">
+            {COUNT_ON.map((c, i) => (
+              <div key={c.title} className="grid gap-2 border-t border-[#22302a]/15 py-7 last:border-b sm:grid-cols-[5rem_1fr_1fr] sm:items-baseline">
+                <span className="font-display text-[20px] font-light italic text-[#9a6b3f]">{String(i + 1).padStart(2, '0')}</span>
+                <p className="text-[17px] font-normal">{c.title}</p>
+                <p className="text-[14px] font-light leading-relaxed text-[#22302a]/65">{c.body}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link to="/PatientPortal" className="rounded-full border border-[#22302a]/40 px-6 py-3 text-[13px] font-medium transition-colors duration-500 hover:border-[#22302a]">Open your patient portal</Link>
+            <Link to="/patient-faq" className="rounded-full border border-[#22302a]/25 px-6 py-3 text-[13px] font-medium transition-colors duration-500 hover:border-[#22302a]">Read the FAQ</Link>
+          </div>
         </div>
       </section>
 
