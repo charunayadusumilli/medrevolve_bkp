@@ -112,7 +112,7 @@ export default function PartnerLayout({ children }) {
         <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 md:py-16">
           <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
             <div>
-              <p className="font-display text-[24px]">MedRevolve</p>
+              <p className="font-display text-[24px]">MedRevolve Corporation</p>
               <p className="mt-3 max-w-sm text-[13px] leading-relaxed text-site-greige">
                 White-label telehealth infrastructure: clinical, pharmacy, compliance and payments under
                 your brand.

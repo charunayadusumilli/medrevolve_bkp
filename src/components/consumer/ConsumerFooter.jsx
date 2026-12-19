@@ -14,7 +14,7 @@ export default function ConsumerFooter() {
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 md:py-20">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="font-display text-[24px] text-site-moss">MedRevolve</p>
+            <p className="font-display text-[24px] text-site-moss">MedRevolve Corporation</p>
             <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-site-greige">
               Licensed providers, real prescriptions, delivered. Telehealth care for weight, hormones,
               skin, hair and everyday health.
@@ -43,7 +43,7 @@ export default function ConsumerFooter() {
               <li><Link to="/Contact" className="hover:text-site-rust">Contact</Link></li>
               <li><Link to="/choose" className="hover:text-site-rust">Who we help</Link></li>
               <li><Link to="/message" className="hover:text-site-rust">Secure message</Link></li>
-              <li><Link to="/ask" className="hover:text-site-rust">Ask a question</Link></li>
+              <li><Link to="/ask" className="hover:text-site-rust">Ask Nova</Link></li><li><Link to="/portal/patient" className="hover:text-site-rust">Sign up</Link></li>
               <li><Link to="/PatientPortal" className="hover:text-site-rust">Your portal</Link></li>
               <li><Link to="/Privacy" className="hover:text-site-rust">Privacy</Link></li>
               <li><Link to="/HIPAANotice" className="hover:text-site-rust">Privacy practices</Link></li>
