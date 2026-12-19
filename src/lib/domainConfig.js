@@ -1,40 +1,18 @@
-/**
- * MedRevolve Domain Configuration
- * ─────────────────────────────────────────────────────────────────────────────
- * ACTIVE DOMAINS:
- *   medrevolve.com      → B2B  — public white-label telehealth infrastructure site
- *   medrevolveb2b.com   → B2B  — white-label telehealth infrastructure
- *   app.medrevolve.com  → APP  — patient app (intake, shop, cart, portal)
- *   admin.medrevolve.com→ ADMIN
- *
- * INACTIVE (DOWN):
- *   medrevolvewater.com → DOWN — blank page, no content
- *   medrevolveruo.com   → DOWN — blank page, no content
- * ─────────────────────────────────────────────────────────────────────────────
+/** MedRevolve Corporation domain configuration.
+ * medrevolve.com (+ app./www.) = APP, the patient / consumer site.
+ * medrevolveb2b.com (+ www./b2b.) = B2B, the clinic / operator site.
+ * medrevolveruo.com = DOWN: research-use catalog discontinued, sunset notice only.
+ * Preview / localhost = APP (consumer film is the builder preview).
  */
-
-export function detectDomain() {
-  const h = window.location.hostname.toLowerCase();
-  // medrevolve.com + app.medrevolve.com → telehealth storefront (consumer)
-  if (h === 'medrevolve.com' || h === 'www.medrevolve.com' || h === 'app.medrevolve.com') return 'APP';
+export function detectDomain(hostname) {
+  const h = String(hostname || window.location.hostname || '').toLowerCase();
+  if (h === 'medrevolveruo.com' || h.endsWith('.medrevolveruo.com')) return 'DOWN';
+  if (h === 'medrevolveb2b.com' || h.endsWith('.medrevolveb2b.com') || h.startsWith('b2b.')) return 'B2B';
   if (h === 'admin.medrevolve.com') return 'ADMIN';
-  // Public sites — white-label telehealth infrastructure (B2B)
-  if (h === 'medrevolve.com' || h === 'www.medrevolve.com') return 'B2B';
-  if (h === 'medrevolveb2b.com' || h === 'www.medrevolveb2b.com') return 'B2B';
-  // Dev / preview environment — the B2B platform site is the primary public site
-  const isDevEnv = h === 'localhost' || h.includes('base44') || h.includes('127.0.0.1');
-  if (isDevEnv) return 'APP';
-  return 'DOWN';
+  return 'APP';
 }
-
-export const BRAND = {
-  name: 'MedRevolve',
-  logoText: 'MR',
-};
-
-// Kept for backward compatibility with admin components
+export const BRAND = { name: 'MedRevolve Corporation', logoText: 'MR' };
 export const PAGE_DOMAIN_MAP = {};
 export const FUNCTION_DOMAIN_MAP = { DTC: [], B2B: [], ADMIN: [] };
 export const NAV_CONFIG = { DTC: [], B2B: [], DEV: [] };
-
 export default { detectDomain, BRAND, PAGE_DOMAIN_MAP, FUNCTION_DOMAIN_MAP, NAV_CONFIG };
