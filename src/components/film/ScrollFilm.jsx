@@ -223,6 +223,34 @@ export default function ScrollFilm({ variant = 'consumer' }) {
         </Chapter>
       ))}
 
+      {partner && (
+        <Chapter id="operations" registerRef={registerRef} bg="linear-gradient(165deg,#f7f3e9 0%,#eee6d4 58%,#e2d5ba 100%)" orb="rgba(201,164,106,.30)" word="One record">
+          <Eyebrow>06 — Operations · One record</Eyebrow>
+          <h2 className="mt-10 max-w-5xl font-display text-[13vw] font-light leading-[0.98] tracking-[-0.03em] sm:text-[8vw] lg:text-[6rem]">The B2B portal owns<br /><em className="font-light italic text-[#9a6b3f]">customers &amp; services.</em></h2>
+          <p className="mt-10 max-w-2xl text-[16px] font-light leading-relaxed text-[#22302a]/70 sm:text-[18px]">Patient intake that begins on medrevolve.com flows back into B2B operations — the same services your customers use on the consumer side, run from one place. Intake, clinician review, pharmacy, payments and messages stay on a single unified record, so a journey can pause and resume without starting over.</p>
+          <ol className="mt-14 grid gap-4 md:grid-cols-4">
+            {[
+              ['medrevolve.com', 'Patient starts intake under your brand and service.'],
+              ['B2B operations', 'Customer and service land in your portal, ready to work.'],
+              ['Clinicians · Pharmacy · Payments', 'Review, fulfilment and billing read the same record.'],
+              ['Resume anywhere', 'Patient or team picks the journey up where it left off.'],
+            ].map(([title, body], i) => (
+              <li key={title} className="group rounded-[1.4rem] border border-white/50 bg-white/35 p-6 backdrop-blur-md transition-all duration-700 hover:-translate-y-2 hover:bg-white/55 hover:shadow-[0_24px_60px_rgba(34,48,42,0.16)]">
+                <span className="grid h-10 w-10 place-items-center rounded-full border border-[#22302a]/30 font-display text-[13px] italic transition-transform duration-700 group-hover:rotate-[360deg]">0{i + 1}</span>
+                <p className="mt-10 font-display text-[24px] font-light leading-tight">{title}</p>
+                <p className="mt-3 text-[13px] font-light leading-relaxed text-[#22302a]/65">{body}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-12 flex flex-wrap gap-3">
+            <CircleLink solid onClick={() => login('/portal/clinic')}>Open the B2B portal</CircleLink>
+            <CircleLink to="/services">Services you can run</CircleLink>
+            <a href="https://medrevolve.com" className="inline-flex items-center rounded-full px-4 py-3 text-[13px] font-medium underline underline-offset-8 transition-colors duration-500 hover:text-[#9a6b3f]">See the consumer side</a>
+          </div>
+        </Chapter>
+      )}
+
+      {!partner && (<>
       <Chapter id="clinician" registerRef={registerRef} bg="linear-gradient(165deg,#f7f3e9 0%,#f1eadb 60%,#e9dfc9 100%)" orb="rgba(201,164,106,.28)" word="Clinician">
         <Eyebrow>{partner ? 'How a launch moves' : 'How it works'}</Eyebrow>
         <h2 className="mt-10 max-w-4xl font-display text-[13vw] font-light leading-[0.98] tracking-[-0.03em] sm:text-[8vw] lg:text-[6.5rem]">{partner ? 'Seven days, five quiet moves.' : 'A clinician decides.'}</h2>
