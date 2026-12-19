@@ -72,7 +72,7 @@ export default function BuyBox({ product }) {
         <p className="text-[34px] font-display leading-none">
           {hidePrice ? 'Cash price confirmed before you start' : money(brandCash ? Number(product.price) : unitPrice)}
           <span className="font-body text-base text-sf-muted">
-            {research
+            {hidePrice ? '' : research
               ? ' per vial'
               : brandCash || purchaseType === 'subscription'
                 ? '/mo'
