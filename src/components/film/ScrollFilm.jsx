@@ -32,6 +32,20 @@ const PARTNER_WORLDS = [
   { id: 'compliance', kicker: '05 — Compliance', word: 'Compliance', title: 'Watched, so you can build.', body: 'Claims, privacy, prescribing and advertising audits, with announcements in one inbox.', to: '/services', cta: 'See compliance monitoring', bg: 'linear-gradient(160deg,#202b25 0%,#16211c 60%,#101915 100%)', dark: true, orb: 'rgba(214,178,122,.28)' },
 ];
 
+// Mood-board tiles: the division, pinned up as swatches rather than listed as features.
+const TILES = {
+  storefront: ['Your domain', 'Program pages', 'Intake', 'Checkout', 'Patient portal'],
+  providers: ['Licensed by state', 'Intake review', 'Consults', 'Prescribing', 'Follow-up'],
+  pharmacy: ['503A partners', 'Quality checks', 'Shipping', 'Tracking', 'Refills'],
+  payments: ['Merchant account', 'Subscriptions', 'Refill billing', 'Payouts', 'Backup processor'],
+  compliance: ['Claims', 'Privacy', 'Prescribing', 'Advertising', 'Audit inbox'],
+  weight: ['Eligibility', 'Cash prices', 'Provider review', 'Delivery', 'Follow-up'],
+  women: ['Your history', 'Labs', 'Skin & hair', 'Hormones', 'Clinician plan'],
+  men: ['Private intake', 'Lab panel', 'Hair', 'Hormones', 'Follow-up'],
+  longevity: ['Baseline labs', 'Metabolic panel', 'Interpretation', 'Plan', 'Retest'],
+  'skin-hair': ['History first', 'Tretinoin', 'Hair options', 'Review', 'Adjust'],
+};
+
 const STEPS = [
   ['Intake', 'A short questionnaire, at your pace.'],
   ['Labs or exam', 'Only where it changes the decision, or your state requires it.'],
