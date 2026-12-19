@@ -17,7 +17,7 @@ import { BOOKING_URL, EMAIL_SUPPORT, PHONE_DISPLAY, PHONE_SMS, PHONE_TEL, WHATSA
 const RESUME_KEY = 'mr-film-resume-v1';
 
 const CONSUMER_WORLDS = [
-  { id: 'weight', kicker: '01 — Weight care', word: 'Weight', title: 'Weight care, led by a clinician.', body: 'Online eligibility, provider review, and cash prices listed before you start. Nothing is prescribed because you asked or paid for it.', to: '/care/weight-loss', cta: 'Explore weight care', bg: 'linear-gradient(160deg,#eef0e4 0%,#dfe5d2 55%,#cbd6bd 100%)', dark: false, orb: 'rgba(122,143,105,.35)' },
+  { id: 'weight', kicker: '01 — Weight care', word: 'Weight', title: 'Weight care, led by a clinician.', body: 'Online eligibility, provider review, and your cash price confirmed before you start. Nothing is prescribed because you asked or paid for it.', to: '/care/weight-loss', cta: 'Explore weight care', bg: 'linear-gradient(160deg,#eef0e4 0%,#dfe5d2 55%,#cbd6bd 100%)', dark: false, orb: 'rgba(122,143,105,.35)' },
   { id: 'women', kicker: "02 — Women's health", word: 'Women', title: 'Care built around your history.', body: 'Weight, skin, hair and hormone support, shaped by your labs and your clinician — not a one-size plan.', to: '/care/womens-health', cta: "Explore women's health", bg: 'linear-gradient(160deg,#f6ece5 0%,#eeddcf 55%,#e2c9b8 100%)', dark: false, orb: 'rgba(183,128,96,.32)' },
   { id: 'men', kicker: "03 — Men's health", word: 'Men', title: 'Private care, without the waiting room.', body: 'Erections, hair and hormones. A hormone lab panel comes before any testosterone decision.', to: '/care/mens-health', cta: "Explore men's health", bg: 'linear-gradient(160deg,#e7ecec 0%,#cfdbda 55%,#aec2c0 100%)', dark: false, orb: 'rgba(84,116,116,.32)' },
   { id: 'longevity', kicker: '04 — Longevity', word: 'Longevity', title: 'Know your numbers first.', body: 'Baseline and metabolic panels, interpreted by a clinician, before any wellness prescription.', to: '/care/longevity', cta: 'Explore longevity', bg: 'linear-gradient(160deg,#f2ecd9 0%,#e7dcba 55%,#d8c892 100%)', dark: false, orb: 'rgba(166,139,60,.30)' },
@@ -39,7 +39,7 @@ const TILES = {
   pharmacy: ['503A partners', 'Quality checks', 'Shipping', 'Tracking', 'Refills'],
   payments: ['Merchant account', 'Subscriptions', 'Refill billing', 'Payouts', 'Backup processor'],
   compliance: ['Claims', 'Privacy', 'Prescribing', 'Advertising', 'Audit inbox'],
-  weight: ['Eligibility', 'Cash prices', 'Provider review', 'Delivery', 'Follow-up'],
+  weight: ['Eligibility', 'Confirmed price', 'Provider review', 'Delivery', 'Follow-up'],
   women: ['Your history', 'Labs', 'Skin & hair', 'Hormones', 'Clinician plan'],
   men: ['Private intake', 'Lab panel', 'Hair', 'Hormones', 'Follow-up'],
   longevity: ['Baseline labs', 'Metabolic panel', 'Interpretation', 'Plan', 'Retest'],
@@ -123,7 +123,7 @@ export default function ScrollFilm({ variant = 'consumer' }) {
   const worlds = partner ? PARTNER_WORLDS : CONSUMER_WORLDS;
   const chapters = partner
     ? ['opening', ...worlds.map((w) => w.id), 'operations', 'contact']
-    : ['opening', ...worlds.map((w) => w.id), 'clinician', 'nova', 'resume', 'closing'];
+    : ['opening', ...worlds.map((w) => w.id), 'clinician', 'nova', 'closing'];
   const refs = useRef({});
   const [active, setActive] = useState('opening');
   const [progress, setProgress] = useState(0);
@@ -187,7 +187,7 @@ export default function ScrollFilm({ variant = 'consumer' }) {
         <p className="mt-10 max-w-xl text-[16px] font-light leading-relaxed text-[#f3efe4]/70 sm:text-[18px]">
           {partner
             ? 'A white-label telehealth platform — storefront, licensed providers, 503A pharmacy, payments and compliance — scoped under your name, with licensing, signed partners and state coverage confirmed before launch.'
-            : 'Care that starts with a clinician, not a checkout. Intake, any required testing, a licensed provider review, and delivery only if treatment is right for you.'}
+            : 'Sign up and complete your assessment. A licensed clinician reviews it and decides if treatment is appropriate. Your cash price is confirmed before you start, and nothing is charged before a clinician approves.'}
         </p>
         <div className="mt-12 flex flex-wrap items-center gap-4">
           {partner ? (<>
@@ -227,13 +227,13 @@ export default function ScrollFilm({ variant = 'consumer' }) {
         <Chapter id="operations" registerRef={registerRef} bg="linear-gradient(165deg,#f7f3e9 0%,#eee6d4 58%,#e2d5ba 100%)" orb="rgba(201,164,106,.30)" word="One record">
           <Eyebrow>06 — Operations · One record</Eyebrow>
           <h2 className="mt-10 max-w-5xl font-display text-[13vw] font-light leading-[0.98] tracking-[-0.03em] sm:text-[8vw] lg:text-[6rem]">The B2B portal owns<br /><em className="font-light italic text-[#9a6b3f]">customers &amp; services.</em></h2>
-          <p className="mt-10 max-w-2xl text-[16px] font-light leading-relaxed text-[#22302a]/70 sm:text-[18px]">Patient intake that begins on medrevolve.com flows back into B2B operations — the same services your customers use on the consumer side, run from one place. Intake, clinician review, pharmacy, payments and messages stay on a single unified record, so a journey can pause and resume without starting over.</p>
+          <p className="mt-10 max-w-2xl text-[16px] font-light leading-relaxed text-[#22302a]/70 sm:text-[18px]">Patient intake that begins on medrevolve.com flows back into B2B operations — the same services your customers use on the consumer side, run from one place. Intake, clinician review, pharmacy, payments and messages stay on a single unified record, so signed-in teams work from one continuous portal record.</p>
           <ol className="mt-14 grid gap-4 md:grid-cols-4">
             {[
               ['medrevolve.com', 'Patient starts intake under your brand and service.'],
               ['B2B operations', 'Customer and service land in your portal, ready to work.'],
               ['Clinicians · Pharmacy · Payments', 'Review, fulfilment and billing read the same record.'],
-              ['Resume anywhere', 'Patient or team picks the journey up where it left off.'],
+              ['One signed-in record', 'Your signed-in team works from the same continuous portal record.'],
             ].map(([title, body], i) => (
               <li key={title} className="group rounded-[1.4rem] border border-white/50 bg-white/35 p-6 backdrop-blur-md transition-all duration-700 hover:-translate-y-2 hover:bg-white/55 hover:shadow-[0_24px_60px_rgba(34,48,42,0.16)]">
                 <span className="grid h-10 w-10 place-items-center rounded-full border border-[#22302a]/30 font-display text-[13px] italic transition-transform duration-700 group-hover:rotate-[360deg]">0{i + 1}</span>
@@ -285,23 +285,23 @@ export default function ScrollFilm({ variant = 'consumer' }) {
 
       </>)}
 
-      <Chapter id={partner ? 'contact' : 'closing'} registerRef={registerRef} dark bg="linear-gradient(165deg,#14201a 0%,#0e1713 70%,#0a120e 100%)" orb="rgba(201,164,106,.26)" word={partner ? 'Contact' : 'Begin'}>
-        <Eyebrow dark>{partner ? '07 — Contact' : 'Prices before you start'}</Eyebrow>
+      <Chapter id={partner ? 'contact' : 'closing'} registerRef={registerRef} dark bg="linear-gradient(165deg,#14201a 0%,#0e1713 70%,#0a120e 100%)" orb="rgba(201,164,106,.26)" word={partner ? 'Contact' : 'Start'}>
+        <Eyebrow dark>{partner ? '07 — Contact · $4,999 complete package' : 'Start with an assessment'}</Eyebrow>
         <h2 className="mt-10 max-w-5xl font-display text-[14vw] font-light leading-[0.95] tracking-[-0.03em] sm:text-[9vw] lg:text-[7.5rem]">
-          {partner ? <>Begin<br /><em className="font-light italic text-[#d8c49a]">under your name.</em></> : <>Begin<br /><em className="font-light italic text-[#d8c49a]">with a clinician.</em></>}
+          {partner ? <>Begin<br /><em className="font-light italic text-[#d8c49a]">under your name.</em></> : <>Sign up and complete<br /><em className="font-light italic text-[#d8c49a]">your assessment.</em></>}
         </h2>
         <p className="mt-10 max-w-xl text-[16px] font-light leading-relaxed text-[#f3efe4]/70 sm:text-[18px]">
-          {partner ? 'Book a twenty-minute demo, or get a setup quote for your clinic, med spa, pharmacy or brand.' : 'Cash prices are listed on every program page. A clinician decides what, if anything, is prescribed.'}
+          {partner ? 'The complete package is $4,999. Book a twenty-minute demo, or see pricing for your clinic, med spa, pharmacy or brand.' : 'Create your account and complete your intake assessment. A licensed clinician reviews it and decides if treatment is appropriate. Your cash price is confirmed before you start, and nothing is charged before a clinician approves.'}
         </p>
         <div className="mt-12 flex flex-wrap gap-3">
           {partner ? (<>
             <CircleLink href={BOOKING_URL} dark>Book a demo</CircleLink>
-            <CircleLink to="/quote" dark>Get a quote</CircleLink>
+            <CircleLink to="/pricing" dark>See pricing</CircleLink>
             <CircleLink to="/Contact" dark>Contact</CircleLink>
             {WHATSAPP_URL && <CircleLink href={WHATSAPP_URL} dark>WhatsApp</CircleLink>}
           </>) : (<>
             <CircleLink dark to="/portal/patient">Sign up</CircleLink>
-            <CircleLink to="/shop" dark>Shop care</CircleLink>
+            <CircleLink to="/portal" dark>Sign in</CircleLink>
             <CircleLink to="/PatientPortal" dark>Patient portal</CircleLink>
           </>)}
         </div>
