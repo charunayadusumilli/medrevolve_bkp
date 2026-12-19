@@ -1,5 +1,9 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.6';
 
+const SAFE_KEYS = ['page','path','action','location','platform','interest_type','primary_interest','service_interest','segment','source_channel','source_platform','utm_source','utm_medium','utm_campaign','conversion_type','entity_name'];
+function sanitizeMetadata(m = {}) { const out = {}; for (const k of SAFE_KEYS) { const v = m?.[k]; if (typeof v === 'string' && !v.includes('@')) out[k] = v.split(/[?#]/)[0].slice(0, 120); else if (typeof v === 'number' || typeof v === 'boolean') out[k] = v; } return out; }
+function hostOnly(v) { try { return new URL(v).hostname.toLowerCase().replace(/^www\./, ''); } catch { return 'direct'; } }
+
 Deno.serve(async (req) => {
     try {
         const base44 = createClientFromRequest(req);
@@ -16,18 +20,7 @@ Deno.serve(async (req) => {
             }, { status: 400 });
         }
 
-        // Try to get current user (may fail during login flow)
-        let userEmail = null;
-        try {
-            const isAuth = await base44.auth.isAuthenticated();
-            if (isAuth) {
-                const user = await base44.auth.me();
-                userEmail = user?.email;
-            }
-        } catch {
-            // User not logged in or in login flow — safe to ignore
-        }
-
+        // Identity is never attached to analytics records.
         // Get session ID from cookie or generate
         const cookies = req.headers.get('cookie') || '';
         let sessionId = cookies.match(/session_id=([^;]+)/)?.[1];
@@ -37,19 +30,19 @@ Deno.serve(async (req) => {
         }
 
         // Get referrer and user agent
-        const referrer = req.headers.get('referer') || 'direct';
-        const userAgent = req.headers.get('user-agent') || 'unknown';
+        const referrer = hostOnly(req.headers.get('referer') || '');
+        const userAgent = 'redacted';
 
         // Create analytics record
         const analyticsRecord = await base44.asServiceRole.entities.Analytics.create({
             event_type: eventType,
             page_name: pageName,
             action: action || null,
-            user_email: userEmail,
+            user_email: null,
             session_id: sessionId,
             referrer: referrer,
             user_agent: userAgent,
-            metadata: metadata || {}
+            metadata: sanitizeMetadata(metadata || {})
         });
 
         // Send notifications for critical events

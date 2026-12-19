@@ -12,6 +12,10 @@ const ADMIN_EMAIL = Deno.env.get('ADMIN_EMAIL') || 'rned@medrevolve.com';
 
 const HIGH_VALUE_EVENTS = ['merchant_onboarding', 'booking', 'order', 'signup', 'consultation_booked', 'prescription_created'];
 
+const SAFE_KEYS = ['page','path','action','location','platform','interest_type','primary_interest','service_interest','segment','source_channel','source_platform','utm_source','utm_medium','utm_campaign','conversion_type','entity_name'];
+function sanitizeMetadata(m = {}) { const out = {}; for (const k of SAFE_KEYS) { const v = m?.[k]; if (typeof v === 'string' && !v.includes('@')) out[k] = v.split(/[?#]/)[0].slice(0, 120); else if (typeof v === 'number' || typeof v === 'boolean') out[k] = v; } return out; }
+function hostOnly(v) { try { return new URL(v).hostname.toLowerCase().replace(/^www\./, ''); } catch { return 'direct'; } }
+
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
@@ -22,7 +26,7 @@ Deno.serve(async (req) => {
     let pageName = body.pageName || body.page_name;
     let action = body.action;
     let metadata = body.metadata || {};
-    let userEmail = body.userEmail || body.user_email || null;
+    let userEmail = null;
     const severity = body.severity || 'info';
 
     // If this is an entity automation payload, build the event from it
@@ -30,8 +34,8 @@ Deno.serve(async (req) => {
       eventType = `entity_${body.event.type}`;
       pageName = body.event.entity_name;
       action = body.event.type;
-      metadata = { entity_id: body.event.entity_id, ...(body.data || {}) };
-      userEmail = body.data?.email || body.data?.patient_email || body.data?.created_by || null;
+      metadata = { entity_name: body.event.entity_name };
+      userEmail = null;
     }
 
     if (!eventType) {
@@ -39,20 +43,12 @@ Deno.serve(async (req) => {
     }
 
     // Get session/request context
-    const referrer = req.headers.get('referer') || 'server';
-    const userAgent = req.headers.get('user-agent') || 'unknown';
+    const referrer = hostOnly(req.headers.get('referer') || '');
+    const userAgent = 'redacted';
     const cookies = req.headers.get('cookie') || '';
     let sessionId = cookies.match(/mr_session=([^;]+)/)?.[1] || crypto.randomUUID();
 
-    // Try to enrich with auth user if not provided
-    if (!userEmail) {
-      try {
-        const isAuth = await base44.auth.isAuthenticated();
-        if (isAuth) {
-          const user = await base44.auth.me();
-          userEmail = user?.email;
-        }
-      } catch { /* public app — ignore */ }
+    // Identity is never attached to analytics records.
     }
 
     // Write analytics record
@@ -60,11 +56,11 @@ Deno.serve(async (req) => {
       event_type: eventType,
       page_name: pageName || 'unknown',
       action: action || null,
-      user_email: userEmail,
+      user_email: null,
       session_id: sessionId,
       referrer,
       user_agent: userAgent,
-      metadata,
+      metadata: sanitizeMetadata(metadata),
     });
 
     // Send immediate Gmail notification for high-value events
