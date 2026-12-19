@@ -2,6 +2,7 @@ import React, { createContext, useState, useContext, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
 import { appParams } from '@/lib/app-params';
 import { createAxiosClient } from '@base44/sdk/dist/utils/axios-client';
+import { captureAttribution, trackConversion, trackEvent } from '@/lib/tracking';
 
 const AuthContext = createContext();
 
@@ -92,6 +93,14 @@ export const AuthProvider = ({ children }) => {
       // Now check if the user is authenticated
       setIsLoadingAuth(true);
       const currentUser = await base44.auth.me();
+      // Returning from hosted signup/login: record the conversion once,
+      // with visitor source only (never the user's identity).
+      try {
+        if (window.sessionStorage.getItem('mr_auth_started_v2')) {
+          window.sessionStorage.removeItem('mr_auth_started_v2');
+          trackConversion('signup', { service_interest: 'account' });
+        }
+      } catch { /* ignore */ }
       setUser(currentUser);
       setIsAuthenticated(true);
       setIsLoadingAuth(false);
@@ -124,7 +133,9 @@ export const AuthProvider = ({ children }) => {
   };
 
   const navigateToLogin = () => {
-    // Use the SDK's redirectToLogin method
+    captureAttribution();
+    try { window.sessionStorage.setItem('mr_auth_started_v2', '1'); } catch { /* ignore */ }
+    trackEvent('conversion', { conversion_type: 'signup_start', service_interest: 'account' });
     base44.auth.redirectToLogin(window.location.href);
   };
 
