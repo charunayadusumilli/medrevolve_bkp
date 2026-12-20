@@ -16,7 +16,7 @@ Deno.serve(async (req) => {
         platform: 'instagram',
         content_type: 'ugc_video_script',
         prompt: `Create a 30-second UGC (User Generated Content) video script for MedRevolve telehealth platform. Include:
-        - Hook (0-3s): "I launched my own telehealth business in 7 days..."
+        - Hook (0-3s): "I started my telehealth business with intake and a scoped launch plan..."
         - Problem (3-10s): Launching healthcare alone means attorney time, engineering and credentialing
         - Solution (10-20s): MedRevolve white-label platform - compliance, providers, tech all included
         - CTA (20-30s): "Book a demo at medrevolve.com/ForBusiness or visit medrevolve.com to start YOUR business"
@@ -28,7 +28,7 @@ Deno.serve(async (req) => {
         platform: 'instagram',
         content_type: 'static_ad',
         prompt: `Create a high-converting static Instagram ad for MedRevolve targeting entrepreneurs. Include:
-        - Headline: "Start Your Own Telehealth Business in 7 Days"
+        - Headline: "Start Your Own Telehealth Business, Intake First"
         - Bullet points: ✅ HIPAA Compliant ✅ Licensed Providers ✅ pricing confirmed on a scoping call All-Inclusive
         - Strong CTA: "Book a demo at medrevolve.com/ForBusiness | medrevolve.com"
         - Visual description for designer (professional, medical, trustworthy)
