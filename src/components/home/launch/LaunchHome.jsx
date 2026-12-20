@@ -535,7 +535,7 @@ export default function LaunchHome() {
             <span className="eyebrow">One platform. A healthier business.</span>
             <h2>Book a free 20-minute call with your <em className="i">onboarding specialist.</em></h2>
             <p className="lead">Walk through the platform, your programs and your states. The Google Meet link arrives as soon as you book.</p>
-            <div className="hero-cta"><Book>Pick a time <span className="arrow">→</span></Book><a className="btn btn-ghost" href="#checklist">Start the checklist</a><a className="btn btn-ghost" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></div>
+            <div className="hero-cta"><Book>Pick a time <span className="arrow">→</span></Book><a className="btn btn-ghost" href="#checklist">Start the checklist</a>{WHATSAPP_URL && <a className="btn btn-ghost" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>}</div>
           </div>
           <div className="final-card">
             <div className="row"><span className="muted">Call</span><b>MedRevolve intro call</b></div>
