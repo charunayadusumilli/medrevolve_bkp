@@ -61,13 +61,7 @@ Deno.serve(async (req) => {
   </div>
 </div>`;
 
-    // Send Gmail notification (non-blocking)
-    base44.asServiceRole.functions.invoke('sendGmailNotification', {
-      to: ADMIN_EMAIL,
-      subject,
-      html,
-      event_type: isNew ? 'merchant_onboarding' : 'merchant_status_update',
-    }).catch(e => console.error('Gmail notification failed:', e.message));
+    // Admin alert: workflowNotifications (source/why/service, no PHI) on Partner create.
 
     // ── HubSpot sync ─────────────────────────────────────────────────────────
     if (data.email) {
