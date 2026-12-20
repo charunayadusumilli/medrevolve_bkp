@@ -56,6 +56,7 @@ export default function ConsumerFooter() {
 
           <div>
             <NewsletterForm />
+            {site.whatsapp && (
             <a
               href={site.whatsapp}
               target="_blank"
@@ -64,6 +65,7 @@ export default function ConsumerFooter() {
             >
               <MessageCircle className="h-4 w-4" /> Chat with us
             </a>
+            )}
           </div>
         </div>
 
