@@ -4,6 +4,7 @@ import { useSite } from '@/lib/siteContext';
 
 export default function WhatsAppFloat() {
   const site = useSite();
+  if (!site.whatsapp) return null;
 
   return (
     <a
