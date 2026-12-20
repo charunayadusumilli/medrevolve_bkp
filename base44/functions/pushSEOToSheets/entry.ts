@@ -75,22 +75,22 @@ const BLOG_PIPELINE = [
 ];
 
 const NEW_PAGES = [
-  ['/for-med-spas', 'For Med Spas', 'Add a GLP-1 Weight Loss Program to Your Med Spa — in 7 Days', 'med spa weight loss program', '3,600/mo', 'LIVE'],
+  ['/for-med-spas', 'For Med Spas', 'Add a GLP-1 Weight Loss Program to Your Med Spa — Intake First', 'med spa weight loss program', '3,600/mo', 'LIVE'],
   ['/trt-clinic-platform', 'TRT Clinic Platform', 'Start a TRT Telehealth Company Without Building the Infrastructure', 'how to start a TRT company', '1,600/mo', 'LIVE'],
   ['/weight-loss-clinic-platform', 'Weight Loss Clinic Platform', 'Start a Medical Weight Loss Clinic Without Hiring a Single Doctor', 'start medical weight loss clinic', '2,400/mo', 'LIVE'],
   ['/openloop-alternative', 'OpenLoop Alternative', 'Looking for an OpenLoop Alternative? MedRevolve Includes More — For Less', 'openloop alternative', '800/mo', 'LIVE'],
   ['/mytelemedicine-alternative', 'MyTelemedicine Alternative', 'Looking for a MyTelemedicine Alternative? MedRevolve Is the Full-Stack Solution', 'mytelemedicine alternative', '600/mo', 'LIVE'],
   ['/telehealth-franchise', 'Telehealth Franchise Alternative', 'Launch a Telehealth Business Without Buying a Franchise', 'telehealth franchise', '1,200/mo', 'LIVE'],
-  ['/iv-therapy-clinic-platform', 'IV Therapy Clinic Platform', 'Add Telehealth to Your IV Therapy Clinic — in 7 Days', 'iv therapy clinic telehealth', '900/mo', 'LIVE'],
+  ['/iv-therapy-clinic-platform', 'IV Therapy Clinic Platform', 'Add Telehealth to Your IV Therapy Clinic — Intake First', 'iv therapy clinic telehealth', '900/mo', 'LIVE'],
   ['/ForCreators', 'For Creators', 'Partner With MedRevolve — Creator & Affiliate Program', 'telehealth affiliate program', '1,100/mo', 'LIVE'],
 ];
 
 const AD_CAMPAIGNS = [
-  ['Med Spa B2B', '$50/day', 'med spa weight loss program, telehealth for med spas, add glp-1 to med spa', '/for-med-spas', 'Add GLP-1 to your med spa in 7 days. White-label telehealth platform — physicians + pharmacy included.', 'READY'],
-  ['TRT Clinic Launch', '$30/day', 'how to start a TRT company, TRT telehealth platform, testosterone clinic startup', '/trt-clinic-platform', 'Launch your TRT telehealth clinic in 7 days. Full platform — physicians, pharmacy, compliance included.', 'READY'],
+  ['Med Spa B2B', '$50/day', 'med spa weight loss program, telehealth for med spas, add glp-1 to med spa', '/for-med-spas', 'Add GLP-1 to your med spa, starting with intake. Scoped white-label telehealth platform, subject to signed agreements and confirmed coverage.', 'READY'],
+  ['TRT Clinic Launch', '$30/day', 'how to start a TRT company, TRT telehealth platform, testosterone clinic startup', '/trt-clinic-platform', 'Launch your TRT telehealth clinic through a scoped launch sequence. Platform scope confirmed after intake and signed agreements.', 'READY'],
   ['OpenLoop & MyTelemedicine Conquest', '$25/day', 'openloop alternative, mytelemedicine alternative, telehealth platform competitor', '/openloop-alternative', 'Switched from OpenLoop? MedRevolve gives you the full stack — white-label, pharmacy, and compliance built in.', 'READY'],
-  ['Weight Loss Clinic Startup', '$50/day', 'start medical weight loss clinic, how to open weight loss clinic, glp-1 clinic platform', '/weight-loss-clinic-platform', 'Start a medical weight loss clinic in 7 days. No doctors to hire. Full white-label platform included.', 'READY'],
-  ['White Label Core', '$35/day', 'white label telehealth platform, telehealth platform for clinics, telehealth infrastructure B2B', '/ForBusiness', 'The #1 white-label telehealth platform for clinics, med spas & entrepreneurs. Launch in 7 days.', 'READY'],
+  ['Weight Loss Clinic Startup', '$50/day', 'start medical weight loss clinic, how to open weight loss clinic, glp-1 clinic platform', '/weight-loss-clinic-platform', 'Start a medical weight loss clinic, intake first. Scoped white-label platform, subject to licensing and confirmed coverage.', 'READY'],
+  ['White Label Core', '$35/day', 'white label telehealth platform, telehealth platform for clinics, telehealth infrastructure B2B', '/ForBusiness', 'White-label telehealth platform for clinics, med spas & entrepreneurs. Start with intake; launch timing is scoped in writing.', 'READY'],
 ];
 
 Deno.serve(async (req) => {
