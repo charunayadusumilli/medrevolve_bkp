@@ -123,11 +123,7 @@ Deno.serve(async (req) => {
         subject: `✅ Appointment Confirmed — ${appointmentDate}`,
         html: patientHtml,
       }) : Promise.resolve(),
-      sendViaGmail(base44, {
-        to: adminEmail,
-        subject: `📅 New Appointment — ${appointment.patient_email} · ${appointmentDate}`,
-        html: adminHtml,
-      }),
+      // Admin alert: workflowNotifications (source/why/service, no PHI) on Appointment create.
     ]);
 
     return Response.json({ success: true, message: 'Appointment notifications sent via Gmail' });
