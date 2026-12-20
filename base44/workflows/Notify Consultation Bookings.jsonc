@@ -1,12 +1,13 @@
 {
   "name": "Notify: Consultation Bookings",
-  "description": "",
+  "description": "Immediate email to rned@medrevolve.com on consultation checkout started and paid: source, why, service. No PHI.",
   "trigger": {
     "condition": null,
     "config": {
       "trigger_type": "entity",
       "events": [
-        "create"
+        "create",
+        "update"
       ],
       "entity_name": "ConsultationBooking"
     }
@@ -20,18 +21,25 @@
     },
     "do": [
       {
-        "run_function": {
+        "notify_admin": {
           "call": "invoke_backend_function",
           "with": {
             "function_name": "workflowNotifications",
-            "args": {}
+            "args": {
+              "entity_name": "${ .trigger.entity_name }",
+              "event_type": "${ .trigger.event_type }",
+              "entity_id": "${ .trigger.entity_id }",
+              "data": "${ .trigger.data }",
+              "old_data": "${ .trigger.old_data }"
+            }
           },
-          "then": "end"
+          "then": "end",
+          "x-base44": {
+            "title": "Email rned@medrevolve.com",
+            "description": "Source / why / service, no PHI"
+          }
         }
       }
     ]
-  },
-  "x-base44-migrated-from-automation": {
-    "legacy_payload_function": "workflowNotifications"
   }
 }

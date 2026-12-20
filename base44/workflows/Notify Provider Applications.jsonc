@@ -1,6 +1,6 @@
 {
   "name": "Notify: Provider Applications",
-  "description": "",
+  "description": "Immediate email to rned@medrevolve.com on every new provider application and status change: source, why, service. No PHI.",
   "trigger": {
     "condition": null,
     "config": {
@@ -21,18 +21,25 @@
     },
     "do": [
       {
-        "run_function": {
+        "notify_admin": {
           "call": "invoke_backend_function",
           "with": {
             "function_name": "workflowNotifications",
-            "args": {}
+            "args": {
+              "entity_name": "${ .trigger.entity_name }",
+              "event_type": "${ .trigger.event_type }",
+              "entity_id": "${ .trigger.entity_id }",
+              "data": "${ .trigger.data }",
+              "old_data": "${ .trigger.old_data }"
+            }
           },
-          "then": "end"
+          "then": "end",
+          "x-base44": {
+            "title": "Email rned@medrevolve.com",
+            "description": "Source / why / service, no PHI"
+          }
         }
       }
     ]
-  },
-  "x-base44-migrated-from-automation": {
-    "legacy_payload_function": "workflowNotifications"
   }
 }

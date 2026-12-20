@@ -1,0 +1,45 @@
+{
+  "name": "Notify: Subscribes",
+  "description": "Immediate email to rned@medrevolve.com on every subscribe and repeat subscribe: source, why, service. No PHI.",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "entity",
+      "events": [
+        "create",
+        "update"
+      ],
+      "entity_name": "MarketingContact"
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "notify_subscribes",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "notify_admin": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "workflowNotifications",
+            "args": {
+              "entity_name": "${ .trigger.entity_name }",
+              "event_type": "${ .trigger.event_type }",
+              "entity_id": "${ .trigger.entity_id }",
+              "data": "${ .trigger.data }",
+              "old_data": "${ .trigger.old_data }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Email rned@medrevolve.com",
+            "description": "Source / why / service, no PHI"
+          }
+        }
+      }
+    ]
+  }
+}
