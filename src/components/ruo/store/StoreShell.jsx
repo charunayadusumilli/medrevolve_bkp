@@ -115,6 +115,7 @@ export default function StoreShell({ children }) {
               <a href="mailto:support@medrevolveruo.com" className="mt-2 block underline underline-offset-4">
                 support@medrevolveruo.com
               </a>
+              {WHATSAPP_URL && (
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
@@ -123,6 +124,7 @@ export default function StoreShell({ children }) {
               >
                 WhatsApp — bulk and lot questions
               </a>
+              )}
             </div>
             <div className="sm:text-right">
               <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ruo-muted">Documents</p>
