@@ -1,10 +1,9 @@
 import React from 'react';
-import { Instagram, Youtube, Linkedin, Music2 } from 'lucide-react';
+import { AtSign, Youtube, Music2 } from 'lucide-react';
 
 const PROFILES = [
-  { label: 'Instagram', href: 'https://www.instagram.com/medrevolve', Icon: Instagram },
+  { label: 'Threads', href: 'https://www.threads.com/@medrevolve', Icon: AtSign },
   { label: 'TikTok', href: 'https://www.tiktok.com/@medrevolve', Icon: Music2 },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/medrevolve', Icon: Linkedin },
   { label: 'YouTube', href: 'https://www.youtube.com/@medrevolve', Icon: Youtube },
 ];
 
