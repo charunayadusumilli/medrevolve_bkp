@@ -211,6 +211,11 @@ Deno.serve(async (req) => {
 
     console.log(`storefrontStripeCheckout: session=${session.id} order=${orderNumber} rail=${orderRail} total=${gross + shipping + tax}`);
 
+    // Immediate no-PHI admin alert (source / why / service only).
+    await base44.asServiceRole.functions.invoke('workflowNotifications', {
+      notify: { label: 'Storefront checkout', source: 'storefront', why: 'Checkout started', service: `${orderRail} rail · ${resolved.length} item${resolved.length === 1 ? '' : 's'}`, amount: `$${round(gross + shipping + tax).toFixed(2)}`, record_id: orderNumber, entity_name: 'Checkout' },
+    }).catch((e) => console.error('Admin notification failed (non-blocking):', e?.message || e));
+
     return Response.json({
       success: true,
       sessionId: session.id,
