@@ -160,7 +160,7 @@ Deno.serve(async (req) => {
 
     await Promise.allSettled([
       sendEmail(base44, { to: data.email, subject: `✅ Application Received — MedRevolve Creator Program`, html: creatorHtml }),
-      sendEmail(base44, { to: ADMIN_EMAIL, subject: `🎯 New Creator Application — ${data.full_name} [${data.platform}, ${data.followers_count} followers]`, html: adminHtml }),
+      // Admin alert: workflowNotifications (source/why/service, no PHI) on CreatorApplication create.
       base44.asServiceRole.functions.invoke('driveUploadIntakeForm', { form_type: 'creator', data, submitter_name: data.full_name, submitter_email: data.email })
         .catch(e => console.error('Drive upload failed:', e.message)),
     ]);
