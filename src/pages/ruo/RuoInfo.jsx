@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { RUO_BANNER, BULK_TIERS } from '@/lib/ruo/catalog';
+import { WHATSAPP_URL } from '@/lib/contactConfig';
 
 const STEPS = [
   { title: '1. Verify your organization', copy: 'Create an account with your institution or business details. We confirm entity status before first shipment.' },
@@ -134,7 +135,7 @@ export default function RuoInfo({ kind }) {
           </button>
         </form>
         <p className="mt-4 text-[12px] text-site-greige">
-          Need it faster? Message us on WhatsApp with your order number and we will confirm the box status.
+          Need it faster? {WHATSAPP_URL ? 'Message us on WhatsApp' : 'Email us'} with your order number and we will confirm the box status.
         </p>
       </section>
     );
