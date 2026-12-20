@@ -1,0 +1,39 @@
+{
+  "name": "Notify: Test (manual)",
+  "description": "Manual test: sends a labelled test alert to rned@medrevolve.com and verifies Gmail inbox receipt. Run manually only.",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "cron_expression": "0 9 1 1 *",
+      "timezone": "America/New_York"
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "notify_test_manual",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "send_test": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "workflowNotifications",
+            "args": {
+              "test": true,
+              "token": "2026-12-19-1925"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Send test alert to rned@medrevolve.com",
+            "description": "Verifies Gmail inbox receipt"
+          }
+        }
+      }
+    ]
+  }
+}
