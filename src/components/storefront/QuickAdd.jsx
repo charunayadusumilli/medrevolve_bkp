@@ -11,8 +11,8 @@ export default function QuickAdd({ product, label = 'Add to basket', className =
   const [added, setAdded] = useState(false);
   const { toast } = useToast();
 
-  // Rail guard — prescription products are intake-only and never render an add-to-basket control.
-  if (product.rail === 'prescription') {
+  // Rail guard — prescription products and lab panels are intake-only and never render an add-to-basket control.
+  if (product.rail === 'prescription' || product.category === 'labs') {
     return (
       <Link
         to={`/intake/${product.category}?product=${product.slug}`}
