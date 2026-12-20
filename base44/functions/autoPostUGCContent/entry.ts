@@ -20,10 +20,10 @@ MedRevolve gives you a TURNKEY merchant platform:
 ✅ White-label telehealth website (YOUR brand)
 ✅ GLP-1 & compound Rx fulfillment
 ✅ Built-in billing + payment processing
-✅ Licensed provider network
+✅ Clinician connections, subject to signed agreements and confirmed state coverage
 ✅ HIPAA-compliant infrastructure
 
-Launch in about 7 days.
+Start with intake; launch timing is scoped in writing.
 
 🔗 BOOK A DEMO: medrevolve.com/ForBusiness
 🌐 medrevolve.com/for-business
@@ -554,7 +554,7 @@ Building alone:
 
 MedRevolve:
 - Total: pricing confirmed on a scoping call
-- Timeline: about 7 days
+- Timeline: scoped after intake, signed agreements and confirmed coverage
 - Everything included
 
 The math isn't complicated.
