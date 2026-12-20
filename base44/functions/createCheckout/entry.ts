@@ -40,6 +40,9 @@ Deno.serve(async (req) => {
 
       const session = await stripe.checkout.sessions.create(sessionParams);
       console.log('Stripe setup session created:', session.id);
+      await base44.asServiceRole.functions.invoke('workflowNotifications', {
+        notify: { label: 'Checkout', source: 'website cart', why: 'Card setup checkout started', service: 'Payment method setup', record_id: session.id, entity_name: 'Checkout' },
+      }).catch((e) => console.error('Admin notification failed (non-blocking):', e?.message || e));
       return Response.json({ sessionId: session.id, url: session.url, mode: 'setup' });
     }
 
@@ -99,6 +102,9 @@ Deno.serve(async (req) => {
 
     const session = await stripe.checkout.sessions.create(sessionParams);
     console.log('Stripe payment session created:', session.id, 'total:', totalCents);
+    await base44.asServiceRole.functions.invoke('workflowNotifications', {
+      notify: { label: 'Checkout', source: 'website cart', why: 'Checkout started', service: `${items.length} item${items.length === 1 ? '' : 's'}`, amount: `$${(totalCents / 100).toFixed(2)}`, record_id: session.id, entity_name: 'Checkout' },
+    }).catch((e) => console.error('Admin notification failed (non-blocking):', e?.message || e));
 
     return Response.json({
       sessionId: session.id,
