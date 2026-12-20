@@ -84,6 +84,11 @@ Deno.serve(async (req) => {
 
     console.log('✅ Merchant setup checkout created:', session.id, 'for', businessName);
 
+    // Immediate no-PHI admin alert (source / why / service only).
+    await base44.asServiceRole.functions.invoke('workflowNotifications', {
+      notify: { label: 'Merchant checkout', source: 'merchant onboarding', why: 'Checkout started', service: resolvedProductName, amount: `$${amountDollars.toFixed(2)}`, record_id: session.id, entity_name: 'Checkout' },
+    }).catch((e) => console.error('Admin notification failed (non-blocking):', e?.message || e));
+
     return Response.json({ sessionId: session.id, url: session.url });
   } catch (error) {
     console.error('merchantSetupCheckout error:', error.message, error);
