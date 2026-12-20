@@ -93,7 +93,7 @@ Deno.serve(async (req) => {
         platform: 'facebook',
         content_type: 'carousel_ad',
         prompt: `Create a 5-slide Facebook/Instagram carousel ad for MedRevolve. Include:
-        - Slide 1: "Start Your Telehealth Business in 7 Days" + Hero image description
+        - Slide 1: "Start Your Telehealth Business, Intake First" + Hero image description
         - Slide 2: "✅ Custom Branded App & Website" + Features list
         - Slide 3: "✅ HIPAA Compliance & Legal" + Badge icons
         - Slide 4: "✅ Licensed Provider Network" + Doctor icons
