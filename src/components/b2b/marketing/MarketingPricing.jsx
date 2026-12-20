@@ -66,6 +66,7 @@ export default function MarketingPricing() {
                 </li>
               ))}
             </ul>
+            <p className="mt-4 text-[13px] leading-relaxed text-site-greige">Intake first. Then choose each channel individually: Meta, Google, TikTok, Threads, X, email, SMS, SEO and creative. Ad spend is <strong className="text-site-moss">$100 per selected channel</strong>, separate from the service fee above.</p>
 
             <a
               href={MARKETING_CHECKOUT_URL}
