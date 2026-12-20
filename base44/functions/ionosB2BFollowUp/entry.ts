@@ -63,7 +63,7 @@ Deno.serve(async (req) => {
 <p>Many of our merchants had the same questions you might have:</p>
 <ul>
   <li>💭 "Do I need an LLC first?" — No, we can help you form one</li>
-  <li>💭 "How long does setup take?" — 7 days from payment</li>
+  <li>💭 "How long does setup take?" — timing is scoped after intake and depends on signed agreements, licensing and confirmed coverage</li>
   <li>💭 "What if I don't have a website yet?" — We build it</li>
   <li>💭 "What about compliance?" — 100% covered by our framework</li>
 </ul>
