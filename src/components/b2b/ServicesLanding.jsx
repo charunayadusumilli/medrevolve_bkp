@@ -37,8 +37,8 @@ export default function ServicesLanding() {
           <Link to="/services" className="text-site-rust underline decoration-site-line underline-offset-4 hover:decoration-site-rust">
             Full price list
           </Link>
-          <Link to="/audit" className="text-site-moss underline decoration-site-line underline-offset-4 hover:decoration-site-moss">
-            What the $500 audit covers
+          <Link to="/quote" className="text-site-moss underline decoration-site-line underline-offset-4 hover:decoration-site-moss">
+            Start with intake — no card required
           </Link>
           <Link to="/partners" className="text-site-moss underline decoration-site-line underline-offset-4 hover:decoration-site-moss">
             Partner referral form

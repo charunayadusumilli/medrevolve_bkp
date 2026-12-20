@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { PARTNER_SERVICES, STRIPE_DISCLOSURE } from '@/lib/partner/offerings';
+import { AUDIT_CAVEAT, STRIPE_DISCLOSURE } from '@/lib/partner/offerings';
 
 const SCANS = [
   'Claims language that reads as a drug or treatment claim',
@@ -17,7 +17,7 @@ const DELIVERS = [
   ['Monitor', 'Ongoing weekly scans with alerts when something new breaks compliance.'],
 ];
 
-const CAVEAT = PARTNER_SERVICES[0].caveat;
+const CAVEAT = AUDIT_CAVEAT;
 
 export default function ComplianceMonitoring() {
   return (
@@ -62,18 +62,18 @@ export default function ComplianceMonitoring() {
 
         <div className="mt-8 flex flex-col gap-4 border border-site-line bg-site-cream p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div>
-            <p className="text-[14px] font-semibold text-site-moss">Start with the $500 readiness audit.</p>
+            <p className="text-[14px] font-semibold text-site-moss">Start with the $999 compliance review.</p>
             <p className="mt-1 text-[12px] leading-relaxed text-site-greige">
-              It is the entry product. Ongoing monitoring is quoted per site once the audit is done.
+              Intake first, no card required. Ongoing monitoring is quoted per site once the review is done.
             </p>
           </div>
           <a
-            href="/quote?service=readiness-audit"
+            href="/quote?service=compliance"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex justify-center rounded-lg bg-site-rust px-6 py-3 text-[13px] font-semibold text-site-cream transition-opacity hover:opacity-90"
           >
-            Complete intake - quote the $500 audit first
+            Complete intake - quote compliance first
           </a>
         </div>
 

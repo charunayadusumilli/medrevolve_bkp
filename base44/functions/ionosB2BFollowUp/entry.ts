@@ -49,9 +49,9 @@ Deno.serve(async (req) => {
   <li>✅ Stripe payment processing</li>
   <li>✅ Dedicated 10-person onboarding team</li>
 </ul>
-<p><strong>Investment:</strong> $5,000 setup + $2,500/month + 5% revenue share</p>
+<p><strong>Investment:</strong> twelve services from $499 each, or the optional $4,999 whole-platform package. Intake first and no card required to get a quote.</p>
 <p><a href="https://app.medrevolve.com/MerchantOnboarding" style="background:#4A6741;color:white;padding:12px 24px;text-decoration:none;border-radius:4px;font-weight:bold;">Start Your Platform →</a></p>
-<p>Or call us directly: <a href="tel:+19808996800">(980) 899-6800</a></p>
+<p>Or call us directly: <a href="tel:+18336337385">833-MED-REV5</a></p>
 <p>— MedRevolve B2B Team</p>
         `.trim();
       } else if (daysOld === 3) {

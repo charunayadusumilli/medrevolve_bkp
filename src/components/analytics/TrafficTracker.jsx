@@ -38,9 +38,6 @@ export default function TrafficTracker() {
       if (!isConversionLink(href)) return;
       const serviceInterest = anchor.dataset.service || serviceFromHref(href);
       trackEvent('cta_click', { service_interest: serviceInterest });
-      if (href.includes('buy.stripe.com') || href.includes('checkout.stripe.com')) {
-        trackEvent('checkout_start', { service_interest: serviceInterest });
-      }
     };
     document.addEventListener('click', onClick, true);
     return () => document.removeEventListener('click', onClick, true);

@@ -87,7 +87,7 @@ Deno.serve(async (req) => {
     <li>Call ${contact_name} at <a href="tel:${phone}">${phone}</a> within 24 hours</li>
     <li>Send platform overview + pricing deck</li>
     <li>Book intro meeting via Google Calendar</li>
-    <li>Begin onboarding once payment confirmed ($5K setup)</li>
+    <li>Begin onboarding after intake and a written quote (no card required for a quote)</li>
   </ol>
 </div>
 
@@ -124,7 +124,7 @@ Deno.serve(async (req) => {
 <ul>
   <li>📞 Personal call from our B2B team to discuss your vision</li>
   <li>📊 Custom platform demo tailored to your business type</li>
-  <li>💼 Pricing breakdown — $5K setup + $2,500/month</li>
+  <li>💼 Pricing breakdown — twelve services from $499 each, optional $4,999 whole-platform package</li>
   <li>🚀 Launch timeline — typically 7 days after onboarding</li>
 </ul>
 

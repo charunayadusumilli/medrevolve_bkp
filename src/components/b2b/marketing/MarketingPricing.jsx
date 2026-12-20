@@ -3,7 +3,7 @@ import { withTracking } from '@/lib/tracking';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
-import { ALA_CARTE, MARKETING_CHECKOUT_URL, PRICING_NOTE } from '@/lib/partner/marketingPage';
+import { ALA_CARTE, MARKETING_CHECKOUT_URL, MARKETING_PRICE, PRICING_NOTE } from '@/lib/partner/marketingPage';
 
 const INCLUDED = ['Channel build', 'Lifecycle flows', 'Weekly market scan', 'Monthly reporting'];
 
@@ -54,10 +54,10 @@ export default function MarketingPricing() {
               Partner-referred services
             </p>
             <h3 className="mt-2 font-display text-[28px] leading-tight tracking-tight text-site-moss">
-              Marketing Engine
+              Marketing launch
             </h3>
-            <p className="mt-3 text-[20px] font-semibold text-site-rust">$1,500 setup</p>
-            <p className="text-[14px] font-semibold text-site-rust">then $2,500 per month</p>
+            <p className="mt-3 text-[20px] font-semibold text-site-rust">{MARKETING_PRICE}</p>
+            <p className="text-[14px] font-semibold text-site-rust">One-time launch fee. Ad spend is paid to the platforms and kept separate.</p>
 
             <ul className="mt-5 space-y-2">
               {INCLUDED.map((item) => (

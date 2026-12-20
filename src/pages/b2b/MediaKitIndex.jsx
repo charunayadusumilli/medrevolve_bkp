@@ -57,10 +57,10 @@ export default function MediaKitIndex() {
                     {service.price}
                   </p>
                   <Link
-                    to={`/media-kit/${shortSlug}`}
+                    to={kit ? `/media-kit/${shortSlug}` : `/services/${service.slug}`}
                     className="mt-4 inline-flex items-center gap-1.5 text-[12px] font-semibold text-site-moss underline decoration-site-line underline-offset-4 hover:decoration-site-moss"
                   >
-                    Open kit <ArrowRight className="h-3.5 w-3.5" />
+                    {kit ? 'Open kit' : 'Service page'} <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </article>
               );

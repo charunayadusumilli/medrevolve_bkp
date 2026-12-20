@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { applyStoreSeo } from '@/lib/storefront/seo';
-import { PARTNER_SERVICES, B2B_CONTACT, STRIPE_DISCLOSURE } from '@/lib/partner/offerings';
+import { AUDIT_CAVEAT, B2B_CONTACT, STRIPE_DISCLOSURE } from '@/lib/partner/offerings';
 
 const SCOPE = [
   'PCI configuration review of the current checkout and payment setup.',
@@ -10,14 +10,14 @@ const SCOPE = [
   'A written remediation report you can hand to a processor or acquirer.',
 ];
 
-const CAVEAT = PARTNER_SERVICES[0].caveat;
+const CAVEAT = AUDIT_CAVEAT;
 
 export default function Audit() {
   useEffect(() => {
     applyStoreSeo({
-      title: 'Processing Readiness Audit — $500 flat — MedRevolve',
+      title: 'Platform readiness review — quoted after intake | MedRevolve',
       description:
-        'A $500 flat review of PCI configuration, policy and disclosure pages, checkout and cart, with a written remediation report.',
+        'A readiness review of PCI configuration, policy and disclosure pages, checkout and cart, with a written remediation report. Scoped and quoted after intake.',
       path: '/audit',
     });
   }, []);
@@ -30,7 +30,7 @@ export default function Audit() {
       <h1 className="mt-3 max-w-3xl font-display text-[36px] leading-[1.08] tracking-tight sm:text-[48px]">
         Website and Processing Readiness Audit
       </h1>
-      <p className="mt-3 font-mono text-[20px] tracking-tight text-site-rust">$500 one-time</p>
+      <p className="mt-3 font-mono text-[20px] tracking-tight text-site-rust">Quoted after intake</p>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1.4fr_1fr]">
         <div>
@@ -54,8 +54,8 @@ export default function Audit() {
             Start with intake.
           </h3>
           <p className="mt-2 text-[13px] leading-relaxed text-site-greige">
-            Referred by a partner? Say so in the referral form and the audit is scheduled first, before any
-            hourly work is quoted.
+            Referred by a partner? Say so in the referral form and the review is scheduled first. No card is
+            required to complete intake.
           </p>
           <a
             href="/quote?service=readiness-audit"
@@ -63,7 +63,7 @@ export default function Audit() {
             rel="noopener noreferrer"
             className="mt-5 inline-flex w-full justify-center rounded-lg bg-site-rust px-6 py-4 text-[15px] font-semibold text-site-cream transition-opacity hover:opacity-90"
           >
-            Complete intake - quote the $500 audit first
+            Complete intake - quote the review first
           </a>
           <p className="mt-2 text-[11px] leading-relaxed text-site-greige">{CAVEAT}</p>
           <p className="mt-2 text-[10px] leading-relaxed text-site-greige">{STRIPE_DISCLOSURE}</p>

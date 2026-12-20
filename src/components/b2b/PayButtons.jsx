@@ -5,7 +5,7 @@ import { withTracking } from '@/lib/tracking';
 /** Intake first: service buttons start the quote journey, never direct checkout. */
 export default function PayButtons({ payments = [], serviceSlug, compact = false }) {
   if (!payments.length) return null;
-  const to = serviceSlug === 'full-platform-bundle' ? '/launch?service=full-platform-bundle' : `/quote?service=${serviceSlug || 'marketing-engine'}`;
+  const to = serviceSlug ? `/quote?service=${serviceSlug}` : '/quote';
   return (
     <div>
       <Link to={withTracking(to)} data-service={serviceSlug} className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-site-rust px-4 py-2.5 text-[13px] font-semibold text-site-cream transition-opacity hover:opacity-90">

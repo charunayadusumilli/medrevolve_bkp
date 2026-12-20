@@ -29,23 +29,26 @@ export default function PricingBundles() {
         <div className="text-center mb-14">
           <p className="text-xs font-bold uppercase tracking-widest text-[#A66B3C] mb-3">Pricing</p>
           <h2 className="text-4xl md:text-5xl font-light text-[#2D3A2D] mb-4">
-            One launch fee. <span className="font-semibold">Everything listed, nothing hidden.</span>
+            Twelve services, priced individually. <span className="font-semibold">The whole platform is optional.</span>
           </h2>
           <p className="text-[#5A6B5A] text-lg max-w-2xl mx-auto">
-            The platform is built, connected and launched for a flat one-time fee. Ongoing terms are set out in your proposal.
+            Take one service or several, from $499 each. The whole-platform package below is optional and never required. Intake comes first and no card is required to get a quote.
           </p>
+          <a href="/pricing" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#A66B3C] underline underline-offset-4 hover:text-[#945E33]">
+            See all twelve services and prices <ArrowRight className="w-4 h-4" />
+          </a>
         </div>
 
         <div className="grid lg:grid-cols-[1.1fr_1fr] gap-6 items-stretch">
           {/* Launch fee */}
           <div className="bg-[#1F2D27] rounded-2xl p-8 md:p-10 flex flex-col">
-            <p className="text-[#A8C99B] text-xs font-bold uppercase tracking-widest mb-4">Platform launch</p>
+            <p className="text-[#A8C99B] text-xs font-bold uppercase tracking-widest mb-4">Optional whole-platform package</p>
             <div className="flex items-end gap-3 mb-2">
               <span className="text-5xl md:text-6xl font-black text-white leading-none">$4,999</span>
-              <span className="text-white/50 text-sm font-semibold pb-1.5">one-time launch fee</span>
+              <span className="text-white/50 text-sm font-semibold pb-1.5">one-time, optional</span>
             </div>
             <p className="text-white/60 text-sm leading-relaxed mb-7">
-              Your branded telehealth business built and live in about 7 days. Ongoing terms are set out in your proposal.
+              Every platform service in one engagement, if you would rather not buy them one by one. Never required and never pre-selected. Ongoing terms are set out in your proposal.
             </p>
             <ul className="space-y-2.5 flex-1">
               {INCLUDED.map(item => (

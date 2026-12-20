@@ -5,7 +5,7 @@ import { withTracking } from '@/lib/tracking';
 import { LAUNCH_OFFER, launchOfferActive, launchHref } from '@/lib/partner/offerings';
 
 /** Evergreen launch offer strip. */
-export default function LaunchOfferBanner({ serviceSlug }) {
+export default function LaunchOfferBanner() {
   if (!launchOfferActive()) return null;
 
   return (
@@ -18,10 +18,10 @@ export default function LaunchOfferBanner({ serviceSlug }) {
           {LAUNCH_OFFER.headline}
         </p>
         <Link
-          to={withTracking(launchHref(serviceSlug))}
+          to={withTracking(launchHref())}
           className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-site-cream px-4 py-2 text-[12px] font-semibold text-site-moss transition-opacity hover:opacity-90"
         >
-          Start intake - $4,999 package optional <ArrowRight className="h-3.5 w-3.5" />
+          Start intake - no payment yet <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>
     </div>

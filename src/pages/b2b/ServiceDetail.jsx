@@ -85,7 +85,7 @@ export default function ServiceDetail() {
               </div>
 
               <p className="mt-4 text-[12px] leading-relaxed text-site-greige">
-                Not sure this is the right starting point? Take the $500 audit first.{' '}
+                Not sure this is the right starting point? Read the readiness review first.{' '}
                 <Link to="/audit" className="font-semibold text-site-moss underline underline-offset-4">
                   See what it covers
                 </Link>

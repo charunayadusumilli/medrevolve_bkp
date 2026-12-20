@@ -10,23 +10,23 @@ export default function ReferralSection() {
         Referred by a partner?
       </h2>
       <div className="mt-4 max-w-2xl space-y-2 text-[14px] leading-relaxed text-site-greige">
-        <p>Referred clients get priority kickoff within 3 business days.</p>
+        <p>Referred clients get priority kickoff.</p>
         <p>You get a named point of contact from the first reply onward.</p>
-        <p>A fixed-price audit is scoped before any hourly work begins.</p>
+        <p>Every service is quoted in writing after intake, before any work begins.</p>
       </div>
 
       <div className="mt-6 border border-site-line bg-site-cream p-5">
         <p className="text-[12px] font-semibold uppercase tracking-[0.04em] text-site-moss">
-          Start here: the $500 processing readiness audit
+          Start here: intake, then your written quote
         </p>
         <p className="mt-1.5 text-[12px] leading-relaxed text-site-greige">
-          It is the entry product. Fixed price, written report, no hourly work before it.
+          Intake first and no card required. You see the price of the service you came for before anything else.
         </p>
         <Link
-          to="/audit"
+          to="/quote"
           className="mt-4 inline-flex rounded-lg bg-site-rust px-5 py-3 text-[13px] font-semibold text-site-cream transition-opacity hover:opacity-90"
         >
-          See the $500 audit
+          Start intake
         </Link>
       </div>
 

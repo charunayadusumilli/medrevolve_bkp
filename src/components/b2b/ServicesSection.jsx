@@ -15,8 +15,8 @@ export default function ServicesSection() {
           Every module, priced on this page.
         </h2>
         <p className="mt-4 max-w-2xl text-[14px] leading-relaxed text-site-greige">
-          Start with the audit, add the modules you need, or take the full stack. Fixed prices, listed in
-          full, with no add-ons that only appear on a call.
+          Take one service or several. Fixed prices, listed in full, with no add-ons that only appear on a
+          call. Intake comes first and no card is required to get a quote.
         </p>
 
         <div className="mt-8">
@@ -31,8 +31,8 @@ export default function ServicesSection() {
         <p className="mt-6 max-w-3xl text-[12px] leading-relaxed text-site-greige">{PRICE_NOTE}</p>
 
         <div className="mt-6 flex flex-wrap gap-5 text-[13px] font-semibold">
-          <Link to="/audit" className="text-site-rust underline decoration-site-line underline-offset-4 hover:decoration-site-rust">
-            What the $500 audit covers
+          <Link to="/quote" className="text-site-rust underline decoration-site-line underline-offset-4 hover:decoration-site-rust">
+            Start with intake — no card required
           </Link>
           <Link to="/partners" className="text-site-moss underline decoration-site-line underline-offset-4 hover:decoration-site-moss">
             Partner referral form

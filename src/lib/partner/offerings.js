@@ -1,6 +1,17 @@
 // Single source of truth for the medrevolveb2b.com offer.
-// Prices are rendered as text on purpose so they stay searchable and readable.
-// Checkout is hosted on Stripe — no card data touches this site.
+//
+// Intake first: no service is bought from a link on this site. Every service
+// button starts /quote, and payment is only ever offered after a completed
+// intake and a written quote. There are no hosted checkout URLs in this file.
+//
+// The twelve individual services below are the only priced offerings. Anything
+// else is quoted after intake and carries no price. The $4,999 whole-platform
+// package is optional: never the default, never pre-selected, never required.
+
+export const QUOTE_PATH = '/quote';
+
+export const quoteHref = (serviceSlug) =>
+  serviceSlug ? `${QUOTE_PATH}?service=${serviceSlug}` : QUOTE_PATH;
 
 export const RUO_CATALOG_URL = 'https://medrevolveruo.com/catalog';
 
@@ -8,40 +19,19 @@ export const RUO_DISCLAIMER =
   'All products are sold for research and laboratory use only. Not for human consumption. Not for diagnostic or therapeutic use. Not FDA-approved.';
 
 export const STRIPE_DISCLOSURE =
-  'Secure checkout hosted by Stripe. Prices in USD, excluding taxes. Cash-pay, insurance and hybrid businesses are all welcome.';
-
-const PAY = {
-  audit: 'https://buy.stripe.com/5kQ28r4vk89X7P6dN22ZO00',
-  devBlock: 'https://buy.stripe.com/6oU8wP0f4ai52uM9wM2ZO01',
-  retainer: 'https://buy.stripe.com/3cI5kD3rg2PDfhy10g2ZO02',
-  marketingSetup: 'https://buy.stripe.com/3cIaEX2nc61P6L26kA2ZO03',
-  marketingMonthly: 'https://buy.stripe.com/6oUaEXd1Q1Lz8Ta5gw2ZO04',
-  legitScript: 'https://buy.stripe.com/28EeVdf9YcqdeduaAQ2ZO05',
-  llc: 'https://buy.stripe.com/eVq14n2ncgGt5GYeR62ZO0a',
-  paymentSetup: 'https://buy.stripe.com/5kQ3cv8LA3TH6L2cIY2ZO08',
-  paymentMonthly: 'https://buy.stripe.com/14AdR94vk61PedufVa2ZO09',
-  pharmacySetup: 'https://buy.stripe.com/dRmcN55zo4XL0mE9wM2ZO06',
-  pharmacyMonthly: 'https://buy.stripe.com/6oUfZhe5U9e14CUdN22ZO07',
-  productIntegration: 'https://buy.stripe.com/cNi4gz7Hw0Hvb1i7oE2ZO0b',
-  marketingIntegrationSetup: 'https://buy.stripe.com/cNi4gzge23TH2uMdN22ZO0c',
-  marketingIntegrationMonthly: 'https://buy.stripe.com/cNidR96Ds1Lz3yQ10g2ZO0d',
-  bundleSetup: 'https://buy.stripe.com/14AfZh0f4bm9edu8sI2ZO0e',
-  bundleMonthly: 'https://buy.stripe.com/dRm4gz0f489X8TabEU2ZO0f',
-};
-
-export const AUDIT_URL = PAY.audit;
+  'Intake first, no card required. Payment is offered only after your intake is complete and your written quote is confirmed. Prices in USD, excluding taxes. Cash-pay, insurance and hybrid businesses are all welcome.';
 
 /**
- * Evergreen launch offer. The amount charged is fixed server-side in the
- * b2bLaunchCheckout function; this object is display copy only.
+ * The optional whole-platform package. Display copy only: nothing is charged
+ * from this site, and it is never selected for the visitor.
  */
 export const LAUNCH_OFFER = {
   code: 'launch-2026-12',
   price: '$4,999',
-  label: 'Launch offer',
-  path: '/launch',
-  headline: 'Every platform feature. One setup fee of $4,999.',
-  support: 'Ongoing terms are set out in your proposal.',
+  label: 'Optional package',
+  path: QUOTE_PATH,
+  headline: 'Every platform service in one engagement, optional at $4,999.',
+  support: 'Optional only: never the default and never required. Ongoing terms are set out in your proposal.',
 };
 
 export function launchOfferActive() {
@@ -49,7 +39,7 @@ export function launchOfferActive() {
 }
 
 export function launchHref(serviceSlug) {
-  return serviceSlug ? `${LAUNCH_OFFER.path}?service=${serviceSlug}` : LAUNCH_OFFER.path;
+  return quoteHref(serviceSlug);
 }
 
 export const RUO_CATEGORIES = [
@@ -87,210 +77,312 @@ export const COA_CONTENTS = [
   'Date of analysis',
 ];
 
-export const PARTNER_SERVICES = [
-  {
-    slug: 'readiness-audit',
-    name: 'Platform Readiness Audit',
-    price: '$500 one-time',
-    ballpark: 'Around $500, one time',
-    summary:
-      'The entry product: a written review of your storefront and checkout, done before you apply for card processing.',
-    detail:
-      'PCI configuration review, required policy and disclosure pages, checkout and cart review, and a written remediation report.',
-    included: [
-      'Checkout, cart and payment configuration review',
-      'Required policy, disclosure and contact pages',
-      'Refund, subscription and cancellation terms',
-      'Written remediation report with prioritised fixes',
-    ],
-    caveat:
-      'This is a readiness audit. It does not guarantee approval by any processor or acquirer.',
-    payments: [{ label: 'Initiate - $500', url: PAY.audit, primary: true }],
-  },
-  {
-    slug: 'custom-development',
-    name: 'Custom Development',
-    price: '$95 / hour',
-    ballpark: 'About $380 per 4-hour block, roughly $95 an hour',
-    summary: 'Hands-on build work on your storefront, integrations and internal tools.',
-    detail: '4-hour minimum. Sold as a 4-hour block at $380, invoiced monthly.',
-    included: [
-      'Storefront and checkout changes',
-      'Integration and API work',
-      'Internal tools and automations',
-      'Fixed 4-hour blocks, no retainer required',
-    ],
-    payments: [{ label: 'Initiate - $380', url: PAY.devBlock }],
-  },
-  {
-    slug: 'development-retainer',
-    name: 'Development Retainer',
-    price: '$3,420 / month',
-    ballpark: 'Around $3,420 per month for 40 hours',
-    summary: 'A standing development team for operators shipping continuously.',
-    detail: '40 hours per month, 10% off hourly. Priority queue and a monthly work report.',
-    included: [
-      '40 development hours every month',
-      '10% off the hourly rate',
-      'Priority queue ahead of project work',
-      'Monthly work report',
-    ],
-    payments: [{ label: 'Initiate - $3,420/month', url: PAY.retainer }],
-  },
-  {
-    slug: 'marketing-engine',
-    name: 'Marketing Engine',
-    price: '$1,500 setup + $2,500 / month',
-    ballpark: '$1,500 setup, then about $2,500 a month',
-    summary: 'We run acquisition for you: channels built, lifecycle flows shipped, results reported.',
-    detail:
-      'Setup includes channel build and lifecycle email flows. Then weekly market scan and monthly reporting.',
-    included: [
-      'Channel build for SMS, email and voice',
-      'Lifecycle and drip email flows',
-      'Weekly market and competitor scan',
-      'Monthly performance reporting',
-    ],
-    payments: [
-      { label: 'Start marketing engine', url: PAY.marketingSetup },
-      { label: 'Monthly marketing', url: PAY.marketingMonthly },
-    ],
-  },
-  {
-    slug: 'legitscript-buildout',
-    name: 'LegitScript Buildout',
-    price: 'From $2,500',
-    ballpark: 'From $2,500, quoted per client',
-    summary: 'LegitScript and merchant-account buildout for regulated telehealth categories.',
-    detail:
-      '$2,500 deposit, quoted per client. Separate merchant account, pharmacy tie-ins, compliance registration.',
-    included: [
-      'Separate merchant account configuration',
-      'Pharmacy tie-ins for verification',
-      'Compliance registration and documentation',
-      'Application support through review',
-    ],
-    payments: [{ label: 'Start LegitScript buildout', url: PAY.legitScript }],
-  },
+export const AUDIT_CAVEAT =
+  'This is a readiness review. It does not guarantee approval by any processor or acquirer.';
+
+/** Intake first: every service button starts the quote journey. */
+const quoteButton = (slug) => [
+  { label: 'Start intake - quote this first', url: quoteHref(slug), internal: true },
 ];
 
-export const PLATFORM_SERVICES = [
-  {
-    slug: 'llc-formation',
-    name: 'LLC Formation and Setup',
-    price: '$1,500 one-time',
-    ballpark: 'Around $1,500, one time',
-    summary: 'Form the entity, then stand the platform up under your own brand.',
-    detail: 'Entity formation and platform setup.',
-    included: [
+const svc = (slug, name, price, ballpark, summary, detail, included) => ({
+  slug,
+  name,
+  price,
+  ballpark,
+  summary,
+  detail,
+  included,
+  payments: quoteButton(slug),
+});
+
+/** The first six individual services. */
+export const PARTNER_SERVICES = [
+  svc(
+    'llc-formation',
+    'LLC formation',
+    '$699 + state fees',
+    'About $699 plus state filing fees',
+    'Form the entity and stand the platform up under your own brand.',
+    'Entity formation filing and platform setup. State filing fees are billed at cost.',
+    [
       'Entity formation filing',
       'Platform setup under your brand',
       'Account, access and domain configuration',
       'Entity documents ready to hand to a processor',
-    ],
-    payments: [{ label: 'Initiate - $1,500', url: PAY.llc }],
-  },
-  {
-    slug: 'payment-integration',
-    name: 'Payment Integration',
-    price: '$1,000 setup + $100 / month',
-    ballpark: 'About $1,000 setup, then $100 a month',
-    summary: 'Card processing configured, tested and live on your own checkout.',
-    detail: 'Merchant configuration and payment rails.',
-    included: [
-      'Merchant account configuration',
-      'Payment rails and routing',
-      'Test transactions and go-live support',
-      'Refund and dispute workflow setup',
-    ],
-    payments: [
-      { label: 'Setup - $1,000', url: PAY.paymentSetup },
-      { label: 'Then $100/month', url: PAY.paymentMonthly },
-    ],
-  },
-  {
-    slug: 'pharmacy-integration',
-    name: 'Pharmacy Integration',
-    price: '$1,000 setup + $100 / month',
-    ballpark: 'About $1,000 setup, then $100 a month',
-    summary: 'Connected pharmacy supply so orders route themselves and catalogs stay in sync.',
-    detail: 'Pharmacy connectivity, catalog sync and order routing.',
-    included: [
+    ]
+  ),
+  svc(
+    'website',
+    'Website',
+    '$1,499',
+    'About $1,499, one time',
+    'Your branded storefront, built and live on your own domain.',
+    'Branded storefront build: pages, service pages, intake entry and the required policy pages.',
+    [
+      'Branded site on your own domain',
+      'Service and product pages',
+      'Intake entry and consent steps',
+      'Policy, disclosure and contact pages',
+    ]
+  ),
+  svc(
+    'provider-setup',
+    'Provider / PC setup',
+    '$1,299',
+    'About $1,299, one time',
+    'Provider onboarding and the professional corporation structure that delivers the care.',
+    'Provider agreements, PC structure and the state coverage list your operation is confirmed for.',
+    [
+      'Provider agreements and onboarding',
+      'PC structure and clinical oversight setup',
+      'State coverage confirmed before a patient is booked',
+      'Scheduling and visit flow configuration',
+    ]
+  ),
+  svc(
+    'pharmacy-integration',
+    'Pharmacy integration',
+    '$799',
+    'About $799, one time',
+    'Connected pharmacy supply so orders route themselves and catalogs stay in sync.',
+    'Pharmacy connectivity, catalog sync and order routing with a licensed pharmacy partner.',
+    [
       'Pharmacy connectivity',
       'Catalog and pricing sync',
       'Order routing and status callbacks',
       'Lot and inventory visibility',
-    ],
-    payments: [
-      { label: 'Setup - $1,000', url: PAY.pharmacySetup },
-      { label: 'Then $100/month', url: PAY.pharmacyMonthly },
-    ],
-  },
-  {
-    slug: 'product-integration',
-    name: 'Product Integration',
-    price: '$750 one-time',
-    ballpark: 'Around $750, one time',
-    summary: 'Your catalog built and imported, ready to sell on day one.',
-    detail: 'Catalog build and product data import.',
-    included: [
+    ]
+  ),
+  svc(
+    'payment-integration',
+    'Payments',
+    '$599',
+    'About $599, one time',
+    'Card processing configured, tested and live on your own checkout.',
+    'Merchant configuration, payment rails and go-live support. Approval is decided by the processor.',
+    [
+      'Merchant account configuration',
+      'Payment rails and routing',
+      'Test transactions and go-live support',
+      'Refund and dispute workflow setup',
+    ]
+  ),
+  svc(
+    'legitscript-buildout',
+    'LegitScript readiness',
+    '$799 + fees',
+    'About $799 plus third-party fees',
+    'LegitScript and merchant-account readiness for regulated telehealth categories.',
+    'Readiness build for a regulated category: documentation, registration and application support. Third-party fees are billed at cost and approval is not guaranteed.',
+    [
+      'Separate merchant account readiness',
+      'Pharmacy tie-ins for verification',
+      'Compliance registration and documentation',
+      'Application support through review',
+    ]
+  ),
+];
+
+/** The remaining six individual services. */
+export const PLATFORM_SERVICES = [
+  svc(
+    'compliance',
+    'Compliance',
+    '$999',
+    'About $999, one time',
+    'A launch compliance review of your site, forms and ads, with a written fix list.',
+    'Review of site, intake forms, disclosures and ad copy against telehealth, privacy and advertising rules. Not legal advice.',
+    [
+      'Written findings with the page each one sits on',
+      'Required disclosures and policy pages',
+      'Intake consent and age-gate review',
+      'Prioritised fix list for your team',
+    ]
+  ),
+  svc(
+    'marketing-engine',
+    'Marketing launch',
+    '$799',
+    'About $799, one time',
+    'Launch marketing built and running: channels set up, creative and lifecycle flows shipped.',
+    'Channel setup, creative and lifecycle flows for your launch. Ad spend is paid to the platforms and kept separate from the service fee.',
+    [
+      'Channel setup for the platforms you choose',
+      'Launch creative and copy, reviewed for claims',
+      'Lifecycle and follow-up flows',
+      'Reporting in plain English',
+    ]
+  ),
+  svc(
+    'portal-crm',
+    'Portal / CRM',
+    '$999',
+    'About $999, one time',
+    'Your own login for sales, customers, products and team access in one place.',
+    'Operator portal: orders, revenue, refunds, customers, products and team roles.',
+    [
+      'Sales, orders and refunds view',
+      'Customer list with order history',
+      'Products, prices and availability controls',
+      'Team access and reports',
+    ]
+  ),
+  svc(
+    'contact-center',
+    'Contact center',
+    '$699',
+    'About $699, one time',
+    'One inbox and one queue for calls, messages and follow-up, routed by persona.',
+    'Contact center setup: channels, queues, routing rules and the handoff to a person.',
+    [
+      'Channel and queue configuration',
+      'Routing by persona and topic',
+      'Human handoff rules',
+      'Interaction timeline per contact',
+    ]
+  ),
+  svc(
+    'labs',
+    'Labs',
+    '$699',
+    'About $699, one time',
+    'Lab ordering and results routing for the services that need them.',
+    'Lab partner connection, order flow and results routing into the patient record.',
+    [
+      'Lab partner connection',
+      'Order flow for the services that need it',
+      'Results routing',
+      'Patient and provider visibility',
+    ]
+  ),
+  svc(
+    'training',
+    'Training',
+    '$499',
+    'About $499, one time',
+    'Team training on the platform, intake handling and claim-safe communication.',
+    'Training modules and a walkthrough for the people running your operation day to day.',
+    [
+      'Platform walkthrough for your team',
+      'Intake and escalation handling',
+      'Claim-safe communication guidance',
+      'Written reference material',
+    ]
+  ),
+];
+
+/** Optional, never required, never pre-selected. */
+export const BUNDLE_SERVICE = {
+  slug: 'full-platform-bundle',
+  name: 'Whole-platform package (optional)',
+  price: '$4,999 one-time',
+  ballpark: 'Optional. $4,999 one time; ongoing terms are set out in your proposal.',
+  summary:
+    'Every platform service in one engagement, if you would rather not buy them one by one. Optional.',
+  detail:
+    'One onboarding across every platform service for a single optional $4,999 fee. Ongoing terms are set out in your proposal.',
+  included: [
+    'Every platform service in one onboarding',
+    'Single point of contact',
+    'One onboarding schedule across services',
+    'Optional: individual services are quoted separately',
+  ],
+  payments: quoteButton('full-platform-bundle'),
+  optional: true,
+};
+
+/**
+ * Services that are no longer individually priced. They stay resolvable so old
+ * links keep working, but they carry no price and are quoted after intake.
+ */
+const quoteOnly = (slug, name, summary, detail, included) => ({
+  slug,
+  name,
+  price: 'Quoted after intake',
+  ballpark: 'Quoted after intake',
+  summary,
+  detail,
+  included,
+  payments: quoteButton(slug),
+  quoteOnly: true,
+});
+
+export const QUOTE_ONLY_SERVICES = [
+  quoteOnly(
+    'readiness-audit',
+    'Platform readiness review',
+    'A written review of your storefront and checkout, scoped and quoted after intake.',
+    'PCI configuration review, required policy and disclosure pages, checkout and cart review, and a written remediation report.',
+    [
+      'Checkout, cart and payment configuration review',
+      'Required policy, disclosure and contact pages',
+      'Refund, subscription and cancellation terms',
+      'Written remediation report with prioritised fixes',
+    ]
+  ),
+  quoteOnly(
+    'custom-development',
+    'Custom development',
+    'Hands-on build work on your storefront, integrations and internal tools.',
+    'Scoped and quoted after intake, against your written requirements.',
+    [
+      'Storefront and checkout changes',
+      'Integration and API work',
+      'Internal tools and automations',
+      'Scoped before any work begins',
+    ]
+  ),
+  quoteOnly(
+    'development-retainer',
+    'Development retainer',
+    'A standing development team for operators shipping continuously.',
+    'Scoped and quoted after intake, against your roadmap.',
+    [
+      'A standing monthly development capacity',
+      'Priority queue ahead of project work',
+      'Monthly work report',
+      'Scoped before any work begins',
+    ]
+  ),
+  quoteOnly(
+    'product-integration',
+    'Product integration',
+    'Your catalog built and imported, ready to sell on day one.',
+    'Scoped and quoted after intake, once the catalog size is known.',
+    [
       'Catalog structure build',
       'Product data import',
       'Pricing tiers and availability rules',
       'Category and collection setup',
-    ],
-    payments: [{ label: 'Initiate - $750', url: PAY.productIntegration }],
-  },
-  {
-    slug: 'marketing-integration',
-    name: 'Marketing Integration',
-    price: '$750 setup + $150 / month',
-    ballpark: 'About $750 setup, then $150 a month',
-    summary: 'Channels, tracking and lifecycle flows wired into your existing stack.',
-    detail: 'Channels, tracking and lifecycle flows.',
-    included: [
+    ]
+  ),
+  quoteOnly(
+    'marketing-integration',
+    'Marketing integration',
+    'Channels, tracking and lifecycle flows wired into your existing stack.',
+    'Scoped and quoted after intake, once your current stack is reviewed.',
+    [
       'Channel connections and sending setup',
       'Tracking and attribution',
       'Lifecycle flows for leads and repeat buyers',
       'Consent capture for SMS and email',
-    ],
-    payments: [
-      { label: 'Setup - $750', url: PAY.marketingIntegrationSetup },
-      { label: 'Then $150/month', url: PAY.marketingIntegrationMonthly },
-    ],
-  },
-  {
-    slug: 'full-platform-bundle',
-    name: 'Full Platform Bundle',
-    price: '$4,999 one-time',
-    ballpark: 'Around $4,999, one time. Ongoing terms are set out in your proposal.',
-    summary: 'Every module above in one engagement: entity, storefront, providers, pharmacy, payments, catalog and marketing.',
-    detail:
-      'Every platform module for a single $4,999 launch fee. Ongoing terms are set out in your proposal.',
-    included: [
-      'Every platform module in one onboarding',
-      'Single point of contact',
-      'One setup fee instead of module-by-module',
-      'A single onboarding schedule across modules',
-      'Monthly support sized to your customer volume',
-    ],
-    payments: [
-      { label: 'Package - $4,999', url: '/launch?service=full-platform-bundle', primary: true, internal: true },
-    ],
-  },
+    ]
+  ),
 ];
 
-/** Implementation work is sold alongside the platform, never as a platform module. */
-const IMPLEMENTATION_SLUGS = ['custom-development', 'development-retainer'];
+const groupFor = (service) => {
+  if (service.slug === BUNDLE_SERVICE.slug) return 'Optional package';
+  if (service.quoteOnly) return 'Quoted after intake';
+  return 'Platform services';
+};
 
-const groupFor = (service) =>
-  IMPLEMENTATION_SLUGS.includes(service.slug) ? 'Implementation & development' : 'Platform modules';
-
-/** Every module, platform modules first and implementation work last. */
+/** The twelve priced services, then the optional package, then quote-only work. */
 export const SERVICE_CATALOG = [
-  ...PARTNER_SERVICES.filter((service) => !IMPLEMENTATION_SLUGS.includes(service.slug)),
+  ...PARTNER_SERVICES,
   ...PLATFORM_SERVICES,
-  ...PARTNER_SERVICES.filter((service) => IMPLEMENTATION_SLUGS.includes(service.slug)),
+  BUNDLE_SERVICE,
+  ...QUOTE_ONLY_SERVICES,
 ].map((service) => ({ ...service, group: groupFor(service) }));
 
 export function getService(slug) {
@@ -298,15 +390,23 @@ export function getService(slug) {
 }
 
 export const PRICE_NOTE =
-  'All prices in USD, excluding applicable taxes. Cash-pay, insurance and hybrid businesses are all welcome; your model never blocks a quote. Marketing ad spend is separate from service fees. Development and retainer work is billed against a card on file or invoiced per job.';
+  'Intake first, no card required: every service starts with a quote, never a checkout. All prices in USD, excluding applicable taxes and third-party state or filing fees. Cash-pay, insurance and hybrid businesses are all welcome; your model never blocks a quote. Marketing ad spend is separate from service fees. Anything not priced above is quoted after intake.';
 
+/** Service interests offered on the referral and partner forms. */
 export const SERVICE_OPTIONS = [
-  'Processing readiness audit',
-  'Custom development',
-  'Marketing engine',
-  'LegitScript buildout',
-  'Full platform',
-  'RUO bulk supply',
+  'LLC formation',
+  'Website',
+  'Provider / PC setup',
+  'Pharmacy integration',
+  'Payments',
+  'LegitScript readiness',
+  'Compliance',
+  'Marketing launch',
+  'Portal / CRM',
+  'Contact center',
+  'Labs',
+  'Training',
+  'Whole-platform package (optional)',
 ];
 
 export const PROOF_POINTS = [
@@ -333,6 +433,7 @@ export const B2B_CONTACT = {
   phoneTel: '+18336337385',
   email: 'rned@medrevolve.com',
 };
+
 /* Marketing is the main service, by channel. Ad spend per selected channel, separate from service fees. */
 export const AD_SPEND_PER_CHANNEL_USD = 100;
 export const MARKETING_CHANNELS = [
@@ -347,16 +448,22 @@ export const MARKETING_CHANNELS = [
   { slug: 'creative', name: 'Creative', summary: 'Ad creative, copy, graphics and landing-page assets.' },
 ];
 
+/**
+ * The approved one-time rate for every priced service. Quote totals are
+ * computed from this map and nothing else.
+ */
 export const SERVICE_PRICING_USD = {
-  'readiness-audit': { setup: 500, monthly: 0 },
-  'custom-development': { setup: 380, monthly: 0 },
-  'development-retainer': { setup: 0, monthly: 3420 },
-  'marketing-engine': { setup: 1500, monthly: 2500 },
-  'legitscript-buildout': { setup: 2500, monthly: 0 },
-  'llc-formation': { setup: 1500, monthly: 0 },
-  'payment-integration': { setup: 1000, monthly: 100 },
-  'pharmacy-integration': { setup: 1000, monthly: 100 },
-  'product-integration': { setup: 750, monthly: 0 },
-  'marketing-integration': { setup: 750, monthly: 150 },
+  'llc-formation': { setup: 699, monthly: 0 },
+  website: { setup: 1499, monthly: 0 },
+  'provider-setup': { setup: 1299, monthly: 0 },
+  'pharmacy-integration': { setup: 799, monthly: 0 },
+  'payment-integration': { setup: 599, monthly: 0 },
+  'legitscript-buildout': { setup: 799, monthly: 0 },
+  compliance: { setup: 999, monthly: 0 },
+  'marketing-engine': { setup: 799, monthly: 0 },
+  'portal-crm': { setup: 999, monthly: 0 },
+  'contact-center': { setup: 699, monthly: 0 },
+  labs: { setup: 699, monthly: 0 },
+  training: { setup: 499, monthly: 0 },
   'full-platform-bundle': { setup: 4999, monthly: 0 },
 };

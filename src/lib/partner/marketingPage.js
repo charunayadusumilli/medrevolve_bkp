@@ -1,9 +1,10 @@
-import { PARTNER_SERVICES, AUDIT_URL } from './offerings';
+import { SERVICE_CATALOG, getService } from './offerings';
 
-/** Checkout + booking links reused from the service catalog. */
+/** Intake links reused from the service catalog. Nothing here is a checkout. */
 export const MARKETING_CHECKOUT_URL = '/quote?service=marketing-engine';
 export const STRATEGY_CALL_URL = 'https://calendly.com/rned-medrevolve/medrevolve-intro-call';
-export const AUDIT_CHECKOUT_URL = '/quote?service=readiness-audit';
+export const AUDIT_CHECKOUT_URL = '/quote?service=compliance';
+export const MARKETING_PRICE = getService('marketing-engine')?.price || '$799';
 
 export const MARKETING_META = {
   title: 'Telehealth Marketing Services | Ads, Creative, Social, CRM | MedRevolve',
@@ -103,7 +104,7 @@ export const AUDIENCES = [
   {
     title: 'Launching a telehealth brand',
     body: 'You have the offer and the budget, and need brand, site, intake and ads built in the right order.',
-    cta: { label: 'Start with the $500 audit', href: AUDIT_CHECKOUT_URL },
+    cta: { label: 'Start with the $999 compliance review', href: AUDIT_CHECKOUT_URL },
   },
   {
     title: 'Live and needs patients',
@@ -118,20 +119,15 @@ export const AUDIENCES = [
 ];
 
 /** The a-la-carte rows read their names and prices from the service catalog. */
-const ALA_CARTE_ITEMS = [
-  { slug: 'readiness-audit' },
-  { slug: 'custom-development', priceLabel: '$380 per 4-hour block' },
-  { slug: 'development-retainer', priceLabel: '$3,420 per month' },
-  { slug: 'legitscript-buildout' },
-];
+const ALA_CARTE_ITEMS = ['marketing-engine', 'compliance', 'legitscript-buildout', 'training'];
 
-export const ALA_CARTE = ALA_CARTE_ITEMS.map((item) => {
-  const service = PARTNER_SERVICES.find((s) => s.slug === item.slug);
+export const ALA_CARTE = ALA_CARTE_ITEMS.map((slug) => {
+  const service = SERVICE_CATALOG.find((s) => s.slug === slug);
   if (!service) return null;
   return {
     slug: service.slug,
     name: service.name,
-    price: item.priceLabel || service.price,
+    price: service.price,
     to: `/services/${service.slug}`,
   };
 }).filter(Boolean);

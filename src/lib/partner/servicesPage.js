@@ -1,30 +1,43 @@
-import { PARTNER_SERVICES, PLATFORM_SERVICES } from './offerings';
+import { PARTNER_SERVICES, PLATFORM_SERVICES, BUNDLE_SERVICE, QUOTE_ONLY_SERVICES } from './offerings';
 
-const ALL = [...PARTNER_SERVICES, ...PLATFORM_SERVICES];
+const ALL = [...PARTNER_SERVICES, ...PLATFORM_SERVICES, BUNDLE_SERVICE, ...QUOTE_ONLY_SERVICES];
 
 function pick(slugs) {
   return slugs.map((slug) => ALL.find((service) => service.slug === slug)).filter(Boolean);
 }
 
-/** /services renders the platform modules first, then implementation work as a secondary group. */
+/** /services renders the twelve priced services, the optional package, then quote-only work. */
 export const SERVICES_PAGE_GROUPS = [
   {
-    label: 'Platform modules',
+    label: 'Platform services',
     services: pick([
-      'readiness-audit',
       'llc-formation',
-      'payment-integration',
+      'website',
+      'provider-setup',
       'pharmacy-integration',
-      'product-integration',
-      'marketing-integration',
-      'marketing-engine',
+      'payment-integration',
       'legitscript-buildout',
-      'full-platform-bundle',
+      'compliance',
+      'marketing-engine',
+      'portal-crm',
+      'contact-center',
+      'labs',
+      'training',
     ]),
   },
   {
-    label: 'Implementation & development',
-    services: pick(['custom-development', 'development-retainer']),
+    label: 'Optional package',
+    services: pick(['full-platform-bundle']),
+  },
+  {
+    label: 'Quoted after intake',
+    services: pick([
+      'readiness-audit',
+      'custom-development',
+      'development-retainer',
+      'product-integration',
+      'marketing-integration',
+    ]),
   },
 ];
 

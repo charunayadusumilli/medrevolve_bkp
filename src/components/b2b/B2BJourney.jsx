@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Check, Loader2, X } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
-import { captureAttribution, getAttribution, trackEvent, withTracking } from '@/lib/tracking';
+import { captureAttribution, getAttribution, trackEvent } from '@/lib/tracking';
 import { applyStoreSeo } from '@/lib/storefront/seo';
 import {
   AD_SPEND_PER_CHANNEL_USD,
@@ -21,6 +21,8 @@ const label = 'block text-[12px] font-semibold text-site-moss';
 const primaryBtn = 'inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg bg-site-rust px-5 py-3 text-[15px] font-semibold text-site-cream transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50';
 const secondaryBtn = 'inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg border border-site-moss px-5 py-3 text-[15px] font-semibold text-site-moss disabled:cursor-not-allowed disabled:opacity-50';
 const STORAGE_KEY = 'mr_b2b_journey_v2';
+const isKnownService = (slug) =>
+  Boolean(slug && (SERVICE_CATALOG.some((s) => s.slug === slug) || SUPPORT_SERVICES.some((s) => s.slug === slug)));
 const MARKETING_SLUGS = ['marketing-engine', 'marketing-integration'];
 const SUPPORT_MARKETING_SLUGS = ['social-setup', 'content-calendar', 'lead-follow-up'];
 const money = (n) => `$${Number(n || 0).toLocaleString('en-US')}`;
@@ -45,13 +47,15 @@ function DecisionButtons({ value, onChange, addLabel = 'Add', skipLabel = 'Skip'
   );
 }
 
-export default function B2BJourney({ defaultService = 'marketing-engine', heading }) {
+export default function B2BJourney({ defaultService = '', heading }) {
   const [params] = useSearchParams();
   const paramService = params.get('service') || '';
   const canceled = params.get('canceled') === '1';
   const [step, setStep] = useState('intake');
-  const [originSlug, setOriginSlug] = useState(paramService || defaultService);
-  const [originDecision, setOriginDecision] = useState('');
+  const initialSlug = isKnownService(paramService) ? paramService : isKnownService(defaultService) ? defaultService : '';
+  const [originSlug, setOriginSlug] = useState(initialSlug);
+  // Only the service the visitor came for is pre-included. Nothing else is.
+  const [originDecision, setOriginDecision] = useState(initialSlug ? 'selected' : '');
   const [decisions, setDecisions] = useState({});
   const [channelDecisions, setChannelDecisions] = useState({});
   const [channelsDone, setChannelsDone] = useState(false);
@@ -72,9 +76,14 @@ export default function B2BJourney({ defaultService = 'marketing-engine', headin
 
   const originCatalog = SERVICE_CATALOG.find((s) => s.slug === originSlug);
   const originSupport = SUPPORT_SERVICES.find((s) => s.slug === originSlug);
-  const origin = originCatalog || (originSupport ? { ...originSupport, price: 'Quoted per client', ballpark: 'Quoted per client after intake', included: [originSupport.includes] } : SERVICE_CATALOG.find((s) => s.slug === 'marketing-engine'));
+  const origin = originCatalog || (originSupport ? { ...originSupport, price: 'Quoted after intake', ballpark: 'Quoted after intake', included: [originSupport.includes] } : null);
   const isMarketingOrigin = MARKETING_SLUGS.includes(originSlug) || SUPPORT_MARKETING_SLUGS.includes(originSlug);
-  const otherServices = useMemo(() => SERVICE_CATALOG.filter((s) => s.slug !== 'full-platform-bundle' && s.slug !== originSlug), [originSlug]);
+  // Only the twelve priced services can be added one by one. Quote-only work and
+  // the optional package are never pre-included and never part of the total.
+  const otherServices = useMemo(
+    () => SERVICE_CATALOG.filter((s) => !s.quoteOnly && s.slug !== 'full-platform-bundle' && s.slug !== originSlug),
+    [originSlug]
+  );
   const selectedSlugs = useMemo(() => {
     const list = [];
     if (originDecision === 'selected') list.push(originSlug);
@@ -99,7 +108,7 @@ export default function B2BJourney({ defaultService = 'marketing-engine', headin
 
   useEffect(() => {
     captureAttribution();
-    applyStoreSeo({ title: `${origin.name} quote — intake first | MedRevolve`, description: 'Complete intake first, quote the service you came for, then add or skip every other service and marketing channel individually.', path: window.location.pathname });
+    applyStoreSeo({ title: `${origin?.name || 'Your'} quote — intake first | MedRevolve`, description: 'Complete intake first, quote the service you came for, then add or skip every other service and marketing channel individually.', path: window.location.pathname });
     trackEvent('page_view', { service_interest: originSlug });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -111,15 +120,16 @@ export default function B2BJourney({ defaultService = 'marketing-engine', headin
       const saved = JSON.parse(window.sessionStorage.getItem(STORAGE_KEY) || 'null');
       if (saved && (!paramService || saved.originSlug === paramService || canceled)) {
         setForm((f) => ({ ...f, ...saved.form }));
-        setOriginSlug(saved.originSlug || paramService || defaultService);
-        setOriginDecision(saved.originDecision || '');
+        const savedSlug = saved.originSlug || paramService || defaultService;
+        setOriginSlug(isKnownService(savedSlug) ? savedSlug : '');
+        setOriginDecision(isKnownService(savedSlug) ? saved.originDecision || 'selected' : '');
         setDecisions(saved.decisions || {});
         setChannelDecisions(saved.channelDecisions || {});
         setChannelsDone(Boolean(saved.channelsDone));
         setLeadId(saved.leadId || '');
         if (saved.leadId) setSaveState('saved');
         setPackageChoice(saved.packageChoice || '');
-        if (saved.step && saved.step !== 'intake') setStep(saved.step);
+        if (saved.step && saved.step !== 'intake' && isKnownService(saved.originSlug || paramService || defaultService)) setStep(saved.step);
       }
     } catch { /* private mode */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -193,6 +203,7 @@ export default function B2BJourney({ defaultService = 'marketing-engine', headin
   function submitIntake(e) {
     e.preventDefault();
     setError('');
+    if (!originSlug) return setError('Choose the service you came for so we can quote that one first.');
     if (!form.business_name.trim() || !form.contact_name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) return setError('Business name, your name and a valid work email are required.');
     if (!form.stage || !form.business_model || !form.heard_from || !form.why_now || !form.preferred_channel) return setError('Please complete every intake question, including source, why and preferred channel.');
     if (['phone_call', 'text'].includes(form.preferred_channel) && !form.phone.trim()) return setError('Add a phone number for your preferred contact channel.');
@@ -236,7 +247,7 @@ export default function B2BJourney({ defaultService = 'marketing-engine', headin
     <section className="bg-site-cream">
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-8 md:py-14">
         <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-site-rust">Step {stepNumber} of 6 · Intake first · Payment optional</p>
-        <h1 className="mt-3 font-display text-[30px] leading-tight tracking-tight text-site-moss sm:text-[42px]">{heading || (step === 'intake' ? 'Start with intake. No payment yet.' : origin.name)}</h1>
+        <h1 className="mt-3 font-display text-[30px] leading-tight tracking-tight text-site-moss sm:text-[42px]">{heading || (step === 'intake' ? 'Start with intake. No payment yet.' : origin?.name || 'Your quote')}</h1>
         <div className="mt-4 h-2 overflow-hidden rounded-full bg-site-line" aria-label={`Step ${stepNumber} of 6`}><div className="h-full bg-site-rust transition-all" style={{ width: `${(stepNumber / 6) * 100}%` }} /></div>
         <p className="mt-3 text-[13px] leading-relaxed text-site-greige">Cash-pay, insurance, or hybrid — every model is welcome. Your model never blocks your quote. Marketing is our main service, broken down channel by channel after intake.</p>
         {canceled && step !== 'intake' && <p className="mt-4 rounded-lg border border-site-line bg-site-surface px-3 py-2 text-[13px] text-site-greige">Checkout was canceled. Your intake, selections and saved lead are still here.</p>}
@@ -244,11 +255,19 @@ export default function B2BJourney({ defaultService = 'marketing-engine', headin
 
         {step === 'intake' && (
           <form onSubmit={submitIntake} className="mt-7 space-y-4" noValidate>
-            <div><label className={label} htmlFor="origin-service">Service you came for *</label>
-              <select id="origin-service" className={input} value={originSlug} onChange={(e) => { setOriginSlug(e.target.value); setOriginDecision(''); setDecisions({}); }}>
-                {SERVICE_CATALOG.map((s) => <option key={s.slug} value={s.slug}>{s.name}{s.slug === 'marketing-engine' ? ' (main service)' : ''}</option>)}
-                {SUPPORT_SERVICES.map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}
-              </select><p className="mt-1 text-[12px] text-site-greige">We quote only this service first. Other services are optional, one by one, afterwards.</p></div>
+            <div><label className={label} htmlFor="origin-service">Which service did you come for? *</label>
+              <select id="origin-service" className={input} value={originSlug} onChange={(e) => { setOriginSlug(e.target.value); setOriginDecision(e.target.value ? 'selected' : ''); setDecisions({}); setChannelDecisions({}); setChannelsDone(false); }}>
+                <option value="">Choose the service you came for</option>
+                <optgroup label="Priced services">
+                  {SERVICE_CATALOG.filter((s) => !s.quoteOnly && s.slug !== 'full-platform-bundle').map((s) => <option key={s.slug} value={s.slug}>{s.name} — {s.price}</option>)}
+                </optgroup>
+                <optgroup label="Quoted after intake">
+                  {SUPPORT_SERVICES.map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}
+                </optgroup>
+                <optgroup label="Optional">
+                  <option value="full-platform-bundle">Whole-platform package — $4,999 (optional)</option>
+                </optgroup>
+              </select><p className="mt-1 text-[12px] text-site-greige">We quote only this service first, and only this one is included to start. Every other service is optional and chosen one by one afterwards.</p></div>
             <div className="grid gap-3 sm:grid-cols-2">
               <div><label className={label}>Business name *</label><input className={input} autoComplete="organization" value={form.business_name} onChange={set('business_name')} /></div>
               <div><label className={label}>Your name *</label><input className={input} autoComplete="name" value={form.contact_name} onChange={set('contact_name')} /></div>
@@ -266,7 +285,7 @@ export default function B2BJourney({ defaultService = 'marketing-engine', headin
             <div><label className={label}>Anything we should know? (optional, no patient information)</label><textarea className={`${input} min-h-[90px]`} value={form.notes} onChange={set('notes')} /></div>
             <label className="flex min-h-[48px] gap-2.5 text-[13px] leading-relaxed text-site-greige"><input type="checkbox" className="mt-1 h-5 w-5 shrink-0" checked={form.consent_contact} onChange={set('consent_contact')} /><span>I agree that MedRevolve may contact me about my quote by my preferred channel, email and phone. *</span></label>
             <label className="flex min-h-[48px] gap-2.5 text-[13px] leading-relaxed text-site-greige"><input type="checkbox" className="mt-1 h-5 w-5 shrink-0" checked={form.consent_sms} onChange={set('consent_sms')} /><span>Text me updates. Message and data rates may apply. Reply STOP to opt out. Optional.</span></label>
-            <button className={primaryBtn} type="submit">Complete intake — quote {origin.name} first</button>
+            <button className={primaryBtn} type="submit">Complete intake — quote {origin?.name || 'my service'} first</button>
             <p className="text-[12px] text-site-greige">No payment is taken or required to complete intake and see your first quote.</p>
           </form>
         )}
@@ -343,28 +362,30 @@ export default function B2BJourney({ defaultService = 'marketing-engine', headin
         {step === 'next' && (
           <div className="mt-7 space-y-4">
             <h2 className="text-[24px] font-semibold text-site-moss">Optional next step</h2>
-            <p className="text-[14px] leading-relaxed text-site-greige">Your lead and package summary are saved. Pay the {LAUNCH_OFFER.price} package, initiate only the individual services you selected, or pay nothing now.</p>
+            <p className="text-[14px] leading-relaxed text-site-greige">Your intake and package summary are saved. Confirm only the individual services you selected, take the optional {LAUNCH_OFFER.price} package instead, or pay nothing now.</p>
             <div className="border border-site-line bg-site-surface p-5">
-              <h3 className="text-[18px] font-semibold text-site-moss">Full-platform package — {LAUNCH_OFFER.price} one-time</h3>
-              <p className="mt-1 text-[13px] text-site-greige">Ongoing terms are set out in your proposal and are not charged at this checkout. Ad spend remains separate.</p>
+              <h3 className="text-[18px] font-semibold text-site-moss">My selected individual services</h3>
+              <p className="mt-1 text-[13px] text-site-greige">Setup {money(setupTotal)}{monthlyTotal ? ` + ${money(monthlyTotal)}/month service fees` : ''}. Ad spend {money(adSpendTotal)} is separate. Nothing is charged on this page: your written quote is confirmed by your preferred channel first.</p>
+              {packageChoice !== 'individual' ? <button type="button" disabled={busy || !selectedSlugs.length} className={`${secondaryBtn} mt-4`} onClick={() => choosePackage('individual')}>Confirm my selected services for a written quote</button> : (
+                <div className="mt-4 space-y-3">
+                  {selectedSlugs.map((slug) => (
+                    <div key={slug} className="border-t border-site-line pt-3">
+                      <p className="text-[14px] font-semibold text-site-moss">{nameFor(slug)} — {SERVICE_CATALOG.find((s) => s.slug === slug)?.price || 'Quoted after intake'}</p>
+                      <p className="mt-1 text-[13px] text-site-greige">Included in your written quote. We confirm the quote by your preferred channel before any payment step.</p>
+                    </div>
+                  ))}
+                  {marketingSelected && <p className="text-[13px] text-site-greige">Selected channels: {selectedChannels.map((c) => c.name).join(', ') || 'none'}. Their {money(adSpendTotal)} ad-spend budget is separate from the service fees above.</p>}
+                </div>)}
+            </div>
+            <div className="border border-site-line bg-site-surface p-5">
+              <h3 className="text-[18px] font-semibold text-site-moss">Optional whole-platform package — {LAUNCH_OFFER.price} one-time</h3>
+              <p className="mt-1 text-[13px] text-site-greige">Optional and never required. Ongoing terms are set out in your proposal and are not charged at this checkout. Ad spend remains separate.</p>
               {!authReady ? <p className="mt-4 text-[13px] text-site-greige">Checking your account…</p> : !me ? <>
                 <button type="button" className={`${primaryBtn} mt-4`} onClick={() => base44.auth.redirectToLogin(window.location.href)}>Create account or sign in to pay {LAUNCH_OFFER.price}</button>
                 <p className="mt-2 text-[12px] text-site-greige">Intake and your saved package stay here when you return. Account is needed only for this payment.</p></> : <>
                 <p className="mt-3 text-[12px] text-site-greige">Signed in as {me.email}</p>
                 <button type="button" disabled={busy} className={`${primaryBtn} mt-3`} onClick={payBundle}>{busy && <Loader2 className="h-4 w-4 animate-spin" />} Pay {LAUNCH_OFFER.price} securely</button></>}
               <p className="mt-3 text-[11px] leading-relaxed text-site-greige">{STRIPE_DISCLOSURE} By paying you agree to our <Link to="/Terms" className="underline">Terms</Link>, <Link to="/RefundPolicy" className="underline">Refund Policy</Link> and <Link to="/Privacy" className="underline">Privacy Policy</Link>.</p>
-            </div>
-            <div className="border border-site-line bg-site-surface p-5">
-              <h3 className="text-[18px] font-semibold text-site-moss">Initiate individual services only</h3>
-              <p className="mt-1 text-[13px] text-site-greige">Setup {money(setupTotal)}{monthlyTotal ? ` + ${money(monthlyTotal)}/month service fees` : ''}. Ad spend {money(adSpendTotal)} is separate. Start each selected service below; skipped services are not charged.</p>
-              {packageChoice !== 'individual' ? <button type="button" disabled={busy || !selectedSlugs.length} className={`${secondaryBtn} mt-4`} onClick={() => choosePackage('individual')}>Initiate my selected individual services</button> : (
-                <div className="mt-4 space-y-3">
-                  {selectedSlugs.map((slug) => { const service = SERVICE_CATALOG.find((s) => s.slug === slug); return (
-                    <div key={slug} className="border-t border-site-line pt-3"><p className="text-[14px] font-semibold text-site-moss">{nameFor(slug)} — {service?.price || 'Quoted per client'}</p>
-                      {service?.payments?.filter((p) => !p.internal).length ? <div className="mt-2 flex flex-wrap gap-2">{service.payments.filter((p) => !p.internal).map((p) => <a key={p.url} href={withTracking(p.url, { leadId, email: form.email, service: slug })} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center rounded-lg bg-site-moss px-4 text-[13px] font-semibold text-site-cream">{p.label}</a>)}</div> : <p className="mt-1 text-[13px] text-site-greige">Initiated from your saved lead — we will confirm the written quote by your preferred channel.</p>}
-                    </div>); })}
-                  {marketingSelected && <p className="text-[13px] text-site-greige">Selected channels: {selectedChannels.map((c) => c.name).join(', ') || 'none'}. Their {money(adSpendTotal)} ad-spend budget is separate from the service-fee payments above.</p>}
-                </div>)}
             </div>
             <button type="button" disabled={busy} className={secondaryBtn} onClick={() => choosePackage('quote_only')}>Pay nothing now — send my quote</button>
             <p className="text-[12px] text-site-greige">Questions? Call {B2B_CONTACT.phoneDisplay} or email {B2B_CONTACT.email}.</p>

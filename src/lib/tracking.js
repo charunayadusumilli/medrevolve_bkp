@@ -173,7 +173,7 @@ export function trackConversion(type, extra = {}) {
   if (['subscribe', 'signup', 'lead'].includes(type)) trackEvent(type, extra);
 }
 
-const CONVERSION_TARGETS = ['/services', '/audit', '/partners', 'buy.stripe.com'];
+const CONVERSION_TARGETS = ['/services', '/pricing', '/quote', '/partners'];
 
 export function isConversionLink(href = '') {
   return CONVERSION_TARGETS.some((target) => href.includes(target));
