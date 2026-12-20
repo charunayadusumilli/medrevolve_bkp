@@ -186,11 +186,11 @@ async function handleCheckoutComplete(base44, session) {
                     body: `<h2>Thank you. Your platform launch is confirmed.</h2><p>Amount paid: $${(session.amount_total / 100).toFixed(2)}</p><p>Our onboarding team will email you within one business day to schedule your kickoff call. Ongoing support is quoted separately based on the support volume you need.</p>`
                 });
             }
-            await base44.asServiceRole.integrations.Core.SendEmail({
-                to: 'rned@medrevolve.com',
-                subject: `New B2B launch sale: ${session.metadata?.business_name || customerEmail}`,
-                body: `<p>Paid: $${(session.amount_total / 100).toFixed(2)}</p><p>Email: ${customerEmail}</p><p>Lead id: ${leadId}</p><p>Source: ${session.metadata?.utm_source || 'direct'} / ${session.metadata?.utm_campaign || '-'} / service ${session.metadata?.source_service || '-'}</p>`
-            });
+            // Admin alert: B2BLead paid update -> workflowNotifications (no PHI).
+            // No lead record: alert directly so the sale is never silent.
+            if (!leadId) await base44.asServiceRole.functions.invoke('workflowNotifications', {
+                notify: { label: 'B2B checkout', source: session.metadata?.utm_source || 'b2b launch', why: 'B2B checkout paid', service: session.metadata?.source_service || 'B2B launch', amount: `$${(session.amount_total / 100).toFixed(2)}`, record_id: session.id, entity_name: 'Checkout' },
+            }).catch((e) => console.error('Admin notification failed:', e?.message || e));
             return;
         }
 
@@ -199,11 +199,10 @@ async function handleCheckoutComplete(base44, session) {
         if (session.payment_link) {
             const leadId = session.client_reference_id;
             if (leadId) { try { await base44.asServiceRole.entities.B2BLead.update(leadId, { status: 'paid', paid_at: new Date().toISOString(), stripe_session_id: session.id }); } catch (e) { console.error('B2B lead payment update failed:', e?.message || e); } }
-            await base44.asServiceRole.integrations.Core.SendEmail({
-                to: 'rned@medrevolve.com',
-                subject: `New B2B service payment: $${(session.amount_total / 100).toFixed(2)}`,
-                body: `<p>Customer: ${customerEmail || 'unknown'}</p><p>Stripe session: ${session.id}</p><p>Payment link: ${session.payment_link}</p><p>Lead id: ${session.client_reference_id || "-"}</p>`
-            });
+            // Admin alert: B2BLead paid update -> workflowNotifications (no PHI).
+            if (!leadId) await base44.asServiceRole.functions.invoke('workflowNotifications', {
+                notify: { label: 'B2B checkout', source: 'stripe payment link', why: 'B2B service payment received', service: 'B2B service', amount: `$${(session.amount_total / 100).toFixed(2)}`, record_id: session.id, entity_name: 'Checkout' },
+            }).catch((e) => console.error('Admin notification failed:', e?.message || e));
             return;
         }
 
@@ -248,6 +247,10 @@ async function handleCheckoutComplete(base44, session) {
                 productId: session.metadata?.product_id,
                 sessionId: session.id
             });
+            // Immediate no-PHI admin alert for legacy checkout payment.
+            await base44.asServiceRole.functions.invoke('workflowNotifications', {
+                notify: { label: 'Checkout', source: 'legacy product checkout', why: 'Checkout paid', service: 'Product checkout', amount: `$${(session.amount_total / 100).toFixed(2)}`, record_id: session.id, entity_name: 'Checkout' },
+            }).catch((e) => console.error('Admin notification failed:', e?.message || e));
             await base44.asServiceRole.integrations.Core.SendEmail({
                 to: customerEmail,
                 subject: 'Welcome to MedRevolve - Next Steps',
