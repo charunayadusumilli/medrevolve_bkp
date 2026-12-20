@@ -34,9 +34,12 @@ export const AI_NAME = 'Nova';
 export const AI_BRAND = 'Ask Nova';
 export const AI_GREETING = "Hi! I'm Nova — your 24/7 AI intake assistant. How can we help you today?";
 
-// WhatsApp runs through the patient_support agent's WhatsApp channel, so no raw number is
-// published here. The connect link handles the WhatsApp hand-off; if the channel is not
-// enabled yet it resolves to empty and the site hides every WhatsApp CTA.
+// WhatsApp is NOT registered yet, so every WhatsApp button/link is hidden until it is.
+// The agent connect URL can resolve before the WhatsApp number/channel is registered,
+// which would show a dead door — do not expose it. When WhatsApp registration is
+// confirmed live, flip WHATSAPP_REGISTERED to true and publish; every guarded CTA
+// (float, footers, contact, chat, hero) returns in one place. Call + Start stay live.
+export const WHATSAPP_REGISTERED = false;
 const AGENT_WHATSAPP_URL = (() => {
   try {
     return base44.agents.getWhatsAppConnectURL('patient_support') || '';
@@ -46,4 +49,4 @@ const AGENT_WHATSAPP_URL = (() => {
 })();
 
 export const WHATSAPP_NUMBER = '';
-export const WHATSAPP_URL = AGENT_WHATSAPP_URL;
+export const WHATSAPP_URL = WHATSAPP_REGISTERED ? AGENT_WHATSAPP_URL : '';
