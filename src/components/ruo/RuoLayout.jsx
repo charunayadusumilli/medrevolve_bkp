@@ -98,9 +98,11 @@ export default function RuoLayout({ children }) {
               <div className="mt-4"><SocialRow /></div>
             </div>
             <div className="text-[12px] text-site-greige">
+              {site.whatsapp && (
               <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="font-semibold text-site-rust">
                 Bulk quote on WhatsApp
               </a>
+              )}
               <p className="mt-3">Batch documentation: <Link to="/lab-results" className="underline underline-offset-4">lab results</Link></p>
             </div>
           </div>
