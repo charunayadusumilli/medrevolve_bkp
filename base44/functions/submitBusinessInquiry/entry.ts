@@ -215,7 +215,7 @@ Deno.serve(async (req) => {
 
     await Promise.allSettled([
       sendEmail(base44, { to: data.email, subject: `✅ Inquiry Received — MedRevolve will connect with ${data.company_name} within 24 hours`, html: bizHtml }),
-      sendEmail(base44, { to: ADMIN_EMAIL, subject: `🏢 [B2B Inquiry] ${data.company_name} — ${data.interest_type}`, html: adminHtml }),
+      // Admin alert: workflowNotifications (source/why/service, no PHI) on BusinessInquiry create.
       base44.asServiceRole.functions.invoke('syncToHubspot', { source: 'business_inquiry', data }).catch(e => console.error('HubSpot sync failed:', e.message)),
     ]);
 
