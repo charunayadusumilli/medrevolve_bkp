@@ -206,7 +206,7 @@ Deno.serve(async (req) => {
 
     await Promise.allSettled([
       sendEmail(base44, { to: data.email, subject: `✅ Application Received — MedRevolve Provider Program`, html: providerHtml }),
-      sendEmail(base44, { to: ADMIN_EMAIL, subject: `👨‍⚕️ New Provider Application — ${data.full_name}, ${data.title} [${data.specialty}]`, html: adminHtml }),
+      // Admin alert: workflowNotifications (source/why/service, no PHI) on ProviderIntake create.
       base44.asServiceRole.functions.invoke('driveUploadIntakeForm', { form_type: 'provider', data, submitter_name: data.full_name, submitter_email: data.email })
         .catch(e => console.error('Drive upload failed:', e.message)),
       base44.asServiceRole.functions.invoke('syncToHubspot', { source: 'provider_intake', data })
