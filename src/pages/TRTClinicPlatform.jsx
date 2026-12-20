@@ -20,7 +20,7 @@ const FEATURES = [
   'Automated lab order integration',
   'Monthly subscription billing — set your own pricing',
   'LegitScript-ready compliance framework',
-  'Launch in under 7 days — no tech team needed',
+  'Launch on a partner-confirmed timeline — no tech team needed',
 ];
 
 export default function TRTClinicPlatform() {

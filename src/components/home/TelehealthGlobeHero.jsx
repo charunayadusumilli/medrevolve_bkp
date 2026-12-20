@@ -18,7 +18,7 @@ const US_TRUST_STRIP = [
 const FLOATING_BADGES = [
   { text: 'State-Licensed', top: '18%', left: '6%', delay: 0, dur: 3 },
   { text: 'HIPAA', top: '28%', right: '8%', delay: 0.5, dur: 3.5 },
-  { text: '7 Days Live', bottom: '32%', left: '4%', delay: 1, dur: 4 },
+  { text: 'Partner-confirmed', bottom: '32%', left: '4%', delay: 1, dur: 4 },
   { text: '24/7 Support', bottom: '22%', right: '6%', delay: 1.5, dur: 3.2 },
 ];
 

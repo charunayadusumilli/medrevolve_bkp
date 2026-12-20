@@ -20,7 +20,7 @@ const KIT_CSS = `
 .mrx .kact .go{border-color:var(--sage);color:var(--sage)}
 `;
 
-function linkFor(g) { return g.type === 'Launch / offer' && g.id === '01-launch-in-7-days' ? BOOKING_URL : `${SITE}${g.link}`; }
+function linkFor(g) { return g.type === 'Launch / offer' && g.id === '07-telehealth-plan' ? BOOKING_URL : `${SITE}${g.link}`; }
 
 function Card({ g }) {
   const [copied, setCopied] = useState(false);
@@ -49,7 +49,7 @@ export default function SocialKit() {
   return (
     <div className="mrx">
       <style>{LAUNCH_CSS + KIT_CSS}</style>
-      <SEOHead title="MedRevolve Graphics Library" description="Share-ready MedRevolve graphics with captions: the launch sequence, patient journey, payments, compliance and the platform plan." ogImage={`${SITE}/social/01-launch-in-7-days.png`} />
+      <SEOHead title="MedRevolve Graphics Library" description="Share-ready MedRevolve graphics with captions: the launch sequence, patient journey, payments, compliance and the platform plan." ogImage={`${SITE}/social/03-patient-journey.png`} />
       <section>
         <div className="wrap">
           <div className="sec-head">

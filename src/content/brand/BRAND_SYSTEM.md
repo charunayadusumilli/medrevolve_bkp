@@ -122,4 +122,4 @@ Not "supplement bro." Not a SaaS-purple gradient.
 ✓ **Transparent about compliance** — It's our differentiator, not a burden
 ✓ **Operator-first** — We talk to merchants, not about them
 ✓ **B2B only** — No consumer pitches. No patient language.
-✓ **Data-backed** — Numbers, not adjectives. partner operators, 7 days, state-by-state coverage.
+✓ **Data-backed** — Numbers, not adjectives. Twelve priced services from $499, state-by-state licensing, partner-confirmed timelines.

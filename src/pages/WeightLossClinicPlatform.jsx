@@ -125,7 +125,7 @@ export default function WeightLossClinicPlatform() {
       <section className="py-20 px-6 text-center">
         <div className="max-w-2xl mx-auto">
           <h2 className="text-3xl font-black text-gray-900 mb-4">Your Weight Loss Clinic Starts Here</h2>
-          <p className="text-gray-500 mb-8">Book a free 20-minute call and we'll walk you through launching your branded medical weight loss clinic — in as little as 7 days.</p>
+          <p className="text-gray-500 mb-8">Book a free 20-minute call and we'll walk you through launching your branded medical weight loss clinic — timing depends on partner onboarding, credentialing, licensing and approvals, and is confirmed in writing.</p>
           <Link to="/services">
             <Button className="bg-[#0A0A0A] hover:bg-gray-800 text-white font-bold px-10 py-3 rounded-sm text-base">
               Book Free Strategy Call <ArrowRight className="w-4 h-4 ml-2" />

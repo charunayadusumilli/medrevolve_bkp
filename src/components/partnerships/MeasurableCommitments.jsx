@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 const COMMITMENTS = [
-  { label: 'Days-to-live per contract', value: '7-day standard' },
+  { label: 'Days-to-live per contract', value: 'Confirmed in writing per engagement' },
   { label: 'Cost per enrolled member', value: 'Reduced via AI automation' },
   { label: 'Retention curve', value: 'Improvements tracked per cohort' },
   { label: 'Alert lead time on regulatory changes', value: 'Before regulations take effect' },

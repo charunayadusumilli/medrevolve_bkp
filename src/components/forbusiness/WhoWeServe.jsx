@@ -27,7 +27,7 @@ const SEGMENTS = [
   {
     icon: Rocket,
     title: 'Founders',
-    line: 'Launch a telehealth brand in about 7 days, no build team needed',
+    line: 'Launch a telehealth brand without a build team, on a partner-confirmed timeline',
     to: '/ForCreators',
   },
 ];

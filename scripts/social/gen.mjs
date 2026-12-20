@@ -51,11 +51,11 @@ ${t('medrevolve.com', W - 90, 1026, { f: M, size: 24, fill: C.muted, anchor: 'en
 const cards = {};
 
 // 1 hero
-cards['01-launch-in-7-days'] = frame(`
+cards['01-brand-and-platform'] = frame(`
 ${eyebrow('White-label telehealth infrastructure')}
 ${t('Your brand.', 90, 260, { f: F, size: 92 })}
 ${t('Your telehealth business.', 90, 362, { f: F, size: 70 })}
-${t('Live in about 7 days.', 90, 456, { f: FI, size: 80, fill: C.sage })}
+${t('On a partner-confirmed timeline.', 90, 456, { f: FI, size: 56, fill: C.sage })}
 <g transform="translate(90,510)">
   <rect width="900" height="330" rx="26" fill="#FBFAF7"/>
   <rect width="900" height="52" rx="26" fill="#ECEAE4"/><rect y="30" width="900" height="22" fill="#ECEAE4"/>
@@ -68,20 +68,20 @@ ${t('Live in about 7 days.', 90, 456, { f: FI, size: 80, fill: C.sage })}
   <rect x="58" y="248" width="200" height="40" rx="20" fill="${C.moss}"/>${t('Start your visit', 158, 275, { f: G6, size: 19, fill: '#fff', anchor: 'middle' })}
   ${t('YOUR BRAND, NOT OURS', 842, 278, { f: M, size: 15, fill: '#5E7A58', anchor: 'end', ls: 2 })}
 </g>
-${(() => { let x = 90; return ['~7 days to live', '50-state provider network', '14 items included'].map((s, i) => { const out = (i ? t('·', x + 14, 912, { f: G6, size: 28, fill: C.muted }) : '') + t(s, x + (i ? 40 : 0), 912, { f: G6, size: 28 }); x += (i ? 40 : 0) + width(G6, s, 28); return out; }).join(''); })()}
+${(() => { let x = 90; return ['Partner-confirmed timeline', 'State-by-state licensing', '12 services from $499'].map((s, i) => { const out = (i ? t('·', x + 14, 912, { f: G6, size: 28, fill: C.muted }) : '') + t(s, x + (i ? 40 : 0), 912, { f: G6, size: 28 }); x += (i ? 40 : 0) + width(G6, s, 28); return out; }).join(''); })()}
 `);
 
-// 2 seven-day timeline
-const DAYS = [['Brand & discovery', 'Name, logo, colors, domain, programs, states'], ['Storefront build', 'Your site on your domain, intake to checkout'], ['Providers plugged in', 'Visit types, intake, e-prescribing tested'], ['Pharmacy plugged in', '503A fulfilment, shipping and tracking tested'], ['Payments live', 'Merchant account, refunds, refills, payouts'], ['Compliance check', 'HIPAA, LegitScript readiness, claims review'], ['Go live & announce', 'CRM on, posts out, named support contact']];
-cards['02-seven-day-launch'] = frame(`
+// 2 launch sequence
+const DAYS = [['Brand & discovery', 'Name, logo, colors, domain, programs, states'], ['Storefront build', 'Your site on your domain, intake to checkout'], ['Provider onboarding', 'Visit types, intake, e-prescribing tested'], ['Pharmacy onboarding', 'Fulfilment, shipping and tracking tested'], ['Payments readiness', 'Merchant account, refunds, refills, payouts'], ['Compliance check', 'HIPAA, LegitScript readiness, claims review'], ['Go live & announce', 'CRM on, posts out, named support contact']];
+cards['02-launch-sequence'] = frame(`
 ${eyebrow('The walkthrough')}
-${t('Launch in about', 90, 236, { f: F, size: 66 })}${t('7 days.', 90 + width(F, 'Launch in about ', 66), 236, { f: FI, size: 66, fill: C.sage })}
+${t('The launch', 90, 236, { f: F, size: 66 })}${t('sequence.', 90 + width(F, 'The launch ', 66), 236, { f: FI, size: 66, fill: C.sage })}
 <line x1="128" y1="322" x2="128" y2="874" stroke="${C.line}" stroke-width="3"/>
 <line x1="128" y1="322" x2="128" y2="874" stroke="${C.sage}" stroke-width="3" stroke-dasharray="6 10"/>
 ${DAYS.map(([a, b], i) => { const y = 322 + i * 92; const last = i === 6;
   return `<circle cx="128" cy="${y}" r="30" fill="${last ? C.sage : C.surface}" stroke="${C.sage}" stroke-width="2.5"/>
   ${t(String(i + 1), 128, y + 10, { f: M, size: 26, fill: last ? C.ink : C.fg, anchor: 'middle' })}
-  ${t(`Day ${i + 1}`, 186, y - 2, { f: M, size: 18, fill: C.brass, ls: 1 })}
+  ${t(`Step ${i + 1}`, 186, y - 2, { f: M, size: 18, fill: C.brass, ls: 1 })}
   ${t(a, 290, y - 2, { f: G6, size: 30 })}
   ${t(b, 186, y + 32, { f: G, size: 22, fill: C.muted })}`; }).join('')}
 `, { glow: [980, 980] });
@@ -107,7 +107,7 @@ ${t('You sell under your brand. We connect the regulated pieces.', 90, 912, { f:
 `);
 
 // 4 five questions
-const Q = [['Can I launch fast?', 'A dated Day 1 to Day 7 plan.'], ['Will it look like mine?', 'Your logo, colors, domain and programs.'], ['Who treats my patients?', 'Licensed providers, named and explained.'], ['How do orders and money work?', 'Fulfilment, payouts, a healthcare-ready account.'], ['Am I compliant?', 'Audits, rule changes and fixes, ongoing.']];
+const Q = [['Can I launch fast?', 'A plan with timing confirmed in writing.'], ['Will it look like mine?', 'Your logo, colors, domain and programs.'], ['Who treats my patients?', 'Licensed providers, named and explained.'], ['How do orders and money work?', 'Fulfilment, payouts, a healthcare-ready account.'], ['Am I compliant?', 'Audits, rule changes and fixes, ongoing.']];
 cards['04-five-questions'] = frame(`
 ${eyebrow('Before you launch')}
 ${t('Five questions every', 90, 236, { f: F, size: 64 })}

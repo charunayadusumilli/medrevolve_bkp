@@ -22,72 +22,72 @@ const NICHES = {
   weight_loss: {
     label: 'Medical Weight Loss',
     tagline: 'Physician-Supervised Weight Loss Programs',
-    subtitle: 'GLP-1 medications, personalized protocols, and ongoing physician support — all from home.',
+    subtitle: 'GLP-1 programs after intake and prescriber review, with ongoing support.',
     heroHeadline: (biz) => `${biz} Weight Loss`,
-    heroSub: 'Weight care with physician-prescribed GLP-1 programs. No insurance required.',
-    badge: 'Licensed Physicians',
+    heroSub: 'Weight care with GLP-1 programs where a licensed clinician determines treatment is appropriate. No insurance required.',
+    badge: 'Licensed Physicians, State by State',
     products: [
-      { name: 'Semaglutide Program', desc: 'Physician-prescribed compounded semaglutide. Monthly supply included. Provider check-ins every 4 weeks.', price: 299, freq: 'mo', tag: 'Most Popular', specs: ['Physician consultation included', '503A licensed pharmacy', 'Monthly dosage titration', 'Unlimited messaging'] },
-      { name: 'Tirzepatide Protocol', desc: 'Dual GLP-1/GIP receptor agonist. Superior clinical outcomes. Provider-supervised monthly protocol.', price: 349, freq: 'mo', tag: 'Premium', specs: ['Board-certified physician', 'State-licensed 503A pharmacy', 'Initial + monthly visits', 'Personalized titration'] },
-      { name: 'Metabolic Reset', desc: 'Comprehensive weight management: GLP-1 + metabolic panel + nutrition coaching. Full-service program.', price: 449, freq: 'mo', tag: null, specs: ['Full metabolic panel', 'Nutrition coaching', 'Physician supervised', 'Lab results included'] },
+      { name: 'Semaglutide Program', desc: 'Compounded semaglutide where a licensed clinician determines it is appropriate, with monthly supply and check-ins every 4 weeks.', tag: 'Most Popular', specs: ['Intake and prescriber review', 'Pharmacy onboarding', 'Monthly titration', 'Messaging support'] },
+      { name: 'Tirzepatide Protocol', desc: 'Dual GLP-1/GIP receptor agonist where a clinician determines it is appropriate, with a provider-supervised protocol.', tag: 'Premium', specs: ['Prescriber review', 'Pharmacy onboarding', 'Initial and monthly visits', 'Personalized titration'] },
+      { name: 'Metabolic Reset', desc: 'Weight management with a metabolic panel and nutrition coaching, after prescriber review.', tag: null, specs: ['Full metabolic panel', 'Nutrition coaching', 'Prescriber supervised', 'Lab results included'] },
     ],
-    ctaLabel: 'Start My Program',
-    ctaSub: 'Physician consultation required. Results may vary.',
-    trustBadges: ['Privacy-minded', '503A/B Pharmacy', 'Licensed Physicians', 'Multi-state'],
+    ctaLabel: 'Start My Intake',
+    ctaSub: 'Intake first. A prescription is never guaranteed. Pricing is discussed after prescriber review.',
+    trustBadges: ['Privacy-minded', 'Intake first', 'Licensed physicians', 'State-by-state'],
     bgLight: '#F9F7F4',
     cardBg: '#FFFFFF',
   },
   hormones: {
     label: 'Hormone Therapy',
     tagline: 'Personalized Hormone Replacement Programs',
-    subtitle: 'BHRT, TRT, and hormone optimization — physician-prescribed and pharmacy-dispensed.',
+    subtitle: 'BHRT and TRT evaluated by a licensed clinician, dispensed only through a licensed pharmacy.',
     heroHeadline: (biz) => `${biz} Hormone Clinic`,
     heroSub: 'Symptoms, labs and history reviewed by a licensed clinician. Treatment only where it is appropriate.',
-    badge: 'Board-Certified Physicians · Licensed Compounding Pharmacy',
+    badge: 'Licensed Physicians, State by State',
     products: [
-      { name: "Men's TRT Program", desc: 'Testosterone replacement therapy with comprehensive lab panel. Physician-supervised monthly protocol.', price: 199, freq: 'mo', tag: 'Most Popular', specs: ['Full hormone panel included', 'Physician consultation', 'Licensed compounding Rx', 'Monthly follow-ups'] },
-      { name: "Women's BHRT", desc: 'Bioidentical hormone therapy, personalized to your labs and history, where a clinician determines it is appropriate.', price: 229, freq: 'mo', tag: null, specs: ['Comprehensive labs included', 'Female hormone specialist', '503A pharmacy', 'Ongoing monitoring'] },
-      { name: 'Hormone Optimization+', desc: 'A broader panel with a clinician review of what the results do and do not show.', price: 349, freq: 'mo', tag: null, specs: ['12-panel lab workup', 'Clinician review', 'Compounded only where appropriate', 'Quarterly reassessment'] },
+      { name: "Men's TRT Program", desc: 'Testosterone replacement therapy with a lab panel, where a clinician determines it is appropriate.', tag: 'Most Popular', specs: ['Hormone panel', 'Prescriber review', 'Compounded only where appropriate', 'Monthly follow-ups'] },
+      { name: "Women's BHRT", desc: 'Bioidentical hormone therapy, personalized to your labs and history, where a clinician determines it is appropriate.', tag: null, specs: ['Comprehensive labs', 'Clinician review', 'Pharmacy onboarding', 'Ongoing monitoring'] },
+      { name: 'Hormone Optimization+', desc: 'A broader panel with a clinician review of what the results do and do not show.', tag: null, specs: ['12-panel lab workup', 'Clinician review', 'Compounded only where appropriate', 'Quarterly reassessment'] },
     ],
-    ctaLabel: 'Get My Hormone Panel',
-    ctaSub: 'Requires physician consultation and valid prescription.',
-    trustBadges: ['Privacy-minded', 'Licensed Pharmacy', 'Board-Certified MDs', 'Multi-state'],
+    ctaLabel: 'Start My Intake',
+    ctaSub: 'Intake first. A prescription is never guaranteed. Pricing is discussed after prescriber review.',
+    trustBadges: ['Privacy-minded', 'Intake first', 'Licensed physicians', 'State-by-state'],
     bgLight: '#F7F8FA',
     cardBg: '#FFFFFF',
   },
   mens_health: {
     label: "Men's Health",
     tagline: "Men's Health & Performance Programs",
-    subtitle: 'TRT, ED treatment, hair loss, and weight management — all from home, physician-supervised.',
+    subtitle: 'TRT, ED treatment and weight management, after intake and prescriber review.',
     heroHeadline: (biz) => `${biz} Men's Health`,
-    heroSub: "Reclaim your edge. Physician-prescribed men's health programs delivered to your door.",
-    badge: 'Licensed Male Health Physicians · Discreet Shipping',
+    heroSub: "Men's health programs reviewed by a licensed clinician and dispensed through a licensed pharmacy.",
+    badge: 'Licensed Physicians, State by State',
     products: [
-      { name: 'TRT Starter Plan', desc: 'Complete testosterone replacement therapy with labs, physician consult, and monthly Rx.', price: 199, freq: 'mo', tag: 'Most Popular', specs: ['Full hormone panel', 'Physician consultation', 'Testosterone Rx included', 'Monthly follow-ups'] },
-      { name: 'ED Treatment Program', desc: 'Physician-prescribed sildenafil or tadalafil. Discreet delivery. Licensed provider supervision.', price: 89, freq: 'mo', tag: 'Discreet', specs: ['Same-day consult available', 'Licensed physician', 'Pharmacy dispensed', 'Discreet packaging'] },
-      { name: 'Weight + Hormone Bundle', desc: 'GLP-1 weight loss + testosterone optimization. The complete male health transformation protocol.', price: 399, freq: 'mo', tag: 'Best Value', specs: ['Dual protocol', 'Two physician consults', 'Dedicated care team', 'Priority support'] },
+      { name: 'TRT Program', desc: 'Testosterone replacement therapy with labs and a prescriber review, where it is clinically appropriate.', tag: 'Most Popular', specs: ['Hormone panel', 'Prescriber review', 'Pharmacy onboarding', 'Monthly follow-ups'] },
+      { name: 'ED Treatment Program', desc: 'Sildenafil or tadalafil where a licensed prescriber determines it is appropriate. Discreet delivery.', tag: 'Discreet', specs: ['Intake and review', 'Licensed prescriber', 'Pharmacy dispensed', 'Discreet packaging'] },
+      { name: 'Weight + Hormone Program', desc: 'GLP-1 weight care and testosterone review in one managed plan, after prescriber review.', tag: 'Best Value', specs: ['Dual protocol', 'Two prescriber reviews', 'Care team', 'Priority support'] },
     ],
-    ctaLabel: 'Start My Program',
-    ctaSub: 'Prescription required. Physician consultation included.',
-    trustBadges: ['Privacy-minded', 'Discreet Delivery', 'Licensed Physicians', 'Multi-state'],
+    ctaLabel: 'Start My Intake',
+    ctaSub: 'Intake first. A prescription is never guaranteed. Pricing is discussed after prescriber review.',
+    trustBadges: ['Privacy-minded', 'Intake first', 'Licensed physicians', 'State-by-state'],
     bgLight: '#F4F6F9',
     cardBg: '#FFFFFF',
   },
   womens_health: {
     label: "Women's Health",
     tagline: "Women's Health & Wellness Programs",
-    subtitle: 'BHRT, weight loss, and women\'s wellness — physician-supervised and personalized to you.',
+    subtitle: 'BHRT, weight care and wellness, after intake and prescriber review.',
     heroHeadline: (biz) => `${biz} Women's Wellness`,
-    heroSub: 'Feel like yourself again. Physician-supervised women\'s health programs tailored to your biology.',
-    badge: 'Female Health Specialists · Licensed Compounding Pharmacy',
+    heroSub: "Women's health programs reviewed by a licensed clinician and tailored to your history.",
+    badge: 'Licensed Physicians, State by State',
     products: [
-      { name: 'BHRT Hormone Balance', desc: 'Bioidentical hormone therapy for menopause and perimenopause symptoms, where a clinician determines it is appropriate.', price: 229, freq: 'mo', tag: null, specs: ['Full hormone panel', 'Female health specialist', 'Compounded BHRT Rx', 'Monthly monitoring'] },
-      { name: 'GLP-1 Weight Loss', desc: 'Semaglutide where a clinician determines it is appropriate, with supervised titration and follow-up. Results vary.', price: 299, freq: 'mo', tag: null, specs: ['Physician consultation', '503A pharmacy', 'Monthly titration', 'Nutrition guidance'] },
-      { name: 'Complete Wellness Plan', desc: 'Hormones, weight and thyroid reviewed together by one clinician, with a plan that is re-measured.', price: 399, freq: 'mo', tag: null, specs: ['Complete lab panel', 'Dedicated physician', 'Multi-protocol Rx', 'Quarterly labs'] },
+      { name: 'BHRT Hormone Balance', desc: 'Bioidentical hormone therapy for menopause and perimenopause symptoms, where a clinician determines it is appropriate.', tag: null, specs: ['Hormone panel', 'Clinician review', 'Compounded only where appropriate', 'Monthly monitoring'] },
+      { name: 'GLP-1 Weight Care', desc: 'Semaglutide where a clinician determines it is appropriate, with supervised titration and follow-up. Results vary.', tag: null, specs: ['Prescriber review', 'Pharmacy onboarding', 'Monthly titration', 'Nutrition guidance'] },
+      { name: 'Complete Wellness Plan', desc: 'Hormones, weight and thyroid reviewed together by one clinician, with a plan that is re-measured.', tag: null, specs: ['Complete lab panel', 'One reviewing clinician', 'Compounded only where appropriate', 'Quarterly labs'] },
     ],
-    ctaLabel: 'Start My Consultation',
-    ctaSub: 'Physician consultation required. Prescription dispensed by licensed pharmacy.',
-    trustBadges: ['Privacy-minded', 'Female Specialists', 'Licensed Pharmacy', 'Multi-state'],
+    ctaLabel: 'Start My Intake',
+    ctaSub: 'Intake first. A prescription is never guaranteed. Pricing is discussed after prescriber review.',
+    trustBadges: ['Privacy-minded', 'Intake first', 'Licensed physicians', 'State-by-state'],
     bgLight: '#FAF7F9',
     cardBg: '#FFFFFF',
   },
@@ -97,33 +97,33 @@ const NICHES = {
     subtitle: 'Longevity programs with labs, a clinician review and a plan that is re-measured.',
     heroHeadline: (biz) => `${biz} Longevity`,
     heroSub: 'Baseline labs, a clinician read, and follow-up. No medicine is approved to reverse ageing.',
-    badge: 'Longevity Physicians · 503A Licensed Pharmacy',
+    badge: 'Licensed Physicians, State by State',
     products: [
-      { name: 'NAD+ IV Protocol', desc: 'Physician-ordered NAD+ therapy. Not proven to treat disease or slow ageing.', price: 349, freq: 'mo', tag: null, specs: ['Physician consultation', 'Licensed compounding pharmacy', 'Monthly supply', 'Provider monitored'] },
-      { name: 'Peptide Optimization', desc: 'BPC-157, TB-500, and longevity peptide protocols. Physician supervised. Pharmacy dispensed.', price: 279, freq: 'mo', tag: 'Most Popular', specs: ['Multi-peptide protocol', 'Board-certified physician', 'COA included', 'Monthly adjustment'] },
-      { name: 'Elite Longevity Bundle', desc: 'Labs, a clinician review and a plan built from what the results show. No anti-ageing claim.', price: 549, freq: 'mo', tag: null, specs: ['Full panel included', 'Dedicated longevity MD', 'Quarterly reassessment', 'Priority support'] },
+      { name: 'NAD+ Protocol', desc: 'Physician-ordered NAD+ therapy. Not proven to treat disease or slow ageing.', tag: null, specs: ['Prescriber review', 'Pharmacy onboarding', 'Monthly supply', 'Provider monitored'] },
+      { name: 'Peptide Protocol', desc: 'Peptide protocols where a licensed clinician determines they are appropriate. Pharmacy dispensed.', tag: 'Most Popular', specs: ['Multi-peptide review', 'Prescriber review', 'COA where on file', 'Monthly adjustment'] },
+      { name: 'Longevity Review', desc: 'Labs, a clinician review and a plan built from what the results show. No anti-ageing claim.', tag: null, specs: ['Full panel', 'Clinician review', 'Quarterly reassessment', 'Priority support'] },
     ],
-    ctaLabel: 'Start My Protocol',
-    ctaSub: 'Physician consultation required. Not available in all states.',
-    trustBadges: ['Privacy-minded', '503A Pharmacy', 'Board-Certified MDs', 'Multi-state'],
+    ctaLabel: 'Start My Intake',
+    ctaSub: 'Intake first. A prescription is never guaranteed. Not available in all states.',
+    trustBadges: ['Privacy-minded', 'Intake first', 'Licensed physicians', 'State-by-state'],
     bgLight: '#F4F9F7',
     cardBg: '#FFFFFF',
   },
   peptides: {
     label: 'Peptide Therapy',
     tagline: 'Physician-Supervised Peptide Protocols',
-    subtitle: 'Performance, recovery, and wellness peptides — physician-prescribed and pharmacy-compounded.',
+    subtitle: 'Peptide protocols reviewed by a licensed clinician and dispensed by a licensed pharmacy.',
     heroHeadline: (biz) => `${biz} Peptide Clinic`,
-    heroSub: 'Precision peptide therapy. Physician-prescribed protocols for performance, recovery, and vitality.',
-    badge: 'Board-Certified Physicians · Licensed Compounding Pharmacy',
+    heroSub: 'Peptide protocols for performance, recovery and vitality, only where a licensed clinician determines they are appropriate.',
+    badge: 'Licensed Physicians, State by State',
     products: [
-      { name: 'Recovery & Repair Protocol', desc: 'Physician-prescribed BPC-157 and TB-500 protocol for musculoskeletal recovery and cellular repair.', price: 249, freq: 'mo', tag: 'Top Rated', specs: ['Physician consultation', '503A pharmacy', 'Dosage guidance included', 'Monthly monitoring'] },
-      { name: 'Growth Hormone Peptides', desc: 'Sermorelin or Ipamorelin/CJC-1295 protocol. Physician-supervised growth hormone optimization.', price: 299, freq: 'mo', tag: 'Most Popular', specs: ['Board-certified physician', 'Licensed compounding Rx', 'Lab panel included', 'Quarterly reassessment'] },
-      { name: 'Elite Performance Stack', desc: 'Multi-peptide physician protocol: recovery + GH + cognitive performance in one managed plan.', price: 449, freq: 'mo', tag: 'Best Value', specs: ['Full hormone + peptide panel', 'Dedicated physician', 'Monthly optimization', 'Priority care team'] },
+      { name: 'Recovery & Repair Protocol', desc: 'BPC-157 and TB-500 protocols where a licensed clinician determines they are appropriate.', tag: 'Top Rated', specs: ['Prescriber review', 'Pharmacy onboarding', 'Dosage guidance', 'Monthly monitoring'] },
+      { name: 'Growth Hormone Peptides', desc: 'Sermorelin or Ipamorelin/CJC-1295 where a clinician determines it is appropriate, with labs.', tag: 'Most Popular', specs: ['Prescriber review', 'Pharmacy onboarding', 'Lab panel', 'Quarterly reassessment'] },
+      { name: 'Performance Stack', desc: 'Multi-peptide protocol where a clinician determines it is appropriate, in one managed plan.', tag: 'Best Value', specs: ['Hormone and peptide panel', 'One reviewing clinician', 'Monthly optimization', 'Priority care team'] },
     ],
-    ctaLabel: 'Start My Protocol',
-    ctaSub: 'Physician consultation required. Prescription dispensed by licensed pharmacy.',
-    trustBadges: ['Privacy-minded', '503A Pharmacy', 'Licensed Physicians', 'Multi-state'],
+    ctaLabel: 'Start My Intake',
+    ctaSub: 'Intake first. A prescription is never guaranteed. Pricing is discussed after prescriber review.',
+    trustBadges: ['Privacy-minded', 'Intake first', 'Licensed physicians', 'State-by-state'],
     bgLight: '#F6F7F4',
     cardBg: '#FFFFFF',
   },
@@ -168,8 +168,8 @@ function ProductCard({ product, color, onStart }) {
         </ul>
         <div className="flex items-end justify-between mt-auto">
           <div>
-            <div className="text-2xl font-black text-gray-900">${product.price}</div>
-            <div className="text-xs text-gray-400">/ {product.freq}</div>
+            <div className="text-sm font-bold text-gray-900">Pricing after intake</div>
+            <div className="text-xs text-gray-400">Discussed after prescriber review</div>
           </div>
           <button
             onClick={onStart}
@@ -229,7 +229,7 @@ export default function PersonalizedDemo() {
           <button
             onClick={handlePay}
             className="bg-white text-[#1a1a5e] text-[11px] font-black px-4 py-1.5 rounded-full hover:bg-blue-50 transition-colors flex items-center gap-1.5">
-            <Zap className="w-3 h-3" /> Launch This Site — Pay Now
+            <Zap className="w-3 h-3" /> Launch This Site — Start Intake
           </button>
         </div>
       </div>
@@ -341,7 +341,7 @@ export default function PersonalizedDemo() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-10">
             <h2 className="text-2xl font-bold text-gray-900 mb-2">Our Programs</h2>
-            <p className="text-gray-500 text-sm">All programs include physician consultation and licensed pharmacy dispensing.</p>
+            <p className="text-gray-500 text-sm">Every program starts with an intake and a prescriber review. Dispensing happens only through a licensed pharmacy, once that arrangement is in place.</p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {niche.products.map((p, i) => (
@@ -388,15 +388,12 @@ export default function PersonalizedDemo() {
         <div className="max-w-5xl mx-auto">
           <div className="grid md:grid-cols-3 gap-5">
             {[
-              { name: 'Sarah M.', review: 'I lost 28 pounds in 4 months. The physician was incredibly supportive and the process was completely seamless.', stars: 5 },
-              { name: 'David K.', review: 'Finally a service that actually works. My energy levels are back, my labs are great, and the team is always available.', stars: 5 },
-              { name: 'Jennifer R.', review: 'Best investment I\'ve made in my health. The physician consultation was thorough and the program is exactly what I needed.', stars: 5 },
+              { name: 'Intake', review: 'Your intake is reviewed by a clinician licensed in your state before anything is prescribed.' },
+              { name: 'Pharmacy', review: 'A prescription is dispensed only through a licensed pharmacy, once that arrangement is in place for your launch.' },
+              { name: 'Follow-up', review: 'Dose changes and questions go back to the same clinician, with a documented record.' },
             ].map((r) => (
               <div key={r.name} className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm">
-                <div className="flex gap-0.5 mb-3">
-                  {[...Array(r.stars)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" style={{ color: mainColor }} />)}
-                </div>
-                <p className="text-sm text-gray-600 leading-relaxed mb-3 italic">"{r.review}"</p>
+                <p className="text-sm text-gray-600 leading-relaxed mb-3">{r.review}</p>
                 <div className="flex items-center gap-2">
                   <div className="w-7 h-7 rounded-full flex items-center justify-center text-white text-xs font-bold"
                     style={{ backgroundColor: mainColor }}>
@@ -423,7 +420,7 @@ export default function PersonalizedDemo() {
                 </div>
                 <span className="font-bold">{bizRaw}</span>
               </div>
-              <p className="text-gray-400 text-xs max-w-xs">Physician-supervised telehealth programs. Licensed providers. Licensed pharmacy network. Multi-state.</p>
+              <p className="text-gray-400 text-xs max-w-xs">Physician-supervised telehealth programs. Provider and pharmacy arrangements are established through partner onboarding and credentialing, subject to licensing and approvals.</p>
             </div>
             <div className="grid grid-cols-2 gap-x-12 gap-y-2 text-xs text-gray-400">
               {['Privacy Policy', 'Terms of Service', 'HIPAA Notice', 'Telehealth Consent', 'Medical Disclaimer', 'Contact Us'].map(l => (
@@ -448,10 +445,10 @@ export default function PersonalizedDemo() {
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
           className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#1a1a5e] text-white px-6 py-4 rounded-xl shadow-2xl max-w-sm text-center border border-white/20">
           <p className="font-bold text-sm mb-1">🎯 This is your site!</p>
-          <p className="text-white/60 text-xs mb-3">Ready to launch {bizRaw}? Go back and complete payment to get this live on <span className="font-mono text-white/80">{domainSlug}.com</span></p>
+          <p className="text-white/60 text-xs mb-3">Ready to launch {bizRaw}? Go back and start your intake to get this live on <span className="font-mono text-white/80">{domainSlug}.com</span></p>
           <button onClick={handlePay}
             className="w-full bg-white text-[#1a1a5e] font-bold text-xs py-2 rounded-full hover:bg-blue-50 transition-colors">
-            Launch My Site — Pay Now →
+            Launch My Site — Start Intake →
           </button>
         </motion.div>
       )}

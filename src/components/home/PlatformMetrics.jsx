@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 const METRICS = [
-  { value: '7 Days', label: 'Average platform setup time', sub: 'From intake call to live site' },
+  { value: 'Per launch', label: 'Platform setup timeline', sub: 'Confirmed after partner onboarding' },
   { value: '$4,999', label: 'Launch fee, one-time', sub: 'Ongoing terms are set out in your proposal' },
   { value: 'State', label: 'Provider coverage', sub: 'Confirmed state by state' },
   { value: '503A', label: 'Pharmacy network', sub: 'Licensed compounding partners' },

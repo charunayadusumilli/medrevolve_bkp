@@ -10,7 +10,7 @@ const CARDS = [
   },
   {
     icon: Zap,
-    title: '7-Day Implementation',
+    title: 'Partner-Confirmed Implementation',
     body: 'AI-powered intake, CRM, payment rails and pharmacy setup, stood up on a timeline confirmed per state. Clear your rollout backlog without waiting on hiring.',
   },
   {

@@ -64,12 +64,12 @@ const JOURNEY = [
 ];
 
 const CONSULT_TYPES = [
-  { id: 'weight', emoji: '⚖️', label: 'Weight Loss', sub: 'GLP-1, Semaglutide, Tirzepatide', body: 'A licensed provider reviews your health history and prescribes the right GLP-1 protocol for your goals.', duration: '20–30 min', price: '$79', href: 'BookAppointment?type=weight_loss', accent: '#4A6741', tags: ['Most popular', 'Rx provided'] },
-  { id: 'mens', emoji: '⚡', label: "Men's Health", sub: 'Testosterone, TRT, Performance', body: 'Comprehensive consultation covering testosterone levels, energy, libido, and vitality optimization.', duration: '25–30 min', price: '$79', href: 'BookAppointment?type=mens_health', accent: '#4338CA', tags: ['Bloodwork review', 'TRT protocols'] },
-  { id: 'womens', emoji: '🌸', label: "Women's Health", sub: 'Hormones, Menopause, Wellness', body: 'Hormone panel review, BHRT consultation, and a personalized wellness protocol tailored to your phase of life.', duration: '25–30 min', price: '$79', href: 'BookAppointment?type=womens_health', accent: '#A21CAF', tags: ['BHRT consult', 'Hormone panel'] },
-  { id: 'longevity', emoji: '🧬', label: 'Longevity & Peptides', sub: 'NAD+, Sermorelin, BPC-157', body: 'Explore cutting-edge peptide protocols, longevity biomarkers, and functional medicine strategies with a specialist.', duration: '30 min', price: '$99', href: 'BookAppointment?type=longevity', accent: '#7C3AED', tags: ['Biomarker review', 'Peptide protocols'] },
-  { id: 'general', emoji: '🩺', label: 'General Wellness', sub: 'Labs, Referrals, Health Review', body: 'A comprehensive wellness consult covering labs, health goals, and a full protocol review across all categories.', duration: '30 min', price: '$79', href: 'BookAppointment?type=general', accent: '#0891B2', tags: ['Full review', 'Labs included'] },
-  { id: 'followup', emoji: '📋', label: 'Follow-Up Visit', sub: 'Dosage Adjustment, Check-In', body: 'Already a member? Quick follow-up to adjust your dosage, review results, or address any questions.', duration: '15 min', price: '$49', href: 'BookAppointment?type=follow_up', accent: '#8B7355', tags: ['Members only', 'Quick visit'] },
+  { id: 'weight', emoji: '⚖️', label: 'Weight Loss', sub: 'GLP-1, Semaglutide, Tirzepatide', body: 'A licensed provider reviews your health history and prescribes the right GLP-1 protocol for your goals.', duration: '20–30 min', href: 'BookAppointment?type=weight_loss', accent: '#4A6741', tags: ['Most popular', 'Rx provided'] },
+  { id: 'mens', emoji: '⚡', label: "Men's Health", sub: 'Testosterone, TRT, Performance', body: 'Comprehensive consultation covering testosterone levels, energy, libido, and vitality optimization.', duration: '25–30 min', href: 'BookAppointment?type=mens_health', accent: '#4338CA', tags: ['Bloodwork review', 'TRT protocols'] },
+  { id: 'womens', emoji: '🌸', label: "Women's Health", sub: 'Hormones, Menopause, Wellness', body: 'Hormone panel review, BHRT consultation, and a personalized wellness protocol tailored to your phase of life.', duration: '25–30 min', href: 'BookAppointment?type=womens_health', accent: '#A21CAF', tags: ['BHRT consult', 'Hormone panel'] },
+  { id: 'longevity', emoji: '🧬', label: 'Longevity & Peptides', sub: 'NAD+, Sermorelin, BPC-157', body: 'Explore cutting-edge peptide protocols, longevity biomarkers, and functional medicine strategies with a specialist.', duration: '30 min', href: 'BookAppointment?type=longevity', accent: '#7C3AED', tags: ['Biomarker review', 'Peptide protocols'] },
+  { id: 'general', emoji: '🩺', label: 'General Wellness', sub: 'Labs, Referrals, Health Review', body: 'A comprehensive wellness consult covering labs, health goals, and a full protocol review across all categories.', duration: '30 min', href: 'BookAppointment?type=general', accent: '#0891B2', tags: ['Full review', 'Labs included'] },
+  { id: 'followup', emoji: '📋', label: 'Follow-Up Visit', sub: 'Dosage Adjustment, Check-In', body: 'Already a member? Quick follow-up to adjust your dosage, review results, or address any questions.', duration: '15 min', href: 'BookAppointment?type=follow_up', accent: '#8B7355', tags: ['Members only', 'Quick visit'] },
 ];
 
 const COMPLIANCE = [
@@ -233,7 +233,7 @@ export default function TelehealthPlatform() {
                     <p className="text-white/40 text-sm leading-relaxed flex-1">{ct.body}</p>
                     <div className="flex items-center justify-between mt-5 pt-4 border-t border-white/8">
                       <div className="flex items-baseline gap-2">
-                        <span className="text-white font-black text-xl">{ct.price}</span>
+                        <span className="text-white font-black text-sm">Pricing after intake</span>
                         <span className="text-white/25 text-xs flex items-center gap-0.5"><Clock className="w-3 h-3" /> {ct.duration}</span>
                       </div>
                       <span className="flex items-center gap-1.5 text-sm font-bold transition-all group-hover:gap-2.5" style={{ color: ct.accent }}>

@@ -26,7 +26,7 @@ const BENEFITS = [
 const STATS = [
   { value: '3,600+', label: 'monthly searches for "med spa weight loss program"' },
   { value: 'Per state', label: 'coverage confirmed before launch' },
-  { value: '7 days', label: 'average time to launch' },
+  { value: 'Per launch', label: 'timeline confirmed after partner onboarding' },
   { value: 'Multi-state', label: 'provider network coverage' },
 ];
 
@@ -46,7 +46,7 @@ export default function ForMedSpas() {
           </motion.span>
           <motion.h1 {...fade(0.1)} className="text-4xl md:text-5xl font-black leading-tight mb-5">
             Launch your med spa's telehealth<br />
-            <span className="text-green-400">in about 7 days.</span>
+            <span className="text-green-400">once partners, licensing and approvals are confirmed.</span>
           </motion.h1>
           <motion.p {...fade(0.2)} className="text-white/60 text-lg max-w-2xl mx-auto mb-8">
             MedRevolve gives med spas and aesthetic clinics a complete, physician-supervised telehealth weight loss program — fully white-labeled under your brand, and generating recurring monthly revenue from day one.

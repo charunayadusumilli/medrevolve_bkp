@@ -7,7 +7,7 @@ import { SOCIAL_GRAPHICS, SITE } from '../../src/components/home/launch/socialGr
 
 const BOOKING = 'https://calendly.com/rned-medrevolve/medrevolve-intro-call';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const target = (g) => (g.id === '01-launch-in-7-days' ? BOOKING : `${SITE}${g.link}`);
+const target = (g) => (g.id === '07-telehealth-plan' ? BOOKING : `${SITE}${g.link}`);
 
 const feed = {
   site: SITE,
@@ -36,8 +36,8 @@ const cards = feed.graphics.map((g) => `
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MedRevolve Graphics Library</title>
-<meta name="description" content="Share-ready MedRevolve graphics with captions and links: the 7-day launch, patient journey, payments, compliance and the Telehealth Plan.">
-<meta property="og:image" content="${SITE}/social/01-launch-in-7-days.png">
+<meta name="description" content="Share-ready MedRevolve graphics with captions and links: the patient journey, payments, compliance and the platform services.">
+<meta property="og:image" content="${SITE}/social/03-patient-journey.png">
 <link rel="canonical" href="${SITE}/social/index.html">
 <style>
 body{margin:0;background:#0D1411;color:#ECF2ED;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;padding:40px max(16px,env(safe-area-inset-left,0px))}

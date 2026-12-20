@@ -207,7 +207,7 @@ export default function ForBusiness() {
             <p className="text-white/30 text-xs mt-6">Self-run. White-label. Supported 24/7 to resolution.</p>
             <div className="flex flex-wrap justify-center gap-10 mt-14">
               {[
-                { v: '7 Days', l: 'Avg. setup time' },
+                { v: 'Per launch', l: 'Timeline confirmed in writing' },
                 { v: '503A', l: 'Compounding pharmacy' },
                 { v: 'Multi-state', l: 'Coverage' },
                 { v: 'White-Label', l: 'Your brand' },

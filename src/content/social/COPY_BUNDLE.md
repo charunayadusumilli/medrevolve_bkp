@@ -184,16 +184,13 @@ What every merchant gets:
 — MedRevolve University certification (included)
 
 The numbers:
-partner operators
-200+ providers
-40+ pharmacies
-state-by-state coverage covered
-7-day average launch time
+Twelve priced platform services, from $499
+State-by-state licensing, confirmed per engagement
+Partner-confirmed launch timelines, set in writing
 
-Three product tracks:
-1. GLP-1 Telehealth — Full Rx commerce with provider consultations
-2. RUO Research — Non-Rx website with integrated marketing
-3. Supplements & Wellness — Product subscriptions + one-time sales
+Two product tracks:
+1. GLP-1 Telehealth — Rx commerce after intake and prescriber review
+2. Supplements & Wellness — Product subscriptions + one-time sales
 
 Why merchants choose MedRevolve:
 ✓ Complete stack — telehealth, products, pharmacy, payments, compliance
@@ -236,7 +233,7 @@ If you're launching a wellness business, let's talk.
 
 #### Post Type B: Merchant Case Study
 ```
-Title: "[Merchant name]: From idea to $[X] in about 7 days"
+Title: "[Merchant name]: From idea to their first order"
 
 Content:
 [Story excerpt from case study]
@@ -390,11 +387,11 @@ Structure:
 0:00 – Who they are & their background
 1:00 – The problem they faced
 2:30 – How they found MedRevolve
-4:00 — First 7 days (LLC, storefront, providers)
+4:00 — First 30 days (LLC, storefront, provider onboarding)
 6:00 – First 30 days (metrics)
 9:00 – Lessons learned & advice
 
-Thumbnail: Merchant photo + "7 days" text
+Thumbnail: Merchant photo + "Their first month" text
 ```
 
 ---
@@ -406,7 +403,7 @@ Thumbnail: Merchant photo + "7 days" text
 ✓ **Transparent about compliance.** It's our differentiator.
 ✓ **Merchant-first.** We talk to operators, not about them.
 ✓ **B2B only.** No consumer pitches. No patient language.
-✓ **Data-backed.** Numbers, not adjectives. partner operators, 7 days, state-by-state coverage.
+✓ **Data-backed.** Numbers, not adjectives. Twelve priced services, state-by-state licensing, partner-confirmed timelines.
 
 ---
 

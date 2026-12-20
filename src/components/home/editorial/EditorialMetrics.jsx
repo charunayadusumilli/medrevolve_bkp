@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 const METRICS = [
-  { value: '7 Days', label: 'Average setup time' },
+  { value: 'Per launch', label: 'Setup timeline' },
   { value: 'State', label: 'Provider coverage, confirmed per state' },
   { value: '1K+', label: 'Clinicians network' },
   { value: '503A', label: 'Licensed pharmacy partners' },

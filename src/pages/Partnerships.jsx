@@ -14,7 +14,7 @@ export default function Partnerships() {
     <div className="min-h-screen bg-[#F7F4ED]">
       <SEOHead
         title="Telehealth Partnership & White-Label Infrastructure | MedRevolve"
-        description="Partner with MedRevolve for white-label telehealth and employer health infrastructure: EGWP and insurance channel pathways, 7-day implementation, AI intake and automation, real-time compliance monitoring, high-risk payment rails, and flexible partnership models."
+        description="Partner with MedRevolve for white-label telehealth and employer health infrastructure: EGWP and insurance channel pathways, partner-confirmed implementation timing, AI intake and automation, real-time compliance monitoring, high-risk payment rails, and flexible partnership models."
       />
 
       <PartnershipsHero />
