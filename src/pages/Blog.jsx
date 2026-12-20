@@ -90,6 +90,9 @@ export default function Blog() {
         <p className="max-w-6xl mx-auto text-white/40 text-xs leading-relaxed">
           MedRevolve Corporation is a B2B infrastructure and services company. We build and operate white-label telehealth platforms for licensed business operators.
         </p>
+        <p className="max-w-6xl mx-auto mt-3 text-xs">
+          <a href="tel:+18336337385" className="font-semibold text-white/70 hover:text-white">Call 833-MED-REV5</a>
+        </p>
       </section>
     </div>
   );
