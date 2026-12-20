@@ -89,7 +89,11 @@ Deno.serve(async (req) => {
     const stage = STAGES.includes(body.stage) ? body.stage : undefined;
     const attr = body.attribution && typeof body.attribution === 'object' ? body.attribution : {};
 
-    const lead = await base44.asServiceRole.entities.B2BLead.create({
+    const journeyFields = { services_selected: Array.isArray(body.services_selected) ? body.services_selected.slice(0,40) : services, services_skipped: Array.isArray(body.services_skipped) ? body.services_skipped.slice(0,40) : [], marketing_channels_selected: Array.isArray(body.marketing_channels_selected) ? body.marketing_channels_selected.slice(0,20) : [], marketing_channels_skipped: Array.isArray(body.marketing_channels_skipped) ? body.marketing_channels_skipped.slice(0,20) : [], ad_spend_per_channel_usd: typeof body.ad_spend_per_channel_usd === "number" ? body.ad_spend_per_channel_usd : undefined, ad_spend_total_usd: typeof body.ad_spend_total_usd === "number" ? body.ad_spend_total_usd : undefined, service_setup_total_usd: typeof body.service_setup_total_usd === "number" ? body.service_setup_total_usd : undefined, service_monthly_total_usd: typeof body.service_monthly_total_usd === "number" ? body.service_monthly_total_usd : undefined, business_model: ["cash_pay","insurance","hybrid","not_sure"].includes(body.business_model) ? body.business_model : undefined, heard_from: clean(body.heard_from,60) || undefined, why_now: clean(body.why_now,60) || undefined, why: clean(body.why_now,60) || undefined, preferred_channel: ["email","phone_call","text","video_call"].includes(body.preferred_channel) ? body.preferred_channel : undefined, intake_complete: body.intake_complete === true, package_choice: "bundle_4999", quote_summary: clean(body.quote_summary,3000) || undefined };
+    let lead;
+    const existingLeadId = clean(body.lead_id, 80);
+    if (existingLeadId) { const existing = await base44.asServiceRole.entities.B2BLead.get(existingLeadId).catch(() => null); if (existing && existing.email === email) lead = await base44.asServiceRole.entities.B2BLead.update(existingLeadId, { ...journeyFields, offer: OFFER_CODE, amount_usd: AMOUNT_CENTS / 100 }); }
+    if (!lead) lead = await base44.asServiceRole.entities.B2BLead.create({ ...journeyFields,
       business_name,
       contact_name,
       email,

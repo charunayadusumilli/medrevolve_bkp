@@ -110,16 +110,16 @@ Deno.serve(async (req) => {
       ...Object.fromEntries(Object.entries(sourceFields(attr)).map(([k, v]) => [k, v || undefined])),
     };
     if (fields.why_now && !fields.why) fields.why = token(fields.why_now, 60);
-    let lead;
+    let lead; let createdLead = false;
     const leadId = clean(body.lead_id, 80);
     if (leadId) {
       const existing = await base44.asServiceRole.entities.B2BLead.get(leadId).catch(() => null);
       if (existing && existing.email === email) lead = await base44.asServiceRole.entities.B2BLead.update(leadId, fields);
     }
-    if (!lead) lead = await base44.asServiceRole.entities.B2BLead.create(fields);
+    if (!lead) { lead = await base44.asServiceRole.entities.B2BLead.create(fields); createdLead = true; }
 
     try {
-      await base44.asServiceRole.integrations.Core.SendEmail({
+      if (createdLead) await base44.asServiceRole.integrations.Core.SendEmail({
         to: 'rned@medrevolve.com',
         subject: `New quote request: ${service || 'general'}`,
         body: `<p>${escapeHtml(business_name)} / ${escapeHtml(contact_name)}</p><p>${escapeHtml(email)}</p><p>Lead id: ${lead.id}</p><p>${escapeHtml(clean(body.quote_summary, 3000))}</p><p>Source: ${escapeHtml(clean(body.heard_from,60))} | Why: ${escapeHtml(clean(body.why_now,60))} | Channel: ${escapeHtml(clean(body.preferred_channel,60))} | Model: ${escapeHtml(clean(body.business_model,60))}</p>`,
