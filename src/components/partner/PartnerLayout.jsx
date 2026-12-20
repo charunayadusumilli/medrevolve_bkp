@@ -126,9 +126,11 @@ export default function PartnerLayout({ children }) {
               <Link to="/partners/apply" className="text-center text-[12px] font-semibold text-site-moss underline underline-offset-4">
                 Apply as a partner
               </Link>
+              {site.whatsapp && (
               <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="text-center text-[12px] font-semibold text-site-rust">
                 Message us on WhatsApp
               </a>
+              )}
               <Link to="/Contact" className="text-center text-[12px] font-semibold text-site-rust underline underline-offset-4">
                 Ask Nova / contact the team
               </Link>
