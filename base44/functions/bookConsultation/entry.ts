@@ -296,11 +296,7 @@ Deno.serve(async (req) => {
           : `📋 Appointment Request Received — ${dateStr}`,
         html: patientHtml,
       }),
-      sendViaGmail(base44, {
-        to: adminEmail,
-        subject: `📅 New Appointment${!isConfirmed ? ' [ASSIGN PROVIDER]' : ' ✅'} — ${patientName} · ${dateStr}`,
-        html: adminHtml,
-      }),
+      // Admin alert: workflowNotifications (source/why/service, no PHI) on Appointment create.
     ]);
 
     // SMS (opt-in only)
