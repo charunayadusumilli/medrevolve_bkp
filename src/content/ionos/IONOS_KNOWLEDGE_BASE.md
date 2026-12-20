@@ -15,7 +15,7 @@
 MedRevolve is a full-stack telehealth infrastructure company. We serve 4 customer types:
 1. **B2B Merchants** — businesses that want to launch their own branded telehealth/GLP-1 platform
 2. **B2C Patients** — individuals seeking weight loss, hormones, longevity, men's/women's health
-3. **RUO Buyers** — researchers, clinics, labs needing pharmaceutical-grade bacteriostatic water
+3. **Research buyers** — MedRevolve does not sell research-use-only products on any domain; route them to clinical or partner services
 4. **Water/Vial Buyers** — retail and wholesale buyers of sterile water vials
 
 ---
@@ -205,58 +205,6 @@ Licensed telehealth consultations with board-certified providers (MDs, NPs, PAs)
 
 ---
 
-## SEGMENT 3 — RUO: RESEARCH USE ONLY PRODUCTS
-
-### What It Is
-Pharmaceutical-grade research reagents and lab supplies sold for research use only (NOT for human administration). Primarily bacteriostatic water vials used in research settings.
-
-### Who It's For
-- Medical researchers and scientists
-- University and private laboratories
-- Compounding pharmacies (raw supply)
-- Clinics and medical practices (research departments)
-- Peptide researchers
-- Wellness coaches (for educational/research purposes)
-
-### Product Catalog
-| Product | Sizes Available | Notes |
-|---|---|---|
-| Bacteriostatic Water (BAC Water) | 5mL, 10mL, 30mL vials | USP-grade, sterile |
-| Sterile Saline Solution | 5mL, 10mL | USP-grade |
-| Research-grade diluents | Various | Contact for catalog |
-| Bulk wholesale kits | Custom | Min order applies |
-
-### RUO Pricing
-- **5mL vials:** Contact for current pricing
-- **10mL vials:** Contact for current pricing
-- **30mL vials:** Contact for current pricing
-- **Bulk/Wholesale:** Discounts available at qualifying order volumes
-- **Payment:** medrevolve.com/ResearchProducts — institutional orders only
-
-### RUO Compliance Disclaimer (ALWAYS state this)
-"Our RUO products are sold strictly for research purposes only. They are not intended for human use, consumption, or injection. All sales require acknowledgment of this RUO designation."
-
-### RUO Intake — Required Information
-1. Full name
-2. Email
-3. Phone
-4. Organization / company name
-5. Research purpose (general description — no PII required)
-6. Product interest (5mL, 10mL, 30mL, bulk)
-7. Quantity needed (retail vs. wholesale threshold)
-8. Shipping address
-9. How they heard about us
-10. Preferred contact method
-
-### RUO Next Steps
-1. Capture intake info
-2. Send product catalog via email
-3. For bulk orders (50+ units): Connect with sales for custom pricing
-4. For retail orders: Direct to medrevolve.com/ResearchProducts for Stripe checkout
-5. Send order confirmation and tracking once processed
-
----
-
 ## SEGMENT 4 — WATER: STERILE VIALS (RETAIL & WHOLESALE)
 
 ### What It Is
@@ -309,7 +257,7 @@ Direct retail and wholesale sales of sterile bacteriostatic water and injection-
 |---|---|
 | Business owner, launch platform, B2B | → Segment 1: B2B Script |
 | Weight loss, GLP-1, patient, treatment | → Segment 2: B2C Script |
-| Research, lab, RUO, reagents | → Segment 3: RUO Script |
+| Research, lab, reagents | → Explain research-use products are not offered, then route to clinical or partner services |
 | Water vials, BAC water, buy vials | → Segment 4: Water Script |
 | Referral, partner, commission, creator | → Partner Program Script |
 | Provider, doctor, NP, PA, join team | → Provider Intake |
@@ -328,7 +276,7 @@ Direct retail and wholesale sales of sterile bacteriostatic water and injection-
 1. Full name
 2. Email address
 3. Phone number (with callback permission)
-4. Customer type (B2B / B2C / RUO / Water / Partner)
+4. Customer type (B2B / B2C / Water / Partner)
 5. Main challenge or reason for calling
 6. How they heard about MedRevolve
 7. Preferred next step
@@ -382,7 +330,6 @@ Direct retail and wholesale sales of sterile bacteriostatic water and injection-
 | B2B Merchant Platform | pricing confirmed on a scoping call | Subscription | medrevolve.com/MerchantOnboarding |
 | B2C Initial Consultation | $199 | One-time | medrevolve.com/BookAppointment |
 | B2C Monthly GLP-1 Plan | Shown at checkout | Subscription | medrevolve.com/Checkout |
-| RUO Products (retail) | Varies | One-time | medrevolve.com/ResearchProducts |
 | Water Vials (retail) | Varies | One-time | medrevolve.com/WaterHome |
 | Bulk/Wholesale Pricing | Custom | Contact | Call medrevolve.com/ForBusiness |
 
@@ -409,7 +356,7 @@ Direct retail and wholesale sales of sterile bacteriostatic water and injection-
 | Week 2 | Progress check-in |
 | Monthly | Wellness tips + renewal reminder |
 
-### RUO / Water Buyer
+### Water Buyer
 | Day | Action |
 |---|---|
 | Immediate | Send product catalog + checkout link |
@@ -435,7 +382,6 @@ Direct retail and wholesale sales of sterile bacteriostatic water and injection-
 - "Consultations are with licensed, board-certified providers"
 - "Results vary by individual"
 - "Medications require a valid prescription from a provider"
-- "RUO products are for research purposes only, not for human use"
 - "We maintain full HIPAA compliance"
 
 ### NEVER Say

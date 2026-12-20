@@ -35,7 +35,7 @@ const PARTNER_WORLDS = [
 const TILES = {
   storefront: ['Your domain', 'Program pages', 'Intake', 'Checkout', 'Patient portal'],
   providers: ['Licensed by state', 'Intake review', 'Consults', 'Prescribing', 'Follow-up'],
-  pharmacy: ['503A partners', 'Quality checks', 'Shipping', 'Tracking', 'Refills'],
+  pharmacy: ['Pharmacy partners', 'Quality checks', 'Shipping', 'Tracking', 'Refills'],
   payments: ['Merchant account', 'Subscriptions', 'Refill billing', 'Payouts', 'Backup processor'],
   compliance: ['Claims', 'Privacy', 'Prescribing', 'Advertising', 'Audit inbox'],
   weight: ['Eligibility', 'Confirmed price', 'Provider review', 'Delivery', 'Follow-up'],
@@ -184,7 +184,7 @@ export default function ScrollFilm({ variant = 'consumer' }) {
         </h1>
         <p className="mt-10 max-w-xl text-[16px] font-light leading-relaxed text-[#f3efe4]/70 sm:text-[18px]">
           {partner
-            ? 'A white-label telehealth platform — storefront, licensed providers, 503A pharmacy, payments and compliance — scoped under your name, with licensing, signed partners and state coverage confirmed before launch.'
+            ? 'A white-label telehealth platform — storefront, provider onboarding, pharmacy onboarding, payments and compliance — scoped under your name, with licensing, signed partners and state coverage confirmed before launch.'
             : 'Sign up and complete your assessment. A licensed clinician reviews it and decides if treatment is appropriate. Your cash price is confirmed before you start, and nothing is charged before a clinician approves.'}
         </p>
         <div className="mt-12 flex flex-wrap items-center gap-4">

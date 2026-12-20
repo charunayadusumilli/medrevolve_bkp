@@ -20,7 +20,6 @@ import DomainDeployPanel from '@/components/admin/DomainDeployPanel';
 const DOMAIN_COLORS = {
   B2C:   { bg: 'bg-green-500/15',  text: 'text-green-400',  border: 'border-green-500/30' },
   B2B:   { bg: 'bg-blue-500/15',   text: 'text-blue-400',   border: 'border-blue-500/30' },
-  RUO:   { bg: 'bg-purple-500/15', text: 'text-purple-400', border: 'border-purple-500/30' },
   WATER: { bg: 'bg-cyan-500/15',   text: 'text-cyan-400',   border: 'border-cyan-500/30' },
   ADMIN: { bg: 'bg-amber-500/15',  text: 'text-amber-400',  border: 'border-amber-500/30' },
   CROSS: { bg: 'bg-white/10',      text: 'text-white/60',   border: 'border-white/15' },
@@ -176,7 +175,6 @@ function SystemArchitectureInner() {
                 {[
                   { domain: 'medrevolve.com', type: 'B2C', pages: '19 pages', note: 'GLP-1 Telehealth · HIPAA · LegitScript' },
                   { domain: 'medrevolveb2b.com', type: 'B2B', pages: '14 pages', note: 'Merchant Platform · White-Label · PEPMD' },
-                  { domain: 'medrevolveruo.com', type: 'RUO', pages: '1 page', note: 'Research Only · Age Gate · FDA Disclaimer' },
                   { domain: 'medrevolvewater.com', type: 'WATER', pages: '0 pages', note: 'Wellness E-Commerce · Standard Only' },
                   { domain: 'admin.medrevolve.com', type: 'ADMIN', pages: '15 pages', note: 'God Mode · Analytics · Operations' },
                 ].map(row => {
@@ -197,7 +195,7 @@ function SystemArchitectureInner() {
 
           {/* PAGES TAB */}
           <TabsContent value="pages" className="space-y-4">
-            {['B2C', 'B2B', 'RUO', 'WATER', 'ADMIN'].map(domain => {
+            {['B2C', 'B2B', 'WATER', 'ADMIN'].map(domain => {
               const domainPages = pagesByDomain[domain] || [];
               if (!domainPages.length) return null;
               const c = DOMAIN_COLORS[domain] || DOMAIN_COLORS.CROSS;

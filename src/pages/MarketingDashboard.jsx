@@ -479,7 +479,7 @@ export default function MarketingDashboard() {
                       onClick={() => window.open('https://medrevolve.com/WaterHome', '_blank')}
                     >
                       <MessageSquare className="w-4 h-4 mr-2" />
-                      View RUO Products Page
+                      View Water Products Page
                     </Button>
                     <Button 
                       variant="outline" 

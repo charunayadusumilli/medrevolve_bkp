@@ -27,7 +27,7 @@ export const SUPPORT_FAMILIES = [
     blurb: 'Licensed providers review each patient. Nothing is prescribed unless the provider decides it is appropriate.',
     services: [
       svc('intake-form', 'Intake questionnaire', 'A patient intake built for your services, with consent and identity steps.', 'Form, consent text for counsel review, data storage setup.'),
-      svc('provider-network', 'Provider network access', 'Connect your brand to licensed providers in the states you serve, with scheduling and visit notes.', 'Provider agreements, state coverage list, scheduling, visit flow.'),
+      svc('provider-network', 'Provider onboarding', 'Onboard licensed providers in the states you serve, with scheduling and visit notes, subject to credentialing and approvals.', 'Provider agreements, state coverage list, scheduling, visit flow.'),
       svc('medical-director', 'Medical director and protocols', 'Medical oversight and written protocols set by licensed clinicians.', 'Oversight agreement, protocol documents, review calendar.'),
     ],
   },

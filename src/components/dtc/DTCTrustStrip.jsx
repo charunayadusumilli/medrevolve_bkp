@@ -3,9 +3,9 @@ import { ShieldCheck, Award, Lock, Stethoscope, Pill, MapPin } from 'lucide-reac
 
 const BADGES = [
   { icon: ShieldCheck, text: 'Licensed US providers', sub: 'Care from licensed clinicians' },
-  { icon: Award, text: 'State-licensed 503A pharmacy', sub: 'Compounded under a patient Rx' },
+  { icon: Award, text: 'Pharmacy onboarding', sub: 'Compounded under a patient Rx where licensed' },
   { icon: Lock, text: 'HIPAA Protected', sub: 'Your data is secure' },
-  { icon: Stethoscope, text: 'US-Licensed Providers', sub: 'Board-certified physicians' },
+  { icon: Stethoscope, text: 'Provider credentialing', sub: 'Physicians licensed state by state' },
   { icon: Pill, text: 'NABP-Verified Pharmacy', sub: 'Safe, regulated medications' },
   { icon: MapPin, text: 'State by state', sub: 'Coverage confirmed before booking' },
 ];

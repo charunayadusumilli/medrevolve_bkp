@@ -11,7 +11,6 @@ import { base44 } from '@/api/base44Client';
 const DOMAIN_CONFIG = {
   B2B: { color: 'bg-blue-500/20 text-blue-300 border-blue-500/30', icon: Building2, hex: '#3B82F6' },
   B2C: { color: 'bg-green-500/20 text-green-300 border-green-500/30', icon: User, hex: '#22C55E' },
-  RUO: { color: 'bg-purple-500/20 text-purple-300 border-purple-500/30', icon: FlaskConical, hex: '#A855F7' },
   WATER: { color: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30', icon: Globe, hex: '#06B6D4' },
   ALL:  { color: 'bg-yellow-500/20 text-yellow-300 border-yellow-500/30', icon: Globe, hex: '#F59E0B' },
 };

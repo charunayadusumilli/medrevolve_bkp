@@ -40,7 +40,7 @@ Each module is purchased separately by the merchant client:
 | 6 | **Inventory Management** (stock tracking, reorder alerts, expiry mgmt, external sales) | 🔴 NOT BUILT |
 | 7 | **Compliance / PEPMD** (automated compliance crawlers, LegitScript alt, MasterCard cert) | ⚠️ Partial (ComplianceDashboard exists for internal use; not merchant-facing) |
 | 8 | **Pharmacy Integration** (Karthik's pharmacy API, prescription routing) | ⚠️ Partial (Beluga integration exists; Karthik-specific API not yet integrated) |
-| 9 | **Provider Integration / Telehealth** (patient questionnaire, GLP↔RUO toggle, video) | ⚠️ Partial (consultation flow exists; GLP/RUO toggle not built) |
+| 9 | **Provider Integration / Telehealth** (patient questionnaire, GLP↔RUO toggle, video) | ⚠️ Partial (consultation flow exists; GLP product toggle not built) |
 | 10 | **Marketing Module** (SEO tools, ad tracking, Facebook/IG pixel) | 🔴 NOT BUILT |
 | 11 | **Peptide University (LMS)** | 🔴 NOT BUILT |
 | 12 | **LLC/Business Formation** | 🔴 NOT BUILT |
@@ -149,7 +149,7 @@ notes (string)
 - 5 themes for the checkout
 - Product catalog control (which GLP/peptide products appear)
 - Compliance-controlled content (AI bot builds compliant website automatically)
-- GLP ↔ RUO product toggle per merchant
+- GLP product toggle per merchant
 
 **What's built:**
 - ✅ The MedRevolve DTC site itself can serve as **Theme 1** (the white-label template)
@@ -157,7 +157,7 @@ notes (string)
 - ✅ Product entity with pricing, categories, availability flags
 - ❌ No multi-theme system
 - ❌ No per-merchant product catalog customization (beyond Partner.enabled_products array)
-- ❌ No GLP/RUO toggle (this is a compliance distinction — GLP = FDA-regulated, RUO = research use only)
+- ❌ No GLP product toggle (this is a compliance distinction — GLP = FDA-regulated, RUO = research use only)
 
 **Gap:** The Partner entity has `enabled_products[]` — this is the right foundation. Need UI for merchants to toggle products on/off and configure their storefront. Theme system requires significant new work.
 
@@ -232,7 +232,7 @@ notes (string)
 ### 2I. TELEHEALTH / PROVIDER INTEGRATION (Priority: 🔴 HIGH — Sprint 2–3)
 
 **What's needed (from action plan):**
-- GLP ↔ RUO product toggle
+- GLP product toggle
 - Patient questionnaire connected to consultation booking
 - Provider assignment logic
 - Video consultation flow
@@ -242,11 +242,11 @@ notes (string)
 - ✅ Questionnaire page (PatientIntake entity)
 - ✅ Video call infrastructure (Twilio functions, VideoCall page, WaitingRoom)
 - ✅ Provider management (Provider entity, ProviderSchedule, ProviderDashboard)
-- ❌ GLP/RUO toggle not built
+- ❌ GLP product toggle not built
 - ❌ Provider assignment to merchant clients not built
 - ❌ Telehealth functions inaccessible (subscription issue)
 
-**Gap:** The telehealth infrastructure is the most complete of all the "new" modules. Main gaps: GLP/RUO toggle, subscription restoration, and wiring merchant clients to their designated providers.
+**Gap:** The telehealth infrastructure is the most complete of all the "new" modules. Main gaps: GLP product toggle, subscription restoration, and wiring merchant clients to their designated providers.
 
 ---
 
@@ -332,7 +332,7 @@ notes (string)
 | Task | Built? | Notes |
 |------|--------|-------|
 | Merchant dashboard (clients, orders) | ⚠️ | AdminDashboard + PartnerPortal exist; need full merchant-facing rebuild |
-| GLP ↔ RUO toggle | ❌ | Need product classification + per-merchant toggle |
+| GLP product toggle | ❌ | Need product classification + per-merchant toggle |
 | Pharmacy API integration | ⚠️ | Beluga exists; Karthik API pending specs from Noel |
 | Patient questionnaire flow | ✅ | Questionnaire page + PatientIntake entity complete |
 
@@ -530,7 +530,7 @@ The existing MedRevolve platform is not throwaway — it's the **foundation of "
 - Card Group Intl payment processing
 - SaaS subscription billing
 - Web compliance crawler
-- GLP/RUO toggle system
+- GLP product toggle system
 - Peptide University LMS
 - Marketing module (per-merchant)
 

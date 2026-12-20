@@ -58,7 +58,7 @@ export default function ThemePreviewBuilder({ mode }) {
           <p className="text-white/60 font-semibold text-xs mb-2">What you get on your real site:</p>
           {[
             'Custom domain (yourname.com or .medrevolve.co)',
-            isGLP ? '503A/B pharmacy integration + telehealth' : 'COA documentation + age gate enforcement',
+            'Pharmacy integration + telehealth',
             'Auto-generated product pages from approved catalog',
             'Mobile-optimized checkout with high-risk processing',
             'Patient/customer intake flow + portal',
@@ -89,29 +89,22 @@ export default function ThemePreviewBuilder({ mode }) {
               <span key={l} className="text-[10px]" style={{ color: selectedTheme.subtext }}>{l}</span>
             ))}
             <span className="text-[9px] font-bold px-2 py-0.5 rounded-full" style={{ background: selectedTheme.accent, color: '#fff' }}>
-              {isGLP ? 'Start Today' : 'Order'}
+              Start Today
             </span>
           </div>
         </div>
 
         {/* Hero */}
         <div className="px-5 py-6 text-center">
-          {!isGLP && (
-            <div className="text-[9px] font-bold px-2 py-1 rounded bg-red-900/30 border border-red-500/25 text-red-400 mb-3 inline-block">
-              FOR RESEARCH USE ONLY
-            </div>
-          )}
           <h3 className="font-black text-lg mb-1 leading-tight" style={{ color: selectedTheme.text }}>
-            {isGLP ? `Transform Your Health` : `Research-Grade Compounds`}
+            Transform Your Health
           </h3>
           <p className="text-[11px] mb-4 leading-relaxed" style={{ color: selectedTheme.subtext }}>
-            {isGLP
-              ? `Physician-prescribed programs from ${displayName}. Licensed providers. 24-48hr delivery.`
-              : `HPLC-verified research compounds. COA included. Institutional access.`}
+            Physician-prescribed programs from {displayName}, after intake and prescriber review.
           </p>
           {isGLP ? (
             <div className="flex gap-1.5 justify-center flex-wrap mb-4">
-              {['503A/B Pharmacy', 'Licensed MDs', 'HIPAA'].map(b => (
+              {['Pharmacy onboarding', 'Licensed physicians', 'HIPAA-ready'].map(b => (
                 <span key={b} className="text-[9px] px-2 py-0.5 rounded-full border" style={{ color: selectedTheme.subtext, borderColor: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.1)' }}>
                   <ShieldCheck className="w-2.5 h-2.5 inline mr-0.5" style={{ color: selectedTheme.accent }} />{b}
                 </span>
@@ -129,24 +122,24 @@ export default function ThemePreviewBuilder({ mode }) {
           >
             <div className="flex items-start justify-between mb-1">
               <p className="text-[11px] font-bold" style={{ color: selectedTheme.text }}>
-                {isGLP ? 'Semaglutide Weight Program' : 'BPC-157 (5mg)'}
+                Semaglutide Weight Program
               </p>
               <span className="text-[8px] font-bold px-1.5 py-0.5 rounded" style={{ background: selectedTheme.accent, color: '#fff' }}>
-                {isGLP ? 'Rx Only' : 'Non-Rx'}
+                Rx Only
               </span>
             </div>
             <p className="text-[9px] mb-2" style={{ color: selectedTheme.subtext }}>
-              {isGLP ? 'Weekly injection · Provider supervised' : 'CAS 137525-51-0 · Purity ≥99.2%'}
+              Weekly injection · Provider supervised
             </p>
             <div className="flex items-center justify-between">
               <span className="text-sm font-black" style={{ color: selectedTheme.text }}>
-                {isGLP ? 'Monthly' : 'Per vial'}
+                Pricing after intake
               </span>
               <span
                 className="text-[9px] px-2 py-1 rounded font-bold"
                 style={{ background: selectedTheme.accent, color: '#fff' }}
               >
-                {isGLP ? 'Start Consult' : 'Order (Inst.)'}
+                Start Consult
               </span>
             </div>
           </div>

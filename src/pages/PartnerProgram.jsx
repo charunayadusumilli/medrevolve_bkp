@@ -201,7 +201,7 @@ export default function PartnerProgram() {
             ))}
           </div>
           <p className="text-xs text-[#5A6B5A] text-center mt-6 italic">
-            Referral compensation applies to physician-supervised telehealth programs only. RUO compounds excluded from all referral structures.
+            Referral compensation applies to physician-supervised telehealth programs only.
           </p>
           </div>
           </section>

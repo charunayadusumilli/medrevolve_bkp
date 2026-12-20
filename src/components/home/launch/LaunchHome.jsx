@@ -24,8 +24,8 @@ const PROG = {
 const DAYS = [
   ['Brand & discovery', 'Brand', ['Pick your brand name, logo, colors and domain', 'Choose your focus programs and target states'], ['Confirm eligibility for your programs and states', 'Set the compliance scope for your launch']],
   ['Storefront build', 'Site', ['Review the draft pages', 'Approve copy and imagery'], ['Build your site on your domain: homepage, program pages, intake, checkout and patient portal', 'Add terms and privacy pages']],
-  ['Providers plugged in', 'Care', ['Choose visit types for each program', 'Review intake questions'], ['Connect the provider network', 'Configure visit types and intake questionnaires', 'Test the e-prescribing flow']],
-  ['Pharmacy plugged in', 'Pharmacy', ['Set program pricing'], ['Test the 503A pharmacy integration end to end', 'Check prescription to fulfilment to shipping and tracking notifications']],
+  ['Providers plugged in', 'Care', ['Choose visit types for each program', 'Review intake questions'], ['Connect provider onboarding', 'Configure visit types and intake questionnaires', 'Test the e-prescribing flow']],
+  ['Pharmacy plugged in', 'Pharmacy', ['Set program pricing'], ['Test the pharmacy integration end to end', 'Check prescription to fulfilment to shipping and tracking notifications']],
   ['Payments live', 'Payments', ['Send underwriting documents: business details, owner ID, bank account'], ['Get your merchant account approved and connected', 'Run test transactions, refunds, subscriptions and refills', 'Confirm the payout schedule']],
   ['Compliance check', 'Compliance', ['Approve any brand-facing wording changes'], ['HIPAA review and LegitScript readiness', 'State rules, claims and advertising review', 'Audit log check and fixes before launch']],
   ['Go live & announce', 'Launch', ['Send your announcement post, email and SMS', 'Share your program pages'], ['Switch on your CRM and contact center', 'Link first ads and posts to your demo and program pages', 'Hand you a launch-day checklist and a named support contact']],
@@ -58,8 +58,8 @@ const JOURNEY = [
 ];
 
 const LAYERS = [
-  ['Provider network', 'Licensed providers, never hidden', "Intake review, consultations, prescribing within each state's rules, follow-up messaging.", 'States served, the credential standard for providers, and typical response time.'],
-  ['Pharmacy', '503A pharmacy, end to end', 'Prescription receipt, fulfilment, quality checks, shipping, tracking and refills.', 'Pharmacy type, fulfilment steps, shipping areas and times, and how patients get updates.'],
+  ['Provider onboarding', 'Licensed providers, never hidden', "Intake review, consultations, prescribing within each state's rules, follow-up messaging.", 'States served, the credential standard for providers, and typical response time.'],
+  ['Pharmacy', 'Pharmacy onboarding, end to end', 'Prescription receipt, fulfilment, quality checks, shipping, tracking and refills.', 'Pharmacy type, fulfilment steps, shipping areas and times, and how patients get updates.'],
   ['Partners', 'Labs and diagnostics when a program needs them', 'Lab, diagnostic and program partners, onboarded centrally.', 'Partner categories. Named partners appear only once agreements are signed.'],
   ['Platform', 'Hosting and patient data, handled', 'Hosting, security, backups, uptime monitoring and patient data controls.', 'A security summary, HIPAA safeguards and support hours.'],
 ];
@@ -113,7 +113,7 @@ const FAQS = [
   ['What does setup include?', 'The 14 items in the Telehealth Plan above, from your custom platform and secure video visits to a dedicated project manager and post-launch help.'],
   ['How long does launch take?', 'Timing depends on partner onboarding, credentialing, licensing, underwriting and approvals, and is confirmed in writing. There is no guaranteed launch date. The checklist above lists what to have on hand.'],
   ['Is MedRevolve LegitScript certified?', 'LegitScript certifies each merchant business itself. We prepare your site, policies, pharmacy and provider disclosures for your application and guide you through review.'],
-  ['Can I offer compounded medications?', 'Only where a prescriber documents a patient-specific clinical need, through a licensed 503A pharmacy. Compounded products are never presented as FDA-approved, and our audits check your pages for that wording.'],
+  ['Can I offer compounded medications?', 'Only where a prescriber documents a patient-specific clinical need, through a licensed pharmacy once that arrangement is in place. Compounded products are never presented as FDA-approved, and our audits check your pages for that wording.'],
   ['Which states can I serve?', 'Coverage varies by state. Visit types differ by state rules; we confirm each program\'s states during Day 1 scoping.'],
   ['What happens if a payment processor changes its rules?', 'A backup processor is lined up, and your payment flow, payout schedule and records move with you.'],
 ];
@@ -132,7 +132,7 @@ function Screen({ tab, name, prog }) {
   const p = PROG[prog];
   if (tab === 0) return (<>
     <div className="sf-hero"><h4>{p.h}</h4><p>{p.s}</p><span className="sf-btn">Start your visit</span></div>
-    <div className="sf-trust"><span>Licensed providers</span><span>Licensed pharmacy</span><span>Secure checkout</span></div>
+    <div className="sf-trust"><span>Provider onboarding</span><span>Pharmacy onboarding</span><span>Secure checkout</span></div>
   </>);
   if (tab === 1) return (<>
     <div className="sf-hero"><h4>{p.cards[0][0]}</h4><p>Who it is for: adults looking for provider-guided care. How it works: intake, provider review, then a personal plan.</p></div>
@@ -196,7 +196,7 @@ export default function LaunchHome() {
       items: [
         `Your site with ${n} program page${n > 1 ? 's' : ''}, intake, checkout and patient portal`,
         reach === 'national' ? 'Providers connected state by state, with coverage confirmed before a patient is booked' : reach === 'region' ? 'Providers connected across your region, with visit types set per state' : 'Providers connected in your state',
-        biz === 'pharmacy' ? 'Your pharmacy connected, or our 503A pharmacy partner' : '503A pharmacy fulfilment with shipping and tracking',
+        biz === 'pharmacy' ? 'Your pharmacy connected, or a pharmacy partner onboarded for you' : 'Pharmacy fulfilment with shipping and tracking',
         'A healthcare-ready merchant account with refills and payouts',
         'CRM, contact center and audience boards switched on',
       ],
@@ -233,7 +233,7 @@ export default function LaunchHome() {
             <div className="stats">
               <div className="stat"><b>Partner-confirmed</b><span>timeline from signed agreement to live storefront</span></div>
               <div className="stat"><b>14 items</b><span>included in every launch</span></div>
-              <div className="stat"><b>Multi-state</b><span>provider network coverage</span></div>
+              <div className="stat"><b>State-by-state</b><span>licensing confirmed on onboarding</span></div>
               <div className="stat"><b>24/7</b><span>AI intake and support</span></div>
             </div>
           </div>
@@ -256,7 +256,7 @@ export default function LaunchHome() {
               <div className="sf">
                 <div className="sf-nav"><div className="sf-brand"><span className="sf-dot" /><span>{brand}</span></div><div className="sf-links"><span>Programs</span><span>How it works</span><span>Sign in</span></div></div>
                 <div className="sf-hero"><h4>{p.h}</h4><p>{p.s}</p><span className="sf-btn">Start your visit</span></div>
-                <div className="sf-trust"><span>Licensed providers</span><span>Licensed pharmacy</span><span>Secure checkout</span></div>
+                <div className="sf-trust"><span>Provider onboarding</span><span>Pharmacy onboarding</span><span>Secure checkout</span></div>
                 <div className="sf-cards">{p.cards.map(([t, s]) => <div className="sf-card" key={t}><b>{t}</b><span>{s}</span></div>)}</div>
               </div>
             </div>

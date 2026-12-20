@@ -72,8 +72,8 @@ const STEPS = [
     title: 'Providers, Pharmacy & Automation Wired In',
     desc: 'The operational backbone — licensed providers, pharmacy routing, telehealth video, and full CRM automation connected to your platform.',
     deliverables: [
-      'Board-certified physician network connected',
-      'Licensed 503A pharmacy routed to your account',
+      'Physician onboarding through credentialing',
+      'Pharmacy onboarding, then routed to your account',
       'E-prescribing & EMR integration live',
       'Google Calendar scheduling for providers',
       'HubSpot CRM syncing every lead',

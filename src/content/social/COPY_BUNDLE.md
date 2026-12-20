@@ -18,7 +18,7 @@
 
 ### Short description (255 chars)
 > White-label telehealth platform for wellness merchants. Launch your compliant
-> GLP-1, RUO, or supplement business in days. partner operators. state-by-state coverage.
+> GLP-1 or supplement business on a partner-confirmed timeline. partner operators. state-by-state coverage.
 > Complete stack: storefront, providers, pharmacy, payments, compliance.
 
 ### About / company overview (long)
@@ -27,7 +27,7 @@
 >
 > Every merchant gets:
 > — Custom branded storefront (your domain, your brand)
-> — Pre-loaded product catalog (GLP-1, RUO, supplements)
+> — Pre-loaded product catalog (GLP-1, supplements)
 > — Licensed provider network (200+ MDs, NPs, PAs)
 > — 503A/B pharmacy fulfillment
 > — Payment processing that understands telehealth
@@ -95,7 +95,7 @@ medrevolve.com/forbusiness
 ### Bio (150 chars max)
 ```
 White-label telehealth platform for wellness merchants.
-Launch GLP-1, RUO, or supplement business in days.
+Launch GLP-1 or supplement business on a partner-confirmed timeline.
 medrevolve.com/forbusiness
 ```
 
@@ -131,7 +131,7 @@ Caption:
 Three ways to sell on MedRevolve:
 
 1. GLP-1 Telehealth — Rx commerce stack
-2. RUO Research — Non-Rx website + marketing
+2. Wellness — Product subscriptions + one-time sales
 3. Supplements — Wellness products + subscriptions
 
 Same infrastructure. Different compliance paths.
@@ -176,7 +176,7 @@ We don't sell to patients. We build the platform merchants sell on.
 
 What every merchant gets:
 — Custom branded storefront (your domain, your brand)
-— Pre-loaded product catalog (GLP-1, RUO, supplements)
+— Pre-loaded product catalog (GLP-1, supplements)
 — 200+ licensed provider network (MDs, NPs, PAs)
 — 503A/B pharmacy fulfillment (40+ partners)
 — Payment processing that understands telehealth
@@ -416,4 +416,4 @@ Thumbnail: Merchant photo + "Their first month" text
 ✗ Content that implies we sell to consumers
 ✗ Compliance advice (we defer to legal counsel)
 ✗ Unvetted merchant data or metrics
-✗ Peptide-only language (we're broader: telehealth, GLP-1, RUO, supplements)
+✗ Peptide-only language (we're broader: telehealth, GLP-1, supplements)

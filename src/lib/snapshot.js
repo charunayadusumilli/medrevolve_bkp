@@ -19,7 +19,6 @@ export const SNAPSHOT = {
   domains: {
     B2C:    { url: 'medrevolve.com',          status: 'pending', priority: 1, compliance: 'LegitScript_Required', stripe_product: 'prod_UZHDOgZoLCgqwb', stripe_price: 'price_1Ta8fTElLZoWknW5PY6Ef5NA', note: 'Domains configured — awaiting DNS propagation' },
     B2B:    { url: 'medrevolveb2b.com',        status: 'pending', priority: 2, compliance: 'Standard_B2B', stripe_product: 'prod_UZHDKsaaYMWlIh', stripe_price: 'price_1Ta8fTElLZoWknW5wwHbV69f', note: 'Domains configured — awaiting DNS propagation' },
-    RUO:    { url: 'medrevolveruo.com',        status: 'pending', priority: 3, compliance: 'RUO_FDA_Disclaimer', note: 'Domains configured — awaiting DNS propagation' },
     WATER:  { url: 'medrevolvewater.com',      status: 'pending', priority: 4, compliance: 'Standard_Ecommerce', note: 'Domains configured — awaiting DNS propagation' },
     DEV:    { url: 'base44.app (current)',     status: 'live',           priority: 0, compliance: 'ALL' },
   },
@@ -62,8 +61,6 @@ export const SNAPSHOT = {
     PharmacyIntake:       { domain: 'B2B', status: 'built', file: 'pages/PharmacyIntake.jsx', priority: 'medium' },
     IntegrationsDashboard:{ domain: 'B2B', status: 'built', file: 'pages/IntegrationsDashboard.jsx', priority: 'low' },
 
-    // RUO Pages
-    ResearchProducts:     { domain: 'RUO', status: 'built', file: 'pages/ResearchProducts.jsx', priority: 'critical' },
 
     // WATER Pages
     WaterHome:            { domain: 'WATER', status: 'built', file: 'pages/WaterHome.jsx', priority: 'critical' },
@@ -165,7 +162,6 @@ export const SNAPSHOT = {
     compliance_advisor:    { domain: 'ADMIN', status: 'built', file: 'agents/compliance_advisor.json' },
     partnership_outreach:  { domain: 'B2B',   status: 'built', file: 'agents/partnership_outreach.json' },
     // Deployed agents
-    ruo_research_assistant:{ domain: 'RUO',   status: 'built', file: 'agents/ruo_research_assistant.json' },
     water_wellness_guide:  { domain: 'WATER', status: 'built', file: 'agents/water_wellness_guide.json' },
   },
 

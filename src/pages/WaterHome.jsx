@@ -2,7 +2,7 @@
  * medrevolvewater.com — Bacteriostatic Water
  * Premium pharmaceutical-grade bacteriostatic water in sterile vials
  * B2B + B2C combined — individuals & businesses can order
- * RUO-style compliance: not for injection/human use without provider order
+ * Compliance: not for injection or human use without a provider order
  */
 import React, { useState } from 'react';
 import SEOHead from '@/components/SEOHead';

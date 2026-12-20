@@ -64,13 +64,6 @@ export default function MedicalDisclaimer() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-light text-[#2D3A2D] mb-3">Research Use Only (RUO) Products</h2>
-              <p className="text-[#5A6B5A] leading-relaxed">
-                Any references to research compounds or peptides on this site (including BPC-157, TB-500, CJC-1295, etc.) are strictly for educational and informational purposes related to the scientific research community. These products are NOT sold on MedRevolve.com and are NOT intended for human or veterinary use. MedRevolve maintains strict separation between consumer/Rx product content and RUO product content in compliance with FDA guidance and LegitScript requirements.
-              </p>
-            </section>
-
-            <section>
               <h2 className="text-2xl font-light text-[#2D3A2D] mb-3">Third-Party Links and Information</h2>
               <p className="text-[#5A6B5A] leading-relaxed">
                 This website may contain links to third-party websites, research studies, or external resources. MedRevolve does not endorse, guarantee, or assume responsibility for the accuracy of information on third-party sites. These links are provided for convenience only.

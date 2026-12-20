@@ -8,7 +8,6 @@ import MiniMoleculeBadge from '@/components/dtc/MiniMoleculeBadge';
 
 const TYPE_STYLES = {
   prescription: { bg: 'bg-blue-50', text: 'text-blue-700', border: 'border-blue-200', icon: Pill, label: 'Rx Required' },
-  ruo: { bg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-200', icon: FlaskConical, label: 'Research Use Only' },
   supplement: { bg: 'bg-green-50', text: 'text-green-700', border: 'border-green-200', icon: Package, label: 'OTC' },
 };
 

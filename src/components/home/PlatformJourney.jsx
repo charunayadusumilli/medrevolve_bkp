@@ -53,8 +53,8 @@ const PHASES = [
     light: '#F3EEF9',
     desc: 'The operational backbone of your telehealth business — licensed providers, pharmacy routing, telehealth video, and full CRM automation.',
     deliverables: [
-      'Board-certified physician network connected',
-      'Licensed 503A pharmacy routed to your account',
+      'Physician onboarding through credentialing',
+      'Pharmacy onboarding, then routed to your account',
       'E-prescribing & EMR integration live',
       'Google Calendar scheduling for providers',
       'HubSpot CRM syncing every lead',

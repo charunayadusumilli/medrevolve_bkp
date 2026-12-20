@@ -17,13 +17,13 @@ import {
 } from 'lucide-react';
 
 const OPERATOR_FAQS = [
-  { question: 'What is MedRevolve?', answer: 'A white-label telehealth platform: intake, licensed physicians across the states our providers cover, 503A pharmacy fulfillment, EMR, real-time FDA/PCAC compliance monitoring, and payment processing — all under your own brand. You focus on growth and patient care; MedRevolve runs the backend.' },
+  { question: 'What is MedRevolve?', answer: 'A white-label telehealth platform: intake, provider onboarding through credentialing, pharmacy onboarding, EMR, real-time FDA/PCAC compliance monitoring, and payment processing — all under your own brand. You focus on growth and patient care; MedRevolve runs the backend.' },
   { question: 'What does it cost?', answer: 'Twelve services are priced individually, from $499: LLC formation, website, provider setup, pharmacy integration, payments, LegitScript readiness, compliance, marketing launch, portal, contact center, labs and training. The whole-platform package is optional at $4,999 one-time. Intake comes first and no card is required to get a quote.' },
   { question: 'How fast can I launch?', answer: 'Days to weeks, not months — physicians, pharmacy, EMR, compliance, and payments are already built and licensed.' },
   { question: 'Do I keep my own brand?', answer: 'Yes — your domain, your logo, your pricing, your patient relationships. MedRevolve is the invisible backend.' },
   { question: 'Which services can I offer?', answer: 'Four service lines on one platform: GLP-1/weight management, peptide therapy, hormone optimization, and NAD+/longevity. Same patient, four revenue streams.' },
   { question: 'How does compliance work?', answer: 'Real-time monitoring of FDA announcements, PCAC recommendations, and Federal Register notices — operators are alerted within hours with substitution and continuity plans.' },
-  { question: 'How does pharmacy fulfillment work?', answer: 'State-licensed 503A compounding pharmacies, COAs on every batch, no grey-market sourcing; prescriptions flow to pharmacy after clinician approval.' },
+  { question: 'How does pharmacy fulfillment work?', answer: 'Compounding pharmacies onboarded through credentialing, COAs on every batch where supplied, no grey-market sourcing; prescriptions flow to pharmacy after clinician approval.' },
   { question: 'What about payment processing?', answer: 'Telehealth is high-risk for mainstream processors. MedRevolve includes payment processing built for high-risk telehealth categories.' },
   { question: 'Who is this NOT for?', answer: 'Operators who want to prescribe without clinicians, cut corners on pharmacy sourcing, or ignore compliance. MedRevolve is built for legitimate brands that want to last.' },
   { question: 'How do I start?', answer: 'Apply at medrevolve.com/ForBusiness or book a demo. A specialist will walk you through the platform and your launch plan.' },
@@ -46,9 +46,9 @@ const PRODUCT_TRACKS = [
     color: '#2D6A9F',
     light: '#D0E8F5',
     headline: 'Full Prescription Commerce Stack',
-    body: 'Sell physician-supervised GLP-1s, hormones, and Rx compounds through a fully compliant telehealth funnel. Every order flows through a licensed provider visit, then routes to a licensed 503A compounding pharmacy.',
+    body: 'Sell physician-supervised GLP-1s, hormones, and Rx compounds through a fully compliant telehealth funnel. Every order flows through a licensed provider visit, then routes to a licensed pharmacy once onboarded compounding pharmacy.',
     products: ['Physician-Supervised GLP-1 Programs', 'Combination Weight Management Protocols', 'Testosterone Optimization Programs', 'Bioidentical Hormone Replacement Programs', 'Growth Hormone Secretagogue Programs', 'Custom Physician-Directed Protocols'],
-    requirements: ['Licensed provider on platform', '503A pharmacy partner', 'Secure checkout', 'State-by-state Rx laws covered'],
+    requirements: ['Provider onboarding', 'Pharmacy onboarding', 'Secure checkout', 'State-by-state Rx laws reviewed'],
     cta: 'Start GLP-1 Platform',
     link: 'MerchantOnboarding',
   },
@@ -80,7 +80,7 @@ const PROVIDER_INTEGRATIONS = [
   {
     icon: Stethoscope,
     role: 'MDs & NPs',
-    desc: 'Board-certified physicians and nurse practitioners who prescribe, supervise, and manage patient protocols within your white-label brand.',
+    desc: 'Physicians and nurse practitioners onboarded through credentialing who prescribe, supervise, and manage patient protocols within your white-label brand.',
     integrations: ['EMR access', 'E-prescribing', 'Video consults', 'Async messaging'],
     color: '#2D6A9F',
   },
@@ -110,13 +110,13 @@ const PROVIDER_INTEGRATIONS = [
 const PHARMACY_B2B = [
   {
     icon: Building2,
-    title: '503A Compounding Pharmacies',
+    title: 'Pharmacy Onboarding',
     desc: 'Patient-specific compounding partners who fulfill individual Rx orders. Ideal for GLP-1, hormone, and peptide protocols.',
-    tags: ['Individual Rx fulfillment', 'Custom compound formulations', 'State-licensed 503A'],
+    tags: ['Individual Rx fulfillment', 'Custom compound formulations', 'Licensing confirmed on onboarding'],
   },
   {
     icon: Package,
-    title: 'Licensed Pharmacy Network',
+    title: 'Pharmacy Onboarding',
     desc: 'Our network of state-licensed pharmacies fulfills patient-specific compounded prescriptions issued by licensed providers on the platform.',
     tags: ['Patient-specific Rx only', 'State-licensed', 'Licensed provider required'],
   },
@@ -208,7 +208,7 @@ export default function ForBusiness() {
             <div className="flex flex-wrap justify-center gap-10 mt-14">
               {[
                 { v: 'Per launch', l: 'Timeline confirmed in writing' },
-                { v: '503A', l: 'Compounding pharmacy' },
+                { v: 'Rx', l: 'Pharmacy onboarding' },
                 { v: 'Multi-state', l: 'Coverage' },
                 { v: 'White-Label', l: 'Your brand' },
               ].map(s => (

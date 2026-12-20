@@ -363,7 +363,7 @@ export default function PersonalizedDemo() {
           <div className="grid md:grid-cols-3 gap-8">
             {[
               { step: '01', icon: Stethoscope, title: 'Online Consultation', desc: 'Complete your health intake. A licensed physician reviews and approves your treatment plan.' },
-              { step: '02', icon: Package, title: 'Pharmacy Dispenses', desc: 'Your prescription is filled by a licensed 503A compounding pharmacy and shipped to your door.' },
+              { step: '02', icon: Package, title: 'Pharmacy Dispenses', desc: 'Your prescription is filled by a licensed compounding pharmacy, once that arrangement is in place, and shipped to your door.' },
               { step: '03', icon: Activity, title: 'Ongoing Support', desc: 'Monthly check-ins with your provider. Dosage adjustments based on your progress and labs.' },
             ].map((s) => {
               const Icon = s.icon;

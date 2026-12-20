@@ -7,7 +7,7 @@ export default function WelcomeStep() {
     {
       icon: Users,
       title: 'Licensed Providers',
-      description: 'Connect with board-certified doctors and specialists'
+      description: 'Connect with credentialed doctors and specialists'
     },
     {
       icon: Clock,

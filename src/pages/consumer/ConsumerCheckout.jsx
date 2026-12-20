@@ -142,7 +142,6 @@ export default function ConsumerCheckout() {
                     Qty {line.quantity}
                     {line.dose_label ? ` · ${line.dose_label}` : ''}
                     {line.purchase_type === 'subscription' ? ` · refill every ${line.cadence_days} days` : ''}
-                    {isResearch({ rail: line.rail }) ? ' · research use only' : ''}
                   </span>
                 </span>
                 <span className="font-semibold">{money(line.unit_price * line.quantity)}</span>

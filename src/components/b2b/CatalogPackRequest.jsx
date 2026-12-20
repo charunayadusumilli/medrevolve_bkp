@@ -19,11 +19,11 @@ export default function CatalogPackRequest() {
     setError('');
     try {
       await base44.entities.PartnerReferral.create({
-        name: form.business_name.trim() || 'RUO catalog request',
+        name: form.business_name.trim() || 'Service catalog request',
         email: form.email.trim(),
         business_name: form.business_name.trim() || undefined,
-        service_interest: 'RUO bulk supply',
-        notes: 'Requested the current RUO catalog and COA pack.',
+        service_interest: 'Platform services',
+        notes: 'Requested the current service catalog and pricing sheet.',
         status: 'new',
       });
       setSent(true);

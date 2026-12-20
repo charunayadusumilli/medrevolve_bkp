@@ -127,9 +127,6 @@ export default function DTCCart() {
                         {product?.type === 'prescription' && (
                           <p className="text-[10px] text-blue-600 font-bold mt-1">⚠ Provider consultation required</p>
                         )}
-                        {product?.type === 'ruo' && (
-                          <p className="text-[10px] text-amber-600 font-bold mt-1">⚠ Research Use Only</p>
-                        )}
                       </div>
                       {/* Quantity */}
                       <div className="flex items-center gap-1 bg-gray-50 rounded-lg p-1">
@@ -178,8 +175,8 @@ export default function DTCCart() {
         {cart.length > 0 && (
           <div className="mt-10 flex flex-wrap items-center justify-center gap-6 text-xs text-gray-600">
             <div className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#0B8B7A]" /> Licensed US Providers</div>
-            <div className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#0B8B7A]" /> State-Licensed 503A Pharmacy</div>
-            <div className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#0B8B7A]" /> US-Licensed Providers</div>
+            <div className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#0B8B7A]" /> Pharmacy Onboarding</div>
+            <div className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#0B8B7A]" /> Provider Credentialing</div>
             <div className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#0B8B7A]" /> Free Discreet Delivery</div>
           </div>
         )}

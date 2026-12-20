@@ -11,10 +11,9 @@ export default function CampaignStudio() {
   const [loading, setLoading] = useState(true);
 
   const load = async () => {
-    const [campaignPage, storefrontPage, ruoPage, status] = await Promise.all([
+    const [campaignPage, storefrontPage, status] = await Promise.all([
       base44.entities.MarketingCampaign.filter({}, { sort: "-created_date", limit: 50 }),
       base44.entities.StorefrontProduct.filter({}, { limit: 200 }),
-      base44.entities.RUOProduct.filter({}, { limit: 200 }),
       base44.functions.invoke("twilioCampaign", { action: "status" }).catch(() => null),
     ]);
     setCampaigns(campaignPage.items || []);
@@ -22,10 +21,6 @@ export default function CampaignStudio() {
       ...(storefrontPage.items || []).map((p) => ({
         value: p.sku, label: p.display_name, name: p.display_name, scope: "consumer",
         url: `https://medrevolve.com/product/${p.slug}`,
-      })),
-      ...(ruoPage.items || []).map((p) => ({
-        value: p.sku, label: `${p.name} · ${p.size || ""}`, name: p.name, scope: "ruo",
-        url: `https://medrevolveruo.com/ruo/${p.slug}`,
       })),
     ]);
     setConnection(status?.data ?? { connected: false, configured: false, reason: 'Could not reach the campaign service.' });

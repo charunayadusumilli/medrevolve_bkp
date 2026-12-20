@@ -17,9 +17,6 @@ import {
 const PRODUCT_TEMPLATES = [
   { product_name: 'Semaglutide 0.5mg/mL', product_type: 'GLP', category: 'weight_loss', unit_cost: 45, retail_price: 149 },
   { product_name: 'Tirzepatide 5mg/mL', product_type: 'GLP', category: 'weight_loss', unit_cost: 65, retail_price: 249 },
-  { product_name: 'BPC-157', product_type: 'RUO', category: 'peptides', unit_cost: 28, retail_price: 89 },
-  { product_name: 'TB-500', product_type: 'RUO', category: 'peptides', unit_cost: 35, retail_price: 109 },
-  { product_name: 'Sermorelin 9mg', product_type: 'RUO', category: 'peptides', unit_cost: 42, retail_price: 139 },
   { product_name: 'NAD+ 500mg', product_type: 'supplement', category: 'longevity', unit_cost: 22, retail_price: 79 },
   { product_name: 'Testosterone Cypionate', product_type: 'GLP', category: 'hormone', unit_cost: 38, retail_price: 129 },
   { product_name: 'Finasteride 1mg', product_type: 'GLP', category: 'hair_loss', unit_cost: 12, retail_price: 49 },
@@ -27,7 +24,6 @@ const PRODUCT_TEMPLATES = [
 
 const TYPE_COLORS = {
   GLP: 'bg-blue-500/20 text-blue-300 border-blue-500/30',
-  RUO: 'bg-orange-500/20 text-orange-300 border-orange-500/30',
   supplement: 'bg-green-500/20 text-green-300 border-green-500/30',
   device: 'bg-purple-500/20 text-purple-300 border-purple-500/30',
   other: 'bg-gray-500/20 text-gray-300 border-gray-500/30',
@@ -234,7 +230,6 @@ function MerchantInventoryInner() {
               <SelectContent>
                 <SelectItem value="all">All Types</SelectItem>
                 <SelectItem value="GLP">GLP</SelectItem>
-                <SelectItem value="RUO">RUO</SelectItem>
                 <SelectItem value="supplement">Supplement</SelectItem>
               </SelectContent>
             </Select>
@@ -343,7 +338,6 @@ function MerchantInventoryInner() {
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="GLP">GLP (FDA-regulated)</SelectItem>
-                          <SelectItem value="RUO">RUO (Research Use)</SelectItem>
                           <SelectItem value="supplement">Supplement</SelectItem>
                           <SelectItem value="device">Device</SelectItem>
                           <SelectItem value="other">Other</SelectItem>

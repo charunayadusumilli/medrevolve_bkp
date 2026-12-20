@@ -18,7 +18,7 @@ const BENEFITS = [
   'Same-week launch after onboarding call',
   'patient management built in',
   'Monthly recurring revenue from subscription programs',
-  'Licensed 503A pharmacy fulfillment — ships direct to patients',
+  'Pharmacy onboarding — ships direct to patients once onboarded',
   'LegitScript-ready compliance framework',
   'Full white-label: your logo, your domain, your brand',
 ];
@@ -27,7 +27,7 @@ const STATS = [
   { value: '3,600+', label: 'monthly searches for "med spa weight loss program"' },
   { value: 'Per state', label: 'coverage confirmed before launch' },
   { value: 'Per launch', label: 'timeline confirmed after partner onboarding' },
-  { value: 'Multi-state', label: 'provider network coverage' },
+  { value: 'State-by-state', label: 'licensing confirmed on onboarding' },
 ];
 
 export default function ForMedSpas() {

@@ -12,12 +12,10 @@ import {
 import MoleculeViewer3D from '@/components/dtc/MoleculeViewer3D';
 import CellularBindingAnimation from '@/components/dtc/CellularBindingAnimation';
 import ChromosomeGraphic from '@/components/dtc/ChromosomeGraphic';
-import UGCSection from '@/components/dtc/UGCSection';
 import ProductVisualCarousel from '@/components/dtc/ProductVisualCarousel';
 
 const TYPE_STYLES = {
   prescription: { bg: 'bg-blue-50', text: 'text-blue-700', border: 'border-blue-200', icon: Pill, label: 'Prescription Required', desc: 'A licensed provider must review your health history and approve this medication before it\'s prescribed.' },
-  ruo: { bg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-200', icon: FlaskConical, label: 'Research Use Only', desc: 'This product is sold for laboratory research purposes only. Not for human consumption. Not FDA-approved.' },
   supplement: { bg: 'bg-green-50', text: 'text-green-700', border: 'border-green-200', icon: Package, label: 'OTC / Lifestyle', desc: 'Over-the-counter. No prescription needed.' },
 };
 
@@ -287,7 +285,6 @@ export default function ProductDetail() {
       </section>
 
       {/* UGC / Community section */}
-      <UGCSection productName={product.name} productId={product.id} />
 
       {/* Compliance disclaimer */}
       <section className="bg-amber-50 border-y border-amber-100 py-8 px-5 lg:px-12">
@@ -297,7 +294,6 @@ export default function ProductDetail() {
             <p className="text-sm font-black text-amber-800 mb-1">Important Compliance Notice</p>
             <p className="text-xs text-amber-700 leading-relaxed">
               {product.type === 'prescription' && 'This product requires a consultation with a US-licensed provider. A prescription is only issued if medically appropriate based on your health history and lab results. Individual results vary. This is not medical advice — consult your provider.'}
-              {product.type === 'ruo' && 'This product is labeled and sold for Research Use Only. It is not intended for human consumption, diagnosis, or treatment. Not FDA-approved. All RUO products are third-party tested for purity and sold for laboratory research purposes.'}
               {product.type === 'supplement' && 'This is an over-the-counter product. Statements have not been evaluated by the FDA. Not intended to diagnose, treat, cure, or prevent any disease. Consult your provider before starting any supplement.'}
             </p>
           </div>

@@ -15,7 +15,7 @@ import ThemePreviewBuilder from '@/components/merchant/ThemePreviewBuilder';
 // ─────────────────────────────────────────────────────────────────────────────
 // MERCHANT DEMO PAGE
 // Shows prospective merchants what their white-label site will look like.
-// Toggle between: GLP Mode (Rx, telehealth-gated) and RUO Mode (research compounds, age-gated)
+// Shows the GLP / Rx merchant site preview. No research-use catalog is offered on any domain.
 // This is the demo — actual merchant sites are deployed on their own domains.
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -27,7 +27,7 @@ const GLP_PRODUCTS = [
     price: 299,
     frequency: 'monthly',
     description: 'Physician-prescribed compounded semaglutide. Weekly injection. Includes telehealth consultation and ongoing provider support.',
-    specs: ['Compounded by 503A licensed pharmacy', 'Physician consultation included', 'Progress check-ins every 4 weeks', 'Auto-refill available'],
+    specs: ['Compounded by a licensed pharmacy once onboarded', 'Physician consultation included', 'Progress check-ins every 4 weeks', 'Auto-refill available'],
     badge: 'Most Popular',
     requiresRx: true,
     warning: null,
@@ -39,7 +39,7 @@ const GLP_PRODUCTS = [
     price: 349,
     frequency: 'monthly',
     description: 'Dual GLP-1/GIP receptor agonist. Clinically superior weight loss outcomes. Physician-supervised protocol.',
-    specs: ['Compounded by a licensed 503A pharmacy', 'Licensed provider supervision', 'Initial + monthly follow-ups', 'Dosage titration included'],
+    specs: ['Compounded by a licensed pharmacy once onboarded', 'Prescriber supervision', 'Initial + monthly follow-ups', 'Dosage titration included'],
     badge: 'Premium',
     requiresRx: true,
     warning: null,
@@ -66,64 +66,11 @@ const COMPLIANCE_RULES = {
     'Requires licensed physician consultation before dispensing',
     'No Brand name usage (Ozempic, Wegovy, Mounjaro) — chemical names only',
     'LegitScript certification required on your merchant domain',
-    '503A licensed pharmacy integration required',
+    'Pharmacy onboarding required',
     'Age verification: 18+ only',
     'No before/after transformation images linking to product',
   ],
 };
-
-function AgeGateOverlay({ onConfirm }) {
-  const [checked, setChecked] = useState({ age: false, research: false, terms: false });
-  const allChecked = checked.age && checked.research && checked.terms;
-  return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
-        className="bg-[#0D0D0D] border border-red-500/30 rounded-2xl p-8 max-w-md w-full">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 bg-red-500/15 rounded-xl flex items-center justify-center">
-            <AlertTriangle className="w-5 h-5 text-red-400" />
-          </div>
-          <div>
-            <h2 className="font-black text-white">Age Verification Required</h2>
-            <p className="text-xs text-white/40">RUO Catalog Access</p>
-          </div>
-        </div>
-        <div className="bg-red-500/10 border border-red-500/20 rounded-xl p-4 mb-6">
-          <p className="text-xs text-red-300 font-bold text-center tracking-wide uppercase">
-            For Research Use Only — Not for Human or Veterinary Use
-          </p>
-        </div>
-        <div className="space-y-4 mb-6">
-          {[
-            { key: 'age', label: 'I confirm I am 18 years of age or older' },
-            { key: 'research', label: 'I confirm I am a licensed researcher, scientist, or institutional professional purchasing for laboratory / in vitro research purposes only' },
-            { key: 'terms', label: 'I understand these compounds are NOT for human consumption, NOT for veterinary use, and I will not use them as drugs, supplements, or food additives' },
-          ].map(item => (
-            <label key={item.key} className="flex items-start gap-3 cursor-pointer">
-              <div
-                onClick={() => setChecked(c => ({ ...c, [item.key]: !c[item.key] }))}
-                className={`w-5 h-5 rounded border-2 flex-shrink-0 mt-0.5 flex items-center justify-center transition-all cursor-pointer ${
-                  checked[item.key] ? 'bg-red-500 border-red-500' : 'border-white/30'
-                }`}>
-                {checked[item.key] && <CheckCircle className="w-3 h-3 text-white" />}
-              </div>
-              <span className="text-xs text-white/60 leading-relaxed">{item.label}</span>
-            </label>
-          ))}
-        </div>
-        <Button
-          disabled={!allChecked}
-          onClick={onConfirm}
-          className={`w-full rounded-sm font-bold ${allChecked ? 'bg-red-600 hover:bg-red-700 text-white' : 'bg-white/10 text-white/30 cursor-not-allowed'}`}>
-          I Confirm — Enter Research Catalog
-        </Button>
-        <p className="text-[10px] text-white/20 text-center mt-3">
-          By entering you agree to our Terms of Service. This access is logged.
-        </p>
-      </motion.div>
-    </div>
-  );
-}
 
 function GLPProductCard({ product, onCheckout }) {
   const [loading, setLoading] = useState(false);
@@ -160,84 +107,26 @@ function GLPProductCard({ product, onCheckout }) {
           </Button>
         </div>
         <p className="text-[10px] text-[#888] mt-3 border-t border-gray-50 pt-2">
-          Physician consultation required. Prescription dispensed by a licensed 503A pharmacy.
+          Physician consultation required. Prescription dispensed by a licensed pharmacy once onboarded.
         </p>
       </div>
     </div>
   );
 }
 
-function RUOProductCard({ product, onCheckout }) {
-  return (
-    <div className="bg-[#0D0D0D] border border-white/8 rounded-2xl overflow-hidden hover:border-white/15 transition-colors">
-      {product.badge && (
-        <div className="bg-red-900/40 border-b border-red-500/20 text-red-400 text-[10px] font-bold uppercase tracking-widest text-center py-1.5">
-          {product.badge}
-        </div>
-      )}
-      <div className="p-6">
-        <div className="bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-1.5 mb-4">
-          <p className="text-[9px] text-red-400 font-bold text-center tracking-wider uppercase">{product.warning}</p>
-        </div>
-        <h3 className="font-bold text-white text-sm mb-0.5">{product.name}</h3>
-        <p className="text-[10px] text-white/30 font-mono mb-1">{product.chemical}</p>
-        <p className="text-[10px] text-white/25 mb-3">CAS: {product.casNumber} · Purity: {product.purity}</p>
-        <p className="text-xs text-white/50 leading-relaxed mb-4">{product.description}</p>
-        <ul className="space-y-1.5 mb-5">
-          {product.specs.map((s, i) => (
-            <li key={i} className="flex items-center gap-2 text-xs text-white/40">
-              <span className="w-1 h-1 rounded-full bg-white/25 flex-shrink-0" />{s}
-            </li>
-          ))}
-        </ul>
-        <div className="flex items-end justify-between">
-          <div>
-            <div className="text-xl font-black text-white">${product.price}</div>
-            <div className="text-xs text-white/30">/ {product.unit}</div>
-          </div>
-          <Button
-            onClick={() => onCheckout(product)}
-            className="bg-white/10 hover:bg-white/15 text-white border border-white/15 rounded-sm text-xs font-bold flex items-center gap-1.5">
-            <FlaskConical className="w-3.5 h-3.5" /> Order (Institutional)
-          </Button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function MerchantDemo() {
-  const [mode, setMode] = useState('glp'); // 'glp' | 'ruo'
-  const [ruoVerified, setRuoVerified] = useState(false);
-  const [showAgeGate, setShowAgeGate] = useState(false);
   const [showCompliance, setShowCompliance] = useState(false);
   const [checkoutMsg, setCheckoutMsg] = useState('');
-
-  const switchToRuo = () => {
-    if (!ruoVerified) {
-      setShowAgeGate(true);
-    } else {
-      setMode('ruo');
-    }
-  };
-
-  const handleAgeConfirm = () => {
-    setRuoVerified(true);
-    setShowAgeGate(false);
-    setMode('ruo');
-  };
 
   const handleCheckout = (product) => {
     setCheckoutMsg(`Demo only — on a live merchant site, this would redirect to a ${product.requiresRx ? 'telehealth consultation flow' : 'verified institutional checkout'} for "${product.name}".`);
     setTimeout(() => setCheckoutMsg(''), 5000);
   };
 
-  const isGLP = mode === 'glp';
+  const isGLP = true;
 
   return (
     <div className={`min-h-screen ${isGLP ? 'bg-[#FAFAF8]' : 'bg-[#080808]'}`}>
-
-      {showAgeGate && <AgeGateOverlay onConfirm={handleAgeConfirm} />}
 
       {/* ── Demo Banner ──────────────────────────────────────────────── */}
       <div className="bg-[#1a1a5e] text-white/80 text-xs text-center py-2.5 px-4 flex items-center justify-center gap-3 flex-wrap sticky top-0 z-40">
@@ -252,7 +141,7 @@ export default function MerchantDemo() {
         </Link>
       </div>
 
-      {/* ── Mode Toggle ─────────────────────────────────────────────── */}
+      {/* ── Site header ─────────────────────────────────────────────── */}
       <div className={`sticky top-9 z-30 border-b ${isGLP ? 'bg-white border-gray-100' : 'bg-[#0D0D0D] border-white/8'}`}>
         <div className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-2">
@@ -270,15 +159,6 @@ export default function MerchantDemo() {
               <Info className="w-3.5 h-3.5" />
               {showCompliance ? 'Hide' : 'Show'} Compliance Rules
             </button>
-            <div className="flex items-center gap-2 bg-black/5 border border-black/10 rounded-full p-1">
-              <button
-                onClick={() => setMode('glp')}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
-                  isGLP ? 'bg-[#4A6741] text-white shadow-sm' : 'text-gray-500 hover:text-gray-700'
-                }`}>
-                GLP / Rx Mode
-              </button>
-            </div>
           </div>
         </div>
 
@@ -321,7 +201,7 @@ export default function MerchantDemo() {
                 <div className="inline-flex items-center gap-2 bg-[#EEF5F0] rounded-full px-3 py-1 mb-4">
                   <ShieldCheck className="w-3 h-3 text-[#4A6741]" />
                   <span className="text-[10px] font-bold uppercase tracking-widest text-[#4A6741]">
-                    Board-Certified Physicians
+                    Physician Credentialing
                   </span>
                 </div>
                 <h1 className="text-3xl md:text-5xl font-bold text-[#1a1a1a] mb-4 tracking-tight">
@@ -332,7 +212,7 @@ export default function MerchantDemo() {
                   Licensed providers. No promised outcomes. No insurance required.
                 </p>
                 <div className="flex flex-wrap gap-3 justify-center text-xs text-[#555]">
-                  {['Physician Consultation Included', '503A/B Licensed Pharmacy', 'Privacy-minded'].map(t => (
+                  {['Physician Consultation Included', 'Pharmacy Onboarding', 'Privacy-minded'].map(t => (
                     <div key={t} className="flex items-center gap-1.5 border border-gray-200 rounded-full px-3 py-1.5">
                       <CheckCircle className="w-3 h-3 text-[#4A6741]" />{t}
                     </div>
@@ -344,7 +224,7 @@ export default function MerchantDemo() {
             <section className="py-12 px-6 lg:px-8 bg-[#F9F7F4]">
               <div className="max-w-6xl mx-auto">
                 <h2 className="text-xl font-bold text-[#1a1a1a] mb-2">Treatment Programs</h2>
-                <p className="text-sm text-[#888] mb-6">All treatments require physician consultation. Prescription dispensed by licensed pharmacy.</p>
+                <p className="text-sm text-[#888] mb-6">All treatments require physician consultation. Prescription dispensed by a licensed pharmacy once onboarded.</p>
                 <div className="grid md:grid-cols-3 gap-5">
                   {GLP_PRODUCTS.map(p => <GLPProductCard key={p.id} product={p} onCheckout={handleCheckout} />)}
                 </div>
@@ -378,7 +258,7 @@ export default function MerchantDemo() {
             <h2 className="text-2xl font-bold text-white mb-2">See it in your brand colors</h2>
             <p className="text-white/40 text-sm">Enter your brand name and pick a color — see your site theme instantly.</p>
           </div>
-          <ThemePreviewBuilder mode={mode} />
+          <ThemePreviewBuilder mode="glp" />
         </div>
       </section>
 

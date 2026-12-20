@@ -4,8 +4,8 @@ import { ChevronDown } from 'lucide-react';
 
 const FAQS = [
   { q: 'Is this LegitScript certified?', a: 'LegitScript certification applies to the merchant business, not to this site. Our platform is LegitScript-ready and our advertising is reviewed against healthcare advertising standards. We never advertise specific drug names or make unsubstantiated claims.' },
-  { q: 'Are the providers actually licensed?', a: 'Every provider in our network is a US-licensed, board-certified physician or nurse practitioner with prescriptive authority in your state. You\'ll meet with a real provider via video or phone — never a chatbot.' },
-  { q: 'How does the medication get delivered?', a: 'Your prescription is filled by a state-licensed 503A pharmacy and shipped directly to your door in discreet, temperature-controlled packaging. Most orders arrive within 3-5 business days.' },
+  { q: 'Are the providers actually licensed?', a: 'Providers are onboarded through credentialing: each is a physician or nurse practitioner with prescriptive authority in the state where they see you. You\'ll meet with a real provider via video or phone — never a chatbot.' },
+  { q: 'How does the medication get delivered?', a: 'Your prescription is filled by a licensed pharmacy, once that arrangement is in place for your state and shipped directly to your door in discreet, temperature-controlled packaging. Most orders arrive within 3-5 business days.' },
   { q: 'Do I need insurance?', a: 'No. All of our programs are cash-pay with transparent monthly pricing. No insurance, no copays, no surprises. You see the price upfront before you start.' },
   { q: 'What if I\'m not approved for treatment?', a: 'If your provider determines that treatment isn\'t appropriate for you, you\'ll only be charged for the consultation. We never charge for medication that isn\'t prescribed.' },
   { q: 'Can I cancel anytime?', a: 'Yes. All monthly subscriptions can be cancelled anytime — no long-term contracts, no cancellation fees. You\'re in control of your health journey.' },

@@ -15,7 +15,7 @@ medrevolve.com/for-business
 ### Option 2 - Benefit-Focused:
 ```
 🩺 Turnkey Telehealth Platform
-💊 GLP-1 • TRT • RUO • Supplements
+💊 GLP-1 • TRT • Wellness
 🔒 Compliance + Tech + Providers Included
 💰 From pricing confirmed on a scoping call
 🔗 Book a demo: medrevolve.com/ForBusiness
@@ -88,7 +88,7 @@ MedRevolve provides everything to launch YOUR branded healthcare business:
 
 ✅ GLP-1 Weight Loss Programs
 ✅ TRT & Hormone Therapy  
-✅ RUO Research Compounds
+✅ Wellness Programs
 ✅ Telehealth Platform
 ✅ Compliance Handled
 
@@ -137,10 +137,10 @@ Launch on a signed, licensed plan
 
 📊 RESULTS:
 ✅ 100+ successful partners launched
-✅ Nationwide provider network (state by state)
+✅ State-by-state provider licensing
 ✅ Full compliance with HIPAA, DEA, state regulations
 ✅ Integrated pharmacy fulfillment
-✅ GLP-1, TRT, BHRT, RUO compounds available
+✅ GLP-1, TRT, BHRT programs available
 
 📞 READY TO START?
 Call medrevolve.com/ForBusiness for a free demo
@@ -161,7 +161,7 @@ Visit medrevolve.com/for-business
 ### Option 1:
 ```
 🚀 Launch Telehealth Biz on a confirmed timeline
-💊 GLP-1 • TRT • RUO
+💊 GLP-1 • TRT • Wellness
 🔗 Book a demo: medrevolve.com/ForBusiness
 medrevolve.com 👇
 ```
@@ -195,7 +195,7 @@ medrevolve.com
 
 ### Option 2:
 ```
-🏥 White-label telehealth solutions. GLP-1, TRT, RUO, supplements. Compliance + tech + providers included. 💰 pricing confirmed on a scoping call. 🔗 Book a demo: medrevolve.com/ForBusiness | medrevolve.com/for-business
+🏥 White-label telehealth solutions. GLP-1, TRT, supplements. Compliance + tech + providers included. 💰 pricing confirmed on a scoping call. 🔗 Book a demo: medrevolve.com/ForBusiness | medrevolve.com/for-business
 ```
 
 ### Option 3:
@@ -242,7 +242,7 @@ We handle:
 • Entrepreneurs entering healthcare
 
 💰 BUSINESS MODEL:
-Offer GLP-1 weight loss, TRT, BHRT, RUO research compounds, telehealth consultations, and wellness products - all under YOUR brand.
+Offer GLP-1 weight loss, TRT, BHRT, telehealth consultations, and wellness products - all under YOUR brand.
 
 📞 READY TO START?
 Call medrevolve.com/ForBusiness for a FREE demo
@@ -294,7 +294,7 @@ Visit medrevolve.com/for-business
 - Healthcare business
 - GLP-1
 - TRT
-- RUO compounds
+- Wellness programs
 - HIPAA compliant
 - White-label
 - Med spa

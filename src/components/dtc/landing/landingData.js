@@ -26,18 +26,6 @@ export const JOURNEYS = [
     image: LANDING_IMAGES.support,
   },
   {
-    key: 'ruo',
-    icon: FlaskConical,
-    eyebrow: 'Journey 02',
-    title: 'Research Compounds',
-    tag: 'RUO · Lab use only',
-    desc: 'Research-grade peptides with published literature, lot documentation and clear Research-Use-Only labeling.',
-    points: ['Third-party purity testing', 'Citation-backed product pages', 'Not for human consumption'],
-    link: '/shop?cat=peptides',
-    cta: 'Explore research',
-    image: LANDING_IMAGES.compounding,
-  },
-  {
     key: 'supplement',
     icon: Leaf,
     eyebrow: 'Journey 03',

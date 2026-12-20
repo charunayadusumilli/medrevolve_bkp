@@ -11,7 +11,7 @@ export default function JourneyCards() {
         <div className="max-w-2xl mb-14">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0B8B7A] mb-3">Choose your journey</p>
           <h2 className="text-3xl lg:text-4xl font-semibold text-[#0A1414] tracking-tight">Three clearly labeled paths. No ambiguity.</h2>
-          <p className="mt-4 text-gray-500">Every product is classified as Prescription, Research-Use-Only, or Wellness — so you always know exactly what you're getting.</p>
+          <p className="mt-4 text-gray-500">Every product is classified as Prescription or Wellness — so you always know exactly what you're getting.</p>
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           {JOURNEYS.map((j, i) => (

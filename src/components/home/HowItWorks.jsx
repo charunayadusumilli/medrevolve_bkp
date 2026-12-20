@@ -25,7 +25,7 @@ const steps = [
     icon: Stethoscope,
     image: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=700&q=90',
     details: [
-      'Board-certified physicians & NPs',
+      'Physicians & NPs onboarded through credentialing',
       'Personalized protocol, not generic scripts',
       'Async review — no waiting room'
     ]

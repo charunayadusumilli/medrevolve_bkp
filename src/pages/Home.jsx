@@ -4,7 +4,7 @@ import LaunchHome from '@/components/home/launch/LaunchHome';
 
 // Previous homepage sections (PlatformHero, WhatWeRun, BuiltFor, WhyOperators, PlatformCTABand)
 // still live in src/components/home/b2b and can be restored from the checkpoint
-// "Before homepage redesign (7-day launch site)".
+// "Before homepage redesign (previous launch homepage)".
 export default function Home() {
   return (
     <>

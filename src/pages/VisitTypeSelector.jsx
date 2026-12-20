@@ -182,7 +182,7 @@ export default function VisitTypeSelector() {
         {/* Trust badges */}
         <div className="mt-16 bg-[#F5F0E8] rounded-3xl p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           {[
-            { icon: '🏥', title: 'Licensed Providers', desc: 'Board-certified physicians & NPs' },
+            { icon: '🏥', title: 'Licensed Providers', desc: 'Physicians & NPs onboarded through credentialing' },
             { icon: '⚡', title: 'Fast Turnaround', desc: 'Review within 24 hours' },
             { icon: '🔒', title: 'Privacy-minded', desc: 'Your data is always secure' },
             { icon: '💊', title: 'Partner Pharmacies', desc: 'Compounding & retail, state by state' },

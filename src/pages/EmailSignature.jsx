@@ -35,7 +35,7 @@ const SIGNATURE_HTML = `
     </a>
   </div>
   <div style="padding-top:8px;font-size:11px;color:#8B9A8B;">
-    MedRevolve Corporation | Launch a compliant telehealth, GLP-1, or RUO business under your own brand
+    MedRevolve Corporation | Launch a compliant telehealth, GLP-1 or wellness business under your own brand
   </div>
 </div>
 `;

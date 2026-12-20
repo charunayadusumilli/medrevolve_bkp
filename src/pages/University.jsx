@@ -16,7 +16,7 @@ const OPERATOR_TRACKS = [
       'LLC formation & business banking',
       'How to set up a merchant account for telehealth',
       'Domain, website & branding basics',
-      'Connecting to a licensed provider network',
+      'Connecting provider onboarding',
       'Pharmacy integrations & fulfillment 101',
       'Your first 10 patients — acquisition playbook',
     ],
@@ -48,7 +48,7 @@ const OPERATOR_TRACKS = [
     subtitle: 'For established operators',
     desc: 'Advanced strategies for growing your telehealth business — multi-state, multi-channel.',
     modules: [
-      'Building a provider network at scale',
+      'Building provider onboarding at scale',
       'Multi-pharmacy routing & inventory management',
       'Creator & affiliate programs for telehealth',
       'B2B partnership development — gyms, spas, clinics',
@@ -75,7 +75,7 @@ const RESOURCES = [
 const FAQS = [
   {
     q: 'What exactly does MedRevolve build for me?',
-    a: 'MedRevolve delivers a fully white-labeled telehealth platform under your brand — this includes your website, patient intake, a connected provider network (coverage varies by state), pharmacy routing, Stripe checkout, CRM automation, and compliance documentation. You own the brand; we operate the infrastructure.',
+    a: 'MedRevolve delivers a fully white-labeled telehealth platform under your brand — this includes your website, patient intake, provider onboarding (coverage varies by state), pharmacy routing, Stripe checkout, CRM automation, and compliance documentation. You own the brand; we operate the infrastructure.',
   },
   {
     q: 'How long does it take to go live?',
@@ -90,12 +90,12 @@ const FAQS = [
     a: 'LegitScript is an independent certification body that verifies online healthcare businesses as operating safely and legally. Major ad platforms (Google, Meta) require LegitScript certification to run paid health-related ads. MedRevolve Corporation can help prepare an application where scoped in a signed agreement. Certification is decided by LegitScript for each merchant and is never guaranteed; no claim of certification is made here.',
   },
   {
-    q: 'How does the provider network work?',
+    q: 'How does provider onboarding work?',
     a: 'Provider coverage is arranged per launch and is not in place today. Any clinician arrangement depends on signed agreements, credentialing and state licensing, and coverage is confirmed state by state before a patient is booked. Nothing here should be read as an existing clinical network.',
   },
   {
     q: 'What happens to pharmacy fulfillment?',
-    a: 'Once a provider issues a prescription through your platform, it is automatically routed to one of our state-licensed pharmacy partners. The pharmacy fulfills and ships directly to the patient. No manual work on your end.',
+    a: 'Once a provider issues a prescription through your platform, it is automatically routed to a licensed pharmacy partner once that arrangement is in place. The pharmacy fulfills and ships directly to the patient. No manual work on your end.',
   },
   {
     q: 'Is MedRevolve a pharmacy or healthcare provider?',

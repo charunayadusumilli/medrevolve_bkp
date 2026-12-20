@@ -15,7 +15,7 @@ const fade = (delay = 0) => ({
 const FEATURES = [
   'White-label TRT telehealth portal under your brand',
   'Multi-state licensed physicians — testosterone prescribing',
-  'Licensed 503A compounding pharmacy network included',
+  'Pharmacy onboarding included',
   'patient records and messaging',
   'Automated lab order integration',
   'Monthly subscription billing — set your own pricing',
@@ -28,7 +28,7 @@ export default function TRTClinicPlatform() {
     <div className="bg-white">
       <SEOHead
         title="TRT Clinic Platform for Hormone-Optimization Practices | MedRevolve"
-        description="Launch a TRT practice on the platform built for hormone-optimization clinics. Provider network, compliance, payments, all included."
+        description="Launch a TRT practice on the platform built for hormone-optimization clinics. Provider onboarding, compliance, payments, all included."
       />
 
       {/* ── HERO ── */}

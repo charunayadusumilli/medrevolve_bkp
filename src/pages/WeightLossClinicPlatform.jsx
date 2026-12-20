@@ -15,14 +15,14 @@ const fade = (delay = 0) => ({
 const STEPS = [
   { n: '01', title: 'Platform Onboarding', desc: 'Complete a 20-minute setup call. We configure your white-label portal, patient intake, pharmacy connections, and billing in 48 hours.' },
   { n: '02', title: 'Physician Network Live', desc: 'Your patients consult with licensed physicians from our multi-state network. No providers to hire, credential, or manage.' },
-  { n: '03', title: 'Pharmacy Fulfillment', desc: 'Licensed 503A pharmacies ship medications directly to your patients. Automatic refills, tracking, and compliance built in.' },
+  { n: '03', title: 'Pharmacy Fulfillment', desc: 'Licensed pharmacies ship medications directly to your patients once onboarded. Automatic refills, tracking, and compliance built in.' },
   { n: '04', title: 'Scale Your Clinic', desc: 'No per-patient overhead. Add unlimited patients under your brand. Your margin grows as your clinic grows.' },
 ];
 
 const INCLUDED = [
   'White-label patient portal (your brand, your domain)',
   'Licensed telehealth physicians — coverage varies by state',
-  '503A pharmacy network — direct patient shipping',
+  'Pharmacy onboarding — direct patient shipping',
   'patient records and messaging',
   'Automated subscription billing',
   'LegitScript-ready compliance framework',
@@ -35,7 +35,7 @@ export default function WeightLossClinicPlatform() {
     <div className="bg-white">
       <SEOHead
         title="GLP-1 & Weight-Loss Clinic Platform | MedRevolve"
-        description="The GLP-1 and weight-loss clinic platform — provider network, intake, telehealth, and payments in one."
+        description="The GLP-1 and weight-loss clinic platform — provider onboarding, intake, telehealth, and payments in one."
       />
 
       {/* ── HERO ── */}

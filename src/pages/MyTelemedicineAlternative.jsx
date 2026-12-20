@@ -18,7 +18,7 @@ const COMPARISON = [
   { feature: 'Launch timeline confirmed per state', medrevolve: true, other: false },
   { feature: 'No per-patient transaction fees', medrevolve: true, other: false },
   { feature: 'LegitScript compliance support', medrevolve: true, other: true },
-  { feature: 'Multi-state licensed provider network', medrevolve: true, other: true },
+  { feature: 'State-by-state provider licensing', medrevolve: true, other: true },
   { feature: 'GLP-1 / Weight loss programs', medrevolve: true, other: true },
   { feature: 'Dedicated merchant success team', medrevolve: true, other: false },
 ];
@@ -92,7 +92,7 @@ export default function MyTelemedicineAlternative() {
           <div className="grid sm:grid-cols-3 gap-6">
             {[
               { emoji: '🏷️', title: 'True White-Label', desc: 'Patient portal, communications, and brand — all under your name. No MedRevolve branding visible to your patients.' },
-              { emoji: '💊', title: 'Pharmacy Built In', desc: 'Licensed 503A pharmacy network for GLP-1, hormone, and wellness medications — included from day one.' },
+              { emoji: '💊', title: 'Pharmacy Built In', desc: 'Pharmacy onboarding for GLP-1, hormone, and wellness medications — included from day one.' },
               { emoji: '📋', title: 'Compliance First', desc: 'LegitScript support, HIPAA infrastructure, and DEA-compliant prescribing workflows are part of every setup.' },
             ].map((item, i) => (
               <motion.div key={item.title} {...fade(i * 0.1)} className="bg-white rounded-xl p-6 shadow-sm">

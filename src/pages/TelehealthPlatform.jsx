@@ -40,8 +40,8 @@ const JOURNEY = [
   {
     step: '04', icon: Pill, tag: 'Pharmacy',
     title: 'Routed to a Verified Pharmacy', subtitle: 'Compounding, commercial, specialty — where the partner is licensed.',
-    body: 'Your prescription is routed to a state-licensed 503A pharmacy. Fulfillment happens only where that partner is licensed to dispense.',
-    bullets: ['State-licensed 503A pharmacies', 'State-by-state coverage', 'Real-time order tracking'],
+    body: 'Your prescription is routed to a licensed pharmacy. Fulfillment happens only where that partner is licensed to dispense.',
+    bullets: ['Pharmacy onboarding', 'State-by-state licensing', 'Real-time order tracking'],
     color: '#B85C38', light: '#F5E0D8',
     img: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=700&q=80',
   },
@@ -81,10 +81,10 @@ const COMPLIANCE = [
   { label: 'State-Licensed', icon: Globe },
   { label: 'ISO 27001 Aligned', icon: Shield },
   { label: 'PCI DSS (Stripe)', icon: Lock },
-  { label: 'State-Licensed 503A Pharmacies', icon: CheckCircle },
+  { label: 'Pharmacy onboarding', icon: CheckCircle },
   { label: 'GDPR Compliant', icon: CheckCircle },
   { label: 'CCPA Compliant', icon: CheckCircle },
-  { label: '503A/B Compounding', icon: Pill },
+  { label: 'Compounding where licensed', icon: Pill },
 ];
 
 const FAQS = [
@@ -348,7 +348,7 @@ export default function TelehealthPlatform() {
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-black text-white mb-2" style={{ letterSpacing: '-0.02em' }}>Meet Your Providers</h2>
-              <p className="text-white/35">Board-certified where listed. Licensed state by state. No promised outcomes.</p>
+              <p className="text-white/35">Providers onboarded through credentialing. Licensed state by state. No promised outcomes.</p>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
               {providers.map((provider, i) => (

@@ -11,7 +11,7 @@ const PROGRAMS = [
 
 const TRUST_BADGES = [
   'Licensed physicians, state by state',
-  'HIPAA-compliant, state-licensed 503A pharmacies',
+  'HIPAA-ready, licensed pharmacies onboarded through credentialing',
   'Pharmacy-dispensed, physician-prescribed',
 ];
 

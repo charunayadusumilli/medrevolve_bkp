@@ -86,7 +86,7 @@ export default function ProviderIntake() {
               >
                 <h2 className="text-3xl font-medium text-[#2D3A2D] mb-3">Application Submitted! 🎉</h2>
                 <p className="text-lg text-[#5A6B5A] mb-4">
-                  Welcome to the MedRevolve provider network
+                  Welcome to MedRevolve provider onboarding
                 </p>
                 <p className="text-[#5A6B5A] mb-8">
                   Our credentialing team will review your application and contact you within 2-3 business days.
@@ -117,7 +117,7 @@ export default function ProviderIntake() {
             <Stethoscope className="w-8 h-8 text-white" />
           </div>
           <h1 className="text-3xl font-light text-[#2D3A2D] mb-2">
-            Join Our <span className="font-medium">Provider Network</span>
+            Join Our <span className="font-medium">Provider Onboarding</span>
           </h1>
           <p className="text-[#5A6B5A]">4 simple steps to start making an impact</p>
         </motion.div>
