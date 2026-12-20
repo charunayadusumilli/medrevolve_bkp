@@ -125,7 +125,7 @@ Deno.serve(async (req) => {
   <li>📞 Personal call from our B2B team to discuss your vision</li>
   <li>📊 Custom platform demo tailored to your business type</li>
   <li>💼 Pricing breakdown — twelve services from $499 each, optional $4,999 whole-platform package</li>
-  <li>🚀 Launch timeline — typically 7 days after onboarding</li>
+  <li>🚀 Launch sequence — scoped after intake, signed agreements, licensing and confirmed state coverage; no launch date is promised before those are confirmed</li>
 </ul>
 
 <p>In the meantime, you can review our platform at <a href="https://app.medrevolve.com/ForBusiness">medrevolve.com/ForBusiness</a></p>
