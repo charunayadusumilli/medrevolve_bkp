@@ -105,7 +105,7 @@ export const PARTNER_SERVICES = [
     ],
     caveat:
       'This is a readiness audit. It does not guarantee approval by any processor or acquirer.',
-    payments: [{ label: 'Buy now - $500', url: PAY.audit, primary: true }],
+    payments: [{ label: 'Initiate - $500', url: PAY.audit, primary: true }],
   },
   {
     slug: 'custom-development',
@@ -120,7 +120,7 @@ export const PARTNER_SERVICES = [
       'Internal tools and automations',
       'Fixed 4-hour blocks, no retainer required',
     ],
-    payments: [{ label: 'Buy now - $380', url: PAY.devBlock }],
+    payments: [{ label: 'Initiate - $380', url: PAY.devBlock }],
   },
   {
     slug: 'development-retainer',
@@ -135,7 +135,7 @@ export const PARTNER_SERVICES = [
       'Priority queue ahead of project work',
       'Monthly work report',
     ],
-    payments: [{ label: 'Buy now - $3,420/month', url: PAY.retainer }],
+    payments: [{ label: 'Initiate - $3,420/month', url: PAY.retainer }],
   },
   {
     slug: 'marketing-engine',
@@ -188,7 +188,7 @@ export const PLATFORM_SERVICES = [
       'Account, access and domain configuration',
       'Entity documents ready to hand to a processor',
     ],
-    payments: [{ label: 'Buy now - $1,500', url: PAY.llc }],
+    payments: [{ label: 'Initiate - $1,500', url: PAY.llc }],
   },
   {
     slug: 'payment-integration',
@@ -239,7 +239,7 @@ export const PLATFORM_SERVICES = [
       'Pricing tiers and availability rules',
       'Category and collection setup',
     ],
-    payments: [{ label: 'Buy now - $750', url: PAY.productIntegration }],
+    payments: [{ label: 'Initiate - $750', url: PAY.productIntegration }],
   },
   {
     slug: 'marketing-integration',
@@ -275,7 +275,7 @@ export const PLATFORM_SERVICES = [
       'Monthly support sized to your customer volume',
     ],
     payments: [
-      { label: 'Claim launch offer - $4,999', url: '/launch?service=full-platform-bundle', primary: true, internal: true },
+      { label: 'Package - $4,999', url: '/launch?service=full-platform-bundle', primary: true, internal: true },
     ],
   },
 ];
