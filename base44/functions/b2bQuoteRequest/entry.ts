@@ -39,6 +39,12 @@ function sourceFields(attr) {
   return out;
 }
 
+
+const CATALOG = ['readiness-audit','marketing-engine','legitscript-buildout','llc-formation','payment-integration','pharmacy-integration','product-integration','marketing-integration','full-platform-bundle','custom-development','development-retainer'];
+const CHANNELS_LIST = ['meta','google','tiktok','threads','x','email','sms','seo','creative'];
+const slugList = (v, allowed) => Array.isArray(v) ? [...new Set(v.map((s) => clean(s, 60)).filter((s) => allowed.includes(s) || /^[a-z0-9-]+$/.test(s)))] .slice(0, 40) : [];
+const num = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 1000000 ? v : undefined;
+
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return Response.json({ error: 'Method not allowed' }, { status: 405 });
   try {
@@ -57,15 +63,42 @@ Deno.serve(async (req) => {
 
     const attr = body.attribution && typeof body.attribution === 'object' ? body.attribution : {};
     const base44 = createClientFromRequest(req);
-    const lead = await base44.asServiceRole.entities.B2BLead.create({
-      business_name,
-      contact_name,
-      email,
+    const selected = slugList(body.services_selected || body.services_interested, CATALOG);
+    const skipped = slugList(body.services_skipped, CATALOG);
+    const channelsSelected = slugList(body.marketing_channels_selected, CHANNELS_LIST).filter((s) => CHANNELS_LIST.includes(s));
+    const channelsSkipped = slugList(body.marketing_channels_skipped, CHANNELS_LIST).filter((s) => CHANNELS_LIST.includes(s));
+    const isJourney = body.intake_complete === true;
+    if (isJourney) {
+      const accounted = new Set([...selected, ...skipped]);
+      const missing = CATALOG.filter((s) => s !== 'full-platform-bundle' && !accounted.has(s));
+      if (missing.length) return Response.json({ error: 'Every service must be selected or skipped before the package summary.' }, { status: 400 });
+      const marketingSelected = selected.some((s) => ['marketing-engine','marketing-integration','social-setup','content-calendar','lead-follow-up'].includes(s));
+      const channelsAccounted = new Set([...channelsSelected, ...channelsSkipped]);
+      if (marketingSelected && CHANNELS_LIST.some((c) => !channelsAccounted.has(c))) return Response.json({ error: 'Every marketing channel must be selected or skipped.' }, { status: 400 });
+      if (!clean(body.heard_from, 60) || !clean(body.why_now, 60) || !clean(body.preferred_channel, 60) || !clean(body.business_model, 60)) return Response.json({ error: 'Intake must capture source, why, preferred channel and business model.' }, { status: 400 });
+    }
+    const fields = {
+      business_name, contact_name, email,
       phone: clean(body.phone, 40) || undefined,
+      website: clean(body.website, 200) || undefined,
+      stage: ['idea','entity_formed','live_no_rx','live_scaling'].includes(body.stage) ? body.stage : undefined,
       notes: clean(body.notes, 2000) || undefined,
-      offer: 'quote',
-      services_interested: service ? [service] : [],
-      source_service: service || undefined,
+      offer: clean(body.package_choice, 40) === 'bundle_4999' ? 'launch-2026-12' : 'quote',
+      services_interested: selected.length ? selected : (service ? [service] : []),
+      services_selected: selected, services_skipped: skipped,
+      marketing_channels_selected: channelsSelected, marketing_channels_skipped: channelsSkipped,
+      ad_spend_per_channel_usd: num(body.ad_spend_per_channel_usd),
+      ad_spend_total_usd: num(body.ad_spend_total_usd),
+      service_setup_total_usd: num(body.service_setup_total_usd),
+      service_monthly_total_usd: num(body.service_monthly_total_usd),
+      business_model: ['cash_pay','insurance','hybrid','not_sure'].includes(body.business_model) ? body.business_model : undefined,
+      heard_from: clean(body.heard_from, 60) || undefined,
+      why_now: clean(body.why_now, 60) || undefined,
+      preferred_channel: ['email','phone_call','text','video_call'].includes(body.preferred_channel) ? body.preferred_channel : undefined,
+      intake_complete: isJourney,
+      package_choice: ['undecided','bundle_4999','individual','quote_only'].includes(body.package_choice) ? body.package_choice : 'undecided',
+      quote_summary: clean(body.quote_summary, 3000) || undefined,
+      source_service: clean(body.source_service, 60) || service || undefined,
       utm_source: clean(attr.utm_source, 100) || undefined,
       utm_medium: clean(attr.utm_medium, 100) || undefined,
       utm_campaign: clean(attr.utm_campaign, 100) || undefined,
@@ -73,23 +106,29 @@ Deno.serve(async (req) => {
       ref_code: token(attr.last_ref_code || attr.first_ref_code || attr.ref, 60) || undefined,
       landing_path: clean(body.landing_path, 300) || undefined,
       referrer: clean(body.referrer, 300) || undefined,
-      consent_contact: true,
-      consent_sms: body.consent_sms === true,
-      status: 'new',
+      consent_contact: true, consent_sms: body.consent_sms === true, status: 'new',
       ...Object.fromEntries(Object.entries(sourceFields(attr)).map(([k, v]) => [k, v || undefined])),
-    });
+    };
+    if (fields.why_now && !fields.why) fields.why = token(fields.why_now, 60);
+    let lead;
+    const leadId = clean(body.lead_id, 80);
+    if (leadId) {
+      const existing = await base44.asServiceRole.entities.B2BLead.get(leadId).catch(() => null);
+      if (existing && existing.email === email) lead = await base44.asServiceRole.entities.B2BLead.update(leadId, fields);
+    }
+    if (!lead) lead = await base44.asServiceRole.entities.B2BLead.create(fields);
 
     try {
       await base44.asServiceRole.integrations.Core.SendEmail({
         to: 'rned@medrevolve.com',
         subject: `New quote request: ${service || 'general'}`,
-        body: `<p>${escapeHtml(business_name)} / ${escapeHtml(contact_name)}</p><p>${escapeHtml(email)}</p><p>Lead id: ${lead.id}</p>`,
+        body: `<p>${escapeHtml(business_name)} / ${escapeHtml(contact_name)}</p><p>${escapeHtml(email)}</p><p>Lead id: ${lead.id}</p><p>${escapeHtml(clean(body.quote_summary, 3000))}</p><p>Source: ${escapeHtml(clean(body.heard_from,60))} | Why: ${escapeHtml(clean(body.why_now,60))} | Channel: ${escapeHtml(clean(body.preferred_channel,60))} | Model: ${escapeHtml(clean(body.business_model,60))}</p>`,
       });
     } catch (mailError) {
       console.error('Quote alert email failed:', mailError?.message || mailError);
     }
 
-    return Response.json({ ok: true });
+    return Response.json({ ok: true, lead_id: lead.id });
   } catch (error) {
     console.error('b2bQuoteRequest error:', error?.message || error);
     return Response.json({ error: 'We could not send your request. Please call or email us.' }, { status: 500 });
