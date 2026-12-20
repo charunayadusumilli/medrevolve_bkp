@@ -163,13 +163,14 @@ Deno.serve(async (req) => {
         subject: `🎥 Your MedRevolve Credentialing Consultation is Scheduled`,
         html: providerHtml 
       }),
+      // Admin alert: workflowNotifications (source/why/service, no PHI) on ProviderConsultation create.
+      Promise.resolve(), /*
       sendEmail(base44, { 
-        to: 'rned@medrevolve.com', // replaced below
-        // admin alert via workflowNotifications; this send is disabled by subject guard
-        subject: 'disabled', html: '', _disabled_to: adminEmail,
+        to: adminEmail, 
         subject: `🎥 Provider Consultation Scheduled - ${provider_name || 'N/A'}`,
         html: adminHtml 
       }),
+      */
     ]);
 
     return Response.json({ 
