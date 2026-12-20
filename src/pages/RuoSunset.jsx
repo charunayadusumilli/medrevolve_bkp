@@ -40,6 +40,12 @@ export default function RuoSunset() {
           >
             Clinic site <ArrowUpRight className="h-4 w-4" />
           </a>
+          <a
+            href="tel:+18336337385"
+            className="inline-flex items-center gap-2 rounded-full border border-site-moss px-5 py-2.5 text-[13px] font-semibold text-site-moss"
+          >
+            Call 833-MED-REV5
+          </a>
         </div>
       </div>
     </div>
