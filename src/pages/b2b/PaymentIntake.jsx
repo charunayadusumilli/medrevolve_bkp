@@ -125,7 +125,7 @@ export default function PaymentIntake() {
         {state === 'done' ? (
           <div className="mt-8 border border-site-line bg-site-surface p-6">
             <p className="text-[16px] font-semibold text-site-moss">Intake received.</p>
-            <p className="mt-2 text-[13px] text-site-greige">We will email you the next step. You can also call {B2B_CONTACT.phoneDisplay}.</p>
+            <p className="mt-2 text-[13px] text-site-greige">We will contact you by your preferred channel. Next steps, in order:</p><div className="mt-4 grid gap-2"><Link className="inline-flex min-h-[52px] items-center justify-center rounded-lg bg-site-rust px-4 text-[14px] font-semibold text-site-cream" to={withTracking('/quote?service=payment-integration')}>Quote payment integration first</Link><Link className="inline-flex min-h-[52px] items-center justify-center rounded-lg border border-site-moss px-4 text-[14px] font-semibold text-site-moss" to={withTracking('/quote?service=readiness-audit')}>Quote the $500 readiness audit</Link><a className="inline-flex min-h-[52px] items-center justify-center rounded-lg border border-site-line px-4 text-[14px] font-semibold text-site-moss" href={`tel:${B2B_CONTACT.phoneTel}`}>Call {B2B_CONTACT.phoneDisplay}</a></div><p className="hidden"></p>
           </div>
         ) : (
           <form onSubmit={submit} className="mt-8 space-y-8" noValidate>
@@ -151,15 +151,26 @@ export default function PaymentIntake() {
             ))}
 
             <div>
-              <p className="text-[16px] font-semibold text-site-moss">6. What you need</p>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <p className="text-[16px] font-semibold text-site-moss">6. What you need - add or skip each one</p>
+              <p className="mt-1 text-[12px] text-site-greige">Cash-pay, insurance and hybrid businesses are all welcome; your model never blocks this intake.</p>
+              <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                <label className="block text-[12px] text-site-greige">How did you hear about us? (source) *<select className={`${input} mt-1`} value={form.heard_from || ''} onChange={set('heard_from')}><option value="">Choose source</option>{['Google','Meta','TikTok','Threads','X','Email','Text / SMS','Referral / partner','Event','Other'].map((o) => <option key={o}>{o}</option>)}</select></label>
+                <label className="block text-[12px] text-site-greige">Why now? (why) *<select className={`${input} mt-1`} value={form.why_now || ''} onChange={set('why_now')}><option value="">Choose why</option>{['New business','Processor closed / at risk','Add subscriptions','Lower fees','Add ACH / bank payments','Need a business bank account','Other'].map((o) => <option key={o}>{o}</option>)}</select></label>
+                <label className="block text-[12px] text-site-greige">Preferred contact channel *<select className={`${input} mt-1`} value={form.preferred_channel || ''} onChange={set('preferred_channel')}><option value="">Choose channel</option><option value="email">Email</option><option value="phone_call">Phone call</option><option value="text">Text</option><option value="video_call">Video call</option></select></label>
+              </div>
+              <label className="mt-3 block text-[12px] text-site-greige">Payer model *<select className={`${input} mt-1`} value={form.payer_model || ''} onChange={set('payer_model')}><option value="">Choose one - none blocks you</option><option value="cash_pay">Cash-pay</option><option value="insurance">Insurance</option><option value="hybrid">Hybrid</option><option value="not_sure">Not sure yet</option></select></label>
+              <div className="mt-4 space-y-2">
                 {NEEDS.map((n) => (
-                  <button type="button" key={n} onClick={() => toggle(n)}
-                    className={`rounded-full border px-3 py-1.5 text-[12px] font-semibold ${needs.includes(n) ? 'border-site-moss bg-site-moss text-site-cream' : 'border-site-line text-site-greige'}`}>
-                    {n}
-                  </button>
+                  <div key={n} className="flex flex-col gap-2 border border-site-line bg-site-surface p-3 sm:flex-row sm:items-center sm:justify-between">
+                    <span className="text-[14px] font-semibold text-site-moss">{n}</span>
+                    <span className="grid grid-cols-2 gap-2">
+                      <button type="button" aria-pressed={needDecisions[n] === 'selected'} onClick={() => setNeedDecisions((d) => ({ ...d, [n]: 'selected' }))} className={`min-h-[48px] rounded-lg border px-4 text-[13px] font-semibold ${needDecisions[n] === 'selected' ? 'border-site-moss bg-site-moss text-site-cream' : 'border-site-line text-site-moss'}`}>Add</button>
+                      <button type="button" aria-pressed={needDecisions[n] === 'skipped'} onClick={() => setNeedDecisions((d) => ({ ...d, [n]: 'skipped' }))} className={`min-h-[48px] rounded-lg border px-4 text-[13px] font-semibold ${needDecisions[n] === 'skipped' ? 'border-site-rust bg-site-rust text-site-cream' : 'border-site-line text-site-greige'}`}>Skip</button>
+                    </span>
+                  </div>
                 ))}
               </div>
+              <p className="mt-2 font-mono text-[12px] font-semibold text-site-rust">{Object.keys(needDecisions).length} of {NEEDS.length} needs decided</p>
             </div>
 
             <div className="border border-site-line bg-site-surface p-5">
