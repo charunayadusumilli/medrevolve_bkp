@@ -20,7 +20,7 @@ export default function CareCategory() {
     captureAttribution(search);
     if (lane) {
       applyStoreSeo({
-        title: `${lane.label} care online | MedRevolve`,
+        title: `${lane.label}${lane.label.endsWith('care') ? '' : ' care'} online | MedRevolve`,
         description: lane.sub,
         path: `/care/${lane.slug}`,
       });
