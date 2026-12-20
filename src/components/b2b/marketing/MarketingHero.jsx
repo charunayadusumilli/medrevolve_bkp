@@ -1,4 +1,5 @@
 import React from 'react';
+import { withTracking } from '@/lib/tracking';
 import { MARKETING_CHECKOUT_URL, STRATEGY_CALL_URL, HERO_TRUST } from '@/lib/partner/marketingPage';
 
 export default function MarketingHero() {
@@ -21,13 +22,13 @@ export default function MarketingHero() {
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
           <a
-            href={MARKETING_CHECKOUT_URL}
+            href={withTracking(MARKETING_CHECKOUT_URL)}
             className="inline-flex items-center justify-center rounded-lg bg-site-rust px-6 py-3 text-[14px] font-semibold text-site-cream transition-opacity hover:opacity-90"
           >
             Start intake - quote marketing first
           </a>
           <a
-            href={STRATEGY_CALL_URL}
+            href={withTracking(STRATEGY_CALL_URL)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center rounded-lg border border-site-cream/30 px-6 py-3 text-[14px] font-semibold text-site-cream transition-colors hover:border-site-cream"

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { withTracking } from '@/lib/tracking';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
@@ -69,7 +70,7 @@ export default function MarketingPricing() {
             <p className="mt-4 text-[13px] leading-relaxed text-site-greige">Intake first. Then choose each channel individually: Meta, Google, TikTok, Threads, X, email, SMS, SEO and creative. Ad spend is <strong className="text-site-moss">$100 per selected channel</strong>, separate from the service fee above.</p>
 
             <a
-              href={MARKETING_CHECKOUT_URL}
+              href={withTracking(MARKETING_CHECKOUT_URL)}
               className="mt-6 inline-flex items-center justify-center rounded-lg bg-site-rust px-6 py-3 text-[13px] font-semibold text-site-cream transition-opacity hover:opacity-90"
             >
               Start intake - quote marketing first
