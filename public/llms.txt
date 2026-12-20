@@ -3,7 +3,7 @@
 Two sites, two audiences. Do not mix them.
 
 ## Patients: https://medrevolve.com
-Online care for weight, longevity, men and women health, hair and skin. Cash prices are shown before intake. A clinician licensed in the patient state decides whether a prescription is appropriate; a prescription is never guaranteed. Compounded medicines are not FDA-approved.
+Online care for weight, longevity, men and women health, hair and skin. Intake comes first; pricing is discussed after intake review, and no payment is taken before intake. A clinician licensed in the patient state decides whether a prescription is appropriate; a prescription is never guaranteed. Compounded medicines are not FDA-approved.
 - Shop: https://medrevolve.com/shop
 - Care programs: https://medrevolve.com/care
 - Patient FAQ: https://medrevolve.com/patient-faq
