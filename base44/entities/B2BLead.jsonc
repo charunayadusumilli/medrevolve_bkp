@@ -336,6 +336,92 @@
     "landing_page": {
       "type": "string",
       "description": "First-touch landing_page"
+    },
+    "services_selected": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Services individually selected in intake-first journey"
+    },
+    "services_skipped": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Services individually skipped in intake-first journey"
+    },
+    "marketing_channels_selected": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Meta/Google/TikTok/Threads/X/email/SMS/SEO/creative selected individually"
+    },
+    "marketing_channels_skipped": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Marketing channels individually skipped"
+    },
+    "ad_spend_per_channel_usd": {
+      "type": "number",
+      "description": "Ad spend per selected channel, separate from service fees"
+    },
+    "ad_spend_total_usd": {
+      "type": "number",
+      "description": "Total ad-spend allocation, separate from service fees"
+    },
+    "service_setup_total_usd": {
+      "type": "number"
+    },
+    "service_monthly_total_usd": {
+      "type": "number"
+    },
+    "business_model": {
+      "type": "string",
+      "enum": [
+        "cash_pay",
+        "insurance",
+        "hybrid",
+        "not_sure"
+      ],
+      "description": "No model blocks intake or quote"
+    },
+    "heard_from": {
+      "type": "string",
+      "description": "Self-reported source"
+    },
+    "why_now": {
+      "type": "string",
+      "description": "Self-reported why"
+    },
+    "preferred_channel": {
+      "type": "string",
+      "enum": [
+        "email",
+        "phone_call",
+        "text",
+        "video_call"
+      ],
+      "description": "Preferred contact channel"
+    },
+    "intake_complete": {
+      "type": "boolean"
+    },
+    "package_choice": {
+      "type": "string",
+      "enum": [
+        "undecided",
+        "bundle_4999",
+        "individual",
+        "quote_only"
+      ]
+    },
+    "quote_summary": {
+      "type": "string",
+      "description": "Human-readable package summary with selected/skipped and totals"
     }
   },
   "required": [
