@@ -1,21 +1,12 @@
 {
   "name": "Notify: Test (manual)",
-  "description": "Manual test: sends a labelled test alert to rned@medrevolve.com and verifies Gmail inbox receipt. Run manually only.",
+  "description": "Manual test: real subscribe via audienceSubscribe to verify Notify Subscribes email to rned@medrevolve.com. Run manually only.",
   "trigger": {
     "condition": null,
     "config": {
       "trigger_type": "scheduled",
-      "events": [],
-      "schedule_mode": "recurring",
       "cron_expression": "0 9 1 1 *",
-      "one_time_date": null,
-      "timezone": "America/New_York",
-      "interval_value": null,
-      "interval_unit": null,
-      "interval_anchor": null,
-      "ends_type": "never",
-      "ends_on_date": null,
-      "ends_after_count": null
+      "timezone": "America/New_York"
     }
   },
   "definition": {
@@ -30,16 +21,24 @@
         "send_test": {
           "call": "invoke_backend_function",
           "with": {
-            "function_name": "workflowNotifications",
+            "function_name": "audienceSubscribe",
             "args": {
-              "test": true,
-              "token": "2026-12-19-1925"
+              "email": "rned+notifytest@medrevolve.com",
+              "email_consent": true,
+              "segment": "consumer_general",
+              "capture_form": "notification_test",
+              "attribution": {
+                "why": "notification_test",
+                "segment_interest": "consumer_general",
+                "source_channel": "direct",
+                "source_platform": "direct"
+              }
             }
           },
           "then": "end",
           "x-base44": {
-            "title": "Send test alert to rned@medrevolve.com",
-            "description": "Verifies Gmail inbox receipt"
+            "title": "Test subscribe",
+            "description": "Verifies subscribe notification"
           }
         }
       }
