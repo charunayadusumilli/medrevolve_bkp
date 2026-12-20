@@ -31,8 +31,8 @@ export const EmailSignatureHTML = `
       <table cellpadding="0" cellspacing="0" border="0">
         <tr>
           <td style="padding-right: 8px;">
-            <a href="https://instagram.com/medrevolve" style="text-decoration: none;">
-              <img src="https://cdn-icons-png.flaticon.com/32/174/174857.png" alt="Instagram" style="width: 18px; height: 18px;" />
+            <a href="https://www.threads.com/@medrevolve" style="text-decoration: none;" title="Threads">
+              <span style="font-size: 18px; line-height: 18px; color: #2D3A2D; font-weight: 700;">@</span>
             </a>
           </td>
           <td style="padding-right: 8px;">
@@ -48,11 +48,6 @@ export const EmailSignatureHTML = `
           <td style="padding-right: 8px;">
             <a href="https://youtube.com/@medrevolve" style="text-decoration: none;">
               <img src="https://cdn-icons-png.flaticon.com/32/174/174860.png" alt="YouTube" style="width: 18px; height: 18px;" />
-            </a>
-          </td>
-          <td>
-            <a href="https://linkedin.com/company/medrevolve" style="text-decoration: none;">
-              <img src="https://cdn-icons-png.flaticon.com/32/174/174857.png" alt="LinkedIn" style="width: 18px; height: 18px;" />
             </a>
           </td>
         </tr>
@@ -82,8 +77,8 @@ export default function EmailSignature() {
         <p>📞 833-MED-REV5 | ✉️ rned@medrevolve.com</p>
       </div>
       <div className="flex gap-2 mb-3 pt-3 border-t border-[#E8E0D5]">
-        <a href="https://instagram.com/medrevolve" target="_blank" rel="noopener noreferrer" className="hover:opacity-70">
-          <img src="https://cdn-icons-png.flaticon.com/32/174/174857.png" alt="Instagram" className="w-4 h-4" />
+        <a href="https://www.threads.com/@medrevolve" target="_blank" rel="noopener noreferrer" className="hover:opacity-70" aria-label="Threads">
+          <span className="grid w-4 h-4 place-items-center text-sm font-bold leading-none">@</span>
         </a>
         <a href="https://twitter.com/medrevolve" target="_blank" rel="noopener noreferrer" className="hover:opacity-70">
           <img src="https://cdn-icons-png.flaticon.com/32/733/733579.png" alt="Twitter" className="w-4 h-4" />
@@ -93,9 +88,6 @@ export default function EmailSignature() {
         </a>
         <a href="https://youtube.com/@medrevolve" target="_blank" rel="noopener noreferrer" className="hover:opacity-70">
           <img src="https://cdn-icons-png.flaticon.com/32/174/174860.png" alt="YouTube" className="w-4 h-4" />
-        </a>
-        <a href="https://linkedin.com/company/medrevolve" target="_blank" rel="noopener noreferrer" className="hover:opacity-70">
-          <img src="https://cdn-icons-png.flaticon.com/32/174/174857.png" alt="LinkedIn" className="w-4 h-4" />
         </a>
       </div>
       <p className="text-xs text-[#8B9A8B]">
