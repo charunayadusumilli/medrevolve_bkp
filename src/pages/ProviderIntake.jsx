@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -8,9 +8,10 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card, CardContent } from '@/components/ui/card';
-import { Progress } from '@/components/ui/progress';
 import { CheckCircle2, Stethoscope, FileText, Award, Calendar, ArrowRight, ArrowLeft, Sparkles } from 'lucide-react';
 import PhoneInput from '@/components/ui/PhoneInput';
+import { applyStoreSeo } from '@/lib/storefront/seo';
+import IntakeHero from '@/components/site/IntakeHero';
 
 const STEPS = [
   { id: 1, title: 'Personal Info', icon: Stethoscope },
@@ -39,6 +40,16 @@ export default function ProviderIntake() {
   });
   const [submitted, setSubmitted] = useState(false);
 
+  useEffect(() => {
+    applyStoreSeo({
+      title: 'Join the provider network | MedRevolve',
+      description:
+        'Apply to join the MedRevolve provider network: credentials, experience and availability reviewed by our team. Licensing and state coverage are confirmed before any patient is booked.',
+      path: '/ProviderIntake',
+      robots: 'index, follow',
+    });
+  }, []);
+
   const submitMutation = useMutation({
     mutationFn: (data) => base44.functions.invoke('submitProviderIntake', data),
     onSuccess: () => setSubmitted(true),
@@ -62,104 +73,74 @@ export default function ProviderIntake() {
 
   if (submitted) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#FDFBF7] to-[#F5F0E8] flex items-center justify-center p-6">
+      <div className="bg-site-cream px-5 py-16 sm:px-8 md:py-24">
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
-          className="max-w-2xl w-full"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="mx-auto max-w-2xl"
         >
-          <Card className="border-none shadow-2xl">
-            <CardContent className="pt-12 pb-12 text-center">
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ delay: 0.2, type: "spring" }}
-                className="w-24 h-24 rounded-full bg-gradient-to-br from-[#4A6741] to-[#6B8F5E] flex items-center justify-center mx-auto mb-6 shadow-lg"
-              >
-                <CheckCircle2 className="w-12 h-12 text-white" />
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-              >
-                <h2 className="text-3xl font-medium text-[#2D3A2D] mb-3">Application Submitted! 🎉</h2>
-                <p className="text-lg text-[#5A6B5A] mb-4">
-                  Welcome to MedRevolve provider onboarding
-                </p>
-                <p className="text-[#5A6B5A] mb-8">
-                  Our credentialing team will review your application and contact you within 2-3 business days.
-                  Check your email for next steps and what to expect!
-                </p>
-                <div className="flex items-center justify-center gap-2 text-sm text-[#4A6741]">
-                  <Sparkles className="w-4 h-4" />
-                  <span>Typical approval: 7-10 business days</span>
-                </div>
-              </motion.div>
-            </CardContent>
-          </Card>
+          <div className="border border-site-line bg-white p-8 text-center sm:p-10">
+            <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-site-moss">
+              <CheckCircle2 className="h-7 w-7 text-site-cream" />
+            </div>
+            <h2 className="mt-6 font-display text-[30px] leading-tight text-site-moss">Application submitted.</h2>
+            <p className="mt-3 text-[14px] leading-relaxed text-site-greige">
+              Our credentialing team reviews every application and will contact you with next steps and what to
+              expect.
+            </p>
+            <p className="mt-6 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-site-rust">
+              <Sparkles className="h-3.5 w-3.5" /> Review timing is confirmed in writing
+            </p>
+          </div>
         </motion.div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#FDFBF7] to-[#F5F0E8] py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-3xl mx-auto">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-8"
-        >
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#4A6741] to-[#6B8F5E] flex items-center justify-center mx-auto mb-4 shadow-lg">
-            <Stethoscope className="w-8 h-8 text-white" />
-          </div>
-          <h1 className="text-3xl font-light text-[#2D3A2D] mb-2">
-            Join Our <span className="font-medium">Provider Onboarding</span>
-          </h1>
-          <p className="text-[#5A6B5A]">4 simple steps to start making an impact</p>
-        </motion.div>
+    <div className="bg-site-cream">
+      <IntakeHero
+        eyebrow="MedRevolve · Provider network"
+        title="Join the provider network."
+        accent="Four steps, no payment."
+        sub="Tell us about your credentials, experience and availability. Our team reviews every application. Licensing and state coverage are confirmed before any patient is booked."
+      />
 
-        {/* Progress Bar */}
+      <div className="mx-auto max-w-3xl px-5 py-10 sm:px-8 md:py-14">
+        {/* Step progress — one thin bronze line */}
         <div className="mb-8">
-          <div className="flex items-center justify-between mb-3">
-            {STEPS.map((step, idx) => {
-              const Icon = step.icon;
-              const isActive = currentStep === step.id;
-              const isCompleted = currentStep > step.id;
-              return (
-                <div key={step.id} className="flex items-center flex-1">
-                  <div className={`flex items-center gap-2 transition-all ${isActive ? 'scale-110' : ''}`}>
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
-                      isCompleted ? 'bg-[#4A6741] text-white' :
-                      isActive ? 'bg-[#4A6741] text-white shadow-lg' :
-                      'bg-white text-[#5A6B5A] border-2 border-[#E8E0D5]'
-                    }`}>
-                      {isCompleted ? <CheckCircle2 className="w-5 h-5" /> : <Icon className="w-5 h-5" />}
-                    </div>
-                    <span className={`hidden sm:block text-sm font-medium transition-colors ${
-                      isActive ? 'text-[#4A6741]' : 'text-[#5A6B5A]'
-                    }`}>
-                      {step.title}
-                    </span>
-                  </div>
-                  {idx < STEPS.length - 1 && (
-                    <div className={`flex-1 h-1 mx-2 rounded-full transition-all ${
-                      currentStep > step.id ? 'bg-[#4A6741]' : 'bg-[#E8E0D5]'
-                    }`} />
-                  )}
-                </div>
-              );
-            })}
+          <div className="flex items-baseline justify-between">
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-site-greige">
+              Step {currentStep} of {STEPS.length} · {STEPS[currentStep - 1].title}
+            </p>
+            <p className="font-mono text-[10px] text-site-rust">{Math.round(progress)}%</p>
           </div>
-          <Progress value={progress} className="h-2" />
+          <div className="relative mt-3 h-px w-full bg-site-line">
+            <div
+              className="absolute left-0 top-0 h-px bg-site-rust transition-all duration-500"
+              style={{ width: `${progress}%` }}
+            />
+            <div
+              className="absolute -top-[3px] h-[7px] w-[7px] rounded-full bg-site-rust transition-all duration-500"
+              style={{ left: `calc(${progress}% - 3px)` }}
+            />
+          </div>
+          <div className="mt-3 flex justify-between gap-2">
+            {STEPS.map((step) => (
+              <span
+                key={step.id}
+                className={`text-[10px] uppercase tracking-[0.1em] ${currentStep >= step.id ? 'text-site-moss' : 'text-site-greige/60'}`}
+              >
+                {step.title}
+              </span>
+            ))}
+          </div>
         </div>
 
         {/* Form Card */}
-        <Card className="border-none shadow-xl">
-          <CardContent className="p-8">
+        <Card className="border border-site-line bg-white shadow-none">
+          <CardContent className="p-6 sm:p-8">
             <form onSubmit={handleSubmit}>
               <AnimatePresence mode="wait">
                 {currentStep === 1 && (
@@ -171,8 +152,8 @@ export default function ProviderIntake() {
                     className="space-y-6"
                   >
                     <div className="text-center mb-6">
-                      <h2 className="text-2xl font-medium text-[#2D3A2D] mb-2">Tell us about yourself</h2>
-                      <p className="text-[#5A6B5A]">Your professional journey starts here</p>
+                      <h2 className="text-2xl font-medium text-site-moss mb-2">Tell us about yourself</h2>
+                      <p className="text-site-greige">Your professional journey starts here</p>
                     </div>
 
                     <div className="grid md:grid-cols-2 gap-6">
@@ -251,8 +232,8 @@ export default function ProviderIntake() {
                     className="space-y-6"
                   >
                     <div className="text-center mb-6">
-                      <h2 className="text-2xl font-medium text-[#2D3A2D] mb-2">Credentials & Licensing</h2>
-                      <p className="text-[#5A6B5A]">We verify all credentials to ensure quality care</p>
+                      <h2 className="text-2xl font-medium text-site-moss mb-2">Credentials & Licensing</h2>
+                      <p className="text-site-greige">We verify all credentials to ensure quality care</p>
                     </div>
 
                     <div>
@@ -297,8 +278,8 @@ export default function ProviderIntake() {
                     className="space-y-6"
                   >
                     <div className="text-center mb-6">
-                      <h2 className="text-2xl font-medium text-[#2D3A2D] mb-2">Your Experience</h2>
-                      <p className="text-[#5A6B5A]">Help patients learn about you</p>
+                      <h2 className="text-2xl font-medium text-site-moss mb-2">Your Experience</h2>
+                      <p className="text-site-greige">Help patients learn about you</p>
                     </div>
 
                     <div className="grid md:grid-cols-2 gap-6">
@@ -335,7 +316,7 @@ export default function ProviderIntake() {
                         placeholder="Tell patients about your approach to care, areas of expertise, and what makes you unique..."
                         className="mt-2 min-h-[140px]"
                       />
-                      <p className="text-xs text-[#5A6B5A] mt-2">This will be displayed on your provider profile</p>
+                      <p className="text-xs text-site-greige mt-2">This will be displayed on your provider profile</p>
                     </div>
                   </motion.div>
                 )}
@@ -349,8 +330,8 @@ export default function ProviderIntake() {
                     className="space-y-6"
                   >
                     <div className="text-center mb-6">
-                      <h2 className="text-2xl font-medium text-[#2D3A2D] mb-2">Almost done!</h2>
-                      <p className="text-[#5A6B5A]">Let us know when you're available</p>
+                      <h2 className="text-2xl font-medium text-site-moss mb-2">Almost done!</h2>
+                      <p className="text-site-greige">Let us know when you're available</p>
                     </div>
 
                     <div>
@@ -361,26 +342,26 @@ export default function ProviderIntake() {
                         placeholder="Example: Monday-Friday 9am-5pm, flexible evenings on Tuesday/Thursday"
                         className="mt-2 min-h-[100px]"
                       />
-                      <p className="text-xs text-[#5A6B5A] mt-2">You'll set your exact schedule after approval</p>
+                      <p className="text-xs text-site-greige mt-2">You'll set your exact schedule after approval</p>
                     </div>
 
-                    <div className="bg-[#F5F0E8] rounded-xl p-6">
-                      <h3 className="font-medium text-[#2D3A2D] mb-3">What happens next?</h3>
-                      <ul className="space-y-2 text-sm text-[#5A6B5A]">
+                    <div className="bg-site-cream rounded-xl p-6">
+                      <h3 className="font-medium text-site-moss mb-3">What happens next?</h3>
+                      <ul className="space-y-2 text-sm text-site-greige">
                         <li className="flex items-start gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-[#4A6741] flex-shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-4 h-4 text-site-rust flex-shrink-0 mt-0.5" />
                           <span>Credential verification (2-3 business days)</span>
                         </li>
                         <li className="flex items-start gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-[#4A6741] flex-shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-4 h-4 text-site-rust flex-shrink-0 mt-0.5" />
                           <span>Interview with our medical director</span>
                         </li>
                         <li className="flex items-start gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-[#4A6741] flex-shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-4 h-4 text-site-rust flex-shrink-0 mt-0.5" />
                           <span>Platform training and orientation</span>
                         </li>
                         <li className="flex items-start gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-[#4A6741] flex-shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-4 h-4 text-site-rust flex-shrink-0 mt-0.5" />
                           <span>Start accepting patients!</span>
                         </li>
                       </ul>
@@ -390,13 +371,13 @@ export default function ProviderIntake() {
               </AnimatePresence>
 
               {/* Navigation Buttons */}
-              <div className="flex items-center justify-between mt-8 pt-6 border-t border-[#E8E0D5]">
+              <div className="flex items-center justify-between mt-8 pt-6 border-t border-site-line">
                 {currentStep > 1 ? (
                   <Button
                     type="button"
                     variant="outline"
                     onClick={prevStep}
-                    className="px-6"
+                    className="rounded-full border-site-line px-6 text-site-moss"
                   >
                     <ArrowLeft className="w-4 h-4 mr-2" />
                     Back
@@ -407,7 +388,7 @@ export default function ProviderIntake() {
                   <Button
                     type="button"
                     onClick={nextStep}
-                    className="bg-[#4A6741] hover:bg-[#3D5636] text-white px-8 ml-auto"
+                    className="ml-auto rounded-full bg-site-moss px-8 text-site-cream hover:opacity-90"
                   >
                     Continue
                     <ArrowRight className="w-4 h-4 ml-2" />
@@ -416,7 +397,7 @@ export default function ProviderIntake() {
                   <Button
                     type="submit"
                     disabled={submitMutation.isPending || !formData.full_name || !formData.email || !formData.title || !formData.specialty || !formData.license_number}
-                    className="bg-[#4A6741] hover:bg-[#3D5636] text-white px-8 ml-auto"
+                    className="ml-auto rounded-full bg-site-moss px-8 text-site-cream hover:opacity-90"
                   >
                     {submitMutation.isPending ? 'Submitting...' : 'Submit Application'}
                     <Sparkles className="w-4 h-4 ml-2" />

@@ -42,6 +42,8 @@ export default function ConsumerFooter() {
               <li><Link to="/patient-faq" className="hover:text-site-rust">FAQ</Link></li>
               <li><Link to="/Contact" className="hover:text-site-rust">Contact</Link></li>
               <li><Link to="/choose" className="hover:text-site-rust">Who we help</Link></li>
+              <li><Link to="/ProviderIntake" className="hover:text-site-rust">Provider intake</Link></li>
+              <li><Link to="/PharmacyIntake" className="hover:text-site-rust">Pharmacy intake</Link></li>
               <li><Link to="/message" className="hover:text-site-rust">Secure message</Link></li>
               <li><Link to="/ask" className="hover:text-site-rust">Ask Nova</Link></li><li><Link to="/portal/patient" className="hover:text-site-rust">Sign up</Link></li>
               <li><Link to="/PatientPortal" className="hover:text-site-rust">Your portal</Link></li>
@@ -74,7 +76,8 @@ export default function ConsumerFooter() {
             MedRevolve connects patients with independently licensed US providers and state-licensed
             pharmacies. Compounded medications are not FDA-approved and are prepared by a 503A pharmacy
             under a patient-specific prescription. Prescription products require a provider consultation;
-            a prescription is not guaranteed. Cash price confirmed first are cash-pay and exclude taxes.
+            a prescription is not guaranteed. Your cash price is confirmed before you start. Prices are
+            cash-pay and exclude taxes.
           </p>
           <p className="mt-3 text-[12px] text-site-moss">
             Text us:{' '}

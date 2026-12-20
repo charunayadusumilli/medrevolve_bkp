@@ -15,6 +15,7 @@ const NAV = [
   { label: 'Hair', to: '/care/hair' },
   { label: 'Skin', to: '/care/skin' },
   { label: 'Shop', to: '/shop' },
+  { label: 'Who we help', to: '/choose' },
 ];
 
 export default function ConsumerHeader() {
@@ -31,12 +32,12 @@ export default function ConsumerHeader() {
           MedRevolve
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav className="hidden items-center gap-5 lg:flex">
           {NAV.map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              className={`text-[13px] transition-colors duration-200 hover:text-site-moss ${
+              className={`whitespace-nowrap text-[13px] transition-colors duration-200 hover:text-site-moss ${
                 location.pathname === item.to ? 'text-site-moss' : 'text-site-greige'
               }`}
             >
@@ -61,7 +62,7 @@ export default function ConsumerHeader() {
 
           <a
             href={PHONE_TEL}
-            className="hidden rounded-lg px-2 py-2 font-mono text-[12px] font-semibold text-site-moss transition-colors duration-200 hover:text-site-rust md:inline-flex"
+            className="hidden rounded-lg px-2 py-2 font-mono text-[12px] font-semibold text-site-moss transition-colors duration-200 hover:text-site-rust md:inline-flex lg:hidden xl:inline-flex"
           >
             {PHONE_DISPLAY}
           </a>
@@ -99,6 +100,10 @@ export default function ConsumerHeader() {
             ))}
             <a href={PHONE_TEL} className="text-[14px] font-semibold text-site-moss">Call {PHONE_DISPLAY}</a>
             <Link to="/ask" onClick={() => setOpen(false)} className="text-[14px] text-site-moss">Ask Nova</Link>
+            <div className="mt-1 grid gap-3 border-t border-site-line pt-3">
+              <Link to="/ProviderIntake" onClick={() => setOpen(false)} className="text-[14px] text-site-moss">Provider intake</Link>
+              <Link to="/PharmacyIntake" onClick={() => setOpen(false)} className="text-[14px] text-site-moss">Pharmacy intake</Link>
+            </div>
             <Link to="/portal/patient" onClick={() => setOpen(false)}
               className="rounded-lg bg-site-rust px-4 py-2.5 text-center text-[13px] font-semibold text-site-cream"
             >

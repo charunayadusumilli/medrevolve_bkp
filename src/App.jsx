@@ -71,6 +71,7 @@ import B2BServices from './pages/b2b/Services';
 import B2BPartners from './pages/b2b/Partners';
 import B2BAudit from './pages/b2b/Audit';
 import B2BServiceDetail from './pages/b2b/ServiceDetail';
+import PharmacyIntegration from './pages/b2b/PharmacyIntegration';
 import B2BLaunch from './pages/b2b/Launch';
 import B2BPricing from './pages/b2b/Pricing';
 import B2BQuote from './pages/b2b/Quote';
@@ -91,6 +92,7 @@ import UgcRegistry from './pages/admin/UgcRegistry';
 import ConnectorsRegistry from './pages/admin/ConnectorsRegistry';
 import RuoSunset from './pages/RuoSunset';
 import SiteBoundary from './components/site/SiteBoundary';
+import SiteShell from './components/site/SiteShell';
 import { injectSEO } from '@/lib/seoMeta';
 // ── CONSUMER STOREFRONT (medrevolve.com shop, product, intake) ────────────────
 import StoreShop from './pages/storefront/StoreShop';
@@ -312,9 +314,9 @@ const AuthenticatedApp = () => {
       <Route path="/QualiphyConsult" element={<LayoutWrapper currentPageName="QualiphyConsult"><AuthGate><QualiphyConsult /></AuthGate></LayoutWrapper>} />
       <Route path="/AutoRxFollowup" element={<LayoutWrapper currentPageName="AutoRxFollowup"><AuthGate><AutoRxFollowup /></AuthGate></LayoutWrapper>} />
       <Route path="/ProviderProfile" element={<LayoutWrapper currentPageName="ProviderProfile"><ProviderProfile /></LayoutWrapper>} />
-      <Route path="/ProviderIntake" element={<LayoutWrapper currentPageName="ProviderIntake"><ProviderIntake /></LayoutWrapper>} />
+      <Route path="/ProviderIntake" element={<SiteShell><ProviderIntake /></SiteShell>} />
       <Route path="/ProviderOnboarding" element={<LayoutWrapper currentPageName="ProviderOnboarding"><ProviderOnboarding /></LayoutWrapper>} />
-      <Route path="/PharmacyIntake" element={<LayoutWrapper currentPageName="PharmacyIntake"><PharmacyIntake /></LayoutWrapper>} />
+      <Route path="/PharmacyIntake" element={<SiteShell><PharmacyIntake /></SiteShell>} />
 
       {/* ── MCP OAUTH CONSENT — must stay outside every auth guard & layout ── */}
       <Route path="/oauth/consent" element={<OAuthConsent />} />
@@ -371,7 +373,9 @@ const AuthenticatedApp = () => {
 
       {/* ── B2B DOMAIN (medrevolveb2b.com) — RUO, services, referral, audit ── */}
       <Route path="/services" element={<PartnerLayout><B2BServices /></PartnerLayout>} />
+      <Route path="/services/pharmacy-integration" element={<PartnerLayout><PharmacyIntegration /></PartnerLayout>} />
       <Route path="/services/:slug" element={<PartnerLayout><B2BServiceDetail /></PartnerLayout>} />
+      <Route path="/pharmacy-integration" element={<Navigate to="/services/pharmacy-integration" replace />} />
       <Route path="/launch" element={<PartnerLayout><B2BLaunch /></PartnerLayout>} />
       <Route path="/pricing" element={<PartnerLayout><B2BPricing /></PartnerLayout>} />
       <Route path="/quote" element={<PartnerLayout><B2BQuote /></PartnerLayout>} />
