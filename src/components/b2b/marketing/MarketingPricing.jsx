@@ -71,7 +71,7 @@ export default function MarketingPricing() {
               href={MARKETING_CHECKOUT_URL}
               className="mt-6 inline-flex items-center justify-center rounded-lg bg-site-rust px-6 py-3 text-[13px] font-semibold text-site-cream transition-opacity hover:opacity-90"
             >
-              Get the marketing engine
+              Start intake - quote marketing first
             </a>
           </article>
 

@@ -1,9 +1,9 @@
 import { PARTNER_SERVICES, AUDIT_URL } from './offerings';
 
 /** Checkout + booking links reused from the service catalog. */
-export const MARKETING_CHECKOUT_URL = 'https://buy.stripe.com/3cIaEX2nc61P6L26kA2ZO03';
+export const MARKETING_CHECKOUT_URL = '/quote?service=marketing-engine';
 export const STRATEGY_CALL_URL = 'https://calendly.com/rned-medrevolve/medrevolve-intro-call';
-export const AUDIT_CHECKOUT_URL = AUDIT_URL;
+export const AUDIT_CHECKOUT_URL = '/quote?service=readiness-audit';
 
 export const MARKETING_META = {
   title: 'Telehealth Marketing Services | Ads, Creative, Social, CRM | MedRevolve',
@@ -172,4 +172,4 @@ export const MARKETING_FAQ = [
 ];
 
 export const COMPLIANCE_LINE =
-  'Marketing and advertising services. We do not guarantee processor, platform or ad-account approval. Cash-pay only, no insurance claims. Results vary by offer, market and spend.';
+  'Marketing and advertising services. We do not guarantee processor, platform or ad-account approval. Cash-pay, insurance and hybrid businesses are all welcome. Ad spend is $100 per selected channel, separate from service fees. Results vary by offer, market and spend.';

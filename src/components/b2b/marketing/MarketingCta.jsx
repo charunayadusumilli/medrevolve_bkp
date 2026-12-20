@@ -21,7 +21,7 @@ export default function MarketingCta() {
             href={MARKETING_CHECKOUT_URL}
             className="inline-flex items-center justify-center rounded-lg bg-site-rust px-6 py-3 text-[14px] font-semibold text-site-cream transition-opacity hover:opacity-90"
           >
-            Get the marketing engine
+            Start intake - quote marketing first
           </a>
           <a
             href={STRATEGY_CALL_URL}
