@@ -13,7 +13,7 @@ export default function RuoContactPage() {
         </h1>
         <p className="mt-3 max-w-lg text-[12px] leading-relaxed text-ruo-muted">
           Questions about a lot, a certificate of analysis, bulk availability, or an existing order are
-          handled by email or WhatsApp. We reply within one business day.
+          handled by email{WHATSAPP_URL ? ' or WhatsApp' : ''}. We reply within one business day.
         </p>
 
         <div className="mt-8 divide-y divide-ruo-line border-t border-ruo-ink">
@@ -23,6 +23,7 @@ export default function RuoContactPage() {
               support@medrevolveruo.com
             </a>
           </div>
+          {WHATSAPP_URL && (
           <div className="py-4">
             <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-ruo-muted">WhatsApp</p>
             <a
@@ -34,6 +35,7 @@ export default function RuoContactPage() {
               Message the research desk
             </a>
           </div>
+          )}
           <div className="py-4">
             <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-ruo-muted">Documents</p>
             <Link to="/ruo/coas" className="mt-1 block text-[14px] underline underline-offset-4">
