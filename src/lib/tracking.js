@@ -67,7 +67,7 @@ export function getRefCode() {
 }
 
 /** Append last-touch UTMs to an internal/Stripe URL (campaign tokens only). */
-export function withTracking(url) {
+export function withTracking(url, extra = {}) {
   if (!url) return url;
   const attribution = getAttribution();
   const params = new URLSearchParams();
@@ -75,7 +75,10 @@ export function withTracking(url) {
     const value = attribution[`last_${key}`] || attribution[key];
     if (value) params.set(key, value);
   });
-  if (attribution.last_ref_code) params.set('ref', attribution.last_ref_code);
+  if (attribution.last_ref_code || attribution.first_ref_code) params.set('ref', attribution.last_ref_code || attribution.first_ref_code);
+  if (extra.leadId) params.set('client_reference_id', extra.leadId);
+  if (extra.email) params.set('prefilled_email', extra.email);
+  if (extra.service) params.set('service', extra.service);
   if (![...params].length) return url;
   return `${url}${url.includes('?') ? '&' : '?'}${params.toString()}`;
 }

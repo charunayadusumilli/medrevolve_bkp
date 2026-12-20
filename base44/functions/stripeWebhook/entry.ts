@@ -197,10 +197,12 @@ async function handleCheckoutComplete(base44, session) {
         // B2B service sold through a Stripe Payment Link on medrevolveb2b.com:
         // not a patient order, so never run the patient/provider flow below.
         if (session.payment_link) {
+            const leadId = session.client_reference_id;
+            if (leadId) { try { await base44.asServiceRole.entities.B2BLead.update(leadId, { status: 'paid', paid_at: new Date().toISOString(), stripe_session_id: session.id }); } catch (e) { console.error('B2B lead payment update failed:', e?.message || e); } }
             await base44.asServiceRole.integrations.Core.SendEmail({
                 to: 'rned@medrevolve.com',
                 subject: `New B2B service payment: $${(session.amount_total / 100).toFixed(2)}`,
-                body: `<p>Customer: ${customerEmail || 'unknown'}</p><p>Stripe session: ${session.id}</p><p>Payment link: ${session.payment_link}</p>`
+                body: `<p>Customer: ${customerEmail || 'unknown'}</p><p>Stripe session: ${session.id}</p><p>Payment link: ${session.payment_link}</p><p>Lead id: ${session.client_reference_id || "-"}</p>`
             });
             return;
         }

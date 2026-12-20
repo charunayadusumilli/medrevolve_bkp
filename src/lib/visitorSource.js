@@ -174,7 +174,9 @@ export function buildTouch({ search = '', referrer = '', pathname = '/', hostnam
   UTM_KEYS.forEach((key) => { const v = sanitizeToken(params.get(key) || ''); if (v) utm[key] = v; });
   const clickKey = Object.keys(CLICK_ID_TYPES).find((key) => params.get(key));
   const click_id_type = clickKey ? CLICK_ID_TYPES[clickKey] : '';
-  const ref_code = sanitizeToken(params.get('ref') || '', 60);
+  const ref_code = sanitizeToken(params.get('ref') || params.get('partner') || params.get('partner_id') || params.get('affiliate') || params.get('via') || '', 60);
+  const intent_service = sanitizeToken(params.get('service') || '', 60);
+  const intent_channel = sanitizeToken(params.get('channel') || '', 40);
   const referrer_host = referrerHost(referrer, hostname);
   const { source_channel, source_platform } = classifyVisitorSource({ ...utm, referrer_host, click_id_type, ref_code });
   const personaParam = sanitizeToken(params.get('persona') || '', 30);
@@ -185,6 +187,8 @@ export function buildTouch({ search = '', referrer = '', pathname = '/', hostnam
     touch: {
       source_channel, source_platform, ...utm,
       ...(ref_code ? { ref_code } : {}),
+      ...(intent_service ? { intent_service } : {}),
+      ...(intent_channel ? { intent_channel } : {}),
       ...(click_id_type ? { click_id_type } : {}),
       landing_page: sanitizePath(pathname),
       ...(referrer_host ? { referrer_host } : {}),
@@ -204,7 +208,7 @@ export function attributionFields(first = {}, last = {}) {
       utm_source: 'utm_source', utm_medium: 'utm_medium', utm_campaign: 'utm_campaign',
       utm_content: 'utm_content', utm_term: 'utm_term', ref_code: 'ref_code',
       click_id_type: 'click_id_type', landing_page: 'landing_page', referrer_host: 'referrer_host',
-      persona: 'persona', segment_interest: 'segment_interest', why: 'why', captured_at: 'captured_at',
+      intent_service: 'intent_service', intent_channel: 'intent_channel', persona: 'persona', segment_interest: 'segment_interest', why: 'why', captured_at: 'captured_at',
     };
     Object.entries(map).forEach(([from, to]) => { if (touch[from]) out[`${prefix}${to}`] = touch[from]; });
   };

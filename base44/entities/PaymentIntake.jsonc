@@ -102,6 +102,45 @@
     },
     "assigned_processor": {
       "type": "string"
+    },
+    "services_skipped": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "heard_from": {
+      "type": "string"
+    },
+    "why_now": {
+      "type": "string"
+    },
+    "preferred_channel": {
+      "type": "string"
+    },
+    "payer_model": {
+      "type": "string",
+      "enum": [
+        "cash_pay",
+        "insurance",
+        "hybrid",
+        "not_sure"
+      ]
+    },
+    "ref_code": {
+      "type": "string"
+    },
+    "source_channel": {
+      "type": "string"
+    },
+    "source_platform": {
+      "type": "string"
+    },
+    "referrer_host": {
+      "type": "string"
+    },
+    "landing_page": {
+      "type": "string"
     }
   },
   "required": [

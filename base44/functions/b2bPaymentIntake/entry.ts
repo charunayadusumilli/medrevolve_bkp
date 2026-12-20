@@ -9,7 +9,7 @@ const FIELDS = [
   'legal_name', 'dba', 'entity_type', 'formation_state', 'in_business_since', 'website', 'business_model',
   'what_you_sell', 'billing_model', 'monthly_volume', 'average_ticket', 'highest_ticket', 'processing_history',
   'current_processor', 'chargeback_rate', 'ever_terminated', 'licenses', 'provider_partner', 'pharmacy_partner',
-  'contact_name', 'email', 'phone',
+  'contact_name', 'email', 'phone', 'heard_from', 'why_now', 'preferred_channel', 'payer_model',
 ];
 
 // Blocks SSN-shaped values and long digit runs (bank or card numbers) in free text.
@@ -41,6 +41,12 @@ Deno.serve(async (req) => {
     record.consent_share = true;
     record.utm_source = typeof body.attribution?.utm_source === 'string' ? body.attribution.utm_source.slice(0, 100) : undefined;
     record.utm_campaign = typeof body.attribution?.utm_campaign === 'string' ? body.attribution.utm_campaign.slice(0, 100) : undefined;
+    record.services_skipped = Array.isArray(body.services_skipped) ? body.services_skipped.filter((s) => typeof s === 'string').slice(0, 10) : [];
+    record.ref_code = typeof body.attribution?.last_ref_code === 'string' ? body.attribution.last_ref_code.slice(0,60) : (typeof body.attribution?.first_ref_code === 'string' ? body.attribution.first_ref_code.slice(0,60) : undefined);
+    record.source_channel = typeof body.attribution?.last_source_channel === 'string' ? body.attribution.last_source_channel.slice(0,40) : undefined;
+    record.source_platform = typeof body.attribution?.last_source_platform === 'string' ? body.attribution.last_source_platform.slice(0,40) : undefined;
+    record.referrer_host = typeof body.attribution?.last_referrer_host === 'string' ? body.attribution.last_referrer_host.slice(0,120) : undefined;
+    record.landing_page = typeof body.attribution?.first_landing_page === 'string' ? body.attribution.first_landing_page.slice(0,200) : undefined;
     record.status = 'new';
 
     const base44 = createClientFromRequest(req);
