@@ -222,6 +222,7 @@ const AuthenticatedApp = () => {
       <Route path="/message" element={<ConsumerShell><SecureMessagePage /></ConsumerShell>} />
       <Route path="/care" element={<ConsumerShell><CareIndex /></ConsumerShell>} />
       <Route path="/care/:slug" element={<ConsumerShell><CareCategory /></ConsumerShell>} />
+      <Route path="/weight-loss" element={<Navigate to="/care/weight-loss" replace />} />
       <Route path="/assessment/:slug" element={<ConsumerShell><Assessment /></ConsumerShell>} />
       <Route path="/intake/:category" element={<ConsumerShell><IntakeStart /></ConsumerShell>} />
       <Route path="/portal" element={<AuthGate><PortalHome /></AuthGate>} />
