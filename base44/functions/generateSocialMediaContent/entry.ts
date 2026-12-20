@@ -96,7 +96,7 @@ Deno.serve(async (req) => {
         - Slide 1: "Start Your Telehealth Business, Intake First" + Hero image description
         - Slide 2: "✅ Custom Branded App & Website" + Features list
         - Slide 3: "✅ HIPAA Compliance & Legal" + Badge icons
-        - Slide 4: "✅ Licensed Provider Network" + Doctor icons
+        - Slide 4: "✅ Clinician connections, subject to signed agreements and confirmed coverage" + Doctor icons
         - Slide 5: "✅ pricing confirmed on a scoping call All-Inclusive" + CTA "Book a demo at medrevolve.com/ForBusiness | medrevolve.com"
         - For each slide: Headline (max 40 chars), Subtext (max 90 chars), Visual description
         - Consistent color scheme (medical blues/greens)
