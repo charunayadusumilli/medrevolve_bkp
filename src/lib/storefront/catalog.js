@@ -164,19 +164,12 @@ export function priceDisplay(product) {
   const list = Number(product?.price) || 0;
   const member = memberPrice(product);
 
-  if (product?.rail === 'research') {
-    return { primary: money(list), secondary: 'not available' };
-  }
-
-  if (product?.rail === 'prescription' || product?.category === 'labs') {
-    return { primary: 'Cash price confirmed before you start', secondary: 'Nothing charged before a clinician approves' };
-  }
-
-  if (product?.fda_status === 'fda_approved' && member != null) {
-    // Brand GLP-1s: the stored cash price leads, insurance framing is secondary.
+  // No prescription price is shown in the open. Pricing is discussed after the
+  // intake and prescriber review, and a prescription is never guaranteed.
+  if (isPrescription(product) || product?.category === 'labs') {
     return {
-      primary: `${money(list)} cash`,
-      secondary: `From ${money(member)}/mo with insurance`,
+      primary: 'Pricing after intake',
+      secondary: 'Discussed after intake and prescriber review',
     };
   }
 

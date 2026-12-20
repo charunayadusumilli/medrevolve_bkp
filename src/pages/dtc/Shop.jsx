@@ -70,11 +70,6 @@ export default function Shop() {
                 <span className="text-xs font-bold text-blue-700">Prescription Required</span>
                 <span className="text-xs text-blue-600">— provider consult first</span>
               </div>
-              <div className="flex items-center gap-2 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
-                <FlaskConical className="w-4 h-4 text-amber-700" />
-                <span className="text-xs font-bold text-amber-700">Research Use Only (RUO)</span>
-                <span className="text-xs text-amber-600">— not for human consumption</span>
-              </div>
               <div className="flex items-center gap-2 bg-green-50 border border-green-200 rounded-lg px-3 py-2">
                 <ShieldCheck className="w-4 h-4 text-green-700" />
                 <span className="text-xs font-bold text-green-700">OTC / Lifestyle</span>
@@ -185,9 +180,9 @@ export default function Shop() {
           </div>
           <p className="text-xs text-gray-600 leading-relaxed max-w-2xl mx-auto">
             Every product page links to peer-reviewed studies so you can read the evidence yourself.
-            We describe what the research shows — and what it doesn't. Prescription products require a consultation with a US-licensed provider.
-            RUO products are labeled "Research Use Only — not for human consumption" and are sold for laboratory research purposes.
-            Nothing here is medical advice. Your provider makes the call.
+            We describe what the research shows — and what it doesn't. Prescription products require intake and a prescriber review, and pricing is discussed after that review.
+            No research-use-only products are sold on any MedRevolve site.
+            Nothing here is medical advice. Your prescriber makes the call, and a prescription is never guaranteed.
           </p>
         </div>
       </section>

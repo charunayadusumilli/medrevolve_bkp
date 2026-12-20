@@ -42,32 +42,8 @@ export function launchHref(serviceSlug) {
   return quoteHref(serviceSlug);
 }
 
-export const RUO_CATEGORIES = [
-  {
-    name: 'GLP-1 compounds',
-    blurb: 'Reference-standard GLP-1 materials supplied as lyophilized powder in sealed vials, per lot.',
-  },
-  {
-    name: 'Peptide compounds',
-    blurb: 'Research peptides with identity and purity documentation issued against each batch.',
-  },
-  {
-    name: 'Longevity compounds',
-    blurb: 'Materials used in cellular, metabolic and aging research models. Laboratory supply only.',
-  },
-  {
-    name: 'Lab supplies',
-    blurb: 'Bacteriostatic water, vials and preparation consumables for laboratory handling.',
-  },
-];
-
-/** Volume ladder shown on the B2B site. The RUO storefront prices per SKU tier. */
-export const VOLUME_TIERS = [
-  { qty: '1-4 vials', discount: 'List price', note: 'Standard catalog price' },
-  { qty: '5-9 vials', discount: '10% off', note: 'Applies per order, per compound' },
-  { qty: '10-24 vials', discount: '15% off', note: 'Applies per order, per compound' },
-  { qty: '25+ vials', discount: '20% off', note: 'Applies per order, per compound' },
-];
+// No research-use catalog, category list or volume ladder exists on either
+// domain. Research-use-only products are not sold by MedRevolve Corporation.
 
 export const COA_CONTENTS = [
   'Lot number',

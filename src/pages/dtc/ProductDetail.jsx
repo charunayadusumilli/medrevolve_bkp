@@ -112,10 +112,18 @@ export default function ProductDetail() {
               <p className="text-sm text-gray-700 italic leading-relaxed">💬 {product.humor}</p>
             </div>
 
-            {/* Price */}
+            {/* Price — no prescription price is published in the open */}
             <div className="flex items-baseline gap-2 mb-5">
-              <span className="text-4xl font-black text-[#0A0A0A]">${product.price}</span>
-              <span className="text-sm text-gray-600 font-medium">/ {product.billing === 'monthly' ? 'month' : 'one-time'}</span>
+              {product.type === 'prescription' ? (
+                <span className="text-lg font-black leading-snug text-[#0A0A0A]">
+                  Pricing is discussed after intake and prescriber review. A prescription is never guaranteed.
+                </span>
+              ) : (
+                <>
+                  <span className="text-4xl font-black text-[#0A0A0A]">${product.price}</span>
+                  <span className="text-sm text-gray-600 font-medium">/ {product.billing === 'monthly' ? 'month' : 'one-time'}</span>
+                </>
+              )}
             </div>
 
             {/* What's included */}
@@ -137,6 +145,12 @@ export default function ProductDetail() {
                 <Button size="lg" className="bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-lg px-8 font-bold h-auto py-3.5">
                   Join Waitlist <ArrowRight className="ml-2 w-4 h-4" />
                 </Button>
+              ) : product.type === 'prescription' ? (
+                <Link to={`/intake/${product.category}`}>
+                  <Button size="lg" className="rounded-lg px-8 font-bold h-auto py-3.5 bg-[#0B8B7A] hover:bg-[#0A7A6A] text-white">
+                    Start intake <ArrowRight className="ml-2 w-4 h-4" />
+                  </Button>
+                </Link>
               ) : (
                 <Button
                   size="lg"

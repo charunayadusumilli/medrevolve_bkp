@@ -1,8 +1,10 @@
 // DTC Product Catalog — research-backed compounds with verified citations.
 // Data sourced from peer-reviewed studies (NEJM, PubMed, ResearchGate) and
 // Jeff Nippard's peptide deep-dive (youtube.com/watch?v=H6SiAe-VObA).
-// All prescription products require a licensed provider consultation.
-// RUO products are labeled "Research Use Only — Not for human consumption."
+// All prescription products require a prescriber review before anything is
+// dispensed. No prescription price is published: pricing is discussed after
+// intake and prescriber review, and a prescription is never guaranteed.
+// No research-use-only products are offered on any MedRevolve site.
 
 export const DTC_CATEGORIES = [
   { id: 'all',            label: 'All Products',      icon: '🛒' },
@@ -75,65 +77,6 @@ export const DTC_PRODUCTS = [
     image: 'https://images.unsplash.com/photo-1631549916768-39a6a0c4c4b6?w=600&q=80',
     includes: ['Monthly medication', 'Unlimited provider messages', 'Progress monitoring', 'Free delivery'],
     popular: true,
-  },
-  {
-    id: 'bpc157',
-    name: 'BPC-157',
-    category: 'peptides',
-    categoryLabel: 'Peptides & Recovery',
-    type: 'ruo',
-    typeLabel: 'Research Use Only',
-    price: 89,
-    billing: 'one-time',
-    badge: '"Wolverine" Peptide',
-    icon: '🧬',
-    tagline: 'The injury-recovery peptide that gym culture swears by',
-    humor: 'Named "Wolverine" because users claim it helps them heal like the comic-book character. Reality: it\'s RUO, so we sell it for research — but the studies are genuinely interesting.',
-    description: 'BPC-157 (Body Protection Compound) is a synthetic peptide derived from human gastric juice. Research suggests it may accelerate healing of tendons, ligaments, and muscle tissue. It\'s one of the most talked-about recovery peptides in sports science — though most injuries do heal on their own with time, and clinical evidence is still emerging.',
-    research: {
-      mechanism: 'Appears to promote angiogenesis (new blood vessel formation) and tendon-to-bone healing in animal models. Exact human mechanism is under investigation.',
-      keyStudy: 'A 2024 PubMed review noted promising preclinical data for tendon and ligament healing, but emphasized the need for large-scale human trials.',
-      results: 'Promising in animal and in-vitro studies. Human clinical data is limited — many injuries heal with time alone (PubMed 2021).',
-      citations: [
-        { title: 'BPC-157 Tendon Healing — ResearchGate', url: 'https://www.researchgate.net/publication/310460258' },
-        { title: 'BPC-157 Review — PubMed 2024', url: 'https://pubmed.ncbi.nlm.nih.gov/39325560/' },
-        { title: 'BPC-157 and NSAID Gut Damage — PubMed 2024', url: 'https://pubmed.ncbi.nlm.nih.gov/40131143/' },
-        { title: 'Many Injuries Heal With Time — PubMed 2021', url: 'https://pubmed.ncbi.nlm.nih.gov/34874323/' },
-      ],
-    },
-    lifestyle: ['Pair with mobility work', 'Recovery tracking journal', 'Injection supply kit (sold separately)'],
-    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b8f3e?w=600&q=80',
-    includes: ['5mg vial', 'Research-grade purity', 'Third-party tested', 'COA included'],
-    popular: true,
-  },
-  {
-    id: 'epitalon',
-    name: 'Epitalon',
-    category: 'longevity',
-    categoryLabel: 'Longevity & Anti-Aging',
-    type: 'ruo',
-    typeLabel: 'Research Use Only',
-    price: 79,
-    billing: 'one-time',
-    badge: 'Telomere Support',
-    icon: '⏳',
-    tagline: 'A research peptide studied in relation to telomeres — the caps on your DNA',
-    humor: 'Your telomeres are like the plastic tips on shoelaces — they keep your DNA from fraying. Epitalon is studied for keeping them long. You\'ll still age, just... maybe more gracefully.',
-    description: 'Epitalon (Epithalamin) is a synthetic tetrapeptide studied for its potential to support telomere length and regulate the pineal gland. Short telomeres are associated with cellular aging, and research suggests epitalon may help maintain telomerase activity. It\'s one of the more intriguing longevity peptides — though "anti-aging" is a strong word for something still in the research phase.',
-    research: {
-      mechanism: 'Thought to activate telomerase, the enzyme that lengthens telomeres (protective caps on chromosome ends that shorten with age).',
-      keyStudy: 'A 2004 PubMed study and a 2006 Springer study both suggested epitalon/epithalamin may influence telomere length and lifespan in animal models.',
-      results: 'Animal studies show telomere lengthening and extended lifespan. No large-scale human trials yet.',
-      citations: [
-        { title: 'Epitalon & Telomeres — PubMed 2004', url: 'https://pubmed.ncbi.nlm.nih.gov/14523363/' },
-        { title: 'Epithalamin & Lifespan — Springer 2006', url: 'https://link.springer.com/article/10.1007/s10517-006-0365-z' },
-        { title: 'Telomeres and Aging Review — PubMed 2022', url: 'https://pubmed.ncbi.nlm.nih.gov/35777725/' },
-      ],
-    },
-    lifestyle: ['Sleep optimization guide', 'Stress management toolkit', 'Annual health panel'],
-    image: 'https://images.unsplash.com/photo-1559757148-5b1c4d5e4d6a?w=600&q=80',
-    includes: ['10mg vial', 'Research-grade purity', 'Third-party tested', 'COA included'],
-    popular: false,
   },
 
   // ── LONGEVITY & NAD+ ───────────────────────────────────────────────────────

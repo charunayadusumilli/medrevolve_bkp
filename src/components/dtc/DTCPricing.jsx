@@ -4,32 +4,34 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Check, ArrowRight } from 'lucide-react';
 
+// No prescription price is published. These steps describe the journey only:
+// intake first, then a prescriber decides, then pricing is confirmed with you.
 const PLANS = [
   {
-    name: 'Initial Consultation',
-    price: '$199',
-    period: 'one-time',
-    desc: 'Meet with a US-licensed provider to discuss your health goals and get a personalized treatment plan.',
-    features: ['Video or phone consultation', 'Health history review', 'Personalized treatment plan', 'Lab order if needed', 'No insurance required'],
-    cta: 'Book Consultation',
+    name: '1. Start with an intake',
+    price: 'No card needed',
+    period: '',
+    desc: 'Answer a short health intake. Nothing is charged at this step and no prescription is promised.',
+    features: ['Online health intake', 'Your state is checked first', 'No payment at this step', 'No insurance required'],
+    cta: 'Start intake',
     highlight: false,
   },
   {
-    name: 'GLP-1 Weight Loss',
-    price: '$399',
-    period: 'per month',
-    desc: 'Complete GLP-1 weight loss program including medication, provider access, and ongoing support.',
-    features: ['Monthly GLP-1 medication', 'Unlimited provider messages', 'Progress monitoring', 'Nutrition guidance', 'Free delivery'],
-    cta: 'Start Weight Loss',
+    name: '2. A prescriber reviews',
+    price: 'Clinician decides',
+    period: '',
+    desc: 'A prescriber licensed in your state reviews your intake and decides whether any treatment is appropriate.',
+    features: ['Review by a licensed prescriber', 'A prescription is never guaranteed', 'Questions answered before anything ships', 'Follow-up where appropriate'],
+    cta: 'Start intake',
     highlight: true,
   },
   {
-    name: 'Hormone Therapy',
-    price: '$199',
-    period: 'per month',
-    desc: 'TRT or BHRT program with lab testing, medication, and ongoing provider supervision.',
-    features: ['Lab testing included', 'Monthly medication', 'Provider follow-ups', 'Dose adjustments', 'Free delivery'],
-    cta: 'Start Hormone Therapy',
+    name: '3. Pricing, if approved',
+    price: 'After review',
+    period: '',
+    desc: 'If treatment is appropriate, your price is confirmed with you before anything is dispensed.',
+    features: ['Price confirmed before dispensing', 'No hidden fees', 'Compounded medicines are not FDA-approved', 'Cancel any time'],
+    cta: 'Start intake',
     highlight: false,
   },
 ];
@@ -47,14 +49,14 @@ export default function DTCPricing() {
       <div className="max-w-6xl mx-auto">
         <motion.div {...fade(0)} className="text-center mb-12">
           <span className="inline-block text-xs font-black uppercase tracking-widest text-[#0B8B7A] border border-[#0B8B7A]/20 rounded-full px-4 py-1.5 mb-4">
-            Simple Pricing
+            How care works
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-[#0A0A0A] mb-3" style={{ letterSpacing: '-0.03em' }}>
-            No insurance needed.<br />
-            <span className="text-[#0B8B7A]">No hidden fees.</span>
+            Intake first.<br />
+            <span className="text-[#0B8B7A]">Pricing after review.</span>
           </h2>
           <p className="text-gray-500 max-w-lg mx-auto text-sm md:text-base">
-            Simple monthly pricing. Cancel anytime. All programs include provider access and free delivery.
+            No insurance needed and nothing charged at intake. A licensed prescriber decides what, if anything, is appropriate for you. A prescription is never guaranteed.
           </p>
         </motion.div>
 
@@ -85,7 +87,7 @@ export default function DTCPricing() {
                   </li>
                 ))}
               </ul>
-              <Link to="/shop" className="block">
+              <Link to="/care" className="block">
                 <Button className={`w-full rounded-lg font-bold h-auto py-3 ${plan.highlight ? 'bg-[#0B8B7A] hover:bg-[#0A7A6A] text-white' : 'bg-gray-100 text-gray-900 hover:bg-gray-200'}`}>
                   {plan.cta} <ArrowRight className="ml-2 w-4 h-4" />
                 </Button>

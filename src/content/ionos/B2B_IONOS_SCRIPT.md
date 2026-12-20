@@ -133,7 +133,7 @@ Options:
 2. You'll receive a platform overview and pricing email at [email]
 3. We'll schedule a personal demo — typically 20–30 minutes
 
-The platform investment is a $4,999 one-time launch fee. Ongoing terms are set out in your proposal. Most merchants are live in about 7 days of onboarding.
+The optional whole-platform package is $4,999 one-time, and ongoing terms are set out in your proposal. Launch timing depends on partner onboarding, credentialing, licensing and approvals, so no launch date is promised.
 
 Is there anything else you'd like me to note for the team before we wrap up?"
 

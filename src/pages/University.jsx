@@ -91,7 +91,7 @@ const FAQS = [
   },
   {
     q: 'How does the provider network work?',
-    a: 'MedRevolve has a pre-credentialed network of board-certified physicians, NPs, and PAs licensed to practice across the states our providers cover. They are routed to your platform and see your patients under your brand. Providers use our integrated EMR, e-prescribing, and scheduling system.',
+    a: 'Provider coverage is arranged per launch and is not in place today. Any clinician arrangement depends on signed agreements, credentialing and state licensing, and coverage is confirmed state by state before a patient is booked. Nothing here should be read as an existing clinical network.',
   },
   {
     q: 'What happens to pharmacy fulfillment?',

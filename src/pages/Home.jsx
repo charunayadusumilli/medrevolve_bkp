@@ -10,7 +10,7 @@ export default function Home() {
     <>
       <SEOHead
         title="Your brand. Your telehealth business. | MedRevolve Corporation"
-        description="White-label telehealth for clinics, med spas and pharmacies: your branded site, licensed providers, 503A pharmacy, healthcare-ready payments and ongoing compliance, live in about 7 days. Book a free call for your setup quote."
+        description="White-label telehealth infrastructure for clinics, med spas and pharmacies: your branded site, provider and pharmacy arrangements, healthcare-ready payments and compliance readiness. Every arrangement depends on signed agreements, credentialing and licensing, and timing is confirmed in writing. Book a call for your setup quote."
         ogImage="https://medrevolve.com/social/01-launch-in-7-days.png"
       />
       <LaunchHome />

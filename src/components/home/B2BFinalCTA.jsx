@@ -34,14 +34,14 @@ export default function B2BFinalCTA() {
               <span className="text-[#A8C99B]">Business?</span>
             </h2>
             <p className="text-white/40 text-base leading-relaxed mb-8">
-              Book a Platform Onboarding Session with a MedRevolve specialist. We'll walk through the platform modules, providers, pharmacy, compliance, and payments — then map your launch. $199 one-time, no long-term commitment.
+              Start with an intake with a MedRevolve specialist. We'll walk through the platform modules, provider and pharmacy arrangements, compliance and payments — then prepare a written quote. Intake is free and no card is required.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-8">
-              <Link to="/MerchantOnboarding">
+              <Link to="/quote">
                 <Button size="lg"
                   className="bg-white text-[#060606] hover:bg-white/90 rounded-sm font-black text-base px-10 h-auto py-4">
-                  Book the Onboarding Session <ArrowRight className="ml-2 w-5 h-5" />
+                  Start intake <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </Link>
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
@@ -66,8 +66,8 @@ export default function B2BFinalCTA() {
             <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
               <div className="flex items-center justify-between mb-5">
                 <div>
-                  <p className="text-white font-black text-2xl">$199 One-Time</p>
-                  <p className="text-white/30 text-xs">Platform Onboarding Session</p>
+                  <p className="text-white font-black text-2xl">No charge at intake</p>
+                  <p className="text-white/30 text-xs">Quote follows your intake</p>
                 </div>
                 <span className="text-[10px] font-black text-green-400 bg-green-400/10 border border-green-400/20 rounded-full px-3 py-1">
                   ONBOARDING

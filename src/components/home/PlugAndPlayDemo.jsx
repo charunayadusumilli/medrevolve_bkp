@@ -47,7 +47,7 @@ const DEMO_SCREENS = [
               <p className="text-white font-bold text-sm">Initial Consultation</p>
               <p className="text-white/40 text-[11px]">60-min physician visit</p>
             </div>
-            <p className="text-white font-black text-lg">$199</p>
+            <p className="text-white font-black text-lg">$0 today</p>
           </div>
           <div className="border-t border-white/10 pt-3">
             <div className="bg-white/8 rounded-lg p-3 space-y-2">

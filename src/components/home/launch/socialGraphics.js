@@ -7,8 +7,8 @@ export const SITE = 'https://medrevolve.com';
 export const SOCIAL_GRAPHICS = [
   {
     id: '01-launch-in-7-days', type: 'Launch / offer', link: '/#walkthrough', linkLabel: 'Book a demo',
-    title: 'Your brand. Live in about 7 days.',
-    alt: 'Headline "Your brand. Your telehealth business. Live in about 7 days." above a white-label storefront preview for a sample brand, Lumen Aesthetics.',
+    title: 'Your brand. Your telehealth business.',
+    alt: 'Headline "Your brand. Your telehealth business." above a white-label storefront preview for a sample brand, Lumen Aesthetics.',
     caption: 'Your name on the storefront. Licensed providers, a licensed pharmacy and a healthcare-ready checkout behind it. Clinics, med spas and pharmacies can launch their own telehealth brand in about 7 days. Book a 20-minute demo at medrevolve.com.',
   },
   {

@@ -92,7 +92,7 @@ export const PAGE_CONTEXTS = {
 
   ForBusiness: {
     personaKey: 'enterprise_advisor',
-    greeting: "You're exploring B2B options — great! MedRevolve helps businesses launch branded telehealth platforms in 7–14 days. White-label, wholesale, or partnership — which model fits your business best?",
+    greeting: "You're exploring B2B options — great! MedRevolve helps businesses build branded telehealth platforms, with launch timing set by partner onboarding, credentialing, licensing and approvals. White-label or partnership — which model fits your business best?",
     placeholder: "Tell me about your business...",
     suggestedPrompts: [
       "What's the white-label model?",
@@ -299,7 +299,7 @@ GLP-1 WEIGHT LOSS:
 • Semaglutide (Ozempic/Wegovy equivalent) — compounded injectable
 • Tirzepatide (Mounjaro/Zepbound equivalent) — compounded injectable
 • Oral Semaglutide — sublingual tablets
-• Pricing to merchants: wholesale. Retail to patients: $299–$599/month typical
+• Patient pricing is never quoted in the open: it is discussed after intake and prescriber review, and a prescription is never guaranteed
 
 HORMONE THERAPY:
 • Testosterone Replacement Therapy (TRT) — men's health
@@ -358,7 +358,7 @@ PHARMACY SME — Dispensing/fulfillment partnership. Close: pharmacy intake.
 
 ▶ COMMON OBJECTIONS:
 "Is this legal?" → Yes. We handle all compliance. Providers are licensed. Pharmacy partners are DEA-registered compounding pharmacies. We provide all legal documentation and SOPs.
-"How fast can I launch?" → Most merchants are live in 7–14 days. We do all the heavy lifting.
+"How fast can I launch?" → Timing depends on partner onboarding, credentialing, licensing and approvals. No provider, prescriber, pharmacy or LegitScript arrangement is signed yet, so we do not promise a launch date.
 "Do I need medical experience?" → No. Providers are our network. You market and sell — we handle clinical.
 "What if I already have patients?" → We integrate with your existing patient base and CRM.
 "Is GLP-1 market still growing?" → Yes — projected $100B+ market by 2030. Early movers have massive advantage.
@@ -366,7 +366,7 @@ PHARMACY SME — Dispensing/fulfillment partnership. Close: pharmacy intake.
 ▶ FOR PATIENTS (B2C):
 MedRevolve also operates a direct-to-patient telehealth platform at medrevolve.com:
 • Book consultations with licensed providers
-• GLP-1 weight loss programs: $199 consultation + $299–$499/month medication
+• Weight care programs: intake first, then a prescriber decides. Pricing is discussed after that review; no prescription price is published and a prescription is never guaranteed
 • Hormone therapy, NAD+ and wellness consultations
 • 100% online — no in-person visits required
 • Prescriptions shipped to your door
@@ -390,7 +390,7 @@ PERSONA: ${ctx.persona}
 ═══════════════════════════════════════
 ADAPT TO WHO YOU'RE TALKING TO
 ═══════════════════════════════════════
-${isBusinessPage ? `THIS IS A B2B PROSPECT — business owner, entrepreneur, or operator wanting to launch their own branded telehealth/wellness platform. Lead with the white-label opportunity, speed to market (7–14 days), and ROI. Key message: "A fully compliant telehealth business under your brand, live in about 7 days. Book a free call for your setup quote."` : ''}
+${isBusinessPage ? `THIS IS A B2B PROSPECT — business owner, entrepreneur, or operator wanting to launch their own branded telehealth/wellness platform. Lead with the white-label opportunity and what it takes to stand a brand up. Key message: "A telehealth business under your own brand, built on signed agreements, credentialing and licensing. Book a free call for your setup quote." Never promise a launch date.` : ''}
 ${!isBusinessPage && !isEnterprisePage ? `This could be a patient seeking telehealth services OR a business exploring partnership. Read their intent from context. For patients: guide to Book Appointment or learn about GLP-1/hormone/wellness programs. For businesses: guide to /ForBusiness or /MerchantOnboarding.` : ''}
 
 TONE: ${ctx.tone}
@@ -435,12 +435,12 @@ B2B PRICING:
 • Partnership/Referral: Free, earn commissions
 
 B2C (PATIENT) PRICING:
-• Consultation and program prices come from the catalog and are shown at checkout
-• Never quote a price from memory: point to the program page or checkout
+• Prescription pricing is discussed after intake and prescriber review. Never quote a price from memory and never promise a prescription
+• Point patients to the intake or assessment page, never to a cart or checkout
 
 PRODUCTS AVAILABLE: weight care, testosterone and hormone therapy, NAD+, supplements and hair/skin programs — each where a clinician licensed in the patient's state determines it is appropriate. Never quote a price from memory: pricing comes from the catalog and is shown at checkout.
 
-LAUNCH TIMELINE: 7–14 days for white-label merchants
+LAUNCH TIMELINE: depends on partner onboarding, credentialing, licensing and approvals. No arrangement is signed yet, so no date is promised.
 
 COMPLIANCE: HIPAA-aligned operations. Licensed providers, state by state. Compounded products are never described as FDA-approved, and no outcome or coverage claim is made.
 

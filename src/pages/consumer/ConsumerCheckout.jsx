@@ -112,16 +112,6 @@ export default function ConsumerCheckout() {
             </label>
           )}
 
-          {hasResearch && (
-            <label className="flex items-start gap-2.5 rounded-xl border border-site-line bg-site-surface p-4">
-              <input type="checkbox" checked={ageAck} onChange={(e) => setAgeAck(e.target.checked)} className="mt-0.5 h-4 w-4 accent-site-rust" />
-              <span className="text-[12px] leading-relaxed text-site-greige">
-                {COMPLIANCE.ageGate} {COMPLIANCE.research}{' '}
-                <Link to="/ruo/documentation" className="font-semibold underline">Documentation</Link>
-              </span>
-            </label>
-          )}
-
           {error && (
             <p className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-[12px] text-red-700">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /> {error}

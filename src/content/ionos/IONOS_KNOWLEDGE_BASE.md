@@ -66,7 +66,7 @@ A complete turnkey system to launch and run a compliant telehealth or GLP-1 busi
 - **Payment Link:** medrevolve.com/MerchantOnboarding (Stripe checkout)
 
 ### Launch Timeline
-- **Standard:** 7–14 days from onboarding start
+- **Standard:** timing confirmed in writing once partners, credentialing and licensing are in place
 - **Express:** 3–5 days (additional fee)
 
 ### B2B Intake — Required Information
@@ -466,7 +466,7 @@ Direct retail and wholesale sales of sterile bacteriostatic water and injection-
 | B2C Consultation | $199 |
 | B2C Monthly Plan | Shown at checkout |
 | Partner Commission | 30% recurring |
-| Launch Time | 7–14 days |
+| Launch Time | Confirmed in writing per launch |
 | Coverage | Confirmed state by state |
 | Support | 24/7/365 |
 | Phone | medrevolve.com/ForBusiness |

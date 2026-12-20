@@ -194,7 +194,7 @@ export default function MerchantOnboarding() {
         industry: form.businessType,
         interest_type: 'White Label',
         company_size: form.currentRevenue,
-        message: `Paid onboarding intake ($199 consultation). State: ${form.state}. LLC: ${form.hasLLC}. Interests: ${form.productInterests.join(', ')}. Revenue: ${form.currentRevenue}. Goals: ${form.goals || 'Not specified'}.`,
+        message: `Onboarding intake (no payment taken). State: ${form.state}. LLC: ${form.hasLLC}. Interests: ${form.productInterests.join(', ')}. Revenue: ${form.currentRevenue}. Goals: ${form.goals || 'Not specified'}.`,
         status: 'new',
       });
 
@@ -216,25 +216,10 @@ export default function MerchantOnboarding() {
         phone: form.phone,
       });
 
-      // Create Stripe checkout for the $199 B2B strategy consultation (registration-first, payment-second)
-      const checkoutRes = await base44.functions.invoke('merchantSetupCheckout', {
-        businessName: form.businessName,
-        contactName: contactName,
-        email: form.email,
-        partnerCode,
-        amount: 199,
-        description: `B2B Strategy Consultation for ${form.businessName}. A MedRevolve specialist will schedule your live walkthrough once payment is confirmed.`,
-        successUrl: `${window.location.origin}/MerchantOnboarding?success=1&partner=${partnerCode}`,
-        cancelUrl: `${window.location.origin}/MerchantOnboarding?canceled=1`,
-      });
-
-      if (checkoutRes?.data?.url) {
-        sessionStorage.setItem('merchant_onboarding_form', JSON.stringify(form));
-        window.location.href = checkoutRes.data.url;
-      } else {
-        // Fallback: just show success if checkout not available
-        setSubmitted(true);
-      }
+      // Intake first: no payment is taken here. The intake is saved and the
+      // written quote follows, before any card is ever requested.
+      sessionStorage.setItem('merchant_onboarding_form', JSON.stringify(form));
+      setSubmitted(true);
     } catch (e) {
       setError(e.message);
     } finally {
@@ -253,8 +238,8 @@ export default function MerchantOnboarding() {
           </div>
           <h1 className="text-3xl font-black text-white mb-3">Consultation Confirmed! 🎉</h1>
           <p className="text-white/50 text-base leading-relaxed mb-8">
-            Thank you, <span className="text-white font-semibold">{form.firstName}</span>! Your $199 B2B strategy consultation for <span className="text-white font-semibold">{form.businessName}</span> is booked.
-            A MedRevolve specialist will reach out within <span className="text-[#6B8F5E] font-bold">24 hours</span> to schedule your live walkthrough and build your launch roadmap.
+            Thank you, <span className="text-white font-semibold">{form.firstName}</span>! Your intake for <span className="text-white font-semibold">{form.businessName}</span> is saved. Nothing was charged.
+            A MedRevolve specialist will follow up to schedule your live walkthrough and prepare your written quote. Timelines depend on partner onboarding, credentialing and approvals.
           </p>
 
           <div className="bg-white/5 border border-white/10 rounded-2xl p-6 text-left space-y-3 mb-8">
@@ -286,7 +271,7 @@ export default function MerchantOnboarding() {
               Book a Demo
             </Button>
           </a>
-          <p className="text-white/25 text-xs mt-4">A specialist will reach out within 24 hours</p>
+          <p className="text-white/25 text-xs mt-4">A specialist will follow up with your written quote</p>
         </motion.div>
       </div>
     );
@@ -299,7 +284,7 @@ export default function MerchantOnboarding() {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2 bg-[#4A6741]/20 border border-[#4A6741]/40 rounded-full px-4 py-1.5 mb-4 text-[#6B8F5E] text-xs font-bold uppercase tracking-wide">
-            <Sparkles className="w-3 h-3" /> B2B Strategy Consultation (Paid) — $199
+            <Sparkles className="w-3 h-3" /> Intake first — no card required
           </div>
           <h1 className="text-3xl font-bold text-white mb-2">Launch Your Telehealth Business</h1>
           <p className="text-white/50 text-sm max-w-lg mx-auto">
@@ -344,7 +329,7 @@ export default function MerchantOnboarding() {
                   <>
                     <div>
                       <h2 className="text-xl font-bold mb-1">👋 Hi! Tell us about yourself</h2>
-                      <p className="text-white/50 text-sm">We'll use this to reach out and schedule your $199 strategy consultation.</p>
+                      <p className="text-white/50 text-sm">We'll use this to reach out and schedule your strategy intake.</p>
                     </div>
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div>
@@ -557,15 +542,15 @@ export default function MerchantOnboarding() {
                   <>
                     <div>
                       <h2 className="text-xl font-bold mb-1">🚀 Book Your Strategy Consultation</h2>
-                      <p className="text-white/50 text-sm">Complete your $199 consultation payment below. A MedRevolve specialist will then reach out to schedule your live walkthrough.</p>
+                      <p className="text-white/50 text-sm">Nothing is charged here. Submit your intake and a MedRevolve specialist will follow up with your written quote and a walkthrough time.</p>
                     </div>
 
                     {/* Consultation summary card */}
                     <div className="bg-white/8 border border-[#4A6741]/40 rounded-xl p-5 space-y-3">
                       <div className="flex items-start justify-between">
                         <div>
-                          <p className="text-white font-bold text-lg">B2B Strategy Consultation (Paid) — $199</p>
-                          <p className="text-white/50 text-sm">1-on-1 specialist walkthrough · Personalized launch roadmap</p>
+                          <p className="text-white font-bold text-lg">Strategy intake — no payment</p>
+                          <p className="text-white/50 text-sm">1-on-1 specialist walkthrough · Written quote before any payment</p>
                         </div>
                         <div className="bg-[#4A6741]/20 border border-[#4A6741]/40 rounded-full px-3 py-1 text-[#6B8F5E] text-xs font-black uppercase tracking-wide flex-shrink-0 ml-2">
                           CONSULT
@@ -600,8 +585,8 @@ export default function MerchantOnboarding() {
                         <Calendar className="w-4 h-4" /> What happens after you submit
                       </p>
                       <div className="space-y-2 text-sm text-white/60">
-                        <p>1. Complete your <span className="text-white font-semibold">$199 consultation payment</span></p>
-                        <p>2. A MedRevolve specialist calls you within 24 hours to schedule</p>
+                        <p>1. Submit your <span className="text-white font-semibold">intake — no card, no charge</span></p>
+                        <p>2. A MedRevolve specialist follows up to schedule your walkthrough</p>
                         <p>3. Live walkthrough: platform, providers, pharmacy, compliance & payments</p>
                         <p>4. Walk away with a personalized launch roadmap — no pressure</p>
                       </div>
@@ -648,8 +633,8 @@ export default function MerchantOnboarding() {
             <Button onClick={handleSubmit} disabled={loading}
               className="bg-gradient-to-r from-[#4A6741] to-[#6B8F5E] hover:opacity-90 text-white px-10 font-black text-base rounded-sm shadow-lg shadow-[#4A6741]/30 disabled:opacity-50">
               {loading
-                ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Processing Payment...</>
-                : <><CreditCard className="w-4 h-4 mr-2" /> Pay $199 & Book My Consultation</>
+                ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Saving intake...</>
+                : <><ArrowRight className="w-4 h-4 mr-2" /> Submit intake & request my quote</>
               }
             </Button>
           )}
@@ -658,8 +643,8 @@ export default function MerchantOnboarding() {
         {/* Trust signals */}
         <div className="flex items-center justify-center gap-6 mt-8 text-white/20 text-xs">
           <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5" /> Privacy-minded</span>
-          <span className="flex items-center gap-1.5"><Lock className="w-3.5 h-3.5" /> Secured by Stripe</span>
-          <span className="flex items-center gap-1.5"><Star className="w-3.5 h-3.5" /> $199 Consultation · No Long-Term Commitment</span>
+          <span className="flex items-center gap-1.5"><Lock className="w-3.5 h-3.5" /> No card at intake</span>
+          <span className="flex items-center gap-1.5"><Star className="w-3.5 h-3.5" /> Written quote before any payment</span>
         </div>
       </div>
     </div>

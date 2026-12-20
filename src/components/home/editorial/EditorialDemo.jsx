@@ -28,7 +28,7 @@ const SCREENS = [
       <div className="bg-white/5 border border-white/10 rounded-lg p-4 space-y-3">
         <div className="flex justify-between items-center">
           <div><p className="text-white font-bold text-sm">Initial Consultation</p><p className="text-white/40 text-[11px]">60-min physician visit</p></div>
-          <p className="text-white font-black text-lg">$199</p>
+          <p className="text-white font-black text-lg">$0 today</p>
         </div>
         <div className="border-t border-white/10 pt-3"><div className="bg-white/8 rounded-lg p-3 space-y-2"><div className="h-2 bg-white/20 rounded w-full" /><div className="h-2 bg-white/10 rounded w-3/4" /><div className="h-2 bg-white/10 rounded w-1/2" /></div></div>
         <div className="bg-blue-600 rounded px-3 py-2.5 text-center text-[11px] font-bold">Pay Securely via Stripe</div>

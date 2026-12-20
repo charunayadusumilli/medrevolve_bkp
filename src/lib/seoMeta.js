@@ -5,11 +5,11 @@ import { routeSite, SITE_URLS } from '@/lib/siteBoundary';
  * Consumer content canonicalises to medrevolve.com, clinic content to
  * medrevolveb2b.com, wrong-host and private routes are noindex. */
 const ORG = 'MedRevolve Corporation';
-const CONSUMER_HOME = { title: 'Online care, with prices in the open | ' + ORG, description: 'Weight, longevity, men and women health, hair and skin care from licensed clinicians. Cash prices shown before you start. A prescription is never guaranteed. Call 833-MED-REV5 or ask Nova.' };
+const CONSUMER_HOME = { title: 'Online care, explained before you start | ' + ORG, description: 'Weight, longevity, men and women health, hair and skin care programs. Start with an intake; a prescriber decides what, if anything, is appropriate, and pricing is discussed after that review. A prescription is never guaranteed. Call 833-MED-REV5 or ask Nova.' };
 const PARTNER_HOME = { title: 'Your brand. Your telehealth business. | ' + ORG, description: 'White-label telehealth infrastructure for clinics, med spas and pharmacies, subject to signed agreements, licensing and state coverage confirmed before launch. Call 833-MED-REV5 or ask Nova.' };
 const META_MAP = {
-  '/shop': { title: 'Treatments and prices | ' + ORG, description: 'Browse clinician-led treatments with cash prices shown up front. Prescription products require provider review and are not guaranteed.' },
-  '/care': { title: 'Care programs | ' + ORG, description: 'Weight, longevity, hormone, hair and skin programs led by licensed clinicians, with prices before you start.' },
+  '/shop': { title: 'Treatment categories and how intake works | ' + ORG, description: 'Browse care categories, then start an intake. Prescription products require prescriber review, pricing is discussed after that review, and a prescription is never guaranteed.' },
+  '/care': { title: 'Care programs | ' + ORG, description: 'Weight, longevity, hormone, hair and skin programs. Every program starts with an intake; a prescriber decides what is appropriate and pricing follows that review.' },
   '/patient-faq': { title: 'Patient questions, answered | ' + ORG, description: 'How online care works, what a clinician decides, pricing, delivery and follow-up at MedRevolve Corporation. Call 833-MED-REV5.' },
   '/choose': { title: 'Who we help | ' + ORG, description: 'Patients, clinics, pharmacies and partners: find the right MedRevolve Corporation door.' },
   '/ask': { title: 'Ask Nova | ' + ORG, description: 'Ask Nova, the MedRevolve Corporation assistant, or call a person at 833-MED-REV5.' },

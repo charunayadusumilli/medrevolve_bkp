@@ -16,7 +16,6 @@ const CATEGORY_ROWS = [
   { slug: 'labs', label: 'Labs', href: '/shop/labs' },
   { slug: 'daily-wellness', label: 'Daily wellness', href: '/shop/daily-wellness' },
   { slug: 'peptides', label: 'Peptide therapy', href: '/shop?include=unlisted' },
-  { slug: 'research-supply', label: 'Research supply', href: '/research-products' },
 ];
 
 const money = (v) => `$${(Number(v) || 0) % 1 === 0 ? Number(v) : Number(v).toFixed(2)}`;

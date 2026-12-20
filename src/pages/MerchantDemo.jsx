@@ -58,50 +58,8 @@ const GLP_PRODUCTS = [
   },
 ];
 
-const RUO_PRODUCTS = [
-  {
-    id: 'ruo-bpc157',
-    name: 'BPC-157',
-    chemical: 'Body Protection Compound-157',
-    casNumber: '137525-51-0',
-    purity: '≥99.2%',
-    price: 89,
-    unit: 'vial (5mg)',
-    description: 'Stable gastric pentadecapeptide. Lyophilized. For in vitro research and laboratory use only.',
-    specs: ['5mg lyophilized powder', 'Purity ≥99.2% (HPLC)', 'COA + SDS included', 'Refrigerate at 2-8°C'],
-    badge: 'High Demand',
-    requiresRx: false,
-    warning: 'FOR RESEARCH USE ONLY — NOT FOR HUMAN OR VETERINARY USE',
-  },
-  {
-    id: 'ruo-tb500',
-    name: 'TB-500',
-    chemical: 'Thymosin Beta-4 Fragment (Ac-SDKP)',
-    casNumber: '77591-33-4',
-    purity: '≥98.5%',
-    price: 109,
-    unit: 'vial (5mg)',
-    description: 'Actin-binding peptide fragment. Lyophilized. For laboratory and in vitro research only.',
-    specs: ['5mg lyophilized powder', 'Purity ≥98.5% (HPLC)', 'COA + mass spec included', 'Store below -20°C'],
-    badge: null,
-    requiresRx: false,
-    warning: 'FOR RESEARCH USE ONLY — NOT FOR HUMAN OR VETERINARY USE',
-  },
-  {
-    id: 'ruo-ghk',
-    name: 'GHK-Cu',
-    chemical: 'Copper Peptide (Gly-His-Lys-Cu)',
-    casNumber: '49557-75-7',
-    purity: '≥99.0%',
-    price: 79,
-    unit: 'vial (50mg)',
-    description: 'Copper complex tripeptide. Research-grade. Tissue culture and in vitro applications only.',
-    specs: ['50mg lyophilized', 'Purity ≥99.0% (HPLC)', 'COA included', 'Room temp stable'],
-    badge: 'New',
-    requiresRx: false,
-    warning: 'FOR RESEARCH USE ONLY — NOT FOR HUMAN OR VETERINARY USE',
-  },
-];
+// No research-use-only catalog is offered on any MedRevolve site, so this demo
+// has no research compound products, prices or ordering flow.
 
 const COMPLIANCE_RULES = {
   glp: [
@@ -111,16 +69,6 @@ const COMPLIANCE_RULES = {
     '503A licensed pharmacy integration required',
     'Age verification: 18+ only',
     'No before/after transformation images linking to product',
-  ],
-  ruo: [
-    'Age gate required — 18+ verification',
-    'Must display "For Research Use Only — Not for Human or Veterinary Use" on every product',
-    'No syringes or injection imagery alongside products',
-    'No human weight loss, fitness, or medical claims',
-    'No pixel/conversion tracking tied to human health intent',
-    'Institutional address preferred — residential shipping flagged by FDA',
-    'COA (Certificate of Analysis) required with every product',
-    'Separate domain from any Rx or consumer health site — no cross-domain linking',
   ],
 };
 
@@ -310,7 +258,7 @@ export default function MerchantDemo() {
           <div className="flex items-center gap-2">
             <Globe className={`w-4 h-4 ${isGLP ? 'text-[#4A6741]' : 'text-white/40'}`} />
             <span className={`text-sm font-bold ${isGLP ? 'text-[#1a1a1a]' : 'text-white'}`}>
-              {isGLP ? '🏥 GLP / Telehealth Merchant Site' : '🔬 RUO Research Compound Site'}
+              GLP / Telehealth Merchant Site
             </span>
           </div>
           <div className="flex items-center gap-3">
@@ -330,13 +278,6 @@ export default function MerchantDemo() {
                 }`}>
                 GLP / Rx Mode
               </button>
-              <button
-                onClick={switchToRuo}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
-                  !isGLP ? 'bg-red-600 text-white shadow-sm' : 'text-gray-500 hover:text-gray-700'
-                }`}>
-                RUO Mode
-              </button>
             </div>
           </div>
         </div>
@@ -349,10 +290,10 @@ export default function MerchantDemo() {
               className={`overflow-hidden border-t ${isGLP ? 'bg-green-50 border-green-100' : 'bg-red-950/30 border-red-500/15'}`}>
               <div className="max-w-6xl mx-auto px-6 py-4">
                 <p className={`text-[10px] font-bold uppercase tracking-widest mb-3 ${isGLP ? 'text-[#4A6741]' : 'text-red-400'}`}>
-                  {isGLP ? 'GLP / Rx Site — Required Compliance Rules' : 'RUO Site — Required Compliance Rules'}
+                  {'GLP / Rx Site — Required Compliance Rules'}
                 </p>
                 <div className="grid md:grid-cols-2 gap-2">
-                  {COMPLIANCE_RULES[isGLP ? 'glp' : 'ruo'].map((rule, i) => (
+                  {COMPLIANCE_RULES.glp.map((rule, i) => (
                     <div key={i} className={`flex items-start gap-2 text-xs ${isGLP ? 'text-green-800' : 'text-red-300/70'}`}>
                       <AlertTriangle className="w-3 h-3 flex-shrink-0 mt-0.5" />
                       {rule}
@@ -415,56 +356,13 @@ export default function MerchantDemo() {
             </section>
           </motion.div>
         ) : (
-          <motion.div key="ruo" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            {/* RUO Site — Full disclaimer */}
-            <div className="bg-red-950 border-b border-red-500/30 py-3 px-6 text-center">
-              <p className="text-red-300 text-xs font-bold tracking-widest uppercase">
-                ⚠ FOR RESEARCH USE ONLY — NOT FOR HUMAN OR VETERINARY USE ⚠
-              </p>
-              <p className="text-red-400/50 text-[10px] mt-0.5">
-                Products on this site are sold exclusively for in vitro research and laboratory use. Not for therapeutic, diagnostic, or food use.
-              </p>
-            </div>
-
-            <section className="pt-10 pb-8 px-6 lg:px-8 bg-[#0D0D0D] border-b border-white/8">
-              <div className="max-w-6xl mx-auto text-center">
-                <div className="inline-flex items-center gap-2 border border-red-500/30 rounded-full px-3 py-1 mb-4">
-                  <FlaskConical className="w-3 h-3 text-red-400" />
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-red-400">Research Compounds — Institutional Access</span>
-                </div>
-                <h1 className="text-3xl md:text-5xl font-bold text-white mb-4 tracking-tight">
-                  Research-Grade Peptides.<br /><span className="text-red-400">Laboratory Certified.</span>
-                </h1>
-                <p className="text-white/40 text-base max-w-2xl mx-auto leading-relaxed">
-                  High-purity research compounds for licensed researchers and institutional laboratories.
-                  HPLC-certified. COA included. For in vitro use only.
-                </p>
-              </div>
-            </section>
-
-            <section className="py-12 px-6 lg:px-8 bg-[#080808]">
-              <div className="max-w-6xl mx-auto">
-                <div className="flex items-center gap-3 mb-6">
-                  <h2 className="text-xl font-bold text-white">Research Compound Catalog</h2>
-                  <span className="text-[10px] bg-red-500/15 border border-red-500/25 text-red-400 px-2 py-0.5 rounded-full font-bold uppercase">RUO Only</span>
-                </div>
-                <div className="grid md:grid-cols-3 gap-5">
-                  {RUO_PRODUCTS.map(p => <RUOProductCard key={p.id} product={p} onCheckout={handleCheckout} />)}
-                </div>
-                <div className="mt-8 bg-white/[0.03] border border-white/8 rounded-xl p-5">
-                  <h3 className="text-sm font-bold text-white mb-2 flex items-center gap-2">
-                    <Building2 className="w-4 h-4 text-white/40" /> Institutional Order Process
-                  </h3>
-                  <div className="grid md:grid-cols-3 gap-4 text-xs text-white/40">
-                    <div><span className="text-white/70 font-semibold block mb-1">1. Verify Account</span>Provide institutional credentials, DEA number (if applicable), and intended research use</div>
-                    <div><span className="text-white/70 font-semibold block mb-1">2. Checkout</span>Verified accounts proceed to checkout. New visitors submit inquiry form for review</div>
-                    <div><span className="text-white/70 font-semibold block mb-1">3. Receive COA</span>Certificate of Analysis shipped with every order. Refrigeration instructions included</div>
-                  </div>
-                </div>
-                <p className="text-[10px] text-white/20 text-center mt-6 leading-relaxed max-w-3xl mx-auto">
-                  LEGAL DISCLAIMER: All products sold by this site are for IN VITRO RESEARCH USE ONLY. They are not drugs, supplements, food additives, or diagnostic agents.
-                  Not for use in humans or animals. Must be handled by qualified research personnel in an appropriate research setting.
-                  By purchasing, you confirm you are a licensed researcher or institutional professional.
+          <motion.div key="closed" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <section className="py-20 px-6 lg:px-8 bg-[#0D0D0D]">
+              <div className="max-w-2xl mx-auto text-center">
+                <h2 className="text-2xl font-bold text-white mb-3">That catalog is closed</h2>
+                <p className="text-white/40 text-sm leading-relaxed">
+                  MedRevolve Corporation does not sell research-use-only products on any site. Patient care and
+                  clinic services are available instead, subject to signed agreements, credentialing and licensing.
                 </p>
               </div>
             </section>
@@ -496,8 +394,7 @@ export default function MerchantDemo() {
             <span className="text-white/40">Get yours in 24 hours.</span>
           </h2>
           <p className="text-sm text-white/40 mb-8 max-w-xl mx-auto">
-            Choose GLP/Rx mode, RUO mode, or both on separate domains.
-            MedRevolve handles compliance, LegitScript application support, payment processing, and pharmacy integrations.
+            MedRevolve scopes compliance, LegitScript readiness, payment processing and pharmacy integrations. Every arrangement depends on signed agreements, credentialing and licensing.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link to={createPageUrl('MerchantOnboarding')}>

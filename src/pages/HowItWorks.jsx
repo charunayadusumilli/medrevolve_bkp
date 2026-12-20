@@ -22,7 +22,7 @@ const STEPS = [
       'Niche & market positioning recommendation',
       'State licensing & compliance scope',
       'Pricing structure recommendation',
-      'Timeline to launch (typically 7–14 days)',
+      'Timeline to launch, confirmed in writing once partners and licensing are in place',
       'Dedicated account manager assigned',
     ],
     outcome: 'You leave with a clear roadmap, no guesswork.',

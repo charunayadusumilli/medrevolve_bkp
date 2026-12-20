@@ -223,7 +223,7 @@ export default function LaunchHome() {
         <div className="wrap">
           <div className="hero-copy">
             <span className="eyebrow">White-label telehealth infrastructure</span>
-            <h1>Your brand.<br />Your telehealth business.<br /><em className="i">Live in about 7 days.</em></h1>
+            <h1>Your brand.<br />Your telehealth business.<br /><em className="i">Built on signed partners.</em></h1>
             <p className="lead">For clinic, med spa and pharmacy owners who want a new revenue line under their own name. We plug in the site, providers, pharmacy, payments and compliance, so you sell from day one.</p>
             <div className="for"><span>Clinics</span><span>Med spas</span><span>Pharmacies</span><span>Founders</span></div>
             <div className="hero-cta">
@@ -429,7 +429,7 @@ export default function LaunchHome() {
             <div className="pcard">
               <span className="eyebrow" style={{ color: 'var(--sage)' }}>Setup &amp; costs</span>
               <div className="amount">Your quote</div>
-              <p className="muted">One branded telehealth platform, live in about 7 days, with all 14 items in the plan. The launch fee is $4,999 one-time. Ongoing terms are set out in your proposal. Our pricing is built to be competitive.</p>
+              <p className="muted">One branded telehealth platform covering every item in the plan. The package is optional at $4,999 one-time, and ongoing terms are set out in your proposal. Launch timing depends on partner onboarding, credentialing, licensing and approvals.</p>
               <Book>Get my setup quote <span className="arrow">→</span></Book>
               <a className="btn btn-ghost" href="#builder">Build your launch plan</a>
             </div>

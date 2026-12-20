@@ -26,12 +26,12 @@ export default function EditorialFinalCTA() {
                 Ready to launch your telehealth business?
               </h2>
               <p className="text-stone-600 text-sm leading-relaxed mb-7">
-                Book a Platform Onboarding Session. We'll walk through the platform modules, providers, pharmacy, compliance, and payments — then map your launch. $199 one-time, no long-term commitment.
+                Start with an intake. We'll walk through the platform modules, provider and pharmacy arrangements, compliance and payments — then prepare a written quote. Intake is free and no card is required.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
-                <Link to="/MerchantOnboarding">
+                <Link to="/quote">
                   <button className="bg-[#1A1A1A] text-white rounded-full px-7 py-3.5 text-sm font-semibold hover:bg-black transition-colors">
-                    Book a Demo <ArrowRight className="w-4 h-4 inline ml-1" />
+                    Start intake <ArrowRight className="w-4 h-4 inline ml-1" />
                   </button>
                 </Link>
                 <a href="#qualify">
@@ -47,8 +47,8 @@ export default function EditorialFinalCTA() {
             <div className="bg-white rounded-2xl p-7 border border-stone-200">
               <div className="flex items-center justify-between mb-5">
                 <div>
-                  <p className="font-display text-2xl text-[#1A1A1A]">$199 One-Time</p>
-                  <p className="text-stone-400 text-xs">Platform Onboarding Session</p>
+                  <p className="font-display text-2xl text-[#1A1A1A]">No charge at intake</p>
+                  <p className="text-stone-400 text-xs">Quote follows your intake</p>
                 </div>
                 <span className="text-[10px] font-black text-green-700 bg-green-50 border border-green-200 rounded-full px-3 py-1">ONBOARDING</span>
               </div>

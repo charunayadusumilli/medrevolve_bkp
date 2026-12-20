@@ -27,7 +27,7 @@ medrevolve.com
 ⭐️ 100+ Successful Partners
 🏥 White-Label Telehealth Solutions
 📱 Custom App | 💳 Payment Processing
-🎯 Launch in 7-14 Days
+🎯 Launch on a signed, licensed plan
 🔗 Book a demo: medrevolve.com/ForBusiness
 medrevolve.com/partners
 ```
@@ -77,7 +77,7 @@ MedRevolve = Done-For-You Telehealth Platform
 
 🔗 Book a demo: medrevolve.com/ForBusiness | medrevolve.com
 
-Start your business in 7-14 days!
+Start your business on a signed, licensed plan!
 ```
 
 ### Option 3 - Opportunity-Focused:
@@ -105,7 +105,7 @@ MedRevolve provides everything to launch YOUR branded healthcare business:
 ```
 🏆 MedRevolve - The #1 White-Label Telehealth Platform
 
-MedRevolve empowers entrepreneurs, med spa owners, wellness clinics, and healthcare providers to launch profitable telehealth businesses in just 7-14 days.
+MedRevolve helps entrepreneurs, med spa owners, wellness clinics, and healthcare providers build telehealth businesses, with launch timing set by signed agreements, credentialing and licensing.
 
 💡 THE PROBLEM:
 Traditional healthcare business startup costs exceed $200,000. Between licensing, compliance, EHR systems, provider recruitment, and technology infrastructure, most aspiring entrepreneurs never launch.
@@ -133,7 +133,7 @@ MedRevolve's turnkey white-label platform includes everything:
 💰 INVESTMENT:
 Starting at pricing confirmed on a scoping call (all-inclusive)
 No long-term contracts
-Launch in 7-14 days
+Launch on a signed, licensed plan
 
 📊 RESULTS:
 ✅ 100+ successful partners launched
