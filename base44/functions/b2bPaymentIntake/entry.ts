@@ -50,16 +50,8 @@ Deno.serve(async (req) => {
     record.status = 'new';
 
     const base44 = createClientFromRequest(req);
-    const created = await base44.asServiceRole.entities.PaymentIntake.create(record);
-    try {
-      await base44.asServiceRole.integrations.Core.SendEmail({
-        to: 'rned@medrevolve.com',
-        subject: 'New payment processing intake',
-        body: `<p>A new payment intake arrived. Record id: ${created.id}. Open the app to review it.</p>`,
-      });
-    } catch (mailError) {
-      console.error('Intake alert email failed:', mailError?.message || mailError);
-    }
+    await base44.asServiceRole.entities.PaymentIntake.create(record);
+    // Admin alert: workflowNotifications (source/why/service, no PHI) on PaymentIntake create.
     return Response.json({ ok: true });
   } catch (error) {
     console.error('b2bPaymentIntake error:', error?.message || error);
