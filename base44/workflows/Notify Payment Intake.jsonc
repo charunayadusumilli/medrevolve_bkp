@@ -1,0 +1,44 @@
+{
+  "name": "Notify: Payment Intake",
+  "description": "Immediate email to rned@medrevolve.com: source, why, service. No PHI.",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "entity",
+      "events": [
+        "create"
+      ],
+      "entity_name": "PaymentIntake"
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "notify_payment_intake",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "notify_admin": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "workflowNotifications",
+            "args": {
+              "entity_name": "${ .trigger.entity_name }",
+              "event_type": "${ .trigger.event_type }",
+              "entity_id": "${ .trigger.entity_id }",
+              "data": "${ .trigger.data }",
+              "old_data": "${ .trigger.old_data }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Email rned@medrevolve.com",
+            "description": "Source / why / service, no PHI"
+          }
+        }
+      }
+    ]
+  }
+}
