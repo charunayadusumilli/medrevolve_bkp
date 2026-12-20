@@ -24,8 +24,6 @@ const GLP_PRODUCTS = [
     id: 'glp-sema',
     name: 'Semaglutide — Weight Management Program',
     chemical: 'Semaglutide (GLP-1 receptor agonist)',
-    price: 299,
-    frequency: 'monthly',
     description: 'Physician-prescribed compounded semaglutide. Weekly injection. Includes telehealth consultation and ongoing provider support.',
     specs: ['Compounded by a licensed pharmacy once onboarded', 'Physician consultation included', 'Progress check-ins every 4 weeks', 'Auto-refill available'],
     badge: 'Most Popular',
@@ -36,8 +34,6 @@ const GLP_PRODUCTS = [
     id: 'glp-tirz',
     name: 'Tirzepatide — Dual-Action Protocol',
     chemical: 'Tirzepatide (GLP-1 / GIP dual agonist)',
-    price: 349,
-    frequency: 'monthly',
     description: 'Dual GLP-1/GIP receptor agonist. Clinically superior weight loss outcomes. Physician-supervised protocol.',
     specs: ['Compounded by a licensed pharmacy once onboarded', 'Prescriber supervision', 'Initial + monthly follow-ups', 'Dosage titration included'],
     badge: 'Premium',
@@ -48,8 +44,6 @@ const GLP_PRODUCTS = [
     id: 'glp-nad',
     name: 'NAD+ Longevity Protocol',
     chemical: 'Nicotinamide Adenine Dinucleotide',
-    price: 199,
-    frequency: 'monthly',
     description: 'Physician-ordered subcutaneous NAD+ injections. Energy, cellular repair, cognitive performance.',
     specs: ['Physician prescription required', 'Licensed compounding pharmacy', 'Monthly supply included', 'Provider monitored protocol'],
     badge: null,
@@ -97,8 +91,8 @@ function GLPProductCard({ product, onCheckout }) {
         </ul>
         <div className="flex items-end justify-between">
           <div>
-            <div className="text-2xl font-black text-[#1a1a1a]">${product.price}</div>
-            <div className="text-xs text-[#888]">/ {product.frequency}</div>
+            <div className="text-sm font-bold text-[#1a1a1a]">Pricing after intake</div>
+            <div className="text-xs text-[#888]">Prescriber review required</div>
           </div>
           <Button
             onClick={() => onCheckout(product)}

@@ -5,7 +5,7 @@ import { LAB_STEPS } from '@/lib/consumer/education';
 
 const MARKS = [
   { icon: FlaskConical, label: 'Accredited lab', note: 'Identity, strength and sterility tested per lot' },
-  { icon: FileCheck2, label: '503A partner pharmacy', note: 'State-licensed, patient-specific compounding' },
+  { icon: FileCheck2, label: 'Pharmacy onboarding', note: 'Licensed, patient-specific compounding once onboarded' },
   { icon: Barcode, label: 'Lot on the vial', note: 'Batch number matches the certificate on file' },
 ];
 

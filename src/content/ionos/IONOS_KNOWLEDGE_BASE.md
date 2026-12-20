@@ -105,7 +105,7 @@ When a B2B prospect calls, capture:
 ## SEGMENT 2 — B2C: PATIENT / CONSUMER HEALTH SERVICES
 
 ### What We Offer
-Licensed telehealth consultations with board-certified providers (MDs, NPs, PAs) plus prescription fulfillment shipped directly to patients. All virtual, all cash-pay, coverage confirmed state by state.
+Telehealth consultations with providers onboarded through credentialing (MDs, NPs, PAs), subject to state licensing and approvals, plus prescription fulfillment shipped directly to patients once pharmacy arrangements are in place. All virtual, cash-pay, coverage confirmed state by state.
 
 ### Service Menu
 
@@ -187,7 +187,7 @@ Licensed telehealth consultations with board-certified providers (MDs, NPs, PAs)
 15. Preferred contact method (call, text, email)
 
 ### B2C Common Questions
-- **"Is this safe?"** → "All consultations are with licensed, board-certified providers. All medications are from certified US compounding pharmacies. Your safety is our #1 priority."
+- **"Is this safe?"** → "Consultations are with providers onboarded through credentialing, licensed in the states we cover. Medications are dispensed by licensed compounding pharmacies once those arrangements are in place. Availability varies by state."
 - **"How does it work?"** → "Book online, complete intake forms, video consult with a provider, receive prescription, medications shipped to your door in 3–5 business days."
 - **"Will it actually work for me?"** → "Results vary per individual. Your licensed provider will evaluate whether a program is appropriate for you and guide your protocol. We cannot guarantee specific outcomes."
 - **"What if I have side effects?"** → "Your provider monitors your progress and adjusts dosage. Side effects are manageable. You always have direct access to your care team."
@@ -379,7 +379,7 @@ Direct retail and wholesale sales of sterile bacteriostatic water and injection-
 ## COMPLIANCE NOTES
 
 ### ALWAYS Say
-- "Consultations are with licensed, board-certified providers"
+- "Consultations are with providers onboarded through credentialing, subject to state licensing"
 - "Results vary by individual"
 - "Medications require a valid prescription from a provider"
 - "We maintain full HIPAA compliance"

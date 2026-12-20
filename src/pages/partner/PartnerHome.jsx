@@ -15,7 +15,7 @@ export default function PartnerHome() {
     applyStoreSeo({
       title: 'MedRevolve — the white-label telehealth platform for operator brands',
       description:
-        'MedRevolve is a white-label telehealth platform: branded storefront, licensed clinicians, 503A pharmacy, healthcare-ready payments and compliance — with a B2B portal that owns your customers and services, unified records and resumable patient journeys.',
+        'MedRevolve is a white-label telehealth platform: branded storefront, providers onboarded through credentialing, pharmacy onboarding, healthcare-ready payments and compliance — with a B2B portal that owns your customers and services, unified records and resumable patient journeys.',
       path: '/',
     });
   }, []);

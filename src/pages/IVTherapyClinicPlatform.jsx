@@ -25,7 +25,7 @@ const INCLUDED = [
   'White-label patient portal — your brand and domain',
   'Licensed telehealth physicians for medical oversight',
   'Compliance framework (HIPAA, LegitScript-ready)',
-  '503A pharmacy network for compound medications',
+  'Pharmacy onboarding for compound medications',
   'Automated patient scheduling and intake',
   'Monthly subscription billing infrastructure',
   'Launch support — go live on a confirmed timeline',

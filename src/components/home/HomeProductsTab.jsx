@@ -18,29 +18,29 @@ const categories = [
 // Featured products for each category
 const featuredByCategory = {
   weight: [
-    { id: 1, name: 'Semaglutide', tag: 'Provider review required', price: 0, tagColor: '#2D3A2D', promise: 'Eligibility and pricing confirmed after review', form: 'Prescription', customers: '', image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80' },
-    { id: 2, name: 'Tirzepatide', tag: 'Strongest', price: 399, tagColor: '#4C3D6B', promise: 'Up to 22% weight loss', form: 'Auto-Injector Pen', customers: '8,200+', image: 'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=400&q=80' },
-    { id: 3, name: 'Oral Drops', tag: 'Needle-Free', price: 249, tagColor: '#2D6B4C', promise: 'No injections required', form: 'Oral Drops', customers: '6,800+', image: 'https://images.unsplash.com/photo-1550572017-4fcdbb59cc32?w=400&q=80' },
+    { id: 1, name: 'Semaglutide', tag: 'Provider review required', tagColor: '#2D3A2D', promise: 'Eligibility and pricing confirmed after review', form: 'Prescription', image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80' },
+    { id: 2, name: 'Tirzepatide', tag: 'Dual-action', tagColor: '#4C3D6B', promise: 'Dual-action GLP-1 protocol', form: 'Auto-Injector Pen', image: 'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=400&q=80' },
+    { id: 3, name: 'Oral Drops', tag: 'Needle-Free', tagColor: '#2D6B4C', promise: 'No injections required', form: 'Oral Drops', image: 'https://images.unsplash.com/photo-1550572017-4fcdbb59cc32?w=400&q=80' },
   ],
   longevity: [
-    { id: 6, name: 'Sermorelin', tag: 'Anti-Aging', price: 199, tagColor: '#9B1A1A', promise: 'Deep sleep, rapid recovery', form: 'Injectable', customers: '7,300+', image: 'https://images.unsplash.com/photo-1603398938378-e54eab446dde?w=400&q=80' },
-    { id: 8, name: 'NAD+ Injection', tag: 'Brain & Body', price: 179, tagColor: '#1A6B2D', promise: 'All-day energy & clarity', form: 'Injectable', customers: '5,400+', image: 'https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=400&q=80' },
-    { id: 9, name: 'Glutathione', tag: 'Glow', price: 149, tagColor: '#8B1A6B', promise: 'Radiant skin from within', form: 'Injectable', customers: '9,600+', image: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80' },
+    { id: 6, name: 'Sermorelin', tag: 'Anti-Aging', tagColor: '#9B1A1A', promise: 'Recovery-focused protocol', form: 'Injectable', image: 'https://images.unsplash.com/photo-1603398938378-e54eab446dde?w=400&q=80' },
+    { id: 8, name: 'NAD+ Injection', tag: 'Brain & Body', tagColor: '#1A6B2D', promise: 'Cellular-energy protocol', form: 'Injectable', image: 'https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=400&q=80' },
+    { id: 9, name: 'Glutathione', tag: 'Glow', tagColor: '#8B1A6B', promise: 'Antioxidant protocol', form: 'Injectable', image: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80' },
   ],
   hormone: [
-    { id: 11, name: 'Testosterone Cypionate', tag: 'For Men', price: 199, tagColor: '#1A3A6B', promise: 'Reclaim energy & strength', form: 'Injectable', customers: '11,100+', image: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&q=80' },
-    { id: 12, name: 'Estradiol + Progesterone', tag: 'For Women', price: 179, tagColor: '#6B1A6B', promise: 'Feel like yourself again', form: 'Cream', customers: '8,900+', image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&q=80' },
-    { id: 13, name: 'Thyroid T3/T4', tag: 'Metabolism', price: 149, tagColor: '#1A6B6B', promise: 'Steady energy, healthy weight', form: 'Capsule', customers: '6,200+', image: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=400&q=80' },
+    { id: 11, name: 'Testosterone Cypionate', tag: 'For Men', tagColor: '#1A3A6B', promise: 'Hormone protocol for men', form: 'Injectable', image: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&q=80' },
+    { id: 12, name: 'Estradiol + Progesterone', tag: 'For Women', tagColor: '#6B1A6B', promise: 'Hormone protocol for women', form: 'Cream', image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&q=80' },
+    { id: 13, name: 'Thyroid T3/T4', tag: 'Metabolism', tagColor: '#1A6B6B', promise: 'Thyroid support protocol', form: 'Capsule', image: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=400&q=80' },
   ],
   mens: [
-    { id: 15, name: 'Sildenafil (ED)', tag: 'ED Treatment', price: 89, tagColor: '#1A3A6B', promise: 'Confidence when it counts', form: 'Tablet', customers: '14,600+', image: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&q=80' },
-    { id: 17, name: 'Finasteride + Minoxidil', tag: 'Hair Rx', price: 49, tagColor: '#1A6B3A', promise: 'Stop hair loss before it stops you', form: 'Topical', customers: '18,400+', image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=80' },
-    { id: 18, name: 'T + Sema Stack', tag: 'Power Stack', price: 449, tagColor: '#1A1A6B', promise: 'Lose fat. Build muscle.', form: 'Injectable', customers: '3,600+', image: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400&q=80' },
+    { id: 15, name: 'Sildenafil (ED)', tag: 'ED Treatment', tagColor: '#1A3A6B', promise: 'Prescription ED treatment', form: 'Tablet', image: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&q=80' },
+    { id: 17, name: 'Finasteride + Minoxidil', tag: 'Hair Rx', tagColor: '#1A6B3A', promise: 'Hair-loss protocol', form: 'Topical', image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=80' },
+    { id: 18, name: 'T + Sema Stack', tag: 'Power Stack', tagColor: '#1A1A6B', promise: 'Combined protocol', form: 'Injectable', image: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400&q=80' },
   ],
   womens: [
-    { id: 19, name: 'Semaglutide for Women', tag: 'Most Popular', price: 299, tagColor: '#6B1A4A', promise: 'Designed for her', form: 'Injectable', customers: '9,800+', image: 'https://images.unsplash.com/photo-1549476464-37392f717541?w=400&q=80' },
-    { id: 20, name: 'Estriol Vaginal Cream', tag: 'Feminine Health', price: 99, tagColor: '#8B1A6B', promise: 'Restore comfort & confidence', form: 'Cream', customers: '5,200+', image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&q=80' },
-    { id: 22, name: 'Spironolactone', tag: 'Skin + Hair', price: 59, tagColor: '#8B1A3A', promise: 'Clear skin. Fuller hair.', form: 'Tablet', customers: '7,100+', image: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=400&q=80' },
+    { id: 19, name: 'Semaglutide for Women', tag: 'Most Popular', tagColor: '#6B1A4A', promise: 'Weight-management protocol', form: 'Injectable', image: 'https://images.unsplash.com/photo-1549476464-37392f717541?w=400&q=80' },
+    { id: 20, name: 'Estriol Vaginal Cream', tag: 'Feminine Health', tagColor: '#8B1A6B', promise: 'Feminine-health protocol', form: 'Cream', image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&q=80' },
+    { id: 22, name: 'Spironolactone', tag: 'Skin + Hair', tagColor: '#8B1A3A', promise: 'Skin and hair protocol', form: 'Tablet', image: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=400&q=80' },
   ],
 };
 
@@ -62,7 +62,7 @@ function MiniProductCard({ product, categoryHref }) {
           <h4 className="font-semibold text-[#1A2A1A] text-sm mt-2 mb-1">{product.name}</h4>
           <p className="text-xs text-[#5A6B5A] mb-3">{product.promise}</p>
           <div className="flex items-center justify-between">
-            <span className="text-sm font-bold text-[#1A2A1A]">from ${product.price}<span className="text-xs text-gray-400 font-normal">/mo</span></span>
+            <span className="text-xs font-semibold text-[#4A6741]">Pricing after intake</span>
             <ChevronRight className="w-4 h-4 text-[#4A6741]" />
           </div>
         </div>

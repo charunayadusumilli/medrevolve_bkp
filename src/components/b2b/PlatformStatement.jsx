@@ -13,8 +13,8 @@ export default function PlatformStatement() {
         </p>
         <p className="mt-3 max-w-4xl font-display text-[22px] leading-snug tracking-tight text-site-moss sm:text-[28px]">
           MedRevolve is a white-label telehealth platform. Operator brands run on our infrastructure: a
-          branded patient storefront and portal, a licensed provider network, 503A pharmacy fulfillment,
-          intake and EMR workflows, healthcare-ready payments, and compliance monitoring.
+          branded patient storefront and portal, provider onboarding through credentialing, pharmacy
+          onboarding, intake and EMR workflows, healthcare-ready payments, and compliance monitoring.
         </p>
       </div>
     </section>

@@ -50,7 +50,7 @@ const initialState = {
   signing_officer_name: '', signing_officer_title: '', signing_officer_email: '', signing_officer_phone: '',
   signing_officer_dob: '', signing_officer_ssn_last4: '', signing_officer_home_address: '',
   personal_guarantee_accepted: false,
-  selected_services: ['platform'], service_term_months: 12, monthly_fee: 2999, start_date: '',
+  selected_services: ['platform'], service_term_months: 12, monthly_fee: 0, start_date: '',
   handles_phi: true, phi_services_description: '',
 };
 

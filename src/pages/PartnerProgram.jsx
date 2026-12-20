@@ -41,7 +41,7 @@ const lifecycle = [
   { step: 1, title: 'You Attract the Client', desc: 'Share your branded link or use in-store kiosk.' },
   { step: 2, title: 'Client Fills Intake Form', desc: 'Simple 5-minute medical questionnaire.' },
   { step: 3, title: 'Physician Reviews & Payment', desc: 'Our licensed doctors handle everything. Payment processed.' },
-  { step: 4, title: 'Prescription Sent to Pharmacy', desc: 'Routed to our partner compounding pharmacy network.' },
+  { step: 4, title: 'Prescription Sent to Pharmacy', desc: 'Routed to a partner compounding pharmacy once that arrangement is in place.' },
   { step: 5, title: 'Medication Mailed to Patient', desc: 'Delivered to their door in 2–5 business days.' },
 ];
 
@@ -110,7 +110,7 @@ const compliancePoints = [
   'SOC 2 Type II compliant infrastructure (via Zoho)',
   'PCI DSS compliant payment processing via licensed high-risk healthcare merchant accounts',
   'GDPR & CCPA data privacy compliance',
-  'State-licensed 503A compounding pharmacy partners',
+  'Compounding pharmacy partners onboarded through credentialing',
   'ISO 27001-aligned security practices',
 ];
 

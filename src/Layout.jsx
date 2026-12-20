@@ -287,7 +287,7 @@ export default function Layout({ children }) {
               </div>
               <p className="text-sm text-white/40 leading-relaxed">
                 {isApp
-                  ? 'Physician-supervised telehealth for weight loss, hormones and longevity. Delivered by licensed US providers and state-licensed 503A pharmacies.'
+                  ? 'Physician-supervised telehealth for weight loss, hormones and longevity. Delivered by independently licensed US providers and pharmacies onboarded through credentialing, subject to state licensing and approvals.'
                   : 'Full-service B2B telehealth infrastructure. Website setup, provider integration, pharmacy network, compliance, and payments — all under your brand.'}
               </p>
             </div>
@@ -338,7 +338,7 @@ export default function Layout({ children }) {
             <p className="text-xs text-white/20">© {new Date().getFullYear()} MedRevolve Corporation. All rights reserved. US residents only.</p>
             <p className="text-xs text-white/15 max-w-3xl leading-relaxed">
               {isApp
-                ? 'MedRevolve connects patients with independently licensed US providers and state-licensed 503A pharmacies. Compounded medications are not FDA-approved and are prepared by a 503A pharmacy under a patient-specific prescription.'
+                ? 'MedRevolve connects patients with independently licensed US providers and pharmacies onboarded through credentialing. Compounded medications are not FDA-approved and are prepared by a licensed pharmacy under a patient-specific prescription.'
                 : 'MedRevolve is a B2B infrastructure and services company. We build and operate white-label telehealth platforms for licensed business operators. All clinical services on operator platforms are delivered by independently licensed providers and state-licensed pharmacies.'}
             </p>
           </div>

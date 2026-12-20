@@ -16,7 +16,7 @@ const coreJourney = [
     label: 'Consultation',
     title: 'Meet a Licensed Provider',
     desc: 'Book a same-day or next-day telehealth consultation. Your provider reviews your history, goals, and labs — then builds your protocol.',
-    detail: 'Board-certified physicians and NPs. HIPAA-compliant video. 20–30 minutes.',
+    detail: 'Providers onboarded through credentialing, subject to state licensing. HIPAA-compliant video. 20–30 minutes.',
     href: 'Consultations',
     cta: 'Book Now',
     accent: '#4A6741',

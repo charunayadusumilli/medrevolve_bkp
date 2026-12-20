@@ -67,7 +67,7 @@ const MODULES = [
     light: '#FAEEE8',
     title: 'Pharmacy Network',
     subtitle: 'Compounding pharmacies onboarded through credentialing',
-    desc: 'Your platform routes prescriptions automatically to our network of licensed, NABP-verified compounding pharmacies — fully tracked and audit-ready.',
+    desc: 'Your platform routes prescriptions to compounding pharmacies onboarded through credentialing — fully tracked and audit-ready.',
     features: [
       'Pharmacy partners onboarded through credentialing',
       'Automated prescription routing',
