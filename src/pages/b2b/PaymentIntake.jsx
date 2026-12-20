@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
-import { captureAttribution, getAttribution, trackEvent } from '@/lib/tracking';
+import { captureAttribution, getAttribution, trackEvent, withTracking } from '@/lib/tracking';
 import { applyStoreSeo } from '@/lib/storefront/seo';
 import { B2B_CONTACT } from '@/lib/partner/offerings';
 
 const input =
-  'w-full rounded-lg border border-site-line bg-site-surface px-3.5 py-2.5 text-[14px] text-site-moss outline-none focus:border-site-moss';
+  'w-full rounded-lg border border-site-line bg-site-surface px-3.5 py-2.5 text-[16px] sm:text-[14px] text-site-moss outline-none focus:border-site-moss';
 
 const SECTIONS = [
   {
@@ -72,7 +72,7 @@ const DOCS = [
 
 export default function PaymentIntake() {
   const [form, setForm] = useState({});
-  const [needs, setNeeds] = useState([]);
+  const [needDecisions, setNeedDecisions] = useState({});
   const [consent, setConsent] = useState({ contact: false, share: false });
   const [state, setState] = useState('idle');
   const [error, setError] = useState('');
@@ -88,16 +88,16 @@ export default function PaymentIntake() {
   }, []);
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
-  const toggle = (n) => setNeeds((l) => (l.includes(n) ? l.filter((x) => x !== n) : [...l, n]));
+  const needs = NEEDS.filter((n) => needDecisions[n] === 'selected'); const needsSkipped = NEEDS.filter((n) => needDecisions[n] === 'skipped');
 
   async function submit(e) {
     e.preventDefault();
     setError('');
-    setState('busy');
+    if (NEEDS.some((n) => !needDecisions[n])) { setError('Please add or skip each payment/banking need individually.'); return; } if (!form.heard_from || !form.why_now || !form.preferred_channel || !form.payer_model) { setError('Please complete source, why, preferred channel and payer model.'); return; } setState('busy');
     try {
       const res = await base44.functions.invoke('b2bPaymentIntake', {
         ...form,
-        services_needed: needs,
+        services_needed: needs, services_skipped: needsSkipped,
         consent_contact: consent.contact,
         consent_share: consent.share,
         attribution: getAttribution(),
