@@ -58,7 +58,7 @@ const ENTITIES = {
   MerchantOrder: { label: 'Merchant order', why: 'New merchant order', service: [], source: ['source'] },
   B2BOrder: { label: 'B2B order', why: 'New B2B order', service: [], source: ['source'] },
   PaymentRecord: { label: 'Payment', why: 'Payment received', service: ['service_name', 'rail'], source: ['source'] },
-  PaymentIntake: { label: 'Payment intake', why: 'New payment intake', service: ['service', 'type'], source: ['source'] },
+  PaymentIntake: { label: 'Payment intake', why: 'New payment intake', service: ['services_needed', 'service', 'type'], source: ['heard_from', 'source'] },
   Prescription: { label: 'Prescription', why: 'Prescription created', service: [], source: [] },
 };
 
