@@ -124,7 +124,7 @@ Deno.serve(async (req) => {
       Thank you for ${sourceLabel}. I'm personally following up to make sure we connect and explore how MedRevolve can support your goals.
     </p>
     <p style="font-size:14px;color:#374151;line-height:1.7;margin:0 0 24px;">
-      We specialize in helping wellness businesses and clinics launch <strong>white-label telehealth platforms</strong>, GLP-1 programs, and compliant clinical infrastructure — often in as little as 7 days.
+      We specialize in helping wellness businesses and clinics launch <strong>white-label telehealth platforms</strong>, GLP-1 programs, and compliant clinical infrastructure — through a scoped launch sequence, subject to signed agreements, licensing and confirmed state coverage.
     </p>
     <div style="background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:12px;padding:20px 24px;margin-bottom:24px;">
       <p style="font-size:14px;font-weight:700;color:#166534;margin:0 0 8px;">📅 Schedule a Free 30-Min Consultation</p>
