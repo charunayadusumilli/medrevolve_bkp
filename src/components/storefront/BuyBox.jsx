@@ -18,7 +18,8 @@ import { useToast } from '@/components/ui/use-toast';
 export default function BuyBox({ product }) {
   const navigate = useNavigate();
   const rx = isPrescription(product);
-  const hidePrice = rx || product.category === 'labs';
+  const intakeOnly = rx || product.category === 'labs';
+  const hidePrice = intakeOnly;
   const research = isResearch(product);
   const limit = product.quantity_limit || 6;
   const cadences = product.subscription_cadences?.length ? product.subscription_cadences : [30, 60, 90];
@@ -215,7 +216,7 @@ export default function BuyBox({ product }) {
         </p>
       )}
 
-      {rx ? (
+      {intakeOnly ? (
         <>
           <Link
             to={`/intake/${product.category || 'care'}`}
