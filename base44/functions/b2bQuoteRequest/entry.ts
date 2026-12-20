@@ -118,15 +118,7 @@ Deno.serve(async (req) => {
     }
     if (!lead) { lead = await base44.asServiceRole.entities.B2BLead.create(fields); createdLead = true; }
 
-    try {
-      if (createdLead) await base44.asServiceRole.integrations.Core.SendEmail({
-        to: 'rned@medrevolve.com',
-        subject: `New quote request: ${service || 'general'}`,
-        body: `<p>${escapeHtml(business_name)} / ${escapeHtml(contact_name)}</p><p>${escapeHtml(email)}</p><p>Lead id: ${lead.id}</p><p>${escapeHtml(clean(body.quote_summary, 3000))}</p><p>Source: ${escapeHtml(clean(body.heard_from,60))} | Why: ${escapeHtml(clean(body.why_now,60))} | Channel: ${escapeHtml(clean(body.preferred_channel,60))} | Model: ${escapeHtml(clean(body.business_model,60))}</p>`,
-      });
-    } catch (mailError) {
-      console.error('Quote alert email failed:', mailError?.message || mailError);
-    }
+    // Admin alert: workflowNotifications (source/why/service, no PHI) on B2BLead create.
 
     return Response.json({ ok: true, lead_id: lead.id });
   } catch (error) {
