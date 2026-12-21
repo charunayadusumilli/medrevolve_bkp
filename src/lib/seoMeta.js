@@ -22,6 +22,7 @@ const META_MAP = {
   '/quote': { title: 'Get a setup quote | ' + ORG, description: 'Tell us about your clinic or brand and get a written setup quote. No capability is promised before it is scoped and signed.' },
   '/partners': { title: 'Partner with MedRevolve Corporation | ' + ORG, description: 'Clinics, pharmacies, providers and creators: how partnering works and how to apply.' },
   '/audit': { title: 'Readiness audit | ' + ORG, description: 'A readiness review of claims, privacy, prescribing and advertising. It does not guarantee approval by any processor, pharmacy or regulator.' },
+  '/free-audit': { title: 'Free clinic audit - $999 value, $0 until January 1, 2027 | ' + ORG, description: 'Free clinic audit intake for operators: entity and LLC formation status, payments and customers, services to include or skip. $999 value, $0 until January 1, 2027. Call 833-MED-REV5.' },
   '/marketing': { title: 'Marketing services for telehealth brands | ' + ORG, description: 'Campaign and content support within prescription advertising rules, with claim limits checked before anything runs.' },
   '/media-kit': { title: 'Media kit | ' + ORG, description: 'Brand assets and facts about MedRevolve Corporation for partners and press.' },
   '/faq': { title: 'Operator questions, answered | ' + ORG, description: 'For clinic and operator brands: scope, timing, licensing, pharmacy, payments and compliance readiness, confirmed in writing before launch.' },
