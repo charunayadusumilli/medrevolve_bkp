@@ -7,8 +7,10 @@ import { Leaf, Lock } from 'lucide-react';
 /**
  * Wraps any portal page — shows a branded login gate if not authenticated.
  * Pass `requiredRole` (e.g. "admin") to also enforce role-based access.
+ * `allowedEmails` additionally admits those exact signed-in accounts even
+ * if their role field has not caught up (used for the super admin).
  */
-export default function RequireAuth({ children, portalName = 'Portal', requiredRole = null }) {
+export default function RequireAuth({ children, portalName = 'Portal', requiredRole = null, allowedEmails = [] }) {
   const { data: user, isLoading } = useQuery({
     queryKey: ['currentUser'],
     queryFn: async () => {
@@ -71,7 +73,10 @@ export default function RequireAuth({ children, portalName = 'Portal', requiredR
     );
   }
 
-  if (requiredRole && user.role !== requiredRole) {
+  const emailAllowed = allowedEmails.some(
+    (e) => String(e).trim().toLowerCase() === String(user.email || '').trim().toLowerCase()
+  );
+  if (requiredRole && user.role !== requiredRole && !emailAllowed) {
     return (
       <div className="min-h-screen bg-[#FDFBF7] flex items-center justify-center px-6">
         <div className="bg-white rounded-3xl shadow-xl p-10 max-w-md w-full text-center">
@@ -79,8 +84,12 @@ export default function RequireAuth({ children, portalName = 'Portal', requiredR
             <Lock className="w-8 h-8 text-red-500" />
           </div>
           <h2 className="text-2xl font-bold text-[#2D3A2D] mb-2">Access Restricted</h2>
-          <p className="text-[#5A6B5A] mb-6">
+          <p className="text-[#5A6B5A] mb-2">
             You don't have permission to view this area. Please contact your administrator.
+          </p>
+          <p className="text-[#5A6B5A] text-sm mb-6">
+            Signed in as {user.email} (role: {user.role || 'user'}). If this is not the
+            account you expected, log out and sign in with the right one.
           </p>
           <Button
             variant="outline"
