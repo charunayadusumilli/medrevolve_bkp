@@ -170,20 +170,37 @@ async function handleCheckoutComplete(base44, session) {
         const paymentId = session.metadata?.payment_id;
         const invoiceNumber = session.metadata?.invoice_number;
 
-        // B2B launch offer (medrevolveb2b.com /launch): mark the lead paid, alert the team.
+        // B2B launch offer and B2B service payments (medrevolveb2b.com):
+        // mark the lead paid, confirm to the buyer, alert the team.
         if (session.metadata?.type === 'b2b_launch' || session.metadata?.type === 'b2b_service') {
+            // checkout.session.completed can still be unpaid on async payment
+            // methods: only a confirmed payment moves the lead to paid.
+            if (session.payment_status !== 'paid') {
+                console.log('B2B session not paid yet:', session.id, session.payment_status);
+                return;
+            }
             const leadId = session.metadata?.lead_id || session.client_reference_id;
+            const isBundle = session.metadata?.type === 'b2b_launch';
+            const serviceLabel = (session.metadata?.services || session.metadata?.source_service || '')
+                .split(',')
+                .map((s) => s.trim().replace(/-/g, ' '))
+                .filter(Boolean)
+                .join(', ');
             if (leadId) {
                 await base44.asServiceRole.entities.B2BLead.update(leadId, {
                     status: 'paid',
-                    paid_at: new Date().toISOString()
+                    paid_at: new Date().toISOString(),
+                    stripe_session_id: session.id,
+                    amount_usd: Number(session.amount_total || 0) / 100
                 });
             }
             if (customerEmail) {
                 await base44.asServiceRole.integrations.Core.SendEmail({
                     to: customerEmail,
-                    subject: 'MedRevolve launch confirmed - next steps',
-                    body: `<h2>Thank you. Your platform launch is confirmed.</h2><p>Amount paid: $${(session.amount_total / 100).toFixed(2)}</p><p>Our onboarding team will email you within one business day to schedule your kickoff call. Ongoing support is quoted separately based on the support volume you need.</p>`
+                    subject: isBundle ? 'MedRevolve launch confirmed - next steps' : 'MedRevolve payment received - next steps',
+                    body: isBundle
+                        ? `<h2>Thank you. Your platform launch is confirmed.</h2><p>Amount paid: $${(session.amount_total / 100).toFixed(2)}</p><p>Our onboarding team will email you within one business day to schedule your kickoff call. Ongoing support is quoted separately based on the support volume you need.</p>`
+                        : `<h2>Thank you. Your payment is confirmed.</h2><p>Amount paid: $${(session.amount_total / 100).toFixed(2)}</p>${serviceLabel ? `<p>Services: ${serviceLabel}</p>` : ''}<p>We will email you within one business day with the next steps for the services you selected. Ad spend, third-party and state fees, and ongoing terms are separate from this setup payment.</p>`
                 });
             }
             // Admin alert: B2BLead paid update -> workflowNotifications (no PHI).

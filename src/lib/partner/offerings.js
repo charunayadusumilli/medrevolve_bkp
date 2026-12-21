@@ -4,7 +4,7 @@
 // button starts /quote, and payment is only ever offered after a completed
 // intake and a written quote. There are no hosted checkout URLs in this file.
 //
-// The twelve individual services below are the only priced offerings. Anything
+// The thirteen individual services below are the only priced offerings. Anything
 // else is quoted after intake and carries no price. The $4,999 whole-platform
 // package is optional: never the default, never pre-selected, never required.
 
@@ -246,6 +246,19 @@ export const PLATFORM_SERVICES = [
       'Written reference material',
     ]
   ),
+  svc(
+    'ruo-safeguard-audit',
+    'RUO Safeguard Audit',
+    '$500',
+    'About $500, one time',
+    'A one-time audit service. Scope is confirmed in writing after intake.',
+    'An audit service covering research-use-only handling. What is reviewed and what is delivered is confirmed in writing after intake, before any work begins.',
+    [
+      'Audit service, scoped after intake',
+      'Written findings',
+      'Confirmed in writing before work begins',
+    ]
+  ),
 ];
 
 /** Optional, never required, never pre-selected. */
@@ -353,7 +366,7 @@ const groupFor = (service) => {
   return 'Platform services';
 };
 
-/** The twelve priced services, then the optional package, then quote-only work. */
+/** The thirteen priced services, then the optional package, then quote-only work. */
 export const SERVICE_CATALOG = [
   ...PARTNER_SERVICES,
   ...PLATFORM_SERVICES,
@@ -382,6 +395,7 @@ export const SERVICE_OPTIONS = [
   'Contact center',
   'Labs',
   'Training',
+  'RUO Safeguard Audit',
   'Whole-platform package (optional)',
 ];
 
@@ -441,5 +455,6 @@ export const SERVICE_PRICING_USD = {
   'contact-center': { setup: 699, monthly: 0 },
   labs: { setup: 699, monthly: 0 },
   training: { setup: 499, monthly: 0 },
+  'ruo-safeguard-audit': { setup: 500, monthly: 0 },
   'full-platform-bundle': { setup: 4999, monthly: 0 },
 };

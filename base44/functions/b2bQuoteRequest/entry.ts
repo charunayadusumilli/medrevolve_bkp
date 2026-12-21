@@ -40,11 +40,11 @@ function sourceFields(attr) {
 }
 
 
-// Must match the twelve priced services in src/lib/partner/offerings.js
+// Must match the thirteen priced services in src/lib/partner/offerings.js
 // (SERVICE_CATALOG minus quoteOnly) plus the optional bundle. Quote-only
 // services are never presented for Include/Skip in B2BJourney, so requiring
 // them here made every journey save fail with 400.
-const CATALOG = ['llc-formation','website','provider-setup','pharmacy-integration','payment-integration','legitscript-buildout','compliance','marketing-engine','portal-crm','contact-center','labs','training','full-platform-bundle'];
+const CATALOG = ['llc-formation','website','provider-setup','pharmacy-integration','payment-integration','legitscript-buildout','compliance','marketing-engine','portal-crm','contact-center','labs','training','ruo-safeguard-audit','full-platform-bundle'];
 const CHANNELS_LIST = ['meta','google','tiktok','threads','x','email','sms','seo','creative'];
 const slugList = (v, allowed) => Array.isArray(v) ? [...new Set(v.map((s) => clean(s, 60)).filter((s) => allowed.includes(s) || /^[a-z0-9-]+$/.test(s)))] .slice(0, 40) : [];
 const num = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 1000000 ? v : undefined;

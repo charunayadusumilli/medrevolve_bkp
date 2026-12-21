@@ -36,7 +36,7 @@ export const SOCIAL_GRAPHICS = [
     id: '07-telehealth-plan', type: 'Launch / offer', link: '/#pricing', linkLabel: 'Get your setup quote',
     title: 'Every service, priced individually',
     alt: 'The platform services listed with their approved prices, and the optional whole-platform package.',
-    caption: 'No vague promises. Twelve platform services are priced individually from $499, or take the whole-platform package as an optional extra at $4,999 one-time. Intake first, no card required: medrevolve.com.',
+    caption: 'No vague promises. Thirteen platform services are priced individually from $499, or take the whole-platform package as an optional extra at $4,999 one-time. Intake first, no card required: medrevolve.com.',
   },
   {
     id: '08-launch-checklist', type: 'Lead-gen', link: '/#checklist', linkLabel: 'Get the checklist',

@@ -6,7 +6,7 @@ function pick(slugs) {
   return slugs.map((slug) => ALL.find((service) => service.slug === slug)).filter(Boolean);
 }
 
-/** /services renders the twelve priced services, the optional package, then quote-only work. */
+/** /services renders the thirteen priced services, the optional package, then quote-only work. */
 export const SERVICES_PAGE_GROUPS = [
   {
     label: 'Platform services',

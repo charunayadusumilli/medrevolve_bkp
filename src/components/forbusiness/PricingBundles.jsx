@@ -29,13 +29,13 @@ export default function PricingBundles() {
         <div className="text-center mb-14">
           <p className="text-xs font-bold uppercase tracking-widest text-[#A66B3C] mb-3">Pricing</p>
           <h2 className="text-4xl md:text-5xl font-light text-[#2D3A2D] mb-4">
-            Twelve services, priced individually. <span className="font-semibold">The whole platform is optional.</span>
+            Thirteen services, priced individually. <span className="font-semibold">The whole platform is optional.</span>
           </h2>
           <p className="text-[#5A6B5A] text-lg max-w-2xl mx-auto">
             Take one service or several, from $499 each. The whole-platform package below is optional and never required. Intake comes first and no card is required to get a quote.
           </p>
           <a href="/pricing" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#A66B3C] underline underline-offset-4 hover:text-[#945E33]">
-            See all twelve services and prices <ArrowRight className="w-4 h-4" />
+            See all thirteen services and prices <ArrowRight className="w-4 h-4" />
           </a>
         </div>
 

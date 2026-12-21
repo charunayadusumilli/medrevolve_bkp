@@ -9,7 +9,7 @@ const SERVICES = [...PARTNER_SERVICES, ...PLATFORM_SERVICES];
 export default function Pricing() {
   useEffect(() => {
     applyStoreSeo({
-      title: 'Pricing — twelve services, intake first | MedRevolve',
+      title: 'Pricing — thirteen services, intake first | MedRevolve',
       description:
         'Every MedRevolve B2B service priced individually, from $499. Intake first, no card required. The whole-platform package is optional at $4,999.',
       path: '/pricing',
@@ -22,7 +22,7 @@ export default function Pricing() {
         <div aria-hidden="true" className="lane-breathe pointer-events-none absolute -right-32 top-10 h-[420px] w-[420px] rounded-full bg-[#cbd6bd]/60 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-6 py-24 sm:px-10 lg:px-16 lg:py-32">
           <p className="flex items-center gap-4 text-[10px] font-medium uppercase tracking-[0.34em] text-[#22302a]/55"><span className="h-px w-12 bg-[#22302a]/35" />B2B pricing</p>
-          <h1 className="mt-8 max-w-4xl font-display text-[52px] font-light leading-[0.98] tracking-[-0.02em] sm:text-[80px]">Twelve services.<br /><em className="font-light italic text-[#5c7355]">Priced plainly.</em></h1>
+          <h1 className="mt-8 max-w-4xl font-display text-[52px] font-light leading-[0.98] tracking-[-0.02em] sm:text-[80px]">Thirteen services.<br /><em className="font-light italic text-[#5c7355]">Priced plainly.</em></h1>
           <p className="mt-8 max-w-2xl text-[16px] font-light leading-relaxed text-[#22302a]/70">Each service below is a real price, from $499. Take one, or take several. Intake comes first and no card is required to get your quote; payment is only offered after your intake is complete.</p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link to="/quote" className="inline-flex min-h-[56px] items-center gap-3 rounded-full bg-[#22302a] px-7 text-[15px] font-semibold text-[#f3efe4] shadow-xl transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-site-rust">Start with intake <ArrowRight className="h-5 w-5" aria-hidden="true" /></Link>
@@ -34,7 +34,7 @@ export default function Pricing() {
       </section>
 
       <section className="mx-auto max-w-7xl px-6 pb-20 sm:px-10 lg:px-16">
-        <h2 className="font-display text-[36px] font-light tracking-tight sm:text-[48px]">The twelve services</h2>
+        <h2 className="font-display text-[36px] font-light tracking-tight sm:text-[48px]">The thirteen services</h2>
         <ul className="mt-10 grid gap-0 sm:grid-cols-2">
           {SERVICES.map((service, i) => (
             <li key={service.slug} className="flex items-baseline justify-between gap-6 border-t border-[#22302a]/15 px-2 py-6 last:border-b sm:[&:nth-last-child(2)]:border-b">
@@ -53,7 +53,7 @@ export default function Pricing() {
         <div className="rounded-[24px] border border-[#22302a]/15 bg-[#f3efe4] p-8 sm:p-12">
           <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#22302a]/50">Optional</p>
           <h2 className="mt-5 max-w-2xl font-display text-[34px] font-light leading-tight tracking-tight sm:text-[44px]">The whole-platform package, if you would rather not buy service by service.</h2>
-          <p className="mt-4 max-w-2xl text-[15px] font-light leading-relaxed text-[#22302a]/70">One engagement across every platform service for a single optional {BUNDLE_SERVICE.price}. It is never the default and never required: the twelve services above can be bought individually, and the package is only offered after intake if it suits you.</p>
+          <p className="mt-4 max-w-2xl text-[15px] font-light leading-relaxed text-[#22302a]/70">One engagement across every platform service for a single optional {BUNDLE_SERVICE.price}. It is never the default and never required: the thirteen services above can be bought individually, and the package is only offered after intake if it suits you.</p>
           <ul className="mt-8 grid gap-0 sm:grid-cols-2">
             {BUNDLE_SERVICE.included.map((item, i) => (
               <li key={item} className="flex items-baseline gap-4 border-t border-[#22302a]/15 px-2 py-5 last:border-b sm:[&:nth-last-child(2)]:border-b">

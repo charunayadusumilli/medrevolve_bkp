@@ -64,8 +64,6 @@ export default function B2BJourney({ defaultService = '', heading }) {
   const [packageChoice, setPackageChoice] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [me, setMe] = useState(null);
-  const [authReady, setAuthReady] = useState(false);
   const [form, setForm] = useState({
     business_name: '', contact_name: '', email: '', phone: '', website: '', stage: '',
     business_model: '', heard_from: '', why_now: '', preferred_channel: '', notes: '',
@@ -78,7 +76,7 @@ export default function B2BJourney({ defaultService = '', heading }) {
   const originSupport = SUPPORT_SERVICES.find((s) => s.slug === originSlug);
   const origin = originCatalog || (originSupport ? { ...originSupport, price: 'Quoted after intake', ballpark: 'Quoted after intake', included: [originSupport.includes] } : null);
   const isMarketingOrigin = MARKETING_SLUGS.includes(originSlug) || SUPPORT_MARKETING_SLUGS.includes(originSlug);
-  // Only the twelve priced services can be added one by one. Quote-only work and
+  // Only the thirteen priced services can be added one by one. Quote-only work and
   // the optional package are never pre-included and never part of the total.
   const otherServices = useMemo(
     () => SERVICE_CATALOG.filter((s) => !s.quoteOnly && s.slug !== 'full-platform-bundle' && s.slug !== originSlug),
@@ -140,16 +138,6 @@ export default function B2BJourney({ defaultService = '', heading }) {
   }, [form, originSlug, originDecision, decisions, channelDecisions, channelsDone, leadId, packageChoice, step]);
 
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); }, [step]);
-
-  useEffect(() => {
-    if (step !== 'next') return;
-    (async () => {
-      try {
-        if (await base44.auth.isAuthenticated()) setMe(await base44.auth.me());
-      } catch { setMe(null); }
-      setAuthReady(true);
-    })();
-  }, [step]);
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }));
   const nameFor = (slug) => SERVICE_CATALOG.find((s) => s.slug === slug)?.name || SUPPORT_SERVICES.find((s) => s.slug === slug)?.name || slug;
@@ -382,31 +370,24 @@ export default function B2BJourney({ defaultService = '', heading }) {
             <div className="border border-site-line bg-site-surface p-5">
               <h3 className="text-[18px] font-semibold text-site-moss">My selected individual services</h3>
               <p className="mt-1 text-[13px] text-site-greige">Setup {money(setupTotal)}{monthlyTotal ? ` + ${money(monthlyTotal)}/month service fees` : ''}. Ad spend {money(adSpendTotal)} is separate and is not charged here. Payment is optional: confirm for a written quote, pay the selected setup fees securely after intake, or pay nothing now.</p>
-              {packageChoice !== 'individual' ? <button type="button" disabled={busy || !selectedSlugs.length} className={`${secondaryBtn} mt-4`} onClick={() => choosePackage('individual')}>Confirm my selected services for a written quote</button> : (
-                <div className="mt-4 space-y-3">
-                  {selectedSlugs.map((slug) => (
-                    <div key={slug} className="border-t border-site-line pt-3">
-                      <p className="text-[14px] font-semibold text-site-moss">{nameFor(slug)} — {SERVICE_CATALOG.find((s) => s.slug === slug)?.price || 'Quoted after intake'}</p>
-                      <p className="mt-1 text-[13px] text-site-greige">Included in your saved quote at the catalog price above.</p>
-                    </div>
-                  ))}
-                  {marketingSelected && <p className="text-[13px] text-site-greige">Selected channels: {selectedChannels.map((c) => c.name).join(', ') || 'none'}. Their {money(adSpendTotal)} ad-spend budget is separate from the service fees above.</p>}
-                  {setupTotal > 0 && (!authReady ? <p className="mt-3 text-[13px] text-site-greige">Checking your account…</p> : !me ? <>
-                    <button type="button" className={`${primaryBtn} mt-3`} onClick={() => base44.auth.redirectToLogin(window.location.href)}>Create account or sign in to pay {money(setupTotal)}</button>
-                    <p className="mt-2 text-[12px] text-site-greige">Intake and your saved quote stay here when you return. Account is needed only for this payment.</p></> : <>
-                    <p className="mt-3 text-[12px] text-site-greige">Signed in as {me.email}</p>
-                    <button type="button" disabled={busy} className={`${primaryBtn} mt-3`} onClick={payIndividual}>{busy && <Loader2 className="h-4 w-4 animate-spin" />} Pay {money(setupTotal)} securely</button></>)}
-                  <p className="text-[11px] leading-relaxed text-site-greige">{STRIPE_DISCLOSURE} By paying you agree to our <Link to="/Terms" className="underline">Terms</Link>, <Link to="/RefundPolicy" className="underline">Refund Policy</Link> and <Link to="/Privacy" className="underline">Privacy Policy</Link>.</p>
-                </div>)}
+              <div className="mt-4 space-y-3">
+                {selectedSlugs.map((slug) => (
+                  <div key={slug} className="border-t border-site-line pt-3">
+                    <p className="text-[14px] font-semibold text-site-moss">{nameFor(slug)} — {SERVICE_CATALOG.find((s) => s.slug === slug)?.price || 'Quoted after intake'}</p>
+                    <p className="mt-1 text-[13px] text-site-greige">Included in your saved quote at the catalog price above.</p>
+                  </div>
+                ))}
+                {marketingSelected && <p className="text-[13px] text-site-greige">Selected channels: {selectedChannels.map((c) => c.name).join(', ') || 'none'}. Their {money(adSpendTotal)} ad-spend budget is separate from the service fees above.</p>}
+                {setupTotal > 0 && <button type="button" disabled={busy || !selectedSlugs.length} className={`${primaryBtn} mt-3`} onClick={payIndividual}>{busy && <Loader2 className="h-4 w-4 animate-spin" />} Pay {money(setupTotal)} securely</button>}
+                <p className="text-[12px] text-site-greige">No account needed. Payment uses the email on your saved intake and opens Stripe's secure checkout.</p>
+                <p className="text-[11px] leading-relaxed text-site-greige">{STRIPE_DISCLOSURE} By paying you agree to our <Link to="/Terms" className="underline">Terms</Link>, <Link to="/RefundPolicy" className="underline">Refund Policy</Link> and <Link to="/Privacy" className="underline">Privacy Policy</Link>.</p>
+              </div>
             </div>
             <div className="border border-site-line bg-site-surface p-5">
               <h3 className="text-[18px] font-semibold text-site-moss">Optional whole-platform package — {LAUNCH_OFFER.price} one-time</h3>
               <p className="mt-1 text-[13px] text-site-greige">Optional and never required. Ongoing terms are set out in your proposal and are not charged at this checkout. Ad spend remains separate.</p>
-              {!authReady ? <p className="mt-4 text-[13px] text-site-greige">Checking your account…</p> : !me ? <>
-                <button type="button" className={`${primaryBtn} mt-4`} onClick={() => base44.auth.redirectToLogin(window.location.href)}>Create account or sign in to pay {LAUNCH_OFFER.price}</button>
-                <p className="mt-2 text-[12px] text-site-greige">Intake and your saved package stay here when you return. Account is needed only for this payment.</p></> : <>
-                <p className="mt-3 text-[12px] text-site-greige">Signed in as {me.email}</p>
-                <button type="button" disabled={busy} className={`${primaryBtn} mt-3`} onClick={payBundle}>{busy && <Loader2 className="h-4 w-4 animate-spin" />} Pay {LAUNCH_OFFER.price} securely</button></>}
+              <button type="button" disabled={busy} className={`${primaryBtn} mt-4`} onClick={payBundle}>{busy && <Loader2 className="h-4 w-4 animate-spin" />} Pay {LAUNCH_OFFER.price} securely</button>
+              <p className="mt-2 text-[12px] text-site-greige">No account needed. Payment uses the email on your saved intake and opens Stripe's secure checkout.</p>
               <p className="mt-3 text-[11px] leading-relaxed text-site-greige">{STRIPE_DISCLOSURE} By paying you agree to our <Link to="/Terms" className="underline">Terms</Link>, <Link to="/RefundPolicy" className="underline">Refund Policy</Link> and <Link to="/Privacy" className="underline">Privacy Policy</Link>.</p>
             </div>
             <button type="button" disabled={busy} className={secondaryBtn} onClick={() => choosePackage('quote_only')}>Pay nothing now — send my quote</button>

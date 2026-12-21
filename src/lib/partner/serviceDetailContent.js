@@ -51,6 +51,10 @@ export const SERVICE_DETAILS = {
     audience: 'Teams that need to run the platform and the intake without guessing.',
     timeline: 'Sessions scheduled inside 5 business days of intake.',
   },
+  'ruo-safeguard-audit': {
+    audience: 'Operators who want an audit service covering research-use-only handling.',
+    timeline: 'Scoped and scheduled after intake, confirmed in writing.',
+  },
   'full-platform-bundle': {
     audience: 'Operators launching from zero who want one vendor and one onboarding.',
     timeline: 'Onboarding starts inside a week; first services live in 14 days.',

@@ -18,7 +18,7 @@ import {
 
 const OPERATOR_FAQS = [
   { question: 'What is MedRevolve?', answer: 'A white-label telehealth platform: intake, provider onboarding through credentialing, pharmacy onboarding, EMR, real-time FDA/PCAC compliance monitoring, and payment processing — all under your own brand. You focus on growth and patient care; MedRevolve runs the backend.' },
-  { question: 'What does it cost?', answer: 'Twelve services are priced individually, from $499: LLC formation, website, provider setup, pharmacy integration, payments, LegitScript readiness, compliance, marketing launch, portal, contact center, labs and training. The whole-platform package is optional at $4,999 one-time. Intake comes first and no card is required to get a quote.' },
+  { question: 'What does it cost?', answer: 'Thirteen services are priced individually, from $499: LLC formation, website, provider setup, pharmacy integration, payments, LegitScript readiness, compliance, marketing launch, portal, contact center, labs, training and RUO Safeguard Audit. The whole-platform package is optional at $4,999 one-time. Intake comes first and no card is required to get a quote.' },
   { question: 'How fast can I launch?', answer: 'Days to weeks, not months — physicians, pharmacy, EMR, compliance, and payments are already built and licensed.' },
   { question: 'Do I keep my own brand?', answer: 'Yes — your domain, your logo, your pricing, your patient relationships. MedRevolve is the invisible backend.' },
   { question: 'Which services can I offer?', answer: 'Four service lines on one platform: GLP-1/weight management, peptide therapy, hormone optimization, and NAD+/longevity. Same patient, four revenue streams.' },

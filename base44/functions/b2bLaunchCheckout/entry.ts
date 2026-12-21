@@ -62,14 +62,8 @@ Deno.serve(async (req) => {
     const body = await req.json();
     const base44 = createClientFromRequest(req);
 
-    // Account first: a launch is bought from a real, signed-in business account.
-    const user = await base44.auth.me().catch((e) => (e.status === 401 ? null : Promise.reject(e)));
-    if (!user) {
-      return Response.json(
-        { error: 'Create your account first, then come back to complete your launch.', code: 'ACCOUNT_REQUIRED' },
-        { status: 401 },
-      );
-    }
+    // Guest checkout: intake first, then payment. No account and no sign-in
+    // are required, and the saved lead (lead_id) is reused when it matches.
 
     const business_name = clean(body.business_name, 160);
     const contact_name = clean(body.contact_name, 120);
@@ -101,7 +95,7 @@ Deno.serve(async (req) => {
       website: clean(body.website, 200) || undefined,
       stage,
       services_interested: services,
-      notes: [clean(body.notes, 1800), `Account: ${user.email}`].filter(Boolean).join('\n\n'),
+      notes: clean(body.notes, 1800) || undefined,
       offer: OFFER_CODE,
       amount_usd: AMOUNT_CENTS / 100,
       source_service: clean(body.source_service, 60) || undefined,
@@ -126,7 +120,6 @@ Deno.serve(async (req) => {
       type: 'b2b_launch',
       offer: OFFER_CODE,
       lead_id: lead.id,
-      account_email: user.email,
       business_name: business_name.slice(0, 100),
       utm_source: clean(attr.utm_source, 100),
       utm_medium: clean(attr.utm_medium, 100),
