@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { Loader2, Paperclip, X } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import RuoWebsiteField from '@/components/b2b/RuoWebsiteField';
+import RuoWhatYouGet from '@/components/b2b/RuoWhatYouGet';
 import { normalizeWebsiteUrl, RUO_WEBSITE_ERROR } from '@/lib/partner/website';
 
 const field = 'mt-1.5 w-full min-h-[48px] rounded-lg border border-site-line bg-site-cream px-3.5 py-2.5 text-[16px] sm:text-[14px] text-site-moss outline-none focus:border-site-moss';
@@ -52,6 +53,8 @@ export default function RuoAuditFields({ form, setField, showErrors = false }) {
               : ''
         }
       />
+
+      <RuoWhatYouGet />
 
       <div>
         <label className={label} htmlFor="ruo-marketing">
