@@ -6,6 +6,7 @@ import PortalShell from '@/components/portal/PortalShell';
 import NovaAvatar from '@/components/nova/NovaAvatar';
 import { NOVA_SEGMENTS } from '@/lib/nova/segments';
 import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contactConfig';
+import { isSuperAdmin, resolveVaultRoles } from '@/lib/healthVault';
 
 const PORTALS = [
   { key: 'patient', label: 'Patient portal', to: '/portal/patient', icon: HeartPulse, body: 'Intake status, provider review, approved treatments, appointments and documents.', segment: NOVA_SEGMENTS.patient, roles: ['patient', 'any'] },
@@ -35,10 +36,10 @@ export default function PortalHome() {
         const user = await base44.auth.me();
         let partnerRoles = [];
         try {
-          const apps = await base44.entities.PartnerApplication.filter({ applicant_email: user.email }, { limit: 5 });
-          partnerRoles = (apps.items || []).map((a) => a.partner_role).filter(Boolean);
+          const apps = await base44.entities.PartnerApplication.filter({ applicant_email: user.email }, { limit: 10 });
+          partnerRoles = resolveVaultRoles(user, apps.items || []);
         } catch {
-          partnerRoles = [];
+          partnerRoles = resolveVaultRoles(user, []);
         }
         if (!cancelled) setState({ loading: false, user, partnerRoles });
       } catch {
@@ -51,11 +52,11 @@ export default function PortalHome() {
   }, []);
 
   const { loading, user, partnerRoles } = state;
-  const isAdmin = user?.role === 'admin';
+  // Health Vault roles: each account sees only its configured workspaces;
+  // super admin (cumulative) sees all. Creator is outside the Vault and
+  // keeps its existing role check.
   const available = PORTALS.filter((p) => {
-    if (isAdmin) return true;
-    if (p.key === 'patient') return true;
-    if (p.key === 'admin') return false;
+    if (p.key === 'creator') return isSuperAdmin(user) || user?.role === 'creator';
     return partnerRoles.includes(p.key);
   });
 
@@ -66,7 +67,7 @@ export default function PortalHome() {
       subtitle="Your workspace"
       nav={[
         { label: 'All portals', to: '/portal', end: true },
-        { label: 'Patient portal', to: '/portal/patient' },
+        { label: 'Health Vault', to: '/health-vault' },
         { label: 'Messages', to: '/message' },
         { label: 'Contact', to: '/Contact' },
       ]}
