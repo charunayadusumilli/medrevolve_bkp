@@ -98,13 +98,24 @@ Deno.serve(async (req) => {
       const channelsAccounted = new Set([...channelsSelected, ...channelsSkipped]);
       if (marketingSelected && CHANNELS_LIST.some((c) => !channelsAccounted.has(c))) return Response.json({ error: 'Every marketing channel must be selected or skipped.' }, { status: 400 });
       if (!clean(body.heard_from, 60) || !clean(body.why_now, 60) || !clean(body.preferred_channel, 60) || !clean(body.business_model, 60)) return Response.json({ error: 'Intake must capture source, why, preferred channel and business model.' }, { status: 400 });
-      if (selected.includes('ruo-safeguard-audit') && !websiteUrl(body.website_url)) return Response.json({ error: 'Enter the website URL you want audited for the RUO Safeguard Audit.' }, { status: 400 });
+      if (selected.includes('ruo-safeguard-audit')) {
+        if (!websiteUrl(body.website_url)) return Response.json({ error: 'Enter the website URL you want audited for the RUO Safeguard Audit.' }, { status: 400 });
+        if (!clean(body.ruo_marketing_current, 400)) return Response.json({ error: 'Tell us what marketing you currently use for the RUO Safeguard Audit intake.' }, { status: 400 });
+        if (!clean(body.ruo_payment_processors, 400)) return Response.json({ error: 'List your payment processors and how they are connected for the RUO Safeguard Audit intake.' }, { status: 400 });
+        if (!websiteUrl(body.ruo_pricing_url) && !clean(body.ruo_pricing_file_uri, 500)) return Response.json({ error: 'Attach your product pricing list or paste a link to it for the RUO Safeguard Audit intake.' }, { status: 400 });
+      }
     }
     const fields = {
       business_name, contact_name, email,
       phone: clean(body.phone, 40) || undefined,
       website: clean(body.website, 200) || undefined,
       website_url: websiteUrl(body.website_url) || undefined,
+      ruo_marketing_current: clean(body.ruo_marketing_current, 400) || undefined,
+      ruo_payment_processors: clean(body.ruo_payment_processors, 400) || undefined,
+      ruo_pricing_url: websiteUrl(body.ruo_pricing_url) || undefined,
+      ruo_pricing_file_uri: clean(body.ruo_pricing_file_uri, 500) || undefined,
+      ruo_pricing_file_name: clean(body.ruo_pricing_file_name, 160) || undefined,
+      ruo_other_details: clean(body.ruo_other_details, 2000) || undefined,
       stage: ['idea','entity_formed','live_no_rx','live_scaling'].includes(body.stage) ? body.stage : undefined,
       notes: clean(body.notes, 2000) || undefined,
       offer: clean(body.package_choice, 40) === 'bundle_4999' ? 'launch-2026-12' : 'quote',

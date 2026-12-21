@@ -8,6 +8,7 @@ import LaunchOfferBanner from '@/components/b2b/LaunchOfferBanner';
 import { getService, SERVICE_CATALOG, PRICE_NOTE } from '@/lib/partner/offerings';
 import { applyStoreSeo } from '@/lib/storefront/seo';
 import { RUO_WEBSITE_PROMISE } from '@/lib/partner/website';
+import RuoWhatYouGet from '@/components/b2b/RuoWhatYouGet';
 
 /** One landing page per service, driven by the service catalog. */
 export default function ServiceDetail() {
@@ -68,6 +69,8 @@ export default function ServiceDetail() {
                   </li>
                 ))}
               </ul>
+
+              {service.slug === 'ruo-safeguard-audit' && <RuoWhatYouGet className="mt-6 max-w-xl" />}
 
               {service.caveat && (
                 <p className="mt-6 max-w-xl border-l-2 border-site-line pl-4 text-[12px] leading-relaxed text-site-greige">

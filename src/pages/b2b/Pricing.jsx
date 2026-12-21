@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import { applyStoreSeo } from '@/lib/storefront/seo';
+import RuoWhatYouGet from '@/components/b2b/RuoWhatYouGet';
 import { BUNDLE_SERVICE, PLATFORM_SERVICES, PARTNER_SERVICES, PRICE_NOTE } from '@/lib/partner/offerings';
 
 const SERVICES = [...PARTNER_SERVICES, ...PLATFORM_SERVICES];
@@ -38,6 +39,7 @@ export default function Pricing() {
           <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#9a6b3f]">Featured service</p>
           <h2 className="mt-4 max-w-2xl font-display text-[30px] font-light leading-tight tracking-tight sm:text-[40px]">RUO Safeguard Audit — $499 one-time</h2>
           <p className="mt-3 max-w-2xl text-[15px] font-light leading-relaxed text-[#22302a]/70">Enter your website URL and we will scan and crawl your website as part of your complete RUO Safeguard Audit — $499 one-time. Intake comes first, so no card is required to get your quote.</p>
+          <RuoWhatYouGet className="mt-6 max-w-2xl" />
           <Link
             to="/quote?service=ruo-safeguard-audit"
             className="mt-6 inline-flex min-h-[56px] items-center gap-3 rounded-full bg-[#22302a] px-7 text-[15px] font-semibold text-[#f3efe4] shadow-xl transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-site-rust"

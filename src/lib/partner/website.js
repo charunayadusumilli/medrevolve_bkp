@@ -5,9 +5,12 @@
 // https URL. Rejects anything that is not a real public-looking hostname.
 
 export const RUO_WEBSITE_PROMISE =
-  'Enter your website URL and we will scan and crawl your website as part of your complete RUO Safeguard Audit — $499 one-time.';
+  'After intake and payment we will crawl and verify your website and complete your RUO Safeguard Audit quickly, delivered by email — $499 one-time.';
 
 export const RUO_WEBSITE_ERROR = 'Enter a valid website URL, for example https://yourwebsite.com.';
+
+export const RUO_INCOMPLETE_ERROR =
+  'Complete the RUO audit intake first: website URL, marketing you use, payment processors, and a pricing list (link or file).';
 
 export function normalizeWebsiteUrl(raw) {
   const input = String(raw || '').trim();

@@ -49,9 +49,17 @@ Deno.serve(async (req) => {
     const selected = [...new Set((Array.isArray(lead.services_selected) ? lead.services_selected : []).filter((s) => PRICING[s]))];
     if (!selected.length) return Response.json({ error: 'No priced individual service is selected on the saved quote.' }, { status: 400 });
 
-    // The RUO Safeguard Audit is only complete once we have the website to scan.
-    if (selected.includes('ruo-safeguard-audit') && !clean(lead.website_url, 300)) {
-      return Response.json({ error: 'Enter the website URL to audit before paying for the RUO Safeguard Audit.' }, { status: 400 });
+    // The RUO Safeguard Audit intake must be complete before payment: the site to
+    // crawl, the marketing in use, the processors and a pricing list (link or file).
+    if (selected.includes('ruo-safeguard-audit')) {
+      const ruoMissing =
+        !clean(lead.website_url, 300) ||
+        !clean(lead.ruo_marketing_current, 400) ||
+        !clean(lead.ruo_payment_processors, 400) ||
+        !(clean(lead.ruo_pricing_url, 300) || clean(lead.ruo_pricing_file_uri, 500));
+      if (ruoMissing) {
+        return Response.json({ error: 'Complete the RUO audit intake first: website URL, marketing you use, payment processors, and a pricing list (link or file).' }, { status: 400 });
+      }
     }
 
     const totalUsd = selected.reduce((sum, s) => sum + PRICING[s].setup, 0);

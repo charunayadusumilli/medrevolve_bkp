@@ -24,6 +24,30 @@
       "type": "string",
       "description": "Normalized website URL the customer asked to be scanned and crawled for the RUO Safeguard Audit, e.g. https://example.com. Not PHI."
     },
+    "ruo_marketing_current": {
+      "type": "string",
+      "description": "RUO audit intake: marketing the business currently uses (channels, tools, agency, or none). Free text, no PHI."
+    },
+    "ruo_payment_processors": {
+      "type": "string",
+      "description": "RUO audit intake: payment processors in use and how they are connected (own account, via a platform, links). Free text, no PHI."
+    },
+    "ruo_pricing_url": {
+      "type": "string",
+      "description": "RUO audit intake: normalized link to the product pricing list. Never rendered publicly."
+    },
+    "ruo_pricing_file_uri": {
+      "type": "string",
+      "description": "RUO audit intake: private storage reference for an uploaded pricing list. Never a public URL and never exposed publicly."
+    },
+    "ruo_pricing_file_name": {
+      "type": "string",
+      "description": "RUO audit intake: original file name of the uploaded pricing list, for the admin alert only. File contents are never emailed."
+    },
+    "ruo_other_details": {
+      "type": "string",
+      "description": "RUO audit intake: optional free-text details about the site, products or setup. No PHI."
+    },
     "stage": {
       "type": "string",
       "enum": [

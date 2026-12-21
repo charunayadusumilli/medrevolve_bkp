@@ -120,12 +120,12 @@ function serviceOf(entityName, data, cfg) {
   return service;
 }
 
-function adminHtml({ label, source, why, service, amount, status, recordId, entityName, test, website }) {
+function adminHtml({ label, source, why, service, amount, status, recordId, entityName, test, extraRows = [] }) {
   const rows = [
     ['Source', source],
     ['Why', why],
     ['Service', service],
-    ...(website ? [['Website to audit', website]] : []),
+    ...extraRows,
     ...(amount ? [['Amount', amount]] : []),
     ...(status ? [['Status', status]] : []),
     ['Record', `${entityName || label}${recordId ? ` · ${recordId}` : ''}`],
@@ -296,15 +296,27 @@ Deno.serve(async (req) => {
     const service = serviceOf(entityName, data, cfg);
     const amount = amountOf(data);
     const status = clean(data.status || data.payment_status || data.subscription_status, 40);
-    // The RUO Safeguard Audit needs the URL we will scan and crawl. A website
-    // URL is not PHI, so it passes through for that lead only (escaped, and
-    // never through clean(), which strips URLs).
-    const website = entityName === 'B2BLead' ? String(data.website_url || '').trim().slice(0, 300) : '';
+    // The RUO Safeguard Audit intake needs the site to crawl plus the marketing,
+    // processors and pricing list the customer supplied. A website URL and a
+    // pricing link are not PHI, so they pass through for that lead only
+    // (escaped, and never through clean(), which strips URLs). Only the uploaded
+    // file's NAME is reported — never its contents and never the storage ref.
+    const pricingRef = String(data.ruo_pricing_url || '').trim().slice(0, 300)
+      || (data.ruo_pricing_file_uri
+        ? `File attached${data.ruo_pricing_file_name ? `: ${String(data.ruo_pricing_file_name).trim().slice(0, 160)}` : ''}`
+        : '');
+    const ruoRows = entityName === 'B2BLead' ? [
+      ['Website to audit', String(data.website_url || '').trim().slice(0, 300)],
+      ['Marketing in use', clean(data.ruo_marketing_current, 300)],
+      ['Payment processors', clean(data.ruo_payment_processors, 300)],
+      ['Pricing list', pricingRef],
+      ['Other details', clean(data.ruo_other_details, 400)],
+    ].filter(([, v]) => v) : [];
 
     const messageId = await sendGmail(base44, {
       to: ADMIN_EMAIL,
       subject: `[MedRevolve] ${cfg.label} — Source: ${source} · Why: ${why} · Service: ${service}`,
-      html: adminHtml({ label: cfg.label, source, why, service, amount, status, recordId: entityId || data.id, entityName, website }),
+      html: adminHtml({ label: cfg.label, source, why, service, amount, status, recordId: entityId || data.id, entityName, extraRows: ruoRows }),
     });
     console.log(`workflowNotifications [${entityName}_${eventType}] to ${ADMIN_EMAIL}, messageId=${messageId}`);
 
