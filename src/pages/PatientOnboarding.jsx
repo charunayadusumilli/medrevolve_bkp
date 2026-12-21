@@ -10,6 +10,7 @@ import ProfileStep from '@/components/onboarding/ProfileStep.jsx';
 import DocumentUploadStep from '@/components/onboarding/DocumentUploadStep.jsx';
 import TutorialStep from '@/components/onboarding/TutorialStep.jsx';
 import CompletionStep from '@/components/onboarding/CompletionStep.jsx';
+import ConsultStep from '@/components/onboarding/ConsultStep.jsx';
 
 export default function PatientOnboarding() {
   const [currentStep, setCurrentStep] = useState(0);
@@ -31,6 +32,7 @@ export default function PatientOnboarding() {
   const [user, setUser] = useState(null);
   const [validationError, setValidationError] = useState('');
   const [emailLocked, setEmailLocked] = useState(false);
+  const [consultIntakeId, setConsultIntakeId] = useState('');
 
   useEffect(() => {
     const checkUser = async () => {
@@ -57,6 +59,7 @@ export default function PatientOnboarding() {
   const steps = [
     { title: 'Welcome', description: 'Get started with your account' },
     { title: 'Profile', description: 'Complete your profile' },
+    { title: 'Consultation', description: 'Save your intake and get your consult link' },
     { title: 'Documents', description: 'Upload required documents' },
     { title: 'Learn', description: 'Learn how to use MedRevolve' },
     { title: 'Done', description: 'Ready to go!' }
@@ -94,7 +97,12 @@ export default function PatientOnboarding() {
       }
     }
 
-    if (currentStep === 2) {
+    if (currentStep === 2 && !consultIntakeId) {
+      setValidationError('Save your consultation intake before continuing.');
+      return false;
+    }
+
+    if (currentStep === 3) {
       // Document upload validation
       if (!documents.id_document) {
         setValidationError('Please upload your Government ID before continuing.');
@@ -109,8 +117,8 @@ export default function PatientOnboarding() {
     if (!validateStep()) return;
 
     if (currentStep === steps.length - 1) {
-      // Final step - redirect to portal
-      window.location.href = createPageUrl('PatientPortal');
+      // Final step - signed-in patients go to their portal, guests to their consultation
+      window.location.href = user?.email ? createPageUrl('PatientPortal') : '/QualiphyConsult';
       return;
     }
     setCurrentStep(prev => prev + 1);
@@ -134,14 +142,16 @@ export default function PatientOnboarding() {
     try {
       // Save onboarding data
       if (user?.email) {
-        await base44.entities.PatientIntake.create({
-          email: user.email,
-          answers_json: JSON.stringify({
-            profile: profileData,
-            documents: documents,
-            completed_at: new Date().toISOString()
-          })
-        });
+        if (!consultIntakeId) {
+          await base44.entities.PatientIntake.create({
+            email: user.email,
+            answers_json: JSON.stringify({
+              profile: profileData,
+              documents: documents,
+              completed_at: new Date().toISOString()
+            })
+          });
+        }
 
         // Notify rned@medrevolve.com + send welcome to patient
         try {
@@ -248,13 +258,20 @@ export default function PatientOnboarding() {
               />
             )}
             {currentStep === 2 && (
+              <ConsultStep
+                profileData={profileData}
+                intakeId={consultIntakeId}
+                onIntakeSaved={setConsultIntakeId}
+              />
+            )}
+            {currentStep === 3 && (
               <DocumentUploadStep
                 data={documents}
                 onUpdate={handleDocumentsUpdate}
               />
             )}
-            {currentStep === 3 && <TutorialStep />}
-            {currentStep === 4 && <CompletionStep />}
+            {currentStep === 4 && <TutorialStep />}
+            {currentStep === 5 && <CompletionStep />}
           </motion.div>
         </AnimatePresence>
 
@@ -283,11 +300,11 @@ export default function PatientOnboarding() {
           </Button>
 
           <Button
-            onClick={currentStep === 4 ? handleComplete : handleNext}
+            onClick={currentStep === 5 ? handleComplete : handleNext}
             disabled={isLoading}
             className="bg-[#4A6741] hover:bg-[#3D5636] text-white rounded-full"
           >
-            {isLoading ? 'Saving...' : currentStep === 4 ? 'Go to Portal' : 'Continue'}
+            {isLoading ? 'Saving...' : currentStep === 5 ? 'Go to Portal' : 'Continue'}
             {!isLoading && <ChevronRight className="w-4 h-4 ml-2" />}
           </Button>
         </div>

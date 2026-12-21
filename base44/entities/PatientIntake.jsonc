@@ -60,6 +60,88 @@
     "answers_json": {
       "type": "string",
       "description": "Full questionnaire answers as JSON"
+    },
+    "first_name": {
+      "type": "string",
+      "description": "Patient first name"
+    },
+    "last_name": {
+      "type": "string",
+      "description": "Patient last name"
+    },
+    "dob": {
+      "type": "string",
+      "description": "Date of birth, YYYY-MM-DD"
+    },
+    "phone_number": {
+      "type": "string",
+      "description": "Patient phone number"
+    },
+    "tele_state": {
+      "type": "string",
+      "description": "Two-letter state the patient is located in for the telehealth visit"
+    },
+    "consult_mode": {
+      "type": "string",
+      "enum": [
+        "sync",
+        "async"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "description": "sync = immediate live provider consult (video/phone). async = remote provider review of the intake questionnaire."
+    },
+    "selected_exam_ids": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "description": "Qualiphy exam ids the patient selected for the consultation"
+    },
+    "qualiphy_meeting_uuid": {
+      "type": "string",
+      "description": "Qualiphy consultation meeting identifier"
+    },
+    "qualiphy_meeting_url": {
+      "type": "string",
+      "description": "Qualiphy consultation link the patient joins"
+    },
+    "qualiphy_patient_exam_id": {
+      "type": "string",
+      "description": "Qualiphy patient exam id used to match webhook events back to this intake"
+    },
+    "qualiphy_status": {
+      "type": "string",
+      "enum": [
+        "intake_completed",
+        "invited",
+        "approved",
+        "rejected",
+        "deferred",
+        "rx_confirmed",
+        "shipped"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "green",
+        "red",
+        "yellow",
+        "green",
+        "green"
+      ],
+      "description": "Non-clinical consult status, updated from Qualiphy webhook events"
+    },
+    "qualiphy_tracking_number": {
+      "type": "string",
+      "description": "Carrier tracking number when a prescription ships. No clinical detail."
+    },
+    "test_mode": {
+      "type": "boolean",
+      "default": true,
+      "description": "True while the consultation was created against Qualiphy's free test exam (no live provider paged, no charge)"
     }
   },
   "required": [
@@ -68,9 +150,16 @@
   "rls": {
     "create": {},
     "read": {
-      "user_condition": {
-        "role": "admin"
-      }
+      "$or": [
+        {
+          "data.email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
     },
     "update": {
       "user_condition": {

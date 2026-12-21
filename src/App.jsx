@@ -324,7 +324,7 @@ const AuthenticatedApp = () => {
       {/* ── PROVIDER FLOWS (internal/staff-facing — kept on domain) ─────────── */}
       <Route path="/Messages" element={<LayoutWrapper currentPageName="Messages"><AuthGate><Messages /></AuthGate></LayoutWrapper>} />
       <Route path="/Consultations" element={<LayoutWrapper currentPageName="Consultations"><AuthGate><Consultations /></AuthGate></LayoutWrapper>} />
-      <Route path="/QualiphyConsult" element={<LayoutWrapper currentPageName="QualiphyConsult"><AuthGate><QualiphyConsult /></AuthGate></LayoutWrapper>} />
+      <Route path="/QualiphyConsult" element={<LayoutWrapper currentPageName="QualiphyConsult"><QualiphyConsult /></LayoutWrapper>} />
       <Route path="/AutoRxFollowup" element={<LayoutWrapper currentPageName="AutoRxFollowup"><AuthGate><AutoRxFollowup /></AuthGate></LayoutWrapper>} />
       <Route path="/ProviderProfile" element={<LayoutWrapper currentPageName="ProviderProfile"><ProviderProfile /></LayoutWrapper>} />
       <Route path="/ProviderIntake" element={<SiteShell><ProviderIntake /></SiteShell>} />

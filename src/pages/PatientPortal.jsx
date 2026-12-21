@@ -88,6 +88,13 @@ export default function PatientPortal() {
           >
             <h1 className="text-3xl md:text-4xl font-light mb-2">Patient Portal</h1>
             <p className="text-white/80">Welcome back, {user.full_name || user.email}</p>
+            <Link
+              to="/QualiphyConsult"
+              className="mt-5 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-[#2D3A2D]"
+            >
+              <Video className="h-4 w-4" />
+              Start a consultation
+            </Link>
           </motion.div>
         </div>
       </div>
