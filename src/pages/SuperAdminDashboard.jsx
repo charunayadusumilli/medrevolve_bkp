@@ -15,6 +15,7 @@ import { ShieldCheck, Users, ClipboardCheck, Stethoscope, Pill, CreditCard, Shar
  */
 
 const SOURCES = [
+  ['adminNotes', 'SuperAdminNote', '-created_date'],
   ['leads', 'ContactRequest', '-created_date'],
   ['b2bLeads', 'B2BLead', '-created_date'],
   ['business', 'BusinessInquiry', '-created_date'],
@@ -39,6 +40,7 @@ const SOURCES = [
 
 const TABS = [
   ['overview', 'Overview', ShieldCheck],
+  ['notes', 'Notes / context', FileText],
   ['leads', 'Leads', Users],
   ['ruo', 'RUO audit', ClipboardCheck],
   ['npi', 'Provider / NPI packet', Stethoscope],
@@ -89,6 +91,26 @@ function Rows({ rows, empty, render }) {
 }
 const Title = ({ children }) => <p className="text-sm font-semibold text-white">{children}</p>;
 const Sub = ({ children }) => <p className="mt-0.5 text-xs leading-relaxed text-white/45">{children}</p>;
+
+function NotesPanel({ notes, onOpen }) {
+  return (
+    <Panel title="Notes / context" sub="Super Admin handoff notes and operating context — admin-only records, shown in full." action={onOpen ? <button onClick={onOpen} className="text-sm font-semibold text-[#A8C99B] hover:underline">Open notes / context</button> : null}>
+      {!notes?.length ? <p className="rounded-2xl border border-dashed border-white/10 px-4 py-8 text-center text-sm text-white/40">No Super Admin notes loaded yet.</p> : (
+        <div className="grid gap-4">
+          {notes.slice(0, 5).map((n) => (
+            <article key={n.id} className="rounded-2xl border border-[#A8C99B]/25 bg-[#A8C99B]/[0.06] p-4 sm:p-5">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div><Title>{n.title}</Title><Sub>Owner: {n.owner || '—'}{n.source_file ? ` · Source: ${n.source_file}` : ''} · {fmtDate(n.created_date)}</Sub></div>
+                <div className="flex flex-wrap gap-1.5"><Badge tone="green">owner: {n.owner || '—'}</Badge>{(n.topics || []).map((t) => <Badge key={t} tone="blue">{t}</Badge>)}<Badge tone={toneFor(n.status)}>{n.status || 'active'}</Badge></div>
+              </div>
+              <pre className="mt-4 whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-white/80">{n.body}</pre>
+            </article>
+          ))}
+        </div>
+      )}
+    </Panel>
+  );
+}
 
 async function loadAll() {
   const settled = await Promise.allSettled(SOURCES.map(([, entity, sort]) =>
@@ -174,7 +196,7 @@ function Inner() {
           <div>
             <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] text-[#A8C99B]"><ShieldCheck className="h-4 w-4" /> MedRevolve · Super Admin</p>
             <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Command center</h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/55">Leads, RUO audit, provider NPI packets, pharmacy, Stripe, TikTok/social, yearly email labels, documents, agreements and audit — live records only, admin-gated, with no patient names, contact details or clinical data shown.</p>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/55">Notes / context, leads, RUO audit, provider NPI packets, pharmacy, Stripe, TikTok/social, yearly email labels, documents, agreements and audit — live records only, admin-gated, with no patient names, contact details or clinical data shown.</p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Link to="/health-vault" className="rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-white/80 hover:bg-white/10">Health Vault (all roles)</Link>
@@ -199,6 +221,7 @@ function Inner() {
 
         <main className="mt-4 grid gap-4">
           {tab === 'overview' && <>
+            <NotesPanel notes={f(d.adminNotes)} onOpen={() => setTab('notes')} />
             <div className="grid gap-4 lg:grid-cols-2">
               <Panel title="Needs attention" sub="Derived from live statuses — nothing here is estimated.">
                 <Rows rows={[
@@ -220,6 +243,8 @@ function Inner() {
               </div>
             </Panel>
           </>}
+
+          {tab === 'notes' && <NotesPanel notes={f(d.adminNotes)} />}
 
           {tab === 'leads' && <div className="grid gap-4 lg:grid-cols-2">
             <Panel title="Contact leads" sub="Business contact only; message bodies are not shown here.">
