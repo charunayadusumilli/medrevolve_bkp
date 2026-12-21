@@ -1,0 +1,285 @@
+{
+  "name": "FreeAuditLead",
+  "type": "object",
+  "description": "Free clinic audit intake from medrevolveb2b.com/free-audit. Status/EIN/license fields store type or status only, never numbers. Admin-only; created by the freeAuditIntake backend function as service role.",
+  "properties": {
+    "business_name": {
+      "type": "string"
+    },
+    "contact_name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "website": {
+      "type": "string"
+    },
+    "business_type": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string",
+      "description": "Primary state of operation (state code or name only)"
+    },
+    "entity_status": {
+      "type": "string",
+      "enum": [
+        "llc_formed",
+        "other_entity_formed",
+        "formation_in_progress",
+        "not_formed_need_llc",
+        "not_sure"
+      ]
+    },
+    "llc_formation_interest": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no",
+        "not_sure"
+      ]
+    },
+    "formation_state": {
+      "type": "string"
+    },
+    "ein_status": {
+      "type": "string",
+      "enum": [
+        "have_ein",
+        "applied_pending",
+        "need_ein",
+        "not_sure"
+      ],
+      "description": "EIN status only. Never store an EIN number here."
+    },
+    "ownership_structure": {
+      "type": "string",
+      "enum": [
+        "sole_owner",
+        "partners",
+        "physician_owned",
+        "mso_structure",
+        "investor_backed",
+        "other",
+        "not_sure"
+      ],
+      "description": "Ownership type only, no personal identifiers"
+    },
+    "license_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "License types held or planned only, never license numbers"
+    },
+    "payment_processor": {
+      "type": "string"
+    },
+    "monthly_volume_range": {
+      "type": "string",
+      "enum": [
+        "pre_revenue",
+        "under_10k",
+        "10k_50k",
+        "50k_250k",
+        "250k_1m",
+        "over_1m",
+        "not_sure"
+      ]
+    },
+    "processing_fees": {
+      "type": "string",
+      "description": "Self-reported fee summary, e.g. percentage plus per-transaction; no account numbers"
+    },
+    "customer_count_range": {
+      "type": "string",
+      "enum": [
+        "none_yet",
+        "under_100",
+        "100_1000",
+        "1000_10000",
+        "over_10000",
+        "not_sure"
+      ]
+    },
+    "average_ticket_range": {
+      "type": "string",
+      "enum": [
+        "under_50",
+        "50_150",
+        "150_500",
+        "500_1500",
+        "over_1500",
+        "not_sure"
+      ]
+    },
+    "current_tools": {
+      "type": "string",
+      "description": "Current website, CRM, EHR, scheduling and marketing tools"
+    },
+    "redacted_upload_file_uri": {
+      "type": "string",
+      "description": "Private storage reference for an optional redacted statement/screenshot. Never a public URL."
+    },
+    "redacted_upload_file_name": {
+      "type": "string"
+    },
+    "services_included": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "services_skipped": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "marketing_channels": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "optional_package_decision": {
+      "type": "string",
+      "enum": [
+        "include",
+        "skip"
+      ]
+    },
+    "estimated_services_total_usd": {
+      "type": "number",
+      "description": "Server-computed estimate of included services; not a charge and not binding without a signed contract"
+    },
+    "goals": {
+      "type": "string"
+    },
+    "timeline": {
+      "type": "string"
+    },
+    "consent_contact": {
+      "type": "boolean"
+    },
+    "consent_authorization_hold": {
+      "type": "boolean"
+    },
+    "offer_code": {
+      "type": "string",
+      "default": "free-audit-new-year-2027"
+    },
+    "audit_list_price_usd": {
+      "type": "number",
+      "default": 999
+    },
+    "audit_price_usd": {
+      "type": "number",
+      "default": 0
+    },
+    "stripe_mode": {
+      "type": "string",
+      "enum": [
+        "test",
+        "live"
+      ]
+    },
+    "is_test": {
+      "type": "boolean",
+      "default": false
+    },
+    "stripe_customer_id": {
+      "type": "string"
+    },
+    "stripe_payment_intent_id": {
+      "type": "string"
+    },
+    "authorization_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "authorized_cancelled",
+        "failed",
+        "cancel_failed"
+      ],
+      "default": "pending"
+    },
+    "authorization_amount_usd": {
+      "type": "number",
+      "default": 1
+    },
+    "authorization_cancelled_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "card_brand": {
+      "type": "string"
+    },
+    "card_last4": {
+      "type": "string",
+      "description": "Last four digits only, as returned by Stripe"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "validating",
+        "audit",
+        "report",
+        "contract",
+        "closed"
+      ],
+      "default": "new"
+    },
+    "admin_notes": {
+      "type": "string"
+    },
+    "confirmation_email_sent": {
+      "type": "boolean",
+      "default": false
+    },
+    "admin_alert_sent": {
+      "type": "boolean",
+      "default": false
+    },
+    "source": {
+      "type": "string",
+      "default": "medrevolveb2b.com/free-audit"
+    }
+  },
+  "required": [
+    "business_name",
+    "contact_name",
+    "email",
+    "entity_status",
+    "ein_status",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
