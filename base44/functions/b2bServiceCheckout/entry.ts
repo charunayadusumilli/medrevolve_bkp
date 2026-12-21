@@ -25,7 +25,7 @@ const PRICING = {
   'contact-center': { name: 'Contact center', setup: 699 },
   labs: { name: 'Labs', setup: 699 },
   training: { name: 'Training', setup: 499 },
-  'ruo-safeguard-audit': { name: 'RUO Safeguard Audit', setup: 500 },
+  'ruo-safeguard-audit': { name: 'RUO Safeguard Audit', setup: 499 },
 };
 const SITE = 'https://medrevolveb2b.com';
 const clean = (v, max = 300) => (typeof v === 'string' ? v.trim().slice(0, max) : '');

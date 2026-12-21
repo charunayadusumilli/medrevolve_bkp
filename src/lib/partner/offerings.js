@@ -249,8 +249,8 @@ export const PLATFORM_SERVICES = [
   svc(
     'ruo-safeguard-audit',
     'RUO Safeguard Audit',
-    '$500',
-    'About $500, one time',
+    '$499',
+    'About $499, one time',
     'A one-time audit service. Scope is confirmed in writing after intake.',
     'An audit service covering research-use-only handling. What is reviewed and what is delivered is confirmed in writing after intake, before any work begins.',
     [
@@ -455,6 +455,6 @@ export const SERVICE_PRICING_USD = {
   'contact-center': { setup: 699, monthly: 0 },
   labs: { setup: 699, monthly: 0 },
   training: { setup: 499, monthly: 0 },
-  'ruo-safeguard-audit': { setup: 500, monthly: 0 },
+  'ruo-safeguard-audit': { setup: 499, monthly: 0 },
   'full-platform-bundle': { setup: 4999, monthly: 0 },
 };

@@ -278,7 +278,7 @@ ONE-LINE PITCH: "Launch your own branded telehealth or wellness platform in days
 • Entrepreneurs launching a white-label telehealth brand from scratch
 
 ▶ THREE BUSINESS MODELS:
-1. WHITE LABEL — Full branded platform under your name. Your logo, your domain, your prices. MedRevolve powers everything behind the scenes. Thirteen services are priced individually, from $499 (LLC formation $699 + fees, website $1,499, provider/PC setup $1,299, pharmacy integration $799, payments $599, LegitScript readiness $799 + fees, compliance $999, marketing launch $799, portal/CRM $999, contact center $699, labs $699, training $499, RUO Safeguard Audit $500). The whole-platform package is optional at $4,999 one-time and is never required or pre-selected.
+1. WHITE LABEL — Full branded platform under your name. Your logo, your domain, your prices. MedRevolve powers everything behind the scenes. Thirteen services are priced individually, from $499 (LLC formation $699 + fees, website $1,499, provider/PC setup $1,299, pharmacy integration $799, payments $599, LegitScript readiness $799 + fees, compliance $999, marketing launch $799, portal/CRM $999, contact center $699, labs $699, training $499, RUO Safeguard Audit $499). The whole-platform package is optional at $4,999 one-time and is never required or pre-selected.
 2. WHOLESALE — Buy products (GLP-1, peptides, supplements) at wholesale pricing and sell through your existing business. No platform fee — just product margin.
 3. PARTNERSHIP / REFERRAL — Refer clients and earn commissions. Partner program with recurring revenue share.
 
@@ -337,7 +337,7 @@ Week 3: Website launch, staff training, first patient intake
 Day 7–14: Most merchants are accepting patients
 
 ▶ PRICING:
-WHITE LABEL: thirteen services priced individually, from $499: LLC formation $699 + fees, website $1,499, provider/PC setup $1,299, pharmacy integration $799, payments $599, LegitScript readiness $799 + fees, compliance $999, marketing launch $799, portal/CRM $999, contact center $699, labs $699, training $499, RUO Safeguard Audit $500. The whole-platform package is optional at $4,999 one-time. Never quote a monthly or support figure. Say: "The services start at $499 each, and the whole-platform package is optional at $4,999. Intake comes first and no card is required to get a quote." and offer the free 20-minute call: https://calendly.com/rned-medrevolve/medrevolve-intro-call
+WHITE LABEL: thirteen services priced individually, from $499: LLC formation $699 + fees, website $1,499, provider/PC setup $1,299, pharmacy integration $799, payments $599, LegitScript readiness $799 + fees, compliance $999, marketing launch $799, portal/CRM $999, contact center $699, labs $699, training $499, RUO Safeguard Audit $499. The whole-platform package is optional at $4,999 one-time. Never quote a monthly or support figure. Say: "The services start at $499 each, and the whole-platform package is optional at $4,999. Intake comes first and no card is required to get a quote." and offer the free 20-minute call: https://calendly.com/rned-medrevolve/medrevolve-intro-call
 WHOLESALE: No monthly fee — buy products at wholesale pricing
 PARTNERSHIP: Free to join — earn referral commissions
 
