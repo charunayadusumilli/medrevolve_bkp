@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import RequireAuth from '@/components/auth/RequireAuth';
+import { SUPER_ADMIN_EMAILS } from '@/lib/healthVault';
 import { ShieldCheck, Users, ClipboardCheck, Stethoscope, Pill, CreditCard, Share2, Mail, FileText, ScrollText, Lock, Copy, Check, RefreshCw, Search, ExternalLink, AlertTriangle, CheckCircle2, Building2 } from 'lucide-react';
 
 /**
@@ -176,6 +177,7 @@ function Inner() {
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/55">Leads, RUO audit, provider NPI packets, pharmacy, Stripe, TikTok/social, yearly email labels, documents, agreements and audit — live records only, admin-gated, with no patient names, contact details or clinical data shown.</p>
           </div>
           <div className="flex flex-wrap gap-2">
+            <Link to="/health-vault" className="rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-white/80 hover:bg-white/10">Health Vault (all roles)</Link>
             <Link to="/AdminDashboard" className="rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-white/80 hover:bg-white/10">Classic admin</Link>
             <Link to="/MailboxBoard" className="rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-white/80 hover:bg-white/10">Mailbox</Link>
             <button onClick={() => refetch()} className="flex items-center gap-2 rounded-full bg-[#A8C99B] px-4 py-2 text-sm font-bold text-[#0B140D] hover:bg-[#BCD8B0]"><RefreshCw className={`h-4 w-4 ${isFetching ? 'animate-spin' : ''}`} /> Refresh</button>
@@ -315,5 +317,5 @@ function Inner() {
 }
 
 export default function SuperAdminDashboard() {
-  return <RequireAuth portalName="Super Admin" requiredRole="admin"><Inner /></RequireAuth>;
+  return <RequireAuth portalName="Super Admin" requiredRole="admin" allowedEmails={SUPER_ADMIN_EMAILS}><Inner /></RequireAuth>;
 }
