@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
 import { Leaf, Lock } from 'lucide-react';
+import { SUPER_ADMIN_EMAILS } from '@/lib/healthVault';
 
 /**
  * Wraps any portal page — shows a branded login gate if not authenticated.
@@ -73,7 +74,9 @@ export default function RequireAuth({ children, portalName = 'Portal', requiredR
     );
   }
 
-  const emailAllowed = allowedEmails.some(
+  // Super admin is cumulative: the allowlisted account passes every
+  // admin-gated screen, even if its role field has not caught up.
+  const emailAllowed = [...allowedEmails, ...(requiredRole === 'admin' ? SUPER_ADMIN_EMAILS : [])].some(
     (e) => String(e).trim().toLowerCase() === String(user.email || '').trim().toLowerCase()
   );
   if (requiredRole && user.role !== requiredRole && !emailAllowed) {
