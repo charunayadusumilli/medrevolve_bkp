@@ -7,6 +7,7 @@ import PayButtons from '@/components/b2b/PayButtons';
 import LaunchOfferBanner from '@/components/b2b/LaunchOfferBanner';
 import { getService, SERVICE_CATALOG, PRICE_NOTE } from '@/lib/partner/offerings';
 import { applyStoreSeo } from '@/lib/storefront/seo';
+import { RUO_WEBSITE_PROMISE } from '@/lib/partner/website';
 
 /** One landing page per service, driven by the service catalog. */
 export default function ServiceDetail() {
@@ -79,6 +80,18 @@ export default function ServiceDetail() {
               <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-site-greige">Price</p>
               <p className="mt-2 text-[22px] font-semibold leading-tight text-site-moss">{service.price}</p>
               <p className="mt-1 font-mono text-[11px] text-site-rust">Price: {service.ballpark}</p>
+
+              {service.slug === 'ruo-safeguard-audit' && (
+                <div className="mt-5 border border-site-rust/45 bg-site-cream p-4">
+                  <p className="text-[12px] leading-relaxed text-site-greige">{RUO_WEBSITE_PROMISE}</p>
+                  <Link
+                    to="/quote?service=ruo-safeguard-audit"
+                    className="mt-3 inline-flex items-center gap-2 rounded-full bg-site-moss px-4 py-2.5 text-[12.5px] font-semibold text-site-cream"
+                  >
+                    Start RUO audit — enter your website <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              )}
 
               <div className="mt-5">
                 <PayButtons payments={service.payments} serviceSlug={service.slug} />

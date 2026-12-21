@@ -33,6 +33,20 @@ export default function Pricing() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-7xl px-6 pb-16 sm:px-10 lg:px-16">
+        <div className="rounded-[24px] border border-[#9a6b3f]/45 bg-[#f3efe4] p-7 sm:p-10">
+          <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#9a6b3f]">Featured service</p>
+          <h2 className="mt-4 max-w-2xl font-display text-[30px] font-light leading-tight tracking-tight sm:text-[40px]">RUO Safeguard Audit — $499 one-time</h2>
+          <p className="mt-3 max-w-2xl text-[15px] font-light leading-relaxed text-[#22302a]/70">Enter your website URL and we will scan and crawl your website as part of your complete RUO Safeguard Audit — $499 one-time. Intake comes first, so no card is required to get your quote.</p>
+          <Link
+            to="/quote?service=ruo-safeguard-audit"
+            className="mt-6 inline-flex min-h-[56px] items-center gap-3 rounded-full bg-[#22302a] px-7 text-[15px] font-semibold text-[#f3efe4] shadow-xl transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-site-rust"
+          >
+            Start RUO audit — enter your website <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-7xl px-6 pb-20 sm:px-10 lg:px-16">
         <h2 className="font-display text-[36px] font-light tracking-tight sm:text-[48px]">The thirteen services</h2>
         <ul className="mt-10 grid gap-0 sm:grid-cols-2">

@@ -120,11 +120,12 @@ function serviceOf(entityName, data, cfg) {
   return service;
 }
 
-function adminHtml({ label, source, why, service, amount, status, recordId, entityName, test }) {
+function adminHtml({ label, source, why, service, amount, status, recordId, entityName, test, website }) {
   const rows = [
     ['Source', source],
     ['Why', why],
     ['Service', service],
+    ...(website ? [['Website to audit', website]] : []),
     ...(amount ? [['Amount', amount]] : []),
     ...(status ? [['Status', status]] : []),
     ['Record', `${entityName || label}${recordId ? ` · ${recordId}` : ''}`],
@@ -295,11 +296,15 @@ Deno.serve(async (req) => {
     const service = serviceOf(entityName, data, cfg);
     const amount = amountOf(data);
     const status = clean(data.status || data.payment_status || data.subscription_status, 40);
+    // The RUO Safeguard Audit needs the URL we will scan and crawl. A website
+    // URL is not PHI, so it passes through for that lead only (escaped, and
+    // never through clean(), which strips URLs).
+    const website = entityName === 'B2BLead' ? String(data.website_url || '').trim().slice(0, 300) : '';
 
     const messageId = await sendGmail(base44, {
       to: ADMIN_EMAIL,
       subject: `[MedRevolve] ${cfg.label} — Source: ${source} · Why: ${why} · Service: ${service}`,
-      html: adminHtml({ label: cfg.label, source, why, service, amount, status, recordId: entityId || data.id, entityName }),
+      html: adminHtml({ label: cfg.label, source, why, service, amount, status, recordId: entityId || data.id, entityName, website }),
     });
     console.log(`workflowNotifications [${entityName}_${eventType}] to ${ADMIN_EMAIL}, messageId=${messageId}`);
 

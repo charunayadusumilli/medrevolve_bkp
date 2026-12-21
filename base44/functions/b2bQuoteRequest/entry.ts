@@ -49,6 +49,24 @@ const CHANNELS_LIST = ['meta','google','tiktok','threads','x','email','sms','seo
 const slugList = (v, allowed) => Array.isArray(v) ? [...new Set(v.map((s) => clean(s, 60)).filter((s) => allowed.includes(s) || /^[a-z0-9-]+$/.test(s)))] .slice(0, 40) : [];
 const num = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 1000000 ? v : undefined;
 
+// Website URL for the RUO Safeguard Audit: accepts a domain with or without a
+// scheme and stores one normalized https URL. Anything that is not a real
+// hostname is rejected (stored as undefined, never as junk).
+function websiteUrl(v) {
+  const t = clean(v, 300);
+  if (!t) return '';
+  const candidate = /^https?:\/\//i.test(t) ? t : `https://${t}`;
+  try {
+    const u = new URL(candidate);
+    if (!/^https?:$/.test(u.protocol)) return '';
+    const host = u.hostname.toLowerCase();
+    if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(host) || !/\.[a-z]{2,}$/.test(host)) return '';
+    return u.href.replace(/\/$/, '');
+  } catch {
+    return '';
+  }
+}
+
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return Response.json({ error: 'Method not allowed' }, { status: 405 });
   try {
@@ -80,11 +98,13 @@ Deno.serve(async (req) => {
       const channelsAccounted = new Set([...channelsSelected, ...channelsSkipped]);
       if (marketingSelected && CHANNELS_LIST.some((c) => !channelsAccounted.has(c))) return Response.json({ error: 'Every marketing channel must be selected or skipped.' }, { status: 400 });
       if (!clean(body.heard_from, 60) || !clean(body.why_now, 60) || !clean(body.preferred_channel, 60) || !clean(body.business_model, 60)) return Response.json({ error: 'Intake must capture source, why, preferred channel and business model.' }, { status: 400 });
+      if (selected.includes('ruo-safeguard-audit') && !websiteUrl(body.website_url)) return Response.json({ error: 'Enter the website URL you want audited for the RUO Safeguard Audit.' }, { status: 400 });
     }
     const fields = {
       business_name, contact_name, email,
       phone: clean(body.phone, 40) || undefined,
       website: clean(body.website, 200) || undefined,
+      website_url: websiteUrl(body.website_url) || undefined,
       stage: ['idea','entity_formed','live_no_rx','live_scaling'].includes(body.stage) ? body.stage : undefined,
       notes: clean(body.notes, 2000) || undefined,
       offer: clean(body.package_choice, 40) === 'bundle_4999' ? 'launch-2026-12' : 'quote',

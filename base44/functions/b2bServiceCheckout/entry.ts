@@ -49,6 +49,11 @@ Deno.serve(async (req) => {
     const selected = [...new Set((Array.isArray(lead.services_selected) ? lead.services_selected : []).filter((s) => PRICING[s]))];
     if (!selected.length) return Response.json({ error: 'No priced individual service is selected on the saved quote.' }, { status: 400 });
 
+    // The RUO Safeguard Audit is only complete once we have the website to scan.
+    if (selected.includes('ruo-safeguard-audit') && !clean(lead.website_url, 300)) {
+      return Response.json({ error: 'Enter the website URL to audit before paying for the RUO Safeguard Audit.' }, { status: 400 });
+    }
+
     const totalUsd = selected.reduce((sum, s) => sum + PRICING[s].setup, 0);
     const successUrl = `${SITE}/launch/success?session_id={CHECKOUT_SESSION_ID}`;
     const cancelUrl = `${SITE}/quote?canceled=1`;
@@ -91,6 +96,7 @@ Deno.serve(async (req) => {
       status: 'checkout_started',
       package_choice: 'individual',
       amount_usd: totalUsd,
+      website_url: clean(lead.website_url, 300) || undefined,
     });
 
     return Response.json({

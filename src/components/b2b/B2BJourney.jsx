@@ -15,6 +15,8 @@ import {
   STRIPE_DISCLOSURE,
 } from '@/lib/partner/offerings';
 import { SUPPORT_SERVICES } from '@/lib/partner/telehealthServices';
+import RuoWebsiteField from '@/components/b2b/RuoWebsiteField';
+import { normalizeWebsiteUrl, RUO_WEBSITE_ERROR, RUO_WEBSITE_PROMISE } from '@/lib/partner/website';
 
 const input = 'w-full min-h-[48px] rounded-lg border border-site-line bg-site-surface px-3.5 py-2.5 text-[16px] sm:text-[14px] text-site-moss outline-none focus:border-site-moss';
 const label = 'block text-[12px] font-semibold text-site-moss';
@@ -65,7 +67,7 @@ export default function B2BJourney({ defaultService = '', heading }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [form, setForm] = useState({
-    business_name: '', contact_name: '', email: '', phone: '', website: '', stage: '',
+    business_name: '', contact_name: '', email: '', phone: '', website: '', website_url: '', stage: '',
     business_model: '', heard_from: '', why_now: '', preferred_channel: '', notes: '',
     consent_contact: false, consent_sms: false,
   });
@@ -94,6 +96,11 @@ export default function B2BJourney({ defaultService = '', heading }) {
     otherServices.forEach((s) => { if (decisions[s.slug] === 'skipped') list.push(s.slug); });
     return list;
   }, [originDecision, originSlug, otherServices, decisions]);
+  // RUO Safeguard Audit needs the website URL we will scan and crawl, captured
+  // before the lead is saved. Every other service leaves the field unused.
+  const ruoSelected = selectedSlugs.includes('ruo-safeguard-audit');
+  const websiteCheck = normalizeWebsiteUrl(form.website_url);
+  const ruoNeedsUrl = ruoSelected && !websiteCheck.ok;
   const marketingSelected = selectedSlugs.some((s) => MARKETING_SLUGS.includes(s) || SUPPORT_MARKETING_SLUGS.includes(s));
   const selectedChannels = MARKETING_CHANNELS.filter((c) => channelDecisions[c.slug] === 'selected');
   const skippedChannels = MARKETING_CHANNELS.filter((c) => channelDecisions[c.slug] === 'skipped');
@@ -145,6 +152,7 @@ export default function B2BJourney({ defaultService = '', heading }) {
   function payload(extra = {}) {
     return {
       ...form,
+      website_url: websiteCheck.ok ? websiteCheck.value : undefined,
       service: originSlug,
       source_service: originSlug,
       services_selected: selectedSlugs,
@@ -184,9 +192,10 @@ export default function B2BJourney({ defaultService = '', heading }) {
 
   useEffect(() => {
     if (step !== 'summary') return;
+    if (ruoNeedsUrl) { setSaveState('idle'); return; }
     saveLead().catch((err) => { setSaveState('error'); setError(err?.response?.data?.error || err?.message || 'We could not save your lead. Please retry.'); });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step]);
+  }, [step, websiteCheck.ok]);
 
   function submitIntake(e) {
     e.preventDefault();
@@ -195,6 +204,7 @@ export default function B2BJourney({ defaultService = '', heading }) {
     if (!form.business_name.trim() || !form.contact_name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) return setError('Business name, your name and a valid work email are required.');
     if (!form.stage || !form.business_model || !form.heard_from || !form.why_now || !form.preferred_channel) return setError('Please complete every intake question, including source, why and preferred channel.');
     if (['phone_call', 'text'].includes(form.preferred_channel) && !form.phone.trim()) return setError('Add a phone number for your preferred contact channel.');
+    if (originSlug === 'ruo-safeguard-audit' && originDecision !== 'skipped' && !normalizeWebsiteUrl(form.website_url).ok) return setError('Enter the website URL you want audited, for example https://yourwebsite.com.');
     if (!form.consent_contact) return setError('Please agree to be contacted so we can send your quote.');
     trackEvent('form_submit', { service_interest: originSlug, why: form.why_now });
     setStep('origin');
@@ -257,6 +267,19 @@ export default function B2BJourney({ defaultService = '', heading }) {
         {canceled && step !== 'intake' && <p className="mt-4 rounded-lg border border-site-line bg-site-surface px-3 py-2 text-[13px] text-site-greige">Checkout was canceled. Your intake, selections and saved lead are still here.</p>}
         {error && <p role="alert" className="mt-4 rounded-lg border border-site-rust bg-site-surface px-3 py-2 text-[13px] font-semibold text-site-rust">{error}</p>}
 
+        {step === 'intake' && originSlug !== 'ruo-safeguard-audit' && (
+          <div className="mt-6 flex flex-col gap-3 rounded-xl border border-site-rust/45 bg-site-surface p-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-[13px] leading-relaxed text-site-greige">{RUO_WEBSITE_PROMISE}</p>
+            <button
+              type="button"
+              onClick={() => { setOriginSlug('ruo-safeguard-audit'); setOriginDecision('selected'); setDecisions({}); setChannelDecisions({}); setChannelsDone(false); }}
+              className="shrink-0 rounded-full bg-site-moss px-5 py-2.5 text-[12.5px] font-semibold text-site-cream"
+            >
+              Start RUO audit — enter your website
+            </button>
+          </div>
+        )}
+
         {step === 'intake' && (
           <form onSubmit={submitIntake} className="mt-7 space-y-4" noValidate>
             <div><label className={label} htmlFor="origin-service">Which service did you come for? *</label>
@@ -279,6 +302,13 @@ export default function B2BJourney({ defaultService = '', heading }) {
               <div><label className={label}>Phone</label><input className={input} type="tel" autoComplete="tel" value={form.phone} onChange={set('phone')} /></div>
             </div>
             <div><label className={label}>Current website (optional)</label><input className={input} inputMode="url" value={form.website} onChange={set('website')} /></div>
+            {originSlug === 'ruo-safeguard-audit' && (
+              <RuoWebsiteField
+                value={form.website_url}
+                onChange={(v) => setForm((f) => ({ ...f, website_url: v }))}
+                error={form.website_url && !websiteCheck.ok ? RUO_WEBSITE_ERROR : ''}
+              />
+            )}
             <div><label className={label}>Where is your business today? *</label><select className={input} value={form.stage} onChange={set('stage')}><option value="">Choose one</option>{STAGES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></div>
             <div><label className={label}>Business model *</label><select className={input} value={form.business_model} onChange={set('business_model')}><option value="">Choose one — none of these blocks you</option><option value="cash_pay">Cash-pay</option><option value="insurance">Insurance</option><option value="hybrid">Hybrid cash-pay + insurance</option><option value="not_sure">Not sure yet</option></select></div>
             <div className="grid gap-3 sm:grid-cols-3">
@@ -322,7 +352,7 @@ export default function B2BJourney({ defaultService = '', heading }) {
                 </article>
               ))}
             </div>
-            <button type="button" disabled={channelsDecided !== MARKETING_CHANNELS.length} className={`${primaryBtn} mt-5`} onClick={() => { setChannelsDone(true); setStep(isMarketingOrigin ? 'others' : 'summary'); }}>{channelsDecided === MARKETING_CHANNELS.length ? (isMarketingOrigin ? 'Continue to other services' : 'See package summary') : `Decide ${MARKETING_CHANNELS.length - channelsDecided} more channel${MARKETING_CHANNELS.length - channelsDecided === 1 ? '' : 's'}`}</button>
+            <button type="button" disabled={channelsDecided !== MARKETING_CHANNELS.length} className={`${primaryBtn} mt-5`} onClick={() => { if (ruoNeedsUrl) return setError('Enter the website URL you want audited before continuing.'); setError(''); setChannelsDone(true); setStep(isMarketingOrigin ? 'others' : 'summary'); }}>{channelsDecided === MARKETING_CHANNELS.length ? (isMarketingOrigin ? 'Continue to other services' : 'See package summary') : `Decide ${MARKETING_CHANNELS.length - channelsDecided} more channel${MARKETING_CHANNELS.length - channelsDecided === 1 ? '' : 's'}`}</button>
           </div>
         )}
 
@@ -336,10 +366,19 @@ export default function B2BJourney({ defaultService = '', heading }) {
                 <article key={service.slug} className="border border-site-line bg-site-surface p-4 sm:p-5">
                   <div className="flex items-start justify-between gap-3"><div><h3 className="text-[17px] font-semibold text-site-moss">{service.name}{MARKETING_SLUGS.includes(service.slug) ? ' · main service' : ''}</h3><p className="mt-1 text-[13px] leading-relaxed text-site-greige">{service.summary}</p>{MARKETING_SLUGS.includes(service.slug) && <p className="mt-1 text-[12px] text-site-greige">If added, you then choose Meta, Google, TikTok, Threads, X, email, SMS, SEO and creative individually, at {money(AD_SPEND_PER_CHANNEL_USD)} ad spend per selected channel, separate from this service fee.</p>}</div><p className="shrink-0 text-right text-[13px] font-semibold text-site-moss">{service.price}</p></div>
                   <div className="mt-4"><DecisionButtons value={decisions[service.slug] || ''} onChange={(v) => setDecisions((d) => ({ ...d, [service.slug]: v }))} /></div>
+                  {service.slug === 'ruo-safeguard-audit' && decisions[service.slug] === 'selected' && (
+                    <div className="mt-3">
+                      <RuoWebsiteField
+                        value={form.website_url}
+                        onChange={(v) => setForm((f) => ({ ...f, website_url: v }))}
+                        error={form.website_url && !websiteCheck.ok ? RUO_WEBSITE_ERROR : ''}
+                      />
+                    </div>
+                  )}
                 </article>
               ))}
             </div>
-            <button type="button" disabled={othersDecided !== otherServices.length} className={`${primaryBtn} mt-5`} onClick={() => setStep(marketingSelected && !channelsDone ? 'channels' : 'summary')}>{othersDecided === otherServices.length ? (marketingSelected && !channelsDone ? 'Choose marketing channels' : 'See package summary') : `Decide ${otherServices.length - othersDecided} more service${otherServices.length - othersDecided === 1 ? '' : 's'}`}</button>
+            <button type="button" disabled={othersDecided !== otherServices.length} className={`${primaryBtn} mt-5`} onClick={() => { if (ruoNeedsUrl) return setError('Enter the website URL you want audited before continuing.'); setError(''); setStep(marketingSelected && !channelsDone ? 'channels' : 'summary'); }}>{othersDecided === otherServices.length ? (marketingSelected && !channelsDone ? 'Choose marketing channels' : 'See package summary') : `Decide ${otherServices.length - othersDecided} more service${otherServices.length - othersDecided === 1 ? '' : 's'}`}</button>
           </div>
         )}
 
@@ -347,12 +386,24 @@ export default function B2BJourney({ defaultService = '', heading }) {
           <div className="mt-7 border border-site-line bg-site-surface p-5 sm:p-7">
             <h2 className="text-[24px] font-semibold text-site-moss">Your package summary</h2>
             <p className="mt-2 text-[13px] text-site-greige">{saveState === 'saved' ? 'Lead saved with your intake, source, why, channel and every selection below. Payment is still optional.' : saveState === 'saving' ? 'Saving your lead…' : 'Your lead could not be saved yet — retry before payment.'}</p>
+            {ruoNeedsUrl && (
+              <div className="mt-4">
+                <RuoWebsiteField
+                  value={form.website_url}
+                  onChange={(v) => setForm((f) => ({ ...f, website_url: v }))}
+                  error={form.website_url && !websiteCheck.ok ? RUO_WEBSITE_ERROR : 'Enter the website URL to audit so we can save your quote.'}
+                />
+              </div>
+            )}
             <h3 className="mt-6 text-[13px] font-semibold uppercase tracking-wide text-site-moss">Selected services</h3>
             {selectedSlugs.length ? <ul className="mt-2 divide-y divide-site-line">{selectedSlugs.map((slug) => <li key={slug} className="flex justify-between gap-3 py-2.5 text-[14px]"><span>{nameFor(slug)}{slug === originSlug ? ' (came for this)' : ''}</span><span className="shrink-0 font-semibold">{SERVICE_CATALOG.find((s) => s.slug === slug)?.price || 'Quoted per client'}</span></li>)}</ul> : <p className="mt-2 text-[14px] text-site-greige">No services selected.</p>}
             <h3 className="mt-6 text-[13px] font-semibold uppercase tracking-wide text-site-moss">Skipped services</h3>
             <p className="mt-2 text-[13px] leading-relaxed text-site-greige">{skippedSlugs.map(nameFor).join(' · ') || 'None'}</p>
             <h3 className="mt-6 text-[13px] font-semibold uppercase tracking-wide text-site-moss">Marketing channels</h3>
             {marketingSelected ? <><p className="mt-2 text-[13px] text-site-greige">Selected: {selectedChannels.map((c) => `${c.name} (${money(AD_SPEND_PER_CHANNEL_USD)} ad spend)`).join(' · ') || 'none'}</p><p className="mt-1 text-[13px] text-site-greige">Skipped: {skippedChannels.map((c) => c.name).join(' · ') || 'none'}</p></> : <p className="mt-2 text-[13px] text-site-greige">Marketing skipped, so Meta, Google, TikTok, Threads, X, email, SMS, SEO and creative are all skipped with $0 ad spend.</p>}
+            {ruoSelected && websiteCheck.ok && (
+              <p className="mt-4 text-[13px] text-site-greige">Website to audit: <span className="font-semibold text-site-moss">{websiteCheck.value}</span></p>
+            )}
             <div className="mt-6 divide-y divide-site-line border-y border-site-line">
               {summaryRows.map(([labelText, value], i) => <div key={labelText} className={`flex justify-between gap-4 py-3 text-[14px] ${i >= 3 ? 'font-semibold text-site-moss' : 'text-site-greige'}`}><span>{labelText}</span><span className="shrink-0 text-right">{value}</span></div>)}
             </div>

@@ -20,6 +20,10 @@
     "website": {
       "type": "string"
     },
+    "website_url": {
+      "type": "string",
+      "description": "Normalized website URL the customer asked to be scanned and crawled for the RUO Safeguard Audit, e.g. https://example.com. Not PHI."
+    },
     "stage": {
       "type": "string",
       "enum": [
@@ -315,7 +319,7 @@
     },
     "segment_interest": {
       "type": "string",
-      "description": "Coarse interest segment inferred from public page/campaign or chosen by the visitor"
+      "description": "Coarse interest segment inferred from public page/campaign"
     },
     "why": {
       "type": "string",
