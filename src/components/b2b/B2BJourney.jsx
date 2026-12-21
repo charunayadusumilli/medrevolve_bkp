@@ -219,6 +219,22 @@ export default function B2BJourney({ defaultService = '', heading }) {
     setBusy(false);
   }
 
+  async function payIndividual() {
+    setError(''); setBusy(true);
+    try {
+      const id = await saveLead({ package_choice: 'individual' });
+      setPackageChoice('individual');
+      const res = await base44.functions.invoke('b2bServiceCheckout', payload({ package_choice: 'individual', lead_id: id }));
+      const url = res?.data?.url;
+      if (!url) throw new Error(res?.data?.error || 'Checkout could not start.');
+      trackEvent('checkout_start', { service_interest: originSlug });
+      window.location.assign(url);
+    } catch (err) {
+      setError(err?.response?.data?.error || err?.message || 'Checkout could not start. Your lead and quote summary are saved.');
+      setBusy(false);
+    }
+  }
+
   async function payBundle() {
     setError(''); setBusy(true);
     try {
@@ -365,13 +381,13 @@ export default function B2BJourney({ defaultService = '', heading }) {
             <p className="text-[14px] leading-relaxed text-site-greige">Your intake and package summary are saved. Confirm only the individual services you selected, take the optional {LAUNCH_OFFER.price} package instead, or pay nothing now.</p>
             <div className="border border-site-line bg-site-surface p-5">
               <h3 className="text-[18px] font-semibold text-site-moss">My selected individual services</h3>
-              <p className="mt-1 text-[13px] text-site-greige">Setup {money(setupTotal)}{monthlyTotal ? ` + ${money(monthlyTotal)}/month service fees` : ''}. Ad spend {money(adSpendTotal)} is separate. Nothing is charged on this page: your written quote is confirmed by your preferred channel first.</p>
+              <p className="mt-1 text-[13px] text-site-greige">Setup {money(setupTotal)}{monthlyTotal ? ` + ${money(monthlyTotal)}/month service fees` : ''}. Ad spend {money(adSpendTotal)} is separate and is not charged here. Payment is optional: confirm for a written quote, pay the selected setup fees securely after intake, or pay nothing now.</p>
               {packageChoice !== 'individual' ? <button type="button" disabled={busy || !selectedSlugs.length} className={`${secondaryBtn} mt-4`} onClick={() => choosePackage('individual')}>Confirm my selected services for a written quote</button> : (
                 <div className="mt-4 space-y-3">
                   {selectedSlugs.map((slug) => (
                     <div key={slug} className="border-t border-site-line pt-3">
                       <p className="text-[14px] font-semibold text-site-moss">{nameFor(slug)} — {SERVICE_CATALOG.find((s) => s.slug === slug)?.price || 'Quoted after intake'}</p>
-                      <p className="mt-1 text-[13px] text-site-greige">Included in your written quote. We confirm the quote by your preferred channel before any payment step.</p>
+                      <p className="mt-1 text-[13px] text-site-greige">Included in your saved quote at the catalog price above.</p>
                     </div>
                   ))}
                   {marketingSelected && <p className="text-[13px] text-site-greige">Selected channels: {selectedChannels.map((c) => c.name).join(', ') || 'none'}. Their {money(adSpendTotal)} ad-spend budget is separate from the service fees above.</p>}
