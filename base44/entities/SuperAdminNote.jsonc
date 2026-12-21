@@ -1,0 +1,68 @@
+{
+  "name": "SuperAdminNote",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Note / context heading shown in Super Admin"
+    },
+    "owner": {
+      "type": "string",
+      "description": "Owner tag, e.g. solconsult"
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Topics covered, e.g. SAM, provider, pharmacy, AWS, LinkedIn"
+    },
+    "body": {
+      "type": "string",
+      "description": "Full note / handoff context text. No secrets, passwords or PHI."
+    },
+    "source_file": {
+      "type": "string",
+      "description": "Source document this note was dropped in from"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "archived"
+      ],
+      "enumColors": [
+        "green",
+        "gray"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "title",
+    "owner",
+    "body"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
