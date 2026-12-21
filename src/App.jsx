@@ -10,6 +10,7 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 // ── ADMIN-ONLY INTERNAL TOOLS (auth-gated) ────────────────────────────────────
 import AdminDashboard from './pages/AdminDashboard';
+import SuperAdminDashboard from './pages/SuperAdminDashboard';
 import ComplianceDashboard from './pages/ComplianceDashboard';
 import PartnershipHub from './pages/PartnershipHub';
 import PaymentsDashboard from './pages/PaymentsDashboard';
@@ -271,6 +272,8 @@ const AuthenticatedApp = () => {
       ))}
       {/* ── ADMIN-ONLY INTERNAL TOOLS (auth-gated) ────────────────────────────── */}
       <Route path="/AdminDashboard" element={<LayoutWrapper currentPageName="AdminDashboard"><AuthGate><AdminDashboard /></AuthGate></LayoutWrapper>} />
+      <Route path="/admin/super" element={<SuperAdminDashboard />} />
+      <Route path="/SuperAdminDashboard" element={<SuperAdminDashboard />} />
       <Route path="/ComplianceDashboard" element={<LayoutWrapper currentPageName="ComplianceDashboard"><AuthGate><ComplianceDashboard /></AuthGate></LayoutWrapper>} />
       <Route path="/PartnershipHub" element={<LayoutWrapper currentPageName="PartnershipHub"><AuthGate><PartnershipHub /></AuthGate></LayoutWrapper>} />
       <Route path="/PaymentsDashboard" element={<LayoutWrapper currentPageName="PaymentsDashboard"><AuthGate><PaymentsDashboard /></AuthGate></LayoutWrapper>} />
