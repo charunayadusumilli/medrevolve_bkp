@@ -11,6 +11,8 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 // ── ADMIN-ONLY INTERNAL TOOLS (auth-gated) ────────────────────────────────────
 import AdminDashboard from './pages/AdminDashboard';
 import SuperAdminDashboard from './pages/SuperAdminDashboard';
+import HealthVault from './pages/HealthVault';
+import HealthVaultGate from './components/auth/HealthVaultGate';
 import ComplianceDashboard from './pages/ComplianceDashboard';
 import PartnershipHub from './pages/PartnershipHub';
 import PaymentsDashboard from './pages/PaymentsDashboard';
@@ -229,13 +231,18 @@ const AuthenticatedApp = () => {
       <Route path="/assessment/:slug" element={<ConsumerShell><Assessment /></ConsumerShell>} />
       <Route path="/intake/:category" element={<ConsumerShell><IntakeStart /></ConsumerShell>} />
       <Route path="/portal" element={<AuthGate><PortalHome /></AuthGate>} />
-      <Route path="/portal/patient" element={<ConsumerShell><AuthGate><PatientJourneyDashboard /></AuthGate></ConsumerShell>} />
-      <Route path="/portal/clinic" element={<PartnerLayout><AuthGate><ClinicDashboard /></AuthGate></PartnerLayout>} />
-      <Route path="/portal/provider" element={<PartnerLayout><AuthGate><ProviderConsole /></AuthGate></PartnerLayout>} />
-      <Route path="/portal/pharmacy" element={<AuthGate><PharmacyConsole /></AuthGate>} />
+      {/* Health Vault: role-based login routing. Each role sees only its
+          configured channels/screens; super admin is cumulative (all). */}
+      <Route path="/health-vault" element={<HealthVault />} />
+      <Route path="/health-vault/:role" element={<HealthVault />} />
+      <Route path="/HealthVault" element={<Navigate to="/health-vault" replace />} />
+      <Route path="/portal/patient" element={<ConsumerShell><HealthVaultGate role="patient"><PatientJourneyDashboard /></HealthVaultGate></ConsumerShell>} />
+      <Route path="/portal/clinic" element={<HealthVaultGate role="clinic"><PartnerLayout><ClinicDashboard /></PartnerLayout></HealthVaultGate>} />
+      <Route path="/portal/provider" element={<HealthVaultGate role="provider"><PartnerLayout><ProviderConsole /></PartnerLayout></HealthVaultGate>} />
+      <Route path="/portal/pharmacy" element={<HealthVaultGate role="pharmacy"><PharmacyConsole /></HealthVaultGate>} />
       <Route path="/portal/creator" element={<AuthGate><CreatorConsole /></AuthGate>} />
-      <Route path="/portal/admin" element={<LayoutWrapper currentPageName="FounderDashboard"><AuthGate><FounderDashboard /></AuthGate></LayoutWrapper>} />
-      <Route path="/provider" element={<ConsumerShell><AuthGate><ProviderConsole /></AuthGate></ConsumerShell>} />
+      <Route path="/portal/admin" element={<LayoutWrapper currentPageName="FounderDashboard"><HealthVaultGate role="admin"><FounderDashboard /></HealthVaultGate></LayoutWrapper>} />
+      <Route path="/provider" element={<ConsumerShell><HealthVaultGate role="provider"><ProviderConsole /></HealthVaultGate></ConsumerShell>} />
       <Route path="/tools/:slug" element={<ConsumerShell><ToolsPage /></ConsumerShell>} />
 
       {/* ── CART + CHECKOUT — rail-scoped by hostname ─────────────────────── */}
@@ -396,7 +403,7 @@ const AuthenticatedApp = () => {
       <Route path="/partners/apply" element={<PartnerLayout><PartnerApply /></PartnerLayout>} />
       <Route path="/partners/workspace" element={<PartnerLayout><AuthGate><PartnerWorkspace /></AuthGate></PartnerLayout>} />
       <Route path="/partners/review" element={<PartnerLayout><AuthGate><PartnerReview /></AuthGate></PartnerLayout>} />
-      <Route path="/clinic" element={<PartnerLayout><AuthGate><ClinicDashboard /></AuthGate></PartnerLayout>} />
+      <Route path="/clinic" element={<HealthVaultGate role="clinic"><PartnerLayout><ClinicDashboard /></PartnerLayout></HealthVaultGate>} />
       <Route path="/vendor" element={<PartnerLayout><AuthGate><VendorConsole /></AuthGate></PartnerLayout>} />
       <Route path="/audit" element={<PartnerLayout><B2BAudit /></PartnerLayout>} />
 
