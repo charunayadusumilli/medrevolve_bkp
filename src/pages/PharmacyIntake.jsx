@@ -46,6 +46,9 @@ export default function PharmacyIntake() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    // Enter in an early-step field implicitly submits the form; only the
+    // final step's Submit button may send the application.
+    if (currentStep < STEPS.length) return;
     submitMutation.mutate(formData);
   };
 
