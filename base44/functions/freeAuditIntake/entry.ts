@@ -215,7 +215,7 @@ Deno.serve(async (req) => {
       const lead = await base44.asServiceRole.entities.FreeAuditLead.create({ ...checked.lead, status: 'validating', authorization_status: 'pending', stripe_mode: 'test', is_test: true });
       const customer = await stripe.customers.create({ email: lead.email, name: lead.contact_name, metadata: { free_audit_lead_id: lead.id, test: 'true' } });
       const intent = await stripe.paymentIntents.create({
-        amount: 100, currency: 'usd', capture_method: 'manual', confirm: true, payment_method: 'pm_card_visa',
+        amount: 100, currency: 'usd', capture_method: 'manual', confirm: true, payment_method: 'pm_card_visa', payment_method_types: ['card'],
         customer: customer.id, description: 'MedRevolve free clinic audit - $1 authorization hold validation (test, auto-cancel, never captured)',
         metadata: { free_audit_lead_id: lead.id, offer: 'free-audit-new-year-2027', test: 'true' },
       });
