@@ -391,6 +391,12 @@ export default function B2BJourney({ defaultService = '', heading }) {
                     </div>
                   ))}
                   {marketingSelected && <p className="text-[13px] text-site-greige">Selected channels: {selectedChannels.map((c) => c.name).join(', ') || 'none'}. Their {money(adSpendTotal)} ad-spend budget is separate from the service fees above.</p>}
+                  {setupTotal > 0 && (!authReady ? <p className="mt-3 text-[13px] text-site-greige">Checking your account…</p> : !me ? <>
+                    <button type="button" className={`${primaryBtn} mt-3`} onClick={() => base44.auth.redirectToLogin(window.location.href)}>Create account or sign in to pay {money(setupTotal)}</button>
+                    <p className="mt-2 text-[12px] text-site-greige">Intake and your saved quote stay here when you return. Account is needed only for this payment.</p></> : <>
+                    <p className="mt-3 text-[12px] text-site-greige">Signed in as {me.email}</p>
+                    <button type="button" disabled={busy} className={`${primaryBtn} mt-3`} onClick={payIndividual}>{busy && <Loader2 className="h-4 w-4 animate-spin" />} Pay {money(setupTotal)} securely</button></>)}
+                  <p className="text-[11px] leading-relaxed text-site-greige">{STRIPE_DISCLOSURE} By paying you agree to our <Link to="/Terms" className="underline">Terms</Link>, <Link to="/RefundPolicy" className="underline">Refund Policy</Link> and <Link to="/Privacy" className="underline">Privacy Policy</Link>.</p>
                 </div>)}
             </div>
             <div className="border border-site-line bg-site-surface p-5">
