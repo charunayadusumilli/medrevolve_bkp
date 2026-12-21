@@ -171,7 +171,7 @@ async function handleCheckoutComplete(base44, session) {
         const invoiceNumber = session.metadata?.invoice_number;
 
         // B2B launch offer (medrevolveb2b.com /launch): mark the lead paid, alert the team.
-        if (session.metadata?.type === 'b2b_launch') {
+        if (session.metadata?.type === 'b2b_launch' || session.metadata?.type === 'b2b_service') {
             const leadId = session.metadata?.lead_id || session.client_reference_id;
             if (leadId) {
                 await base44.asServiceRole.entities.B2BLead.update(leadId, {
