@@ -121,5 +121,7 @@ export function resolveVaultRoles(user, partnerApplications = []) {
 
 export function vaultHomeFor(user, partnerApplications = []) {
   const roles = resolveVaultRoles(user, partnerApplications);
-  return roles.length ? VAULT_ROLES[roles[0]].home : '/health-vault';
+  // One role: land straight in that workspace. Several (incl. super
+  // admin, who holds all): land on the Vault hub to switch between them.
+  return roles.length === 1 ? VAULT_ROLES[roles[0]].home : '/health-vault';
 }
