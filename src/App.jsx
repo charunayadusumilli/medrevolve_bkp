@@ -80,6 +80,8 @@ import B2BPricing from './pages/b2b/Pricing';
 import B2BQuote from './pages/b2b/Quote';
 import B2BPaymentIntake from './pages/b2b/PaymentIntake';
 import B2BLaunchSuccess from './pages/b2b/LaunchSuccess';
+import FreeAudit from './pages/b2b/FreeAudit';
+import FreeAuditQueue from './pages/admin/FreeAuditQueue';
 import TelehealthMarketingServices from './pages/TelehealthMarketingServices';
 import MediaKitIndex from './pages/b2b/MediaKitIndex';
 import MediaKitPage from './pages/b2b/MediaKitPage';
@@ -287,6 +289,7 @@ const AuthenticatedApp = () => {
       <Route path="/AdminOrderQueue" element={<LayoutWrapper currentPageName="AdminOrderQueue"><AuthGate><AdminOrderQueue /></AuthGate></LayoutWrapper>} />
       <Route path="/founder" element={<LayoutWrapper currentPageName="FounderDashboard"><FounderDashboard /></LayoutWrapper>} />
       <Route path="/admin/queries" element={<LayoutWrapper currentPageName="QueueConsole"><AuthGate><QueueConsole /></AuthGate></LayoutWrapper>} />
+      <Route path="/admin/free-audit" element={<AuthGate><FreeAuditQueue /></AuthGate>} />
       <Route path="/contact-center" element={<LayoutWrapper currentPageName="ContactCenter"><AuthGate><ContactCenter /></AuthGate></LayoutWrapper>} />
       <Route path="/InboxDashboard" element={<LayoutWrapper currentPageName="InboxDashboard"><AuthGate><InboxDashboard /></AuthGate></LayoutWrapper>} />
       <Route path="/MailboxBoard" element={<LayoutWrapper currentPageName="MailboxBoard"><AuthGate><MailboxBoard /></AuthGate></LayoutWrapper>} />
@@ -390,6 +393,7 @@ const AuthenticatedApp = () => {
       <Route path="/pricing" element={<PartnerLayout><B2BPricing /></PartnerLayout>} />
       <Route path="/quote" element={<PartnerLayout><B2BQuote /></PartnerLayout>} />
       <Route path="/payment-intake" element={<PartnerLayout><B2BPaymentIntake /></PartnerLayout>} />
+      <Route path="/free-audit" element={<PartnerLayout><FreeAudit /></PartnerLayout>} />
       <Route path="/launch/success" element={<PartnerLayout><B2BLaunchSuccess /></PartnerLayout>} />
       <Route path="/marketing" element={<PartnerLayout><TelehealthMarketingServices /></PartnerLayout>} />
       <Route path="/media-kit" element={<PartnerLayout><MediaKitIndex /></PartnerLayout>} />
