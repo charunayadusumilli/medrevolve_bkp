@@ -50,8 +50,8 @@ function stripeConfig() {
 }
 
 function containsSensitiveNumber(body) {
-  const text = Object.values(body || {}).filter((v) => typeof v === 'string').join(' ');
-  return /\b\d{2}-\d{7}\b/.test(text) || /\b\d{13,19}\b/.test(text.replace(/[ -]/g, ''));
+  return Object.values(body || {}).filter((v) => typeof v === 'string').some((text) =>
+    /\b\d{2}-\d{7}\b/.test(text) || /\d{13,19}/.test(text.replace(/[ -]/g, '')));
 }
 
 function validateIntake(body) {
