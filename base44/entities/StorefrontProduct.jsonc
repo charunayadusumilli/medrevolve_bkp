@@ -104,6 +104,34 @@
       "type": "number",
       "description": "Cash-pay list price (one-time) or the flat monthly price on a subscription rail"
     },
+    "price_display_mode": {
+      "type": "string",
+      "enum": [
+        "after_intake",
+        "price",
+        "consult"
+      ],
+      "enumColors": [
+        "gray",
+        "green",
+        "yellow"
+      ],
+      "default": "after_intake",
+      "description": "How a prescription item's price is shown: after_intake = \"Pricing after intake\", price = the stored cash price with its cadence, consult = \"Price confirmed at consultation\". Commerce items always show their price."
+    },
+    "price_cadence": {
+      "type": "string",
+      "description": "Cadence shown after a published prescription price, e.g. \"4 weeks\", \"30 days\", \"12 weeks\", \"month\". Empty means no cadence suffix."
+    },
+    "price_from": {
+      "type": "boolean",
+      "default": false,
+      "description": "Prefix the published prescription price with \"From\""
+    },
+    "price_max": {
+      "type": "number",
+      "description": "Upper end of a published price range. When set above price the display reads \"From $149\u2013$300\"."
+    },
     "compare_at_price": {
       "type": "number",
       "description": "Anchor / compare-at price"

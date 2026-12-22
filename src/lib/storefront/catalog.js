@@ -163,10 +163,32 @@ export function memberPrice(product) {
 export function priceDisplay(product) {
   const list = Number(product?.price) || 0;
   const member = memberPrice(product);
+  const gated = isPrescription(product) || product?.category === 'labs';
+  const mode = product?.price_display_mode || 'after_intake';
 
-  // No prescription price is shown in the open. Pricing is discussed after the
-  // intake and prescriber review, and a prescription is never guaranteed.
-  if (isPrescription(product) || product?.category === 'labs') {
+  // A prescription price is only published when the record says so. Payment still
+  // unlocks after the intake and prescriber review, and a prescription is never guaranteed.
+  if (gated && mode === 'price') {
+    const max = Number(product?.price_max) || 0;
+    const amount =
+      max > list
+        ? `${product?.price_from ? 'From ' : ''}${money(list)}–${money(max)}`
+        : `${product?.price_from ? 'From ' : ''}${money(list)}`;
+    const cadence = product?.price_cadence ? ` / ${product.price_cadence}` : '';
+    return {
+      primary: `${amount}${cadence}`,
+      secondary: 'Charged only after a clinician approves',
+    };
+  }
+
+  if (gated && mode === 'consult') {
+    return {
+      primary: 'Price confirmed at consultation',
+      secondary: 'Confirmed with a clinician before anything is charged',
+    };
+  }
+
+  if (gated) {
     return {
       primary: 'Pricing after intake',
       secondary: 'Discussed after intake and prescriber review',

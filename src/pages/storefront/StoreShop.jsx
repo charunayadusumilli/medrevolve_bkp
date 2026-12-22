@@ -10,6 +10,7 @@ import {
 import { applyStoreSeo } from '@/lib/storefront/seo';
 import ProductTile from '@/components/storefront/ProductTile';
 import ShopFilters from '@/components/storefront/ShopFilters';
+import ClinicalNetworkTrust from '@/components/consumer/ClinicalNetworkTrust';
 
 const rank = (p) => (p.badge === 'bestseller' ? 0 : p.badge === 'new' ? 1 : p.badge === 'value' ? 2 : 3);
 // Every price shown or sorted on comes from the product record.
@@ -145,6 +146,8 @@ export default function StoreShop() {
           />
         )}
       </header>
+
+      <ClinicalNetworkTrust className="mt-8 rounded-2xl" inset />
 
       <div className="mt-8">
         <ShopFilters

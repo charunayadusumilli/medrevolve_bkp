@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { Lock } from 'lucide-react';
+import { priceDisplay } from '@/lib/storefront/catalog';
 
 const STATUS = { fda_approved: 'FDA-approved', compounded_503a: 'Compounded · not FDA-approved' };
 
@@ -11,7 +12,7 @@ export default function CareProducts({ care }) {
   useEffect(() => {
     let live = true;
     const slugs = [...care.brand, ...care.other];
-    base44.entities.StorefrontProduct.filter({ slug: { $in: slugs }, rail: { $ne: 'research' } }, { limit: 20 })
+    base44.entities.StorefrontProduct.filter({ slug: { $in: slugs }, rail: { $ne: 'research' } }, { limit: 40 })
       .then((page) => {
         const items = page.items || page || [];
         if (live) setProducts(slugs.map((s) => items.find((p) => p.slug === s)).filter(Boolean));
@@ -27,13 +28,15 @@ export default function CareProducts({ care }) {
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {products.map((p) => {
         const rx = p.rail === 'prescription';
+        const price = priceDisplay(p);
         return (
           <article key={p.slug} className="flex flex-col border-t border-site-line pt-6">
             <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-site-rust">
               {rx ? STATUS[p.fda_status] || 'Prescription' : 'No prescription needed'}
             </p>
             <h3 className="mt-3 font-display text-[24px] font-light leading-tight tracking-tight text-site-moss">{p.display_name}</h3>
-            <p className="mt-4 text-[15px] font-light leading-relaxed text-site-moss">Cash price confirmed before you start.</p>
+            <p className="mt-4 font-display text-[21px] font-light leading-none text-site-moss">{price.primary}</p>
+            <p className="mt-1.5 text-[11.5px] leading-relaxed text-site-greige">{price.secondary}</p>
             {rx && (
               <p className="mt-3 flex items-start gap-1.5 rounded-lg bg-site-surface px-2.5 py-2 text-[11px] leading-snug text-site-greige">
                 <Lock className="mt-0.5 h-3 w-3 shrink-0" />

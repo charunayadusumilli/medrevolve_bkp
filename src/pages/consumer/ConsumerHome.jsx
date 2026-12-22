@@ -4,6 +4,7 @@ import ScrollFilm from '@/components/film/ScrollFilm';
 import CareProducts from '@/components/consumer/care/CareProducts';
 import GoalPicker from '@/components/consumer/care/GoalPicker';
 import { CARE, captureAttribution, TRADEMARK_NOTE, LABEL_LINKS } from '@/lib/consumer/care';
+import ClinicalNetworkTrust from '@/components/consumer/ClinicalNetworkTrust';
 import { applyStoreSeo } from '@/lib/storefront/seo';
 
 const COUNT_ON = [
@@ -69,6 +70,8 @@ export default function ConsumerHome() {
           </div>
         </div>
       </section>
+
+      <ClinicalNetworkTrust />
 
       <GoalPicker care={CARE[0]} title="What is your weight goal?" />
     </>

@@ -10,6 +10,7 @@ import { findLane } from '@/lib/consumer/lanes';
 import { worldFor } from '@/lib/consumer/worlds';
 import { applyStoreSeo } from '@/lib/storefront/seo';
 import { captureAttribution } from '@/lib/consumer/care';
+import ClinicalNetworkTrust from '@/components/consumer/ClinicalNetworkTrust';
 
 export default function CareCategory() {
   const { slug } = useParams();
@@ -56,6 +57,7 @@ export default function CareCategory() {
       </section>
 
       <GatedPricing lane={lane} />
+      {lane.slug === 'weight-loss' && <ClinicalNetworkTrust />}
       <ProofBand lane={lane} />
       <LaneInfo lane={lane} />
     </>

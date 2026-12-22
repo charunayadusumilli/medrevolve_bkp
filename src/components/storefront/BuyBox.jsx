@@ -10,6 +10,7 @@ import {
   isCompounded,
   isAgeGated,
   memberPrice,
+  priceDisplay,
   COMPLIANCE,
 } from '@/lib/storefront/catalog';
 import { addLine, resolveUnitPrice } from '@/lib/storefront/cart';
@@ -19,7 +20,11 @@ export default function BuyBox({ product }) {
   const navigate = useNavigate();
   const rx = isPrescription(product);
   const intakeOnly = rx || product.category === 'labs';
-  const hidePrice = intakeOnly;
+  // A prescription price is shown only when the record publishes one; payment
+  // still unlocks after intake and clinician approval.
+  const published = priceDisplay(product);
+  const showGatedPrice = intakeOnly && published.primary !== 'Pricing after intake';
+  const hidePrice = intakeOnly && !showGatedPrice;
   const research = isResearch(product);
   const limit = product.quantity_limit || 6;
   const cadences = product.subscription_cadences?.length ? product.subscription_cadences : [30, 60, 90];
@@ -71,9 +76,13 @@ export default function BuyBox({ product }) {
 
       <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <p className="text-[34px] font-display leading-none">
-          {hidePrice ? 'Cash price confirmed before you start' : money(brandCash ? Number(product.price) : unitPrice)}
+          {showGatedPrice
+            ? published.primary
+            : hidePrice
+              ? 'Cash price confirmed before you start'
+              : money(brandCash ? Number(product.price) : unitPrice)}
           <span className="font-body text-base text-sf-muted">
-            {hidePrice ? '' : research
+            {hidePrice || showGatedPrice ? '' : research
               ? ' per vial'
               : brandCash || purchaseType === 'subscription'
                 ? '/mo'
@@ -84,6 +93,8 @@ export default function BuyBox({ product }) {
           <span className="text-[13px] text-sf-muted line-through">{money(product.compare_at_price)}</span>
         )}
       </div>
+
+      {showGatedPrice && <p className="mt-1.5 text-[12px] text-sf-muted">{published.secondary}</p>}
 
       {member != null && !research && !hidePrice && (
         <p className="mt-1 text-[12px] font-semibold text-sf-accent">
