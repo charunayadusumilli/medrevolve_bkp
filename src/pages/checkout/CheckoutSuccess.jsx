@@ -10,6 +10,28 @@ export default function CheckoutSuccess() {
     clearCart();
   }, []);
 
+  // Google Ads purchase conversion: fire once per Stripe session; reloads are skipped via sessionStorage.
+  const sessionId = params.get('session_id') || '';
+  const valueParam = params.get('value');
+  useEffect(() => {
+    if (!sessionId || typeof window.gtag !== 'function') return;
+    const key = `gads_purchase_${sessionId}`;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+    } catch {
+      // Storage unavailable: still send; Google dedupes by transaction_id.
+    }
+    const payload = {
+      send_to: 'AW-18231023166/gwZZCKLok70cEL6snfVD',
+      currency: 'USD',
+      transaction_id: sessionId,
+    };
+    const value = Number(valueParam);
+    if (valueParam !== null && Number.isFinite(value) && value > 0) payload.value = Math.round(value * 100) / 100;
+    window.gtag('event', 'conversion', payload);
+  }, [sessionId, valueParam]);
+
   return (
     <section className="mx-auto max-w-2xl px-5 py-20 text-center sm:px-8">
       <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-site-rust">Payment received</p>
