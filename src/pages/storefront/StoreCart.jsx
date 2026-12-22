@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Truck } from 'lucide-react';
-import useStoreCart from '@/hooks/useStoreCart';
+import useRepricedCart from '@/hooks/useRepricedCart';
 import { cartTotals, restrictedLines, setShipState } from '@/lib/storefront/cart';
 import { US_STATES } from '@/lib/storefront/catalog';
 import { applyStoreSeo } from '@/lib/storefront/seo';
@@ -10,7 +10,7 @@ import CartSummary from '@/components/storefront/CartSummary';
 import EmptyBasket from '@/components/storefront/EmptyBasket';
 
 export default function StoreCart() {
-  const cart = useStoreCart();
+  const cart = useRepricedCart();
   const navigate = useNavigate();
 
   useEffect(() => {

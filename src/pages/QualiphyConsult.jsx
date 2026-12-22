@@ -79,6 +79,8 @@ export default function QualiphyConsult() {
         exams: Array.isArray(intake.selected_exam_ids) ? intake.selected_exam_ids : [],
         consult_mode: consultMode,
         patient_intake_id: intake.id,
+        order_reference: intake.order_reference,
+        quoted_amount_usd: intake.quoted_amount_usd,
         test_mode: testMode,
       });
       const data = response?.data;

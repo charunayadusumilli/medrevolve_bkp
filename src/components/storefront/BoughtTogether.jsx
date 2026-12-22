@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
-import { money } from '@/lib/storefront/catalog';
+import { priceDisplay } from '@/lib/storefront/catalog';
 import QuickAdd from './QuickAdd';
 
 export default function BoughtTogether({ product }) {
@@ -36,8 +36,7 @@ export default function BoughtTogether({ product }) {
                 {item.display_name}
               </Link>
               <p className="text-[12px] text-sf-muted">
-                {money(item.subscription_price ?? item.price)}
-                {item.subscription_price != null ? '/mo' : ' one-time purchase'}
+                {priceDisplay(item).primary}
               </p>
             </div>
             <QuickAdd product={item} label="Add" />

@@ -1,9 +1,10 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import RingProgress from '@/components/consumer/film/RingProgress';
 import { ArrowRight } from 'lucide-react';
 import { CONTINUATION_COPY } from '@/components/consumer/care/StartOrContinue';
+import IntakeQuote from '@/components/consumer/journey/IntakeQuote';
 
 /**
  * Adaptive intake: one question per screen, options driven by the lane.
@@ -22,11 +23,16 @@ export default function AdaptiveIntake({ lane }) {
   const supportsContinuation = lane.slug === 'weight-loss' || lane.slug === 'longevity';
   const [stage, setStage] = useState('questions');
   const [continuation, setContinuation] = useState({ taking: '', medication: '', dose: '', duration: '', prescriber: '', sideEffects: '', reason: '' });
+  // The selected treatment and its catalog price. This is the amount written to the
+  // intake record the consultation invite points at — never a price typed into a view.
+  const [quote, setQuote] = useState(null);
+  const orderRef = useRef(`MRQ-${Math.random().toString(36).slice(2, 8).toUpperCase()}`);
 
   useEffect(() => {
     setIndex(0); setAnswers({}); setDone(false); setError(''); setHint('');
     setStage('questions');
     setContinuation({ taking: '', medication: '', dose: '', duration: '', prescriber: '', sideEffects: '', reason: '' });
+    setQuote(null);
   }, [lane.slug]);
 
   const current = questions[index];
@@ -54,7 +60,26 @@ export default function AdaptiveIntake({ lane }) {
               prior_switch_reason: continuation.reason.trim(),
             }
           : {}),
-        answers_json: JSON.stringify({ lane: lane.slug, submitted_at: new Date().toISOString(), answers }),
+        selected_treatment_slugs: quote?.selected ? [quote.selected.slug] : [],
+        quoted_amount_usd: quote?.selected?.price_published ? quote.selected.unit : undefined,
+        quote_lines_json: JSON.stringify(
+          (quote?.lines || []).map((line) => ({
+            slug: line.slug,
+            name: line.name,
+            primary: line.primary,
+            price_published: line.price_published,
+            unit: line.unit,
+          }))
+        ),
+        quote_captured_at: new Date().toISOString(),
+        order_reference: orderRef.current,
+        answers_json: JSON.stringify({
+          lane: lane.slug,
+          treatment: quote?.selected?.slug || null,
+          order_reference: orderRef.current,
+          submitted_at: new Date().toISOString(),
+          answers,
+        }),
       });
       setDone(true);
     } catch {
@@ -72,6 +97,10 @@ export default function AdaptiveIntake({ lane }) {
       setIndex(index + 1);
       return;
     }
+    setStage('plan');
+  };
+
+  const fromPlan = () => {
     if (supportsContinuation) { setStage('continuation'); return; }
     submit();
   };
@@ -104,6 +133,56 @@ export default function AdaptiveIntake({ lane }) {
           Nothing has been charged. A prescription is not guaranteed. If we cannot cover your state yet, you will be
           told before you pay anything.
         </p>
+      </div>
+    );
+  }
+
+  if (stage === 'plan') {
+    return (
+      <div className="relative z-10 border-t border-site-line pb-28 pt-8 sm:pb-10">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <RingProgress value={1} size={44} label="+" />
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-site-greige">
+              Treatment and price · {lane.label}
+            </span>
+          </div>
+          <span className="text-[11px] text-site-greige">Nothing is charged here</span>
+        </div>
+
+        <h3 className="mt-6 max-w-lg font-display text-[26px] font-light leading-[1.08] tracking-tight text-site-moss sm:text-[34px]">
+          What you are asking us to price
+        </h3>
+        <p className="mt-2 max-w-md text-[12.5px] leading-relaxed text-site-greige">
+          These prices come straight from our treatment catalog. Your clinician still decides what, if anything, is
+          prescribed — a prescription is never guaranteed.
+        </p>
+
+        <IntakeQuote
+          slugs={lane.products}
+          value={quote?.selected?.slug || ''}
+          onChange={setQuote}
+          note={`Quote reference ${orderRef.current}. This is the amount your consultation and order summary reference.`}
+        />
+
+        <div className="mt-6 flex items-center justify-between gap-3 border-t border-site-line pt-5">
+          <button
+            type="button"
+            onClick={() => { setStage('questions'); setIndex(questions.length - 1); }}
+            className="inline-flex min-h-[52px] items-center gap-2 rounded-full border border-site-line px-5 text-[13px] font-semibold text-site-greige"
+          >
+            <ArrowLeft className="h-4 w-4" /> Back
+          </button>
+          <button
+            type="button"
+            onClick={fromPlan}
+            disabled={saving}
+            className="inline-flex min-h-[56px] flex-1 items-center justify-center gap-3 rounded-full bg-site-moss px-7 text-[15px] font-semibold text-site-cream shadow-lg transition-transform active:scale-[0.99] disabled:opacity-70 sm:flex-none"
+          >
+            {saving ? 'Sending' : supportsContinuation ? 'Continue' : 'Send to the clinical team'}
+            {saving ? <Loader2 className="h-5 w-5 animate-spin" /> : <ArrowRight className="h-5 w-5" aria-hidden="true" />}
+          </button>
+        </div>
       </div>
     );
   }
@@ -289,8 +368,8 @@ export default function AdaptiveIntake({ lane }) {
         >
           <ArrowLeft className="h-4 w-4" /> Back
         </button>
-        <button type="button" onClick={next} disabled={saving} aria-label={index === questions.length - 1 && !supportsContinuation ? 'Send to the clinical team' : 'Continue'} className={'inline-flex min-h-[56px] flex-1 items-center justify-center gap-3 rounded-full px-7 text-[15px] font-semibold shadow-lg transition-transform active:scale-[0.99] sm:flex-none ' + (answered ? 'bg-site-moss text-site-cream' : 'bg-site-moss/70 text-site-cream')}>
-          {saving ? 'Sending' : index === questions.length - 1 && !supportsContinuation ? 'Send to the clinical team' : 'Continue'}
+        <button type="button" onClick={next} disabled={saving} aria-label="Continue" className={'inline-flex min-h-[56px] flex-1 items-center justify-center gap-3 rounded-full px-7 text-[15px] font-semibold shadow-lg transition-transform active:scale-[0.99] sm:flex-none ' + (answered ? 'bg-site-moss text-site-cream' : 'bg-site-moss/70 text-site-cream')}>
+          {saving ? 'Sending' : 'Continue'}
           {saving ? <Loader2 className="h-5 w-5 animate-spin" /> : <ArrowRight className="h-5 w-5" aria-hidden="true" />}
         </button>
       </div>

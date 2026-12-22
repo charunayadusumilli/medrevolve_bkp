@@ -1,3 +1,5 @@
+import { unitPrice } from '@/lib/storefront/catalog';
+
 const KEY = 'mr_storefront_cart_v1';
 const EVENT = 'mr-storefront-cart';
 const TTL_MS = 30 * 24 * 60 * 60 * 1000;
@@ -46,13 +48,47 @@ export function subscribeToCart(handler) {
   };
 }
 
-export function resolveUnitPrice(product, purchaseType = 'one_time', doseLabel) {
-  const subscription =
-    purchaseType === 'subscription' && product.subscription_price != null
-      ? product.subscription_price
-      : product.price;
-  const dose = (product.dose_options || []).find((d) => d.label === doseLabel);
-  return round(subscription + (dose?.price_delta || 0));
+/**
+ * Basket lines use the catalog's single unit-price rule. This re-export exists
+ * only so existing callers keep working — never compute a price another way.
+ */
+export const resolveUnitPrice = unitPrice;
+
+/**
+ * Re-reads every stored line against the live catalog record, so a basket that
+ * was filled before a price change can never show or charge the old number.
+ */
+export function syncCartPricing(products) {
+  const bySku = new Map((products || []).map((p) => [p.sku, p]));
+  const cart = readCart();
+  let changed = false;
+
+  cart.lines.forEach((line) => {
+    const product = bySku.get(line.sku);
+    if (!product) return;
+    const list = Number(product.price) || 0;
+    const subscription = product.subscription_price ?? null;
+    const dose = (product.dose_options || []).find((d) => d.label === line.dose_label);
+    const delta = dose?.price_delta || 0;
+    const unit = unitPrice(product, line.purchase_type, line.dose_label);
+    if (
+      line.list_price !== list ||
+      line.subscription_price !== subscription ||
+      line.dose_delta !== delta ||
+      line.unit_price !== unit ||
+      line.name !== product.display_name
+    ) {
+      line.list_price = list;
+      line.subscription_price = subscription;
+      line.dose_delta = delta;
+      line.unit_price = unit;
+      line.name = product.display_name;
+      changed = true;
+    }
+  });
+
+  if (changed) write(cart);
+  return cart;
 }
 
 function lineId(sku, purchaseType, cadenceDays, doseLabel) {

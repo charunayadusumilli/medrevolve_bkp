@@ -1,8 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import ConsultModePicker from '@/components/consult/ConsultModePicker';
 import ConsultLaunch from '@/components/consult/ConsultLaunch';
+import IntakeQuote from '@/components/consumer/journey/IntakeQuote';
+import { findLane } from '@/lib/consumer/lanes';
 
 const GOALS = [
   ['weight_loss', 'Weight management'],
@@ -14,6 +16,17 @@ const GOALS = [
   ['general_wellness', 'General wellness'],
   ['other', 'Something else'],
 ];
+
+// Each goal maps to the care lane whose treatment list is the catalog source
+// for this intake's price summary. Goals without a lane show no quote.
+const GOAL_LANES = {
+  weight_loss: 'weight-loss',
+  testosterone: 'mens-health',
+  hair: 'hair',
+  skin: 'skin',
+  sexual_health: 'sexual-health',
+  general_wellness: 'longevity',
+};
 
 const splitName = (full) => {
   const parts = String(full || '').trim().split(/\s+/).filter(Boolean);
@@ -43,6 +56,11 @@ export default function ConsultStep({ profileData, intakeId, onIntakeSaved }) {
   const [status, setStatus] = useState(intakeId ? 'intake_completed' : '');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  // Selected treatment and the catalog price that goes onto the intake record
+  // the consultation invite references. Never typed in by the patient.
+  const [quote, setQuote] = useState(null);
+  const orderRef = useRef(`MRQ-${Math.random().toString(36).slice(2, 8).toUpperCase()}`);
+  const lane = findLane(GOAL_LANES[form.primary_goal]);
 
   useEffect(() => {
     base44.functions
@@ -52,6 +70,12 @@ export default function ConsultStep({ profileData, intakeId, onIntakeSaved }) {
   }, []);
 
   const set = (key) => (event) => setForm((current) => ({ ...current, [key]: event.target.value }));
+
+  // A different goal means a different treatment list, so the quote starts clean
+  // rather than carrying a price from the previous category.
+  useEffect(() => {
+    setQuote(null);
+  }, [form.primary_goal]);
 
   const validate = () => {
     if (!form.first_name.trim() || !form.last_name.trim()) return 'Enter your first and last name.';
@@ -84,9 +108,24 @@ export default function ConsultStep({ profileData, intakeId, onIntakeSaved }) {
           selected_exam_ids: testMode ? [] : [Number(examId)].filter(Boolean),
           test_mode: testMode,
           qualiphy_status: 'intake_completed',
+          selected_treatment_slugs: quote?.selected ? [quote.selected.slug] : [],
+          quoted_amount_usd: quote?.selected?.price_published ? quote.selected.unit : undefined,
+          quote_lines_json: JSON.stringify(
+            (quote?.lines || []).map((line) => ({
+              slug: line.slug,
+              name: line.name,
+              primary: line.primary,
+              price_published: line.price_published,
+              unit: line.unit,
+            }))
+          ),
+          quote_captured_at: new Date().toISOString(),
+          order_reference: orderRef.current,
           answers_json: JSON.stringify({
             profile: profileData,
             primary_goal: form.primary_goal,
+            treatment: quote?.selected?.slug || null,
+            order_reference: orderRef.current,
             medical_notes: form.medical_notes,
             consult_mode: consultMode,
             submitted_at: new Date().toISOString(),
@@ -113,6 +152,8 @@ export default function ConsultStep({ profileData, intakeId, onIntakeSaved }) {
         exams: testMode ? [] : [Number(examId)],
         consult_mode: consultMode,
         patient_intake_id: id,
+        order_reference: orderRef.current,
+        quoted_amount_usd: quote?.selected?.price_published ? quote.selected.unit : undefined,
         test_mode: testMode,
       });
 
@@ -191,6 +232,15 @@ export default function ConsultStep({ profileData, intakeId, onIntakeSaved }) {
             />
           </div>
         </div>
+
+        {lane && (
+          <IntakeQuote
+            slugs={lane.products}
+            value={quote?.selected?.slug || ''}
+            onChange={setQuote}
+            note={`Quote reference ${orderRef.current}. This is the amount your consultation and order summary reference.`}
+          />
+        )}
 
         <div className="mt-6">
           <ConsultModePicker

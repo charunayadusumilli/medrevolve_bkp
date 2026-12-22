@@ -202,6 +202,59 @@ export function priceDisplay(product) {
   return { primary: `${money(list)} one-time`, secondary: 'one-time purchase' };
 }
 
+const round2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
+
+/**
+ * The one arithmetic rule for a single unit: the subscription price when that
+ * purchase type applies, plus any dose delta. Nothing else may compute this.
+ */
+export function unitPrice(product, purchaseType = 'one_time', doseLabel) {
+  const base =
+    purchaseType === 'subscription' && product?.subscription_price != null
+      ? product.subscription_price
+      : product?.price;
+  const dose = (product?.dose_options || []).find((d) => d.label === doseLabel);
+  return round2(Number(base) + Number(dose?.price_delta || 0));
+}
+
+/**
+ * One quote shape shared by the treatment card, the intake summary and the
+ * checkout summary, so all three read the same record and the same number.
+ * `price_published` is false while the record still says "Pricing after intake"
+ * or "Price confirmed at consultation" — nothing is quoted or charged for those.
+ */
+export function quoteLine(product, options = {}) {
+  const { purchaseType = 'one_time', doseLabel, quantity = 1 } = options;
+  const display = priceDisplay(product);
+  const gated = isPrescription(product) || product?.category === 'labs';
+  const mode = product?.price_display_mode || 'after_intake';
+  const pricePublished = !gated || mode === 'price';
+  const unit = pricePublished ? unitPrice(product, purchaseType, doseLabel) : 0;
+  return {
+    slug: product?.slug || '',
+    sku: product?.sku || '',
+    name: product?.display_name || '',
+    purchase_type: purchaseType,
+    dose_label: doseLabel || '',
+    quantity,
+    unit,
+    total: round2(unit * quantity),
+    price_published: pricePublished,
+    gated,
+    primary: display.primary,
+    secondary: display.secondary,
+  };
+}
+
+export function quoteTotals(lines) {
+  const rows = lines || [];
+  return {
+    subtotal: round2(rows.filter((l) => l.price_published).reduce((sum, l) => sum + l.total, 0)),
+    hasUnpriced: rows.some((l) => !l.price_published),
+    count: rows.length,
+  };
+}
+
 /** Numeric price used for sorting and for the dev consistency check. */
 export function headlinePrice(product) {
   if (product?.rail === 'research') return Number(product?.price) || 0;

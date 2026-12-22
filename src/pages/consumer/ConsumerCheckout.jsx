@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertCircle } from 'lucide-react';
-import useStoreCart from '@/hooks/useStoreCart';
+import useRepricedCart from '@/hooks/useRepricedCart';
 import { cartTotals } from '@/lib/storefront/cart';
 import { money, US_STATES, COMPLIANCE, isResearch } from '@/lib/storefront/catalog';
 import { startStorefrontCheckout } from '@/lib/checkout';
@@ -12,7 +12,7 @@ const field =
   'w-full rounded-lg border border-sf-line bg-sf-surface px-3 py-2.5 text-[13px] outline-none focus:border-sf-ink';
 
 export default function ConsumerCheckout() {
-  const cart = useStoreCart();
+  const cart = useRepricedCart();
   const [value, setValue] = useState(EMPTY);
   const [rxAck, setRxAck] = useState(false);
   const [ageAck, setAgeAck] = useState(false);

@@ -162,6 +162,30 @@
       "type": "string",
       "description": "Carrier tracking number when a prescription ships. No clinical detail."
     },
+    "selected_treatment_slugs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "StorefrontProduct slugs the patient selected in intake. The catalog record is the only price source for these."
+    },
+    "quoted_amount_usd": {
+      "type": "number",
+      "description": "Catalog price for the selected treatment, copied from the StorefrontProduct record at intake. Empty while the record still reads Pricing after intake or Price confirmed at consultation."
+    },
+    "quote_lines_json": {
+      "type": "string",
+      "description": "The intake price summary exactly as shown: slug, name, displayed price and whether the price is published. Never a hand-typed price."
+    },
+    "quote_captured_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the catalog quote was captured for this intake"
+    },
+    "order_reference": {
+      "type": "string",
+      "description": "Quote reference the consultation invite carries in its additional_data, so the visit points at the priced intake. No PHI."
+    },
     "test_mode": {
       "type": "boolean",
       "default": true,

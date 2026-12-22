@@ -31,6 +31,8 @@ Deno.serve(async (req) => {
       exams,
       consult_mode,
       patient_intake_id,
+      order_reference,
+      quoted_amount_usd,
       webhook_url,
       test_mode,
     } = body || {};
@@ -75,8 +77,15 @@ Deno.serve(async (req) => {
       address_line_1: isTest ? '1 Test Street' : address_line_1,
       exams: examIds,
       consult_mode: consultMode,
+      // The visit points at the priced intake record: the order reference and the
+      // catalog amount travel here, server-side, never in a URL. No PHI.
       additional_data: JSON.stringify({
         patient_intake_id: patient_intake_id || null,
+        order_reference: order_reference || null,
+        quoted_amount_usd:
+          Number.isFinite(Number(quoted_amount_usd)) && Number(quoted_amount_usd) > 0
+            ? Number(quoted_amount_usd)
+            : null,
         consult_mode: consultMode,
         brand: 'MedRevolve',
       }),
@@ -118,6 +127,10 @@ Deno.serve(async (req) => {
         update.qualiphy_patient_exam_id = String(patientExams[0].patient_exam_id);
       }
       if (requestedExams.length) update.selected_exam_ids = isTest ? [TEST_EXAM_ID] : requestedExams;
+      if (order_reference) update.order_reference = String(order_reference).slice(0, 40);
+      if (Number.isFinite(Number(quoted_amount_usd)) && Number(quoted_amount_usd) > 0) {
+        update.quoted_amount_usd = Number(quoted_amount_usd);
+      }
 
       try {
         await base44.asServiceRole.entities.PatientIntake.update(patient_intake_id, update);
