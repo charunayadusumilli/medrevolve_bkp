@@ -185,7 +185,7 @@ Deno.serve(async (req) => {
         customer_email: customer.email,
         client_reference_id: orderNumber,
         line_items: lineItems,
-        success_url: `${appUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
+        success_url: `${appUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}&value=${round(gross + shipping + tax).toFixed(2)}`,
         cancel_url: `${appUrl}/checkout?status=canceled`,
         metadata: {
           base44_app_id: Deno.env.get('BASE44_APP_ID') || '',
