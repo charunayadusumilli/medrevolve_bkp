@@ -8,7 +8,7 @@ import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contactConfig';
 import useFadingNav from '@/hooks/useFadingNav';
 
 const NAV = [
-  { label: 'Weight Loss', to: '/care/weight-loss' },
+  { label: 'Weight Loss', to: '/care/weight-loss', featured: true },
   { label: 'Longevity', to: '/care/longevity' },
   { label: "Men's Health", to: '/care/mens-health' },
   { label: "Women's Health", to: '/care/womens-health' },
@@ -37,10 +37,15 @@ export default function ConsumerHeader() {
             <Link
               key={item.to}
               to={item.to}
-              className={`whitespace-nowrap text-[13px] transition-colors duration-200 hover:text-site-moss ${
-                location.pathname === item.to ? 'text-site-moss' : 'text-site-greige'
+              className={`inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] transition-colors duration-200 hover:text-site-moss ${
+                item.featured
+                  ? 'font-semibold text-site-moss'
+                  : location.pathname === item.to
+                    ? 'text-site-moss'
+                    : 'text-site-greige'
               }`}
             >
+              {item.featured && <span className="h-1.5 w-1.5 rounded-full bg-site-rust" aria-hidden="true" />}
               {item.label}
             </Link>
           ))}
@@ -94,7 +99,13 @@ export default function ConsumerHeader() {
         <div className="border-t border-site-line bg-site-surface px-5 py-4 lg:hidden">
           <div className="grid gap-3">
             {NAV.map((item) => (
-              <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className="text-[14px] text-site-moss">
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={() => setOpen(false)}
+                className={`inline-flex items-center gap-1.5 text-[14px] text-site-moss ${item.featured ? 'font-semibold' : ''}`}
+              >
+                {item.featured && <span className="h-1.5 w-1.5 rounded-full bg-site-rust" aria-hidden="true" />}
                 {item.label}
               </Link>
             ))}

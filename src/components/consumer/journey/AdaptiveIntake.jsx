@@ -3,6 +3,7 @@ import { base44 } from '@/api/base44Client';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import RingProgress from '@/components/consumer/film/RingProgress';
 import { ArrowRight } from 'lucide-react';
+import { CONTINUATION_COPY } from '@/components/consumer/care/StartOrContinue';
 
 /**
  * Adaptive intake: one question per screen, options driven by the lane.
@@ -16,29 +17,43 @@ export default function AdaptiveIntake({ lane }) {
   const [done, setDone] = useState(false);
   const [error, setError] = useState('');
   const [hint, setHint] = useState('');
+  // Patients already on a protocol elsewhere can send their current details. Optional,
+  // saved to the intake record only — never to a URL, a query string or analytics.
+  const supportsContinuation = lane.slug === 'weight-loss' || lane.slug === 'longevity';
+  const [stage, setStage] = useState('questions');
+  const [continuation, setContinuation] = useState({ taking: '', medication: '', dose: '', duration: '', prescriber: '', sideEffects: '', reason: '' });
 
-  useEffect(() => { setIndex(0); setAnswers({}); setDone(false); setError(''); setHint(''); }, [lane.slug]);
+  useEffect(() => {
+    setIndex(0); setAnswers({}); setDone(false); setError(''); setHint('');
+    setStage('questions');
+    setContinuation({ taking: '', medication: '', dose: '', duration: '', prescriber: '', sideEffects: '', reason: '' });
+  }, [lane.slug]);
 
   const current = questions[index];
   const value = answers[current?.id] ?? '';
   const answered = current?.type === 'scale' ? value !== '' : String(value).trim().length > 0;
   const set = (v) => { setHint(''); setAnswers((a) => ({ ...a, [current.id]: v })); };
 
-  const next = async () => {
-    if (!answered) { setHint(current.type === 'text' ? 'Please type an answer to continue.' : 'Please choose an answer to continue.'); return; }
-    setHint('');
-    if (index < questions.length - 1) {
-      setIndex(index + 1);
-      return;
-    }
+  const submit = async () => {
     setSaving(true);
     setError('');
     try {
+      const taking = continuation.taking === 'Yes';
       await base44.entities.PatientIntake.create({
         email: answers.email || '',
         primary_goal: lane.label,
         medications: answers.meds || '',
         medical_conditions: answers.conditions ? [answers.conditions] : [],
+        ...(taking
+          ? {
+              current_medication: continuation.medication.trim(),
+              current_dose: continuation.dose.trim(),
+              prior_treatment_duration: continuation.duration.trim(),
+              prior_prescriber_type: continuation.prescriber,
+              prior_side_effects: continuation.sideEffects.trim(),
+              prior_switch_reason: continuation.reason.trim(),
+            }
+          : {}),
         answers_json: JSON.stringify({ lane: lane.slug, submitted_at: new Date().toISOString(), answers }),
       });
       setDone(true);
@@ -48,6 +63,20 @@ export default function AdaptiveIntake({ lane }) {
       setSaving(false);
     }
   };
+
+  const next = () => {
+    if (stage === 'continuation') { submit(); return; }
+    if (!answered) { setHint(current.type === 'text' ? 'Please type an answer to continue.' : 'Please choose an answer to continue.'); return; }
+    setHint('');
+    if (index < questions.length - 1) {
+      setIndex(index + 1);
+      return;
+    }
+    if (supportsContinuation) { setStage('continuation'); return; }
+    submit();
+  };
+
+  const setCont = (key, value) => setContinuation((c) => ({ ...c, [key]: value }));
 
   if (done) {
     return (
@@ -75,6 +104,103 @@ export default function AdaptiveIntake({ lane }) {
           Nothing has been charged. A prescription is not guaranteed. If we cannot cover your state yet, you will be
           told before you pay anything.
         </p>
+      </div>
+    );
+  }
+
+  if (stage === 'continuation') {
+    const yes = continuation.taking === 'Yes';
+    const field = 'mt-1.5 w-full rounded-xl border border-site-line bg-site-surface px-4 py-3 text-[15px] text-site-moss outline-none focus:border-site-moss';
+    return (
+      <div className="relative z-10 border-t border-site-line pb-10 pt-8">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <RingProgress value={1} size={44} label="+1" />
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-site-greige">
+              Final step · optional · {lane.label}
+            </span>
+          </div>
+          <span className="text-[11px] text-site-greige">Nothing is charged here</span>
+        </div>
+
+        <h3 className="mt-6 max-w-lg font-display text-[26px] font-light leading-[1.08] tracking-tight text-site-moss sm:text-[34px]">
+          Already taking a GLP-1 or another protocol?
+        </h3>
+        <p className="mt-2 max-w-md text-[12.5px] leading-relaxed text-site-greige">{CONTINUATION_COPY}</p>
+
+        <div className="mt-5 grid grid-cols-2 gap-3">
+          {['Yes', 'No'].map((answer) => (
+            <button
+              key={answer}
+              type="button"
+              aria-pressed={continuation.taking === answer}
+              onClick={() => setCont('taking', answer)}
+              className={`min-h-[52px] rounded-xl border px-4 text-[14px] font-medium transition-colors ${
+                continuation.taking === answer
+                  ? 'border-site-moss bg-site-moss text-site-cream'
+                  : 'border-site-line text-site-greige hover:border-site-moss/40'
+              }`}
+            >
+              {answer === 'Yes' ? 'Yes, I am on one' : 'No, I am new to this'}
+            </button>
+          ))}
+        </div>
+
+        {yes && (
+          <div className="mt-6 space-y-4 border-t border-site-line pt-5">
+            <label className="block text-[13px] font-semibold text-site-moss">
+              Current medication
+              <input className={field} placeholder="e.g. semaglutide, tirzepatide, NAD+" value={continuation.medication} onChange={(e) => setCont('medication', e.target.value)} />
+            </label>
+            <label className="block text-[13px] font-semibold text-site-moss">
+              Current dose
+              <input className={field} placeholder="e.g. 0.5 mg weekly" value={continuation.dose} onChange={(e) => setCont('dose', e.target.value)} />
+            </label>
+            <label className="block text-[13px] font-semibold text-site-moss">
+              How long have you been on it?
+              <input className={field} placeholder="e.g. 4 months" value={continuation.duration} onChange={(e) => setCont('duration', e.target.value)} />
+            </label>
+            <label className="block text-[13px] font-semibold text-site-moss">
+              Who prescribes it today?
+              <select className={field} value={continuation.prescriber} onChange={(e) => setCont('prescriber', e.target.value)}>
+                <option value="">Select</option>
+                {['In-person doctor', 'Telehealth provider', 'Med spa', 'Other'].map((o) => <option key={o} value={o}>{o}</option>)}
+              </select>
+            </label>
+            <label className="block text-[13px] font-semibold text-site-moss">
+              Side effects so far
+              <input className={field} placeholder="e.g. mild nausea that settled, or none" value={continuation.sideEffects} onChange={(e) => setCont('sideEffects', e.target.value)} />
+            </label>
+            <label className="block text-[13px] font-semibold text-site-moss">
+              Reason for switching
+              <input className={field} placeholder="e.g. cost, supply, want clinician follow-up" value={continuation.reason} onChange={(e) => setCont('reason', e.target.value)} />
+            </label>
+          </div>
+        )}
+
+        <p className="mt-6 max-w-md text-[11.5px] leading-relaxed text-site-greige">
+          Continuation is subject to licensed clinician review. A prescription is not guaranteed, and nothing is charged
+          before a clinician approves treatment. These details are used for your care only.
+        </p>
+
+        <div className="mt-6 flex items-center justify-between gap-3 border-t border-site-line pt-5">
+          <button
+            type="button"
+            onClick={() => setStage('questions')}
+            className="inline-flex min-h-[52px] items-center gap-2 rounded-full border border-site-line px-5 text-[13px] font-semibold text-site-greige"
+          >
+            <ArrowLeft className="h-4 w-4" /> Back
+          </button>
+          <button
+            type="button"
+            onClick={submit}
+            disabled={saving}
+            className="inline-flex min-h-[56px] flex-1 items-center justify-center gap-3 rounded-full bg-site-moss px-7 text-[15px] font-semibold text-site-cream shadow-lg transition-transform active:scale-[0.99] disabled:opacity-70 sm:flex-none"
+          >
+            {saving ? 'Sending' : 'Send to the clinical team'}
+            {saving ? <Loader2 className="h-5 w-5 animate-spin" /> : <ArrowRight className="h-5 w-5" aria-hidden="true" />}
+          </button>
+        </div>
       </div>
     );
   }
@@ -163,8 +289,8 @@ export default function AdaptiveIntake({ lane }) {
         >
           <ArrowLeft className="h-4 w-4" /> Back
         </button>
-        <button type="button" onClick={next} disabled={saving} aria-label={index === questions.length - 1 ? 'Send to the clinical team' : 'Continue'} className={'inline-flex min-h-[56px] flex-1 items-center justify-center gap-3 rounded-full px-7 text-[15px] font-semibold shadow-lg transition-transform active:scale-[0.99] sm:flex-none ' + (answered ? 'bg-site-moss text-site-cream' : 'bg-site-moss/70 text-site-cream')}>
-          {saving ? 'Sending' : index === questions.length - 1 ? 'Send to the clinical team' : 'Continue'}
+        <button type="button" onClick={next} disabled={saving} aria-label={index === questions.length - 1 && !supportsContinuation ? 'Send to the clinical team' : 'Continue'} className={'inline-flex min-h-[56px] flex-1 items-center justify-center gap-3 rounded-full px-7 text-[15px] font-semibold shadow-lg transition-transform active:scale-[0.99] sm:flex-none ' + (answered ? 'bg-site-moss text-site-cream' : 'bg-site-moss/70 text-site-cream')}>
+          {saving ? 'Sending' : index === questions.length - 1 && !supportsContinuation ? 'Send to the clinical team' : 'Continue'}
           {saving ? <Loader2 className="h-5 w-5 animate-spin" /> : <ArrowRight className="h-5 w-5" aria-hidden="true" />}
         </button>
       </div>

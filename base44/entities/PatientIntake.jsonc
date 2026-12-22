@@ -57,6 +57,30 @@
       "type": "string",
       "description": "Primary health goal"
     },
+    "current_medication": {
+      "type": "string",
+      "description": "Continuation intake: GLP-1 or longevity protocol the patient is already taking elsewhere. Clinical detail, stored server-side only, never placed in a URL or sent to analytics."
+    },
+    "current_dose": {
+      "type": "string",
+      "description": "Continuation intake: dose the patient is currently on. Stored server-side only."
+    },
+    "prior_treatment_duration": {
+      "type": "string",
+      "description": "Continuation intake: how long the patient has been on the current protocol. Stored server-side only."
+    },
+    "prior_prescriber_type": {
+      "type": "string",
+      "description": "Continuation intake: who currently prescribes it, e.g. in-person doctor, telehealth provider, med spa. Stored server-side only."
+    },
+    "prior_side_effects": {
+      "type": "string",
+      "description": "Continuation intake: side effects the patient has had on the current protocol. Stored server-side only."
+    },
+    "prior_switch_reason": {
+      "type": "string",
+      "description": "Continuation intake: why the patient is looking to continue care with MedRevolve. Stored server-side only."
+    },
     "answers_json": {
       "type": "string",
       "description": "Full questionnaire answers as JSON"

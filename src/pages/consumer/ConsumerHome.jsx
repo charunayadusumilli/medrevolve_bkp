@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import ScrollFilm from '@/components/film/ScrollFilm';
-import CareProducts from '@/components/consumer/care/CareProducts';
+import FeaturedWeightLoss from '@/components/consumer/FeaturedWeightLoss';
 import GoalPicker from '@/components/consumer/care/GoalPicker';
 import { CARE, captureAttribution, TRADEMARK_NOTE, LABEL_LINKS } from '@/lib/consumer/care';
 import ClinicalNetworkTrust from '@/components/consumer/ClinicalNetworkTrust';
@@ -36,21 +36,7 @@ export default function ConsumerHome() {
     <>
       <ScrollFilm variant="consumer" />
 
-      <section className="bg-[#f7f3e9] text-[#22302a]">
-        <div className="calm-reveal mx-auto max-w-7xl px-6 py-24 sm:px-10 lg:px-16 lg:py-32">
-          <p className="flex items-center gap-4 text-[10px] font-medium uppercase tracking-[0.34em] text-[#22302a]/55"><span className="h-px w-12 bg-[#22302a]/35" />Weight care · Assessment first</p>
-          <h2 className="mt-8 max-w-3xl font-display text-[44px] font-light leading-[1.02] tracking-[-0.02em] sm:text-[64px]">Your cash price, confirmed before you start.</h2>
-          <p className="mb-12 mt-5 text-[15px] font-light text-[#22302a]/65">Sign up and complete your assessment. A licensed clinician decides what, if anything, is prescribed, and nothing is charged before a clinician approves.</p>
-          <CareProducts care={CARE[0]} />
-          <p className="mt-10 max-w-3xl border-t border-[#22302a]/15 pt-6 text-[12px] font-light leading-relaxed text-[#22302a]/60">
-            <strong className="font-medium">Important safety information.</strong> {CARE[0].safety} Prescribing information:{' '}
-            {LABEL_LINKS.map((l) => (
-              <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer" className="mr-3 underline underline-offset-4">{l.name}</a>
-            ))}
-            {TRADEMARK_NOTE}
-          </p>
-        </div>
-      </section>
+      <FeaturedWeightLoss safety={CARE[0].safety} labelLinks={LABEL_LINKS} trademarkNote={TRADEMARK_NOTE} />
 
       <section className="bg-[#f7f3e9] text-[#22302a]">
         <div className="calm-reveal mx-auto max-w-7xl px-6 pb-24 sm:px-10 lg:px-16 lg:pb-32">
