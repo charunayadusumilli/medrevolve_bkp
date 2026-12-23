@@ -79,6 +79,9 @@ export default function ConsumerFooter() {
             a prescription is not guaranteed. Your cash price is confirmed before you start. Prices are
             cash-pay and exclude taxes.
           </p>
+          <p className="mt-3 text-[11px] leading-relaxed text-site-greige">
+            Consultations and prescribing go through Qualiphy, a LegitScript-certified telehealth platform. Pharmacy Hub and Strive Pharmacy are also LegitScript-certified.
+          </p>
           <p className="mt-3 text-[12px] text-site-moss">
             Text us:{' '}
             <a href={PHONE_SMS} className="font-semibold underline decoration-site-line underline-offset-4 hover:decoration-site-rust">
