@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import ScrollFilm from '@/components/film/ScrollFilm';
+import ScrollFilm from '@/components/film/ScrollFilm'; import ConsumerCapture from '@/components/consumer/ConsumerCapture';
 import FeaturedWeightLoss from '@/components/consumer/FeaturedWeightLoss';
 import GoalPicker from '@/components/consumer/care/GoalPicker';
 import { CARE, captureAttribution, TRADEMARK_NOTE, LABEL_LINKS } from '@/lib/consumer/care';
@@ -34,7 +34,7 @@ export default function ConsumerHome() {
 
   return (
     <>
-      <ScrollFilm variant="consumer" />
+      <ScrollFilm variant="consumer" /> <ConsumerCapture source="homepage" />
 
       <FeaturedWeightLoss safety={CARE[0].safety} labelLinks={LABEL_LINKS} trademarkNote={TRADEMARK_NOTE} />
 
