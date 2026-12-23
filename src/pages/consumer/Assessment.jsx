@@ -8,7 +8,7 @@ import { findCare, captureAttribution } from '@/lib/consumer/care';
 
 const INTEREST = {
   'weight-loss': 'GLP-1 / Weight Loss',
-  longevity: 'Longevity / Peptides',
+  longevity: 'Longevity',
   'mens-health': "Men's Health / TRT",
   'womens-health': "Women's Health / BHRT",
   hair: 'Hair Health',
