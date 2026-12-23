@@ -146,7 +146,6 @@ export const SECTIONS = [
   { id: 'hair', kicker: 'Hair', title: 'Hair thinning care', body: 'Prescription and over-the-counter options.', points: ['Finasteride', 'Minoxidil, topical or oral'], image: '/care/hair.webp', to: '/care/hair', cta: 'Explore hair care' },
   { id: 'skin', kicker: 'Skin', title: 'Skin care that goes step by step', body: 'Prescription tretinoin plus daily essentials.', points: ['Tretinoin by prescription', 'Retinol, niacinamide and vitamin C', 'Mineral sunscreen'], image: '/care/skin.webp', to: '/care/skin', cta: 'Explore skin care' },
   { id: 'supplements', kicker: 'Supplements', title: 'Everyday basics', body: 'No prescription needed.', points: ['Protein, creatine and electrolytes', 'Vitamin D3 + K2, magnesium, omega-3'], image: '/care/supplements.webp', to: '/shop/daily-wellness', cta: 'Shop supplements', note: 'These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease.' },
-  { id: 'peptides', kicker: 'Peptides', title: 'Peptide care', body: 'Not offered yet. We will only add what a clinician can lawfully prescribe.', points: [], image: '/care/peptides.webp', soon: true },
   { id: 'meals', kicker: 'Nutrition', title: 'Prepared meals', body: 'Meals to go alongside weight care are planned.', points: [], image: '/care/meals.webp', soon: true },
 ];
 
