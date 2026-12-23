@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
-import { priceDisplay } from '@/lib/storefront/catalog';
+import { priceDisplay, isWithdrawnFromPublic } from '@/lib/storefront/catalog';
 import QuickAdd from './QuickAdd';
 
 export default function BoughtTogether({ product }) {
@@ -14,7 +14,7 @@ export default function BoughtTogether({ product }) {
       .then((page) => {
         if (cancelled) return;
         const picks = (page.items || [])
-          .filter((p) => p.slug !== product.slug)
+          .filter((p) => p.slug !== product.slug && !isWithdrawnFromPublic(p))
           .sort((a, b) => (a.category === product.category ? -1 : 1))
           .slice(0, 3);
         setItems(picks);
