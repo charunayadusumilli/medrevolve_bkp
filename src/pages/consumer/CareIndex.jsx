@@ -3,7 +3,7 @@ import { Navigate, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { INTENT_TO_LANE } from '@/lib/consumer/lanes';
 import AudienceTabs from '@/components/consumer/film/AudienceTabs';
-import TrustFramework from '@/components/consumer/film/TrustFramework';
+import TrustFramework from '@/components/consumer/film/TrustFramework'; import ConsumerCapture from '@/components/consumer/ConsumerCapture';
 import CircleArrow from '@/components/consumer/film/CircleArrow';
 import { applyStoreSeo } from '@/lib/storefront/seo';
 
@@ -51,7 +51,7 @@ export default function CareIndex() {
         <AudienceTabs />
       </div>
 
-      <TrustFramework />
+      <TrustFramework /> <ConsumerCapture source="care-page" />
 
       <section className="border-b border-site-line bg-site-surface">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-5 py-12 sm:px-8">
