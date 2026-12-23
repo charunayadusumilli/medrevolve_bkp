@@ -25,7 +25,7 @@ import CampaignStudio from './pages/CampaignStudio';
 import GoLink from './pages/GoLink';
 import { base44 } from '@/api/base44Client';
 import { detectDomain } from '@/lib/domainConfig';
-import DTCHome from './pages/dtc/DTCHome';
+import DTCHome from './pages/dtc/DTCHome'; import Unsubscribe from './pages/consumer/Unsubscribe';
 import Shop from './pages/dtc/Shop';
 import ProductDetail from './pages/dtc/ProductDetail';
 import DTCCart from './pages/dtc/DTCCart';
@@ -224,7 +224,7 @@ const AuthenticatedApp = () => {
       <Route path="/product/:slug" element={<ConsumerShell><StoreProduct /></ConsumerShell>} />
       <Route path="/choose" element={<ConsumerShell><PersonaRouter /></ConsumerShell>} />
       <Route path="/ask" element={<ConsumerShell><AskAnything /></ConsumerShell>} />
-      <Route path="/subscribe" element={<ConsumerShell><Subscribe /></ConsumerShell>} />
+      <Route path="/subscribe" element={<ConsumerShell><Subscribe /></ConsumerShell>} /> <Route path="/unsubscribe" element={<ConsumerShell><Unsubscribe /></ConsumerShell>} />
       <Route path="/AudienceCRM" element={<LayoutWrapper currentPageName="AudienceCRM"><AuthGate><AudienceCRM /></AuthGate></LayoutWrapper>} />
       <Route path="/message" element={<ConsumerShell><SecureMessagePage /></ConsumerShell>} />
       <Route path="/care" element={<ConsumerShell><CareIndex /></ConsumerShell>} />
