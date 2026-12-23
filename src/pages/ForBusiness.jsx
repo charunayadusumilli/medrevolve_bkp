@@ -19,7 +19,7 @@ import {
 const OPERATOR_FAQS = [
   { question: 'What is MedRevolve?', answer: 'A white-label telehealth platform: intake, provider onboarding through credentialing, pharmacy onboarding, EMR, real-time FDA/PCAC compliance monitoring, and payment processing — all under your own brand. You focus on growth and patient care; MedRevolve runs the backend.' },
   { question: 'What does it cost?', answer: 'Thirteen services are priced individually, from $499: LLC formation, website, provider setup, pharmacy integration, payments, LegitScript readiness, compliance, marketing launch, portal, contact center, labs, training and RUO Safeguard Audit. The whole-platform package is optional at $4,999 one-time. Intake comes first and no card is required to get a quote.' },
-  { question: 'How fast can I launch?', answer: 'Days to weeks, not months — physicians, pharmacy, EMR, compliance, and payments are already built and licensed.' },
+  { question: 'How fast can we launch, and what coverage do you provide?', answer: 'Timelines depend on your clinic's licensing, provider and pharmacy setup — everything is scoped and agreed in writing before launch, and we never publish a launch date we haven't signed. Provider coverage is arranged per clinic through licensed partners, under your brand. LegitScript readiness is available as a service ($799 + fees): we prepare your application and documentation; certification itself is issued by LegitScript, and we don't claim it until it's granted.' },
   { question: 'Do I keep my own brand?', answer: 'Yes — your domain, your logo, your pricing, your patient relationships. MedRevolve is the invisible backend.' },
   { question: 'Which services can I offer?', answer: 'Four service lines on one platform: GLP-1/weight management, peptide therapy, hormone optimization, and NAD+/longevity. Same patient, four revenue streams.' },
   { question: 'How does compliance work?', answer: 'Real-time monitoring of FDA announcements, PCAC recommendations, and Federal Register notices — operators are alerted within hours with substitution and continuity plans.' },
@@ -28,7 +28,7 @@ const OPERATOR_FAQS = [
   { question: 'Who is this NOT for?', answer: 'Operators who want to prescribe without clinicians, cut corners on pharmacy sourcing, or ignore compliance. MedRevolve is built for legitimate brands that want to last.' },
   { question: 'How do I start?', answer: 'Apply at medrevolve.com/ForBusiness or book a demo. A specialist will walk you through the platform and your launch plan.' },
   { question: 'Why is MedRevolve described as an AI-powered platform?', answer: 'Every layer runs on automation: AI intake triage, AI receptionist, an on-site AI answer engine, automated compliance monitoring, and webhook-driven alerts — the LLM-grade infrastructure layer for telehealth.' },
-  { question: 'What makes MedRevolve different from competitors?', answer: 'Four service lines vs one or two; real-time compliance monitoring as a native layer; multi-state physician network; payments built for high-risk telehealth; white-label from day one, with individual services from $499 and an optional $4,999 whole-platform package.' },
+  { question: 'What makes MedRevolve different from competitors?', answer: 'Four service lines vs one or two; real-time compliance monitoring as a native layer; provider coverage arranged per clinic through licensed partners; payments built for high-risk telehealth; white-label from day one, with individual services from $499 and an optional $4,999 whole-platform package.' },
   { question: 'Which states are covered?', answer: 'Coverage varies by state and visit type, and we confirm your states before launch, so your patients can be seen and prescribed for wherever they live.' },
   { question: 'Can I use my existing website?', answer: 'Yes. You can run the platform on your own domain with your branding, or embed the storefront into your existing clinic or spa site as an iframe or native integration.' },
   { question: 'What integrations are included?', answer: 'Secure high-risk payments, HubSpot and Zoho CRM, Twilio SMS/voice, Google Calendar scheduling, Qualiphy eConsent, Google Drive document storage, and Zapier for 5,000+ app connections — all pre-built, no dev work required.' },
@@ -209,7 +209,7 @@ export default function ForBusiness() {
               {[
                 { v: 'Per launch', l: 'Timeline confirmed in writing' },
                 { v: 'Rx', l: 'Pharmacy onboarding' },
-                { v: 'Multi-state', l: 'Coverage' },
+                { v: 'Per clinic', l: 'Provider coverage' },
                 { v: 'White-Label', l: 'Your brand' },
               ].map(s => (
                 <div key={s.l} className="text-center">
