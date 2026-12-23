@@ -50,7 +50,10 @@ export default function ClinicalNetworkTrust({ className = '', tone = 'cream', i
           ))}
         </div>
 
-        <p className="mt-6 max-w-3xl border-t border-site-line pt-4 text-[11px] leading-relaxed text-site-greige">
+        <p className="mt-6 max-w-3xl border-t border-site-line pt-4 text-[12px] leading-relaxed text-site-greige">
+          Consultations and prescribing go through Qualiphy, a LegitScript-certified telehealth platform. Pharmacy Hub and Strive Pharmacy are also LegitScript-certified.
+        </p>
+        <p className="mt-3 max-w-3xl text-[11px] leading-relaxed text-site-greige">
           {COMPOUNDED_NOTE}
         </p>
       </div>
