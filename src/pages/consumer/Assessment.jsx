@@ -45,13 +45,15 @@ export default function Assessment() {
     if (care) applyStoreSeo({ title: `${care.label} eligibility check | MedRevolve`, description: care.sub, path: `/assessment/${care.slug}` });
   }, [care, search]);
 
+  useEffect(() => { try { if (step > 0) sessionStorage.setItem('mr_intake_started', '1'); if (step === 0 && sessionStorage.getItem('mr_intake_started') === '1' && !sessionStorage.getItem('mr_exit_capture_shown')) { sessionStorage.setItem('mr_exit_capture_shown', '1'); setExitCapture(true); } } catch (e) {} }, [step]);
+
   if (!care) return <Navigate to="/" replace />;
 
   const set = (key, value) => setForm((f) => ({ ...f, [key]: value }));
   const toggle = (flag) =>
     setForm((f) => ({ ...f, noFlags: false, flags: f.flags.includes(flag) ? f.flags.filter((x) => x !== flag) : [...f.flags, flag] }));
 
-  useEffect(() => { try { if (step > 0) sessionStorage.setItem('mr_intake_started', '1'); if (step === 0 && sessionStorage.getItem('mr_intake_started') === '1' && !sessionStorage.getItem('mr_exit_capture_shown')) { sessionStorage.setItem('mr_exit_capture_shown', '1'); setExitCapture(true); } } catch (e) {} }, [step]); const current = steps[step];
+  const current = steps[step];
   const next = () => setStep(step + 1);
   const height = Number(body.feet) * 12 + Number(body.inches || 0);
   const bmi = height >= 48 && height <= 90 && Number(body.pounds) >= 70 ? Math.round((703 * Number(body.pounds)) / (height * height) * 10) / 10 : null;

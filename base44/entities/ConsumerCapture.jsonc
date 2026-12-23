@@ -1,0 +1,86 @@
+{
+  "description": "Consumer email capture for not-ready visitors (waitlist). No PHI, no treatment claims. Created only by the consumerCapture backend function as service role; admin-only reads.",
+  "name": "ConsumerCapture",
+  "properties": {
+    "consent_ts": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "email": {
+      "format": "email",
+      "type": "string"
+    },
+    "interest": {
+      "enum": [
+        "Weight management",
+        "Hormones",
+        "Hair & skin",
+        "Sexual health",
+        "Just learning"
+      ],
+      "type": "string"
+    },
+    "page": {
+      "description": "URL the visitor was on when captured",
+      "type": "string"
+    },
+    "referrer": {
+      "type": "string"
+    },
+    "source": {
+      "description": "Capture source, e.g. homepage, care-page, intake-exit",
+      "type": "string"
+    },
+    "status": {
+      "default": "subscribed",
+      "enum": [
+        "subscribed",
+        "unsubscribed"
+      ],
+      "type": "string"
+    },
+    "unsubscribe_token": {
+      "type": "string"
+    },
+    "utm_campaign": {
+      "type": "string"
+    },
+    "utm_medium": {
+      "type": "string"
+    },
+    "utm_source": {
+      "type": "string"
+    },
+    "welcome_sent": {
+      "default": false,
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "email",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  },
+  "type": "object"
+}
