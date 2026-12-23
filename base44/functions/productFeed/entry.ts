@@ -27,7 +27,15 @@ Deno.serve(async (req) => {
       { limit: 500 },
     );
 
+    // Peptides and NAD+ are withdrawn from public listings (LegitScript readiness).
+    const withdrawn = (p) =>
+      p.category === 'peptides' ||
+      ['nad-injection', 'ghk-cu-vital-hair'].includes(p.slug) ||
+      (/peptide|nad/i.test(`${p.display_name || ''} ${p.generic_name || ''}`) &&
+        !/semaglutide|tirzepatide|liraglutide/i.test(`${p.display_name || ''}`));
+
     const products = items
+      .filter((p) => !withdrawn(p))
       .map((p) => ({
         slug: p.slug,
         name: p.display_name,
