@@ -101,7 +101,7 @@ export default function FeaturedWeightLoss({ safety, labelLinks = [], trademarkN
           {trademarkNote}
         </p>
         <p className="mt-3 max-w-3xl text-[11px] leading-relaxed text-site-greige">
-          A prescription is never guaranteed. Compounded medications are not FDA-approved. Prices exclude taxes and are
+          GLP-1 weight management is provider-supervised and prescription-only. A prescription is issued only if clinically appropriate, and a prescription is never guaranteed. Compounded medications are not FDA-approved and are prepared by state-licensed pharmacies. Prices exclude taxes and are
           charged only after a clinician approves treatment. State availability is confirmed at intake.
         </p>
       </div>
