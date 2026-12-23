@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { Lock } from 'lucide-react';
-import { priceDisplay } from '@/lib/storefront/catalog';
+import { priceDisplay, isWithdrawnFromPublic } from '@/lib/storefront/catalog';
 
 const STATUS = { fda_approved: 'FDA-approved', compounded_503a: 'Compounded · not FDA-approved' };
 
@@ -15,7 +15,7 @@ export default function CareProducts({ care }) {
     base44.entities.StorefrontProduct.filter({ slug: { $in: slugs }, rail: { $ne: 'research' } }, { limit: 40 })
       .then((page) => {
         const items = page.items || page || [];
-        if (live) setProducts(slugs.map((s) => items.find((p) => p.slug === s)).filter(Boolean));
+        if (live) setProducts(slugs.map((s) => items.find((p) => p.slug === s)).filter((p) => p && !isWithdrawnFromPublic(p)));
       })
       .catch(() => live && setProducts([]));
     return () => { live = false; };
