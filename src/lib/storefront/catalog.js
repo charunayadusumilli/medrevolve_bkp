@@ -147,6 +147,24 @@ export function isUnlisted(product) {
   return product?.visibility === 'unlisted';
 }
 
+/**
+ * Peptides and NAD+ are withdrawn from the public site (LegitScript readiness).
+ * Records stay in the database; they are simply never shown, linked or fed publicly.
+ */
+export const WITHDRAWN_PUBLIC_SLUGS = ['nad-injection', 'ghk-cu-vital-hair'];
+
+export function isWithdrawnFromPublic(product) {
+  if (!product) return false;
+  if (product.category === 'peptides') return true;
+  if (WITHDRAWN_PUBLIC_SLUGS.includes(product.slug)) return true;
+  const text = `${product.display_name || ''} ${product.generic_name || ''}`;
+  return /peptide|\bnad\+?(?!\w)/i.test(text) && !/semaglutide|tirzepatide|liraglutide/i.test(text);
+}
+
+export function withoutWithdrawn(products) {
+  return (products || []).filter((p) => !isWithdrawnFromPublic(p));
+}
+
 export function isAgeGated(product) {
   return product?.requires_age_gate === true;
 }
