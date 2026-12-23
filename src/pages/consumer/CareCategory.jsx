@@ -11,7 +11,7 @@ import { worldFor } from '@/lib/consumer/worlds';
 import { applyStoreSeo } from '@/lib/storefront/seo';
 import { captureAttribution } from '@/lib/consumer/care';
 import ClinicalNetworkTrust from '@/components/consumer/ClinicalNetworkTrust';
-import StartOrContinue from '@/components/consumer/care/StartOrContinue';
+import StartOrContinue from '@/components/consumer/care/StartOrContinue'; import ConsumerCapture from '@/components/consumer/ConsumerCapture';
 
 export default function CareCategory() {
   const { slug } = useParams();
@@ -33,7 +33,7 @@ export default function CareCategory() {
 
   return (
     <>
-      <LaneHero key={lane.slug} lane={lane} />
+      <LaneHero key={lane.slug} lane={lane} /> <ConsumerCapture source="care-page" />
       {lane.slug === 'weight-loss' && <StartOrContinue />}
       <ScrollJourney lane={lane} world={worldFor(lane.slug)} />
 
