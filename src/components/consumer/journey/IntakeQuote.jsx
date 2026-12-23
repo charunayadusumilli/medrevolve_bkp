@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { base44 } from '@/api/base44Client';
-import { money, quoteLine, quoteTotals } from '@/lib/storefront/catalog';
+import { money, quoteLine, quoteTotals, isWithdrawnFromPublic } from '@/lib/storefront/catalog';
 
 /**
  * The intake summary. Every price here is read from the StorefrontProduct
@@ -24,7 +24,7 @@ export default function IntakeQuote({ slugs = [], value, onChange, note }) {
       .filter({ slug: { $in: order }, rail: { $ne: 'research' } }, { limit: 60 })
       .then((page) => {
         const items = page.items || page || [];
-        const ordered = order.map((slug) => items.find((p) => p.slug === slug)).filter(Boolean);
+        const ordered = order.map((slug) => items.find((p) => p.slug === slug)).filter((p) => p && !isWithdrawnFromPublic(p));
         if (live) setProducts(ordered);
       })
       .catch(() => live && setProducts([]));
