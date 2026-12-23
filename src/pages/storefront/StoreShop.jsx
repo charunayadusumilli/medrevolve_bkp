@@ -6,6 +6,7 @@ import {
   categoryImage,
   headlinePrice,
   checkPriceConsistency,
+  withoutWithdrawn,
 } from '@/lib/storefront/catalog';
 import { applyStoreSeo } from '@/lib/storefront/seo';
 import ProductTile from '@/components/storefront/ProductTile';
@@ -87,7 +88,7 @@ export default function StoreShop() {
       const page = await base44.entities.StorefrontProduct.filter(query, { limit: 200 });
       if (cancelled) return;
       checkPriceConsistency(page.items || []);
-      setProducts(page.items || []);
+      setProducts(withoutWithdrawn(page.items || []));
     };
 
     const timer = setTimeout(run, isCategory ? 0 : 200);
