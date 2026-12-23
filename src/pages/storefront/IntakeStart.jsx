@@ -13,7 +13,7 @@ const INTEREST = {
   'mental-health': 'General Wellness',
   testosterone: "Men's Health / TRT",
   labs: 'General Wellness',
-  'daily-wellness': 'Longevity / Peptides',
+  'daily-wellness': 'Longevity',
 };
 
 export default function IntakeStart() {
