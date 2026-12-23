@@ -52,7 +52,7 @@ export default function MedicalDisclaimer() {
             <section>
               <h2 className="text-2xl font-light text-[#2D3A2D] mb-3">Individual Results Vary</h2>
               <p className="text-[#5A6B5A] leading-relaxed">
-                Any testimonials, results, or success stories featured on this website represent individual experiences and are not intended to guarantee, promise, or imply that others will achieve identical or similar results. Medical treatments including GLP-1 therapies, hormone optimization, and peptide protocols produce variable results depending on individual factors including genetics, lifestyle, adherence to treatment, and underlying health conditions.
+                Any testimonials, results, or success stories featured on this website represent individual experiences and are not intended to guarantee, promise, or imply that others will achieve identical or similar results. Medical treatments including GLP-1 therapies, and hormone optimization produce variable results depending on individual factors including genetics, lifestyle, adherence to treatment, and underlying health conditions.
               </p>
             </section>
 
