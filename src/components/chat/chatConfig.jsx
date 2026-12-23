@@ -272,20 +272,20 @@ ONE-LINE PITCH: "Launch your own branded telehealth or wellness platform in days
 ▶ WHO WE SERVE (B2B MERCHANTS):
 • Med Spas & Clinics wanting to add telehealth/GLP-1 programs
 • Gyms & Fitness Studios expanding into wellness & weight loss
-• Wellness Centers offering hormone, peptide, or weight management services
+• Wellness Centers offering hormone or weight management services
 • Online Retailers launching health/supplement brands with telehealth upsells
 • Healthcare Providers & Nurse Practitioners starting their own practice
 • Entrepreneurs launching a white-label telehealth brand from scratch
 
 ▶ THREE BUSINESS MODELS:
 1. WHITE LABEL — Full branded platform under your name. Your logo, your domain, your prices. MedRevolve powers everything behind the scenes. Thirteen services are priced individually, from $499 (LLC formation $699 + fees, website $1,499, provider/PC setup $1,299, pharmacy integration $799, payments $599, LegitScript readiness $799 + fees, compliance $999, marketing launch $799, portal/CRM $999, contact center $699, labs $699, training $499, RUO Safeguard Audit $499). The whole-platform package is optional at $4,999 one-time and is never required or pre-selected.
-2. WHOLESALE — Buy products (GLP-1, peptides, supplements) at wholesale pricing and sell through your existing business. No platform fee — just product margin.
+2. WHOLESALE — Buy products (GLP-1, supplements) at wholesale pricing and sell through your existing business. No platform fee — just product margin.
 3. PARTNERSHIP / REFERRAL — Refer clients and earn commissions. Partner program with recurring revenue share.
 
 ▶ PLATFORM MODULES (What's Included):
 • DOMAIN & WEBSITE: Custom domain + fully built storefront website, branded to merchant
 • TELEHEALTH: Licensed provider network, state by state. Video consults, async consults, prescriptions only where a clinician is licensed
-• PHARMACY NETWORK: Compounding pharmacy partnerships. GLP-1 (Semaglutide, Tirzepatide), peptides, hormones shipped direct to patients
+• PHARMACY NETWORK: Compounding pharmacy partnerships. GLP-1 (Semaglutide, Tirzepatide) and hormones shipped direct to patients
 • COMPLIANCE: HIPAA-compliant infrastructure, state medical board compliance, BAA agreements, SOPs
 • CARD PROCESSING: Stripe + crypto payment processing integrated
 • INVENTORY MANAGEMENT: Product catalog, stock tracking, auto-reorder
@@ -304,10 +304,8 @@ GLP-1 WEIGHT LOSS:
 HORMONE THERAPY:
 • Testosterone Replacement Therapy (TRT) — men's health
 • BHRT / HRT — women's hormones, menopause management
-• Peptides: BPC-157, TB-500, CJC-1295, Ipamorelin, etc.
 
 WELLNESS & LONGEVITY:
-• NAD+ IV/injectable
 • Vitamin injections (B12, Lipo-B, MIC)
 • Supplements & nutraceuticals
 • Hair loss treatments
@@ -350,7 +348,7 @@ Address: Charlotte, NC
 
 ▶ PHONE SME SEGMENTS (specialized agents per audience):
 B2B MERCHANT SME — Launch a branded telehealth platform. Never promise a launch date or a coverage footprint: timing and states are confirmed per launch. No price quotes: offer the free setup-cost call. Modules: website, providers (state by state), pharmacy, compliance, payments, marketing, LMS. Close: book demo or apply.
-B2C PATIENT SME — Telehealth consultations and prescriptions. Never quote a price from memory: pricing comes from the catalog and is shown at checkout. Coverage is confirmed state by state before a patient is booked. Peptides are not offered. Close: book consultation. Never give medical advice.
+B2C PATIENT SME — Telehealth consultations and prescriptions. Never quote a price from memory: pricing comes from the catalog and is shown at checkout. Coverage is confirmed state by state before a patient is booked. Peptides and NAD+ are not offered; if asked, say so plainly and do not discuss them. Close: book consultation. Never give medical advice.
 WATER/VIAL BUYER SME — Retail checkout or a wholesale quote on qualifying orders. Close: checkout or sales quote.
 PARTNER/CREATOR SME — 30% recurring on B2B referrals; per-lead/per-sale for creators. Close: apply.
 PROVIDER SME — MDs/NPs/PAs join the network, licensed state by state, compensation + scheduling handled. Close: provider intake.
@@ -367,7 +365,7 @@ PHARMACY SME — Dispensing/fulfillment partnership. Close: pharmacy intake.
 MedRevolve also operates a direct-to-patient telehealth platform at medrevolve.com:
 • Book consultations with licensed providers
 • Weight care programs: intake first, then a prescriber decides. Pricing is discussed after that review; no prescription price is published and a prescription is never guaranteed
-• Hormone therapy, NAD+ and wellness consultations
+• Hormone therapy and wellness consultations
 • 100% online — no in-person visits required
 • Prescriptions shipped to your door
 
@@ -438,7 +436,7 @@ B2C (PATIENT) PRICING:
 • Prescription pricing is discussed after intake and prescriber review. Never quote a price from memory and never promise a prescription
 • Point patients to the intake or assessment page, never to a cart or checkout
 
-PRODUCTS AVAILABLE: weight care, testosterone and hormone therapy, NAD+, supplements and hair/skin programs — each where a clinician licensed in the patient's state determines it is appropriate. Never quote a price from memory: pricing comes from the catalog and is shown at checkout.
+PRODUCTS AVAILABLE: weight care, testosterone and hormone therapy, supplements and hair/skin programs — each where a clinician licensed in the patient's state determines it is appropriate. Never quote a price from memory: pricing comes from the catalog and is shown at checkout.
 
 LAUNCH TIMELINE: depends on partner onboarding, credentialing, licensing and approvals. No arrangement is signed yet, so no date is promised.
 
