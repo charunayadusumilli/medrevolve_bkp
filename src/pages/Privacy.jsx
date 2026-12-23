@@ -10,7 +10,7 @@ export default function Privacy() {
       <div className="max-w-4xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
           <h1 className="text-4xl font-light text-[#2D3A2D] mb-4">Privacy Policy</h1>
-          <p className="text-[#5A6B5A] mb-2">Last Updated: May 2026</p>
+          <p className="text-[#5A6B5A] mb-2">Last Updated: December 2026</p>
           <p className="text-sm text-[#5A6B5A] mb-8">
             This Privacy Policy governs MedRevolve's collection and use of data on medrevolve.com. For our HIPAA-specific healthcare data practices, see our{' '}
             <Link to="/HIPAANotice" className="text-[#4A6741] underline">Notice of Privacy Practices (HIPAA NPP)</Link>.
@@ -128,6 +128,36 @@ export default function Privacy() {
               </ul>
               <h3 className="text-base font-semibold text-[#2D3A2D] mb-1">HIPAA Rights:</h3>
               <p className="text-[#5A6B5A]">See our <Link to="/HIPAANotice" className="text-[#4A6741] underline">Notice of Privacy Practices</Link> for full HIPAA rights.</p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-light text-[#2D3A2D] mb-3">7a. Protected Health Information (HIPAA)</h2>
+              <p className="text-[#5A6B5A] leading-relaxed mb-3">
+                This policy applies to medrevolve.com and medrevolveb2b.com. Protected Health Information (PHI) is information that identifies you and relates to your health, the care you receive, or payment for that care, such as your intake answers, medical history, consultation notes, prescriptions, lab results, and billing details tied to your care. MedRevolve handles PHI to operate the platform that connects you with licensed providers and pharmacies. Our full{' '}
+                <Link to="/HIPAANotice" className="text-[#4A6741] underline">Notice of Privacy Practices</Link> describes these practices in detail.
+              </p>
+              <h3 className="text-base font-semibold text-[#2D3A2D] mb-1">How we use and disclose PHI:</h3>
+              <ul className="list-disc pl-6 text-[#5A6B5A] space-y-1 mb-3">
+                <li><strong>Treatment:</strong> to arrange your consultation, share your information with the licensed provider reviewing your care and with the pharmacy filling a prescription.</li>
+                <li><strong>Payment:</strong> to process payment for care and pharmacy services.</li>
+                <li><strong>Healthcare operations:</strong> quality review, customer support, compliance, and running the platform.</li>
+                <li><strong>Service providers:</strong> PHI is shared only with vendors that need it to provide services for us and that have signed a HIPAA Business Associate Agreement.</li>
+                <li><strong>As required by law:</strong> when federal or state law requires a disclosure.</li>
+                <li>We do not sell your PHI. Marketing uses of PHI, and any use not described here, happen only with your written authorization, which you may revoke at any time.</li>
+              </ul>
+              <h3 className="text-base font-semibold text-[#2D3A2D] mb-1">Your rights over your PHI:</h3>
+              <ul className="list-disc pl-6 text-[#5A6B5A] space-y-1 mb-3">
+                <li>See and get a copy of your health records.</li>
+                <li>Ask us to correct records you believe are wrong or incomplete.</li>
+                <li>Ask for a list of certain disclosures of your PHI.</li>
+                <li>Ask us to limit how we use or share your PHI.</li>
+                <li>Ask us to contact you in a specific way or at a different address.</li>
+                <li>Get a paper copy of our Notice of Privacy Practices.</li>
+                <li>File a complaint with us or with the U.S. Department of Health and Human Services, Office for Civil Rights, without retaliation.</li>
+              </ul>
+              <p className="text-[#5A6B5A] leading-relaxed">
+                To exercise these rights, or if you believe your health information was not handled properly, contact our Privacy Officer at <a href="mailto:privacy@medrevolve.com" className="text-[#4A6741] underline">privacy@medrevolve.com</a> or call or text 833-MED-REV5, Monday to Friday, 9 AM to 5 PM ET.
+              </p>
             </section>
 
             <section>
