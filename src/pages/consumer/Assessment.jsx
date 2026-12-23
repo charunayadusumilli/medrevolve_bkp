@@ -4,7 +4,7 @@ import { ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { US_STATES } from '@/lib/storefront/catalog';
 import { applyStoreSeo } from '@/lib/storefront/seo';
-import { findCare, captureAttribution } from '@/lib/consumer/care';
+import { findCare, captureAttribution } from '@/lib/consumer/care'; import ConsumerCapture from '@/components/consumer/ConsumerCapture';
 
 const INTEREST = {
   'weight-loss': 'GLP-1 / Weight Loss',
@@ -37,7 +37,7 @@ export default function Assessment() {
   const [step, setStep] = useState(preset ? 1 : 0);
   const [body, setBody] = useState({ feet: '', inches: '', pounds: '' });
   const [form, setForm] = useState({ goal: preset, adult: '', state: '', flags: [], noFlags: false, full_name: '', email: '', phone: '', consent: false });
-  const [status, setStatus] = useState('idle');
+  const [status, setStatus] = useState('idle'); const [exitCapture, setExitCapture] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -114,7 +114,7 @@ export default function Assessment() {
         <span className="text-[12px] text-site-greige">{step + 1} / {steps.length}</span>
       </div>
 
-      {current === 'goal' && (
+      {exitCapture && status !== 'done' && (<div className="mt-8"><ConsumerCapture source="intake-exit" headline="Want us to email you when this opens?" sub="Join the list and we will email you when intake opens. No spam, unsubscribe anytime." /></div>)} {current === 'goal' && (
         <>
           <h1 className="mt-10 font-display text-[32px] leading-tight text-site-moss">What would you like help with?</h1>
           <div className="mt-6 space-y-3">
