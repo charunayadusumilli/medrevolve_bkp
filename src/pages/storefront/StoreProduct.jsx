@@ -12,6 +12,8 @@ import {
   categoryLabel,
   categoryImage,
   COMPLIANCE,
+  isWithdrawnFromPublic,
+  withoutWithdrawn,
 } from '@/lib/storefront/catalog';
 import { applyStoreSeo, productJsonLd } from '@/lib/storefront/seo';
 import BuyBox from '@/components/storefront/BuyBox';
@@ -39,7 +41,7 @@ export default function StoreProduct() {
     (async () => {
       const page = await base44.entities.StorefrontProduct.filter({ slug, rail: { $ne: 'research' } }, { limit: 1 });
       if (cancelled) return;
-      const found = (page.items || [])[0];
+      const found = (page.items || []).filter((p) => !isWithdrawnFromPublic(p))[0];
       if (!found) {
         setLoading(false);
         return;
@@ -55,7 +57,7 @@ export default function StoreProduct() {
       if (cancelled) return;
       setRelated(
         (rel.items || [])
-          .filter((p) => p.slug !== found.slug && p.visibility !== 'unlisted')
+          .filter((p) => p.slug !== found.slug && p.visibility !== 'unlisted' && !isWithdrawnFromPublic(p))
           .slice(0, 4)
       );
     })();
