@@ -70,6 +70,7 @@ const FOOTER_COLUMNS = [
 const FOOTER_LEGAL = [
   { label: 'Terms', to: '/Terms' },
   { label: 'Privacy', to: '/Privacy' },
+  { label: 'Privacy Practices (HIPAA)', to: '/HIPAANotice' },
   { label: 'Refund Policy', to: '/RefundPolicy' },
   { label: 'Medical Disclaimer', to: '/MedicalDisclaimer' },
 ];
@@ -246,7 +247,10 @@ export default function PartnerLayout({ children }) {
               </li>
             ))}
           </ul>
-          <p className="mt-5 text-[11px] text-site-greige">
+          <p className="mt-5 text-[11px] leading-relaxed text-site-greige">
+            Consultations and prescribing go through Qualiphy, a LegitScript-certified telehealth platform. Pharmacy Hub and Strive Pharmacy are also LegitScript-certified.
+          </p>
+          <p className="mt-2 text-[11px] text-site-greige">
             © {new Date().getFullYear()} MedRevolve Corporation. Clinical services are delivered by
             independently licensed providers; pharmacy fulfillment by state-licensed partners.
           </p>
