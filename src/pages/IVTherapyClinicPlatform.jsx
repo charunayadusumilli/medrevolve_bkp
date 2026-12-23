@@ -14,10 +14,8 @@ const fade = (delay = 0) => ({
 
 const SERVICES = [
   'IV hydration and vitamin drip programs',
-  'Physician-supervised NAD+ therapy',
   'Weight management add-on programs (GLP-1)',
   'Hormone optimization (TRT / BHRT)',
-  'Longevity and peptide protocols',
   'Telehealth follow-up consultations',
 ];
 
