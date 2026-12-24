@@ -66,6 +66,56 @@ Deno.serve(async (req) => {
     const recordId = text(body.record_id);
     if (!recordId) return Response.json({ error: 'Missing family record.' }, { status: 400 });
 
+    // Persistent family dashboard: a signed-in sponsor can return to their dashboard any time, from the site menu or /visitor-care/dashboard. Returns their own records only.
+    if (action === 'dashboard') {
+      const user = await base44.auth.me().catch((e) => (e.status === 401 ? null : Promise.reject(e)));
+      if (!user) return Response.json({ error: 'Please sign in to see your family dashboard.' }, { status: 401 });
+      const email = text(user.email).toLowerCase();
+      const all = await base44.asServiceRole.entities.VisitorCareIntake.filter({ sponsor_email: user.email });
+      const mine = (all || []).filter((r) => text(r.sponsor_email).toLowerCase() === email).sort((a, b) => String(b.created_date || '').localeCompare(String(a.created_date || '')));
+      const stayDays = (r) => { if (!r.arrival_date || !r.departure_date) return typeof r.stay_days === 'number' ? r.stay_days : null; const d = Math.round((new Date(r.departure_date + 'T12:00:00') - new Date(r.arrival_date + 'T12:00:00')) / 86400000); return d > 0 ? d : (typeof r.stay_days === 'number' ? r.stay_days : null); };
+      const ageOn = (dob, on) => { if (!dob || !on) return null; const b = new Date(dob); const o = new Date(on); if (isNaN(b) || isNaN(o)) return null; let a = o.getFullYear() - b.getFullYear(); const m = o.getMonth() - b.getMonth(); if (m < 0 || (m === 0 && o.getDate() < b.getDate())) a--; return a; };
+      const totals = (r, monthly60, monthly70) => { const days = stayDays(r) || 0; const ages = [r.traveler1_date_of_birth, r.traveler2_date_of_birth].slice(0, r.travelers_count === 2 ? 2 : 1).map((dob) => ageOn(dob, r.arrival_date)); const monthly = ages.reduce((s, a) => s + (a === null || a < 65 ? monthly60 : monthly70), 0); const total = (monthly / 30) * days; const service = total * 0.11; return { monthly, total, service, totalWithService: total + service, monthlyWithService: monthly * 1.11, days }; };
+      const splitLegs = (r) => {
+        if (Array.isArray(r.flight_legs) && r.flight_legs.length) {
+          const legs = r.flight_legs;
+          if (legs.length === 2 && legs[0].flight && legs[0].flight === legs[1].flight && r.flight_flights) {
+            const list = String(r.flight_flights).split(',').map((s) => s.trim()).filter(Boolean); const half = Math.ceil(list.length / 2);
+            return [{ ...legs[0], flight: list.slice(0, half).join(', ') }, { ...legs[1], flight: list.slice(half).join(', ') }];
+          }
+          return legs;
+        }
+        return [];
+      };
+      const members = (r) => {
+        const out = []; const seen = new Set();
+        const push = (name, passport, extra) => { const n = text(name); if (!n) return; const k = n.toLowerCase(); if (seen.has(k)) return; seen.add(k); out.push({ name: n, passportOnFile: !!passport, extraTicketPassenger: !!extra }); };
+        push(r.traveler1_name, r.traveler1_passport_number || r.traveler1_passport_file_url, false);
+        push(r.traveler2_name, r.traveler2_passport_number || r.traveler2_passport_file_url, false);
+        if (r.traveler3_name) push(r.traveler3_name, false, false);
+        (Array.isArray(r.additional_travelers) ? r.additional_travelers : []).forEach((n) => push(n, false, true));
+        (Array.isArray(r.flight_passengers) ? r.flight_passengers : []).forEach((n) => push(n, false, true));
+        return out;
+      };
+      const summarise = (r) => {
+        const days = stayDays(r);
+        const lead = totals(r, 91, 163); // VisitorSecure, cheapest plan — monthly $91 under 65, $163 at 65+
+        const atlas = totals(r, 241, 494); // Atlas America — one switch-up option only, never the lead
+        return {
+          id: r.id, sponsor_name: text(r.sponsor_name), sponsor_email: text(r.sponsor_email), created_date: r.created_date || '',
+          members: members(r), travelers_count: r.travelers_count || members(r).length,
+          arrival_date: text(r.arrival_date), departure_date: text(r.departure_date), stay_days: days, stay_city: text(r.stay_city), stay_state: text(r.stay_state),
+          chosen_path: text(r.chosen_path), telehealth_visits_included: r.telehealth_visits_included === true || r.chosen_path === 'comfort',
+          insurance_status: text(r.insurance_status) || 'arranging', insurance_plan_name: text(r.insurance_plan_name),
+          flight_booking_reference: text(r.flight_booking_reference), flight_airline: text(r.flight_airline), flight_route: text(r.flight_route), flight_flights: text(r.flight_flights), flight_outbound_flights: text(r.flight_outbound_flights), flight_return_flights: text(r.flight_return_flights), flight_passengers: Array.isArray(r.flight_passengers) ? r.flight_passengers : [], flight_ticket_file_url: text(r.flight_ticket_file_url), flight_legs: splitLegs(r),
+          lead_plan: { name: 'VisitorSecure', total: lead.total, service: lead.service, totalWithService: lead.totalWithService, monthly: lead.monthly, monthlyWithService: lead.monthlyWithService },
+          switch_up_atlas: { name: 'Atlas America', total: atlas.total, service: atlas.service, totalWithService: atlas.totalWithService, monthly: atlas.monthly, monthlyWithService: atlas.monthlyWithService },
+          package_shape_note: text(r.package_shape_note) || 'Start basic today. Switch to complete cover any day — you only pay the fuller cover for the days that remain.',
+        };
+      };
+      return Response.json({ ok: true, email: user.email, records: mine.map(summarise) });
+    }
+
     if (action === 'link') {
       const user = await base44.auth.me().catch((e) => (e.status === 401 ? null : Promise.reject(e)));
       if (!user) return Response.json({ error: 'Please sign in again to open the parent view.' }, { status: 401 });
