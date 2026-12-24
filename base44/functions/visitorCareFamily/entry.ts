@@ -101,7 +101,7 @@ Deno.serve(async (req) => {
       };
       const summarise = (r) => {
         const days = stayDays(r);
-        const lead = totals(r, 91, 163); // VisitorSecure, cheapest plan — monthly $91 under 65, $163 at 65+
+        const lead = leadTotals(r); // VisitorSecure, cheapest plan — monthly $91 under 65, $163 at 65+
         const atlas = totals(r, 241, 494); // Atlas America — one switch-up option only, never the lead
         return {
           id: r.id, sponsor_name: text(r.sponsor_name), sponsor_email: text(r.sponsor_email), created_date: r.created_date || '',
