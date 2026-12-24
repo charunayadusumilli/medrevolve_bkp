@@ -23,6 +23,9 @@ Deno.serve(async (req) => {
     const data = await req.json();
     // Comfort-first IS the telehealth-visits package: the stored flag must always match the chosen package, never the separate question alone.
     if (data.chosen_path === 'comfort') data.telehealth_visits_included = true;
+    if (!data.package_start_tier) data.package_start_tier = 'basic';
+    if (!data.package_switch_up_plan) data.package_switch_up_plan = data.recommended_plan || '';
+    if (!data.package_shape_note) data.package_shape_note = 'Start basic today. Switch to complete cover any day - you only pay the fuller cover for the days that remain.';
     if (!data.sponsor_name || !data.sponsor_email) return Response.json({ error: 'Sponsor name and email are required' }, { status: 400 });
     const record = await base44.asServiceRole.entities.VisitorCareIntake.create({ ...data, status: 'new' });
     // One ticket, many travelers: if this ticket names other family members whose intakes have no ticket yet, link the same shared ticket to them automatically (and fill a blank travel window from it) instead of asking them again. Matching is by the full name as written on the ticket.
