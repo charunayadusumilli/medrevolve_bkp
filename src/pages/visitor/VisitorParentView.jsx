@@ -52,7 +52,7 @@ export default function VisitorParentView() {
       <div className="grid min-h-screen place-items-center bg-[#F7F5F0] px-6">
         <div className="text-center">
           <Loader2 className="mx-auto h-10 w-10 animate-spin text-[#4A6741]" />
-          <p className="mt-4 text-xl text-[#5A6B5A]">One moment…</p>
+          <p className="mt-4 text-xl text-[#5A6B5A]">Your page is opening — one moment…</p><p className="mt-6"><Link to="/visitor-care/dashboard" className="font-semibold text-[#4A6741] underline">Back to your family dashboard</Link></p>
         </div>
       </div>
     );
