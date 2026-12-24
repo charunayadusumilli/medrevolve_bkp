@@ -40,10 +40,13 @@ export default function CoverScreen({ cover }) {
           </div>
         )}
         {cover.valid_to && <p className="mt-4 text-lg text-[#5A6B5A]">Covered until {pretty(cover.valid_to)}</p>}
+        {(cover.cover_from || cover.cover_to) && (
+          <p className="mt-4 text-2xl font-bold leading-snug text-[#2D3A2D]">Covered {cover.cover_from ? pretty(cover.cover_from) : '—'}{cover.cover_to ? ' to ' + pretty(cover.cover_to) : ''}</p>
+        )}
         {cover.card_url && (
           <figure className="mt-5">
             <img src={cover.card_url} alt="Your insurance card" className="w-full rounded-2xl border border-[#E8E0D5]" />
-            <figcaption className="mt-2 text-base text-[#5A6B5A]">Show this card at a doctor or a hospital.</figcaption>
+            <figcaption className="mt-3 text-center text-xl font-bold leading-snug text-[#2D3A2D]">Show this card at the hospital or clinic</figcaption>
           </figure>
         )}
       </div>
