@@ -23,6 +23,28 @@ Deno.serve(async (req) => {
     const data = await req.json();
     // Comfort-first IS the telehealth-visits package: the stored flag must always match the chosen package, never the separate question alone.
     if (data.chosen_path === 'comfort') data.telehealth_visits_included = true;
+    // Member cards: a ticket naming 2+ travelers means both parents — never store a blank Parent 2. Fill traveler2 from the ticket when it is empty.
+    const _pass = Array.isArray(data.flight_passengers) ? data.flight_passengers.filter(Boolean) : [];
+    if (_pass.length >= 2) {
+      if (!data.traveler1_name) data.traveler1_name = _pass[0];
+      if (!data.traveler2_name) data.traveler2_name = _pass[1];
+      data.travelers_count = Math.max(Number(data.travelers_count) || 1, 2);
+    }
+    if (data.traveler2_name) data.travelers_count = Math.max(Number(data.travelers_count) || 1, 2);
+    // ONE day count: US stay window only (arrival in the USA to departure from the USA). Recompute — never trust a travel-span count.
+    if (data.arrival_date && data.departure_date) {
+      const _d = Math.round((new Date(data.departure_date + 'T12:00:00') - new Date(data.arrival_date + 'T12:00:00')) / 86400000);
+      if (_d > 0) data.stay_days = _d;
+    }
+    // Flight Watch legs: outbound flights on the outbound leg only, return flights on the return leg only.
+    if (Array.isArray(data.flight_legs) && data.flight_legs.length === 2 && data.flight_flights && data.flight_legs[0].flight === data.flight_legs[1].flight) {
+      const _list = String(data.flight_flights).split(',').map((s) => s.trim()).filter(Boolean);
+      const _half = Math.ceil(_list.length / 2);
+      const _out = _list.slice(0, _half).join(', '); const _ret = _list.slice(_half).join(', ');
+      if (_out && _ret) { data.flight_legs[0].flight = _out; data.flight_legs[1].flight = _ret; data.flight_outbound_flights = _out; data.flight_return_flights = _ret; }
+    }
+    // Lead plan is always the cheapest real plan, VisitorSecure. Atlas America is a switch-up option only, never the recommended plan.
+    if (data.recommended_plan === 'Atlas America') data.recommended_plan = 'VisitorSecure — the cheapest plan (lead cover)';
     if (!data.package_start_tier) data.package_start_tier = 'basic';
     if (!data.package_switch_up_plan) data.package_switch_up_plan = data.recommended_plan || '';
     if (!data.package_shape_note) data.package_shape_note = 'Start basic today. Switch to complete cover any day - you only pay the fuller cover for the days that remain.';
