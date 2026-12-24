@@ -53,7 +53,7 @@ export default function VisitorCare() {
   const [error, setError] = useState('');
   const [showEmailFallback, setShowEmailFallback] = useState(false);
   const [googleSigningIn, setGoogleSigningIn] = useState(false);
-  useEffect(() => { (async () => { try { const ok = await base44.auth.isAuthenticated(); setSignedIn(!!ok); if (ok) { const me = await base44.auth.me(); if (me?.email) setSponsor((s) => ({ ...s, email: s.email || me.email, name: s.name || me.display_name || me.full_name || '' })); } } catch {} })(); }, []);
+  useEffect(() => { try { const saved = window.sessionStorage.getItem('visitor_care_sponsor'); if (saved) { const p = JSON.parse(saved); if (p?.travelers) setSponsor((s) => ({ ...s, travelers: p.travelers })); } } catch {} (async () => { try { const ok = await base44.auth.isAuthenticated(); setSignedIn(!!ok); if (ok) { const me = await base44.auth.me(); if (me?.email) setSponsor((s) => ({ ...s, email: me.email, name: me.display_name || me.full_name || me.name || s.name })); } } catch {} })(); }, []);
   const count = sponsor.travelers === 'both' ? 2 : 1;
   const stayDays = useMemo(() => { if (trip.useExactDates && trip.arrival_date && trip.departure_date) { const d = Math.round((new Date(trip.departure_date) - new Date(trip.arrival_date)) / 86400000); return d > 0 ? d : 0; } return trip.stay_months * 30; }, [trip]);
   const ages = travelers.slice(0, count).map((t) => ageOn(t.date_of_birth, trip.arrival_date || new Date().toISOString().slice(0, 10)));
