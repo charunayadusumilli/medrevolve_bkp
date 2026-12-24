@@ -37,6 +37,7 @@ Deno.serve(async (req) => {
         '<p><strong>Care they might need:</strong> ' + ((data.care_types || []).join(', ')) + '</p>' +
         '<p><strong>Doctor visits expected:</strong> ' + (data.doctor_visits_expected || '') + '</p>' +
         '<p><strong>Recommended plan:</strong> ' + (data.recommended_plan || '') + ' | <strong>Selected plan:</strong> ' + (data.selected_plan || '') + ' | <strong>Estimated total:</strong> $' + (data.estimated_total ?? '') + '</p>' +
+        '<p><strong>MedRevolve telehealth visits for everyday care:</strong> ' + (data.telehealth_visits_included === true ? 'Yes' : data.telehealth_visits_included === false ? 'No' : 'Not answered') + ' — visits arranged through partner providers, subject to provider availability, priced by MedRevolve with the family quote (no visits price in this request).</p>' +
         '<p>Record ID: ' + record.id + '. Please prepare their options for click-to-approve. Nothing has been purchased.</p>';
       await sendEmail(base44, { to: 'rned@medrevolve.com', subject: 'New Parents Visitor Care request — ' + data.sponsor_name, html });
       notification_sent = true;
