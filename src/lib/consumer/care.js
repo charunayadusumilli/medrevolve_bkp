@@ -53,7 +53,7 @@ export const CARE = [
     image: CARE_IMAGES.longevity,
     tile: 'Labs and clinician-guided support',
     headline: 'Measure first. Then decide.',
-    sub: 'At-home lab panels and clinician-reviewed wellness prescriptions for people planning the long game.',
+    sub: 'Diagnostic lab panels and clinician-reviewed wellness prescriptions for people planning the long game.',
     brand: [],
     other: ['baseline-lab-panel', 'metabolic-health-panel', 'micronutrient-panel', 'nad-injection', 'glutathione-injection', 'b12-injection'],
     goals: ['More energy', 'Better recovery', 'Know my numbers', 'Healthy aging'],
