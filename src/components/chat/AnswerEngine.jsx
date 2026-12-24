@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Input } from '@/components/ui/input';
 import { Sparkles, X, Send, ArrowRight, MessageCircle, AlertCircle, ChevronDown, CalendarCheck } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 // WHATSAPP_URL comes from contactConfig (empty until a WhatsApp Business number exists)
 // Phone line retired — Nova books a demo instead of showing a number
@@ -121,6 +121,9 @@ function EscalationCard({ onCapture }) {
 }
 
 export default function AnswerEngine() {
+  const location = useLocation();
+  // Visitor Care has its own guide, Hanu. The platform Nova chat must never overlap her, the Start button or Talk to a specialist on these pages.
+  if (location.pathname.startsWith('/visitor-care')) return null;
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
