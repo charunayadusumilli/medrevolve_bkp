@@ -11,6 +11,7 @@ import FlightWatch from '@/components/visitor/FlightWatch';
 import TravelHelpDoor from '@/components/visitor/TravelHelpDoor';
 import BotGuide from '@/components/visitor/BotGuide';
 import { CARD, SUB, BIG } from '@/components/visitor/parent/parentUi';
+import MedRevolveLogo, { MrGoldRule } from '@/components/MedRevolveLogo';
 
 // The parent's own simple view of the same family record. No signup, no password.
 export default function VisitorParentView() {
@@ -112,7 +113,7 @@ export default function VisitorParentView() {
   return (
     <div className="min-h-screen bg-[#F7F5F0] text-[#2D3A2D] vg-hanu-clearance">
       <div className="mx-auto w-full max-w-xl px-4 pb-6 pt-6 sm:px-6 sm:pt-10">
-        <p className="text-center text-[11px] font-bold uppercase tracking-[0.2em] text-[#4A6741]">MedRevolve · Visitor Care</p>
+        <div className="flex justify-center"><MedRevolveLogo size={36} /></div><MrGoldRule /><p className="mt-3 text-center text-[11px] font-bold uppercase tracking-[0.2em] text-[#4A6741]">MedRevolve · Visitor Care</p>
 
         <div className="mt-5 flex items-center gap-3">
           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#E8E0D5]">
