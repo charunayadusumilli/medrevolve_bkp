@@ -13,6 +13,7 @@ import TalkToUs from '@/components/visitor/TalkToUs';
 import FlightWatch from '@/components/visitor/FlightWatch';
 import TravelHelpDoor from '@/components/visitor/TravelHelpDoor';
 import MedRevolveLogo, { MrGoldRule } from '@/components/MedRevolveLogo';
+import { buildFlightLegs, splitFlightNumbers, splitRoute, stayDaysBetween, sponsorGreetingName, LEAD_PLAN_ID, ATLAS_PLAN_ID } from '@/lib/visitorCare';
 
 export const PLANS = [
   { id: 'atlas', name: 'Atlas America', carrier: 'WorldTrips / Tokio Marine HCC', network: 'UnitedHealthcare PPO', max: 'Up to $2M maximum under 65; $50,000 / $100,000 at ages 65-79', acute: 'Acute-onset cover for pre-existing conditions to age 79', m60: 241, m70: 494, tag: 'Best overall', blurb: 'The strongest all-round cover for most visiting parents.' },
@@ -50,7 +51,7 @@ export default function VisitorCare() {
   const [trip, setTrip] = useState({ arrival_date: '', departure_date: '', stay_months: 3, useExactDates: false, city: '', state: '' });
   const [answers, setAnswers] = useState({ need_main: '', need_other: '', care_types: [], doctor_visits: '', conditions: [], conditions_other: '', bringing_medications: '', medications_list: '', needs_us_refills: '' });
   const [telehealthAnswer, setTelehealthAnswer] = useState('');
-  const [includeBackstop, setIncludeBackstop] = useState(false);
+  const [includeBackstop, setIncludeBackstop] = useState(true);
   const [chosenPath, setChosenPath] = useState('');
   const [programsInterest, setProgramsInterest] = useState([]);
   const [helpWith, setHelpWith] = useState([]);
@@ -68,9 +69,10 @@ export default function VisitorCare() {
   const [paymentChoice, setPaymentChoice] = useState('one-time');
   const [showCompare, setShowCompare] = useState(false);
   const [additionalCount, setAdditionalCount] = useState(0);
-  useEffect(() => { try { const saved = window.sessionStorage.getItem('visitor_care_sponsor'); if (saved) { const p = JSON.parse(saved); if (p?.travelers) setSponsor((s) => ({ ...s, travelers: p.travelers })); } } catch {} (async () => { try { const ok = await base44.auth.isAuthenticated(); setSignedIn(!!ok); if (ok) { const me = await base44.auth.me(); if (me?.email) setSponsor((s) => ({ ...s, email: me.email, name: me.display_name || me.full_name || me.name || s.name })); try { if (window.sessionStorage.getItem('visitor_care_just_signed_in') === '1') { window.sessionStorage.removeItem('visitor_care_just_signed_in'); setStep(2); } } catch {} } } catch {} })(); }, []);
+  useEffect(() => { try { const saved = window.sessionStorage.getItem('visitor_care_sponsor'); if (saved) { const p = JSON.parse(saved); if (p?.travelers) setSponsor((s) => ({ ...s, travelers: p.travelers })); } } catch {} (async () => { try { const ok = await base44.auth.isAuthenticated(); setSignedIn(!!ok); if (ok) { const me = await base44.auth.me(); if (me?.email) setSponsor((s) => ({ ...s, email: me.email, name: me.display_name || me.full_name || me.name || s.name })); try { if (window.sessionStorage.getItem('visitor_care_just_signed_in') === '1') { window.sessionStorage.removeItem('visitor_care_just_signed_in'); setStep(1); } } catch {} } } catch {} })(); }, []);
   const count = (sponsor.travelers === 'both' ? 2 : 1) + additionalCount;
-  const stayDays = useMemo(() => { if (trip.useExactDates && trip.arrival_date && trip.departure_date) { const d = Math.round((new Date(trip.departure_date) - new Date(trip.arrival_date)) / 86400000); return d > 0 ? d : 0; } return trip.stay_months * 30; }, [trip]);
+  // ONE day count: the US stay window only (arrival in the USA to departure from the USA). The full travel span is never the stay length.
+  const stayDays = useMemo(() => { if (trip.useExactDates && trip.arrival_date && trip.departure_date) { return stayDaysBetween(trip.arrival_date, trip.departure_date); } return trip.stay_months * 30; }, [trip]);
   const ages = travelers.slice(0, count).map((t) => ageOn(t.date_of_birth, trip.arrival_date || new Date().toISOString().slice(0, 10)));
   const oldestAge = ages.filter((a) => a !== null).length ? Math.max(...ages.filter((a) => a !== null)) : null;
   function monthlyFor(plan, age) { if (age === null) return plan.m60; if (age < 65) return plan.m60; return plan.m70; }
