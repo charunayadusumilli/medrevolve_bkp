@@ -229,4 +229,11 @@ a, button { transition-timing-function: var(--film-ease); }
 .vg-drift { animation: vg-drift 60s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) {
   .vg-bob, .vg-blink, .vg-wave, .vg-glow, .vg-rise, .vg-draw, .vg-drift, .vg-cinema, .vg-fade, .vg-halo, .vg-gold-rule { animation: none !important; }
-}
+}.hanu-dock { position: fixed !important; right: 12px; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); z-index: 70; }
+@media (min-width: 640px) { .hanu-dock { right: 24px; bottom: 24px; } }
+.hanu-dock-open { max-height: calc(100vh - 110px); overflow-y: auto; border-radius: 24px; }
+@keyframes vg-hanu-bob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-3px) rotate(1deg); } }
+.vg-hanu-bob { animation: vg-hanu-bob 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .vg-hanu-bob { animation: none !important; } }
+.vg-hanu-clearance { padding-bottom: 120px; }
+@media (min-width: 640px) { .vg-hanu-clearance { padding-bottom: 48px; } }
