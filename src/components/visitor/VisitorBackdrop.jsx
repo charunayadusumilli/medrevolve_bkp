@@ -45,14 +45,45 @@ export const BACKDROP_GROUPS = [
 
 export const BACKDROP_PHOTOS = BACKDROP_GROUPS.flatMap((g) => g.photos);
 
-export default function VisitorBackdrop({ step = 0 }) {
+// Dynamic selection: read the family's own sourced data — where the parents
+// are travelling FROM (ticket origin city / route, passport nationality) and
+// where they will BE staying (stay city / state on the record) — and pick
+// the ambient photo set to match their real region. Returns a group key, or
+// null when the record gives no region signal at all. Before any family data
+// exists (first landing, logged-out), callers default to 'andhra-telangana'.
+const TELUGU_WORDS = ['hyderabad', 'secunderabad', 'tirupati', 'tirumala', 'vijayawada', 'visakhapatnam', 'vizag', 'guntur', 'warangal', 'nellore', 'kakinada', 'rajahmundry', 'andhra', 'telangana', 'telugu'];
+const HINDI_WORDS = ['delhi', 'new delhi', 'jaipur', 'lucknow', 'kanpur', 'varanasi', 'agra', 'patna', 'bhopal', 'indore', 'chandigarh', 'amritsar', 'ludhiana', 'uttar pradesh', 'madhya pradesh', 'bihar', 'rajasthan', 'haryana', 'punjab', 'hindi'];
+const OTHER_WORDS = ['mumbai', 'pune', 'nagpur', 'chennai', 'bengaluru', 'bangalore', 'kolkata', 'kochi', 'thiruvananthapuram', 'kerala', 'tamil nadu', 'karnataka', 'west bengal', 'maharashtra', 'gujarat', 'ahmedabad'];
+export function detectRegion({ origin = '', stayCity = '', stayState = '', nationality = '' } = {}) {
+  const text = [origin, stayCity, stayState, nationality].join(' ').toLowerCase();
+  if (!text.trim()) return null;
+  if (TELUGU_WORDS.some((w) => text.includes(w))) return 'andhra-telangana';
+  if (HINDI_WORDS.some((w) => text.includes(w))) return 'hindi-belt';
+  if (OTHER_WORDS.some((w) => text.includes(w))) return 'more-regions';
+  return null;
+}
+
+// Order the photo groups for a region: the matching group first, then the
+// default audience order (Andhra Pradesh / Telangana, Hindi belt, others).
+export function orderBackdropPhotos(region) {
+  const byKey = Object.fromEntries(BACKDROP_GROUPS.map((g) => [g.key, g.photos]));
+  const fallback = ['andhra-telangana', 'hindi-belt', 'more-regions'];
+  const order = region ? [region, ...fallback.filter((k) => k !== region)] : fallback;
+  return order.flatMap((k) => byKey[k] || []);
+}
+
+export default function VisitorBackdrop({ step = 0, origin = '', stayCity = '', stayState = '', nationality = '' }) {
+  // Who is coming decides the imagery: origin + stay location from the
+  // family's own record, defaulting to Andhra Pradesh / Telangana first.
+  const region = detectRegion({ origin, stayCity, stayState, nationality }) || 'andhra-telangana';
+  const photos = orderBackdropPhotos(region);
   const [reduce, setReduce] = useState(false);
   const [tick, setTick] = useState(0);
 
   // Slow, gentle rotation through the photos (about one every 9 seconds),
   // on top of the step the family is on. Never fast, never flashy.
   useEffect(() => {
-    if (reduce || BACKDROP_PHOTOS.length < 2) return;
+    if (reduce || photos.length < 2) return;
     const t = window.setInterval(() => setTick((v) => v + 1), 9000);
     return () => window.clearInterval(t);
   }, [reduce]);
@@ -70,11 +101,11 @@ export default function VisitorBackdrop({ step = 0 }) {
     };
   }, []);
 
-  const active = BACKDROP_PHOTOS.length ? (Math.max(step, 0) + tick) % BACKDROP_PHOTOS.length : 0;
+  const active = photos.length ? (Math.max(step, 0) + tick) % photos.length : 0;
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#F7F5F0]">
-      {BACKDROP_PHOTOS.map((photo, i) => (
+      {photos.map((photo, i) => (
         <img
           key={photo.id}
           src={px(photo.id)}
