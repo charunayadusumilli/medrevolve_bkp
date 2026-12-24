@@ -1,5 +1,6 @@
 import React from 'react';
 import { CreditCard, Download, FileText, ShieldCheck } from 'lucide-react';
+import CoverageBenefits from './CoverageBenefits';
 
 // Your insurance card & documents — per family record.
 // Shown ONLY when a real policy exists: policy_status is purchased/active,
@@ -52,6 +53,7 @@ export default function PolicyDocuments({ record }) {
           <a href={idCardUrl} download target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#4A6741] px-5 py-3 font-bold text-white"><Download className="h-5 w-5" /> Download ID card</a>
         </div>
       )}
+      <CoverageBenefits coverage={record.coverage} planName={planName} certificateNumber={certNumber} coverFrom={record.arrival_date} coverTo={record.departure_date} />
       {certUrl && (
         <div className="mt-5 rounded-2xl border border-[#E8E0D5] bg-[#F7F5F0] p-5">
           <p className="flex items-center gap-2 font-bold text-[#2D3A2D]"><FileText className="h-5 w-5 text-[#4A6741]" /> Policy certificate</p>
