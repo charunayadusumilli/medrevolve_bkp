@@ -20,7 +20,7 @@ export default function Moments() {
     <section className="mt-8" aria-label="The moments this service is built around">
       <figure className="vg-rise overflow-hidden rounded-3xl border border-[#E8E0D5] bg-white shadow-sm">
         <div className="overflow-hidden">
-          <img src={px(3762800)} alt="An elegant senior couple together at home in warm natural light" loading="eager" className="vg-kenburns h-56 w-full object-cover sm:h-72" />
+          <img src={px(37956311)} alt="An elegant Indian senior couple together in warm afternoon light" loading="eager" className="vg-kenburns h-56 w-full object-cover sm:h-72" />
         </div>
         <figcaption className="border-t border-[#E8E0D5] bg-white p-5 text-[#2D3A2D]">
           <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#4A6741]">The visit you are planning</p>

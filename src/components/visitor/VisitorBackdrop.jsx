@@ -27,7 +27,7 @@ export const BACKDROP_GROUPS = [
     key: 'hindi-belt',
     label: 'Hindi-speaking regions next',
     photos: [
-      { id: 3762800, alt: 'An elegant senior couple together at home in warm natural light' },
+      { id: 37956311, alt: 'An elegant Indian senior couple together in a Delhi park, warm afternoon light' },
       { id: 1640777, alt: 'A senior couple together on a slow walk in a garden' },
     ],
   },
