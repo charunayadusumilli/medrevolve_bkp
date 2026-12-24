@@ -43,13 +43,13 @@ export default function VisitorBackdrop({ step = 0 }) {
             reduce ? '' : 'vg-drift'
           } ${reduce ? '' : 'transition-opacity duration-[2400ms] ease-in-out'}`}
           style={{
-            filter: 'blur(26px) saturate(0.92)',
-            opacity: i === active ? 0.95 : 0,
+            filter: 'blur(48px) saturate(0.7) brightness(1.05)',
+            opacity: i === active ? 0.42 : 0,
           }}
         />
       ))}
-      <div className="absolute inset-0 bg-[#F7F5F0]/85" />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#F7F5F0]/70 via-transparent to-[#F7F5F0]/90" />
+      <div className="absolute inset-0 bg-[#F7F5F0]/90" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#F7F5F0]/80 via-[#F7F5F0]/40 to-[#F7F5F0]/95" />
     </div>
   );
 }
