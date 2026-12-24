@@ -7,7 +7,7 @@ import { createPageUrl } from '@/utils';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, User, LogOut, Settings, LayoutDashboard, ChevronDown, FileCheck, CalendarCheck, MessageCircle } from 'lucide-react';
+import { Menu, User, LogOut, Settings, LayoutDashboard, ChevronDown, FileCheck, CalendarCheck, MessageCircle, Heart } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import AnalyticsTracker from '@/components/analytics/AnalyticsTracker';
 import AnswerEngine from '@/components/chat/AnswerEngine';
@@ -241,6 +241,7 @@ export default function Layout({ children }) {
                       {user && (
                         <div className="pt-4 border-t border-gray-100 mt-2 space-y-1">
                           <Link to="/PatientPortal" className="block py-3 px-3 rounded-lg text-sm text-gray-600 hover:bg-gray-50" onClick={closeMenu}>My Portal</Link>
+                          <Link to="/visitor-care/dashboard" className="block py-3 px-3 rounded-lg text-sm text-gray-600 hover:bg-gray-50" onClick={closeMenu}>My family dashboard</Link>
                         </div>
                       )}
                     </nav>
