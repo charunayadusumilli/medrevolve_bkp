@@ -144,14 +144,15 @@ Deno.serve(async (req) => {
     const body = await req.json().catch(() => ({}));
     const action = text(body.action);
     const recordId = text(body.record_id);
-    if (!recordId) return Response.json({ error: 'Missing family record.' }, { status: 400 });
 
-    // Persistent family dashboard: a signed-in sponsor can return to their dashboard any time, from the site menu or /visitor-care/dashboard. Returns their own records only.
+    // Persistent family dashboard: a signed-in sponsor can return to their dashboard any time, from the site menu or /visitor-care/dashboard. Returns their own records only. Needs no record id.
     if (action === 'dashboard') {
       const user = await base44.auth.me().catch((e) => (e.status === 401 ? null : Promise.reject(e)));
       if (!user) return Response.json({ error: 'Please sign in to see your family dashboard.' }, { status: 401 });
       const email = text(user.email).toLowerCase();
-      const all = await base44.asServiceRole.entities.VisitorCareIntake.filter({ sponsor_email: user.email });
+      // Case-insensitive, whitespace-tolerant match: the signed-in Google email resolves the family file however the sponsor email was cased or typed.
+      const escaped = email.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const all = email ? await base44.asServiceRole.entities.VisitorCareIntake.filter({ sponsor_email: { $regex: escaped, $options: 'i' } }) : [];
       const mine = (all || []).filter((r) => text(r.sponsor_email).toLowerCase() === email).sort((a, b) => String(b.created_date || '').localeCompare(String(a.created_date || '')));
       const stayDays = (r) => { if (!r.arrival_date || !r.departure_date) return typeof r.stay_days === 'number' ? r.stay_days : null; const d = Math.round((new Date(r.departure_date + 'T12:00:00') - new Date(r.arrival_date + 'T12:00:00')) / 86400000); return d > 0 ? d : (typeof r.stay_days === 'number' ? r.stay_days : null); };
       const ageOn = (dob, on) => { if (!dob || !on) return null; const b = new Date(dob); const o = new Date(on); if (isNaN(b) || isNaN(o)) return null; let a = o.getFullYear() - b.getFullYear(); const m = o.getMonth() - b.getMonth(); if (m < 0 || (m === 0 && o.getDate() < b.getDate())) a--; return a; };
@@ -204,6 +205,8 @@ Deno.serve(async (req) => {
       };
       return Response.json({ ok: true, email: user.email, records: await Promise.all(mine.map(summarise)) });
     }
+
+    if (!recordId) return Response.json({ error: 'Missing family record.' }, { status: 400 });
 
     if (action === 'link') {
       const user = await base44.auth.me().catch((e) => (e.status === 401 ? null : Promise.reject(e)));

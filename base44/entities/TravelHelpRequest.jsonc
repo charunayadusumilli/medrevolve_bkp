@@ -1,0 +1,64 @@
+{
+  "name": "TravelHelpRequest",
+  "properties": {
+    "language": {
+      "description": "Telugu, Hindi or English",
+      "type": "string"
+    },
+    "record_id": {
+      "description": "VisitorCareIntake record this help request belongs to",
+      "type": "string"
+    },
+    "routed_to": {
+      "description": "Where Hanu routed it: doctor, wellness, learning, community, or MedRevolve team",
+      "type": "string"
+    },
+    "status": {
+      "default": "new",
+      "enum": [
+        "new",
+        "in_progress",
+        "resolved"
+      ],
+      "type": "string"
+    },
+    "traveler_name": {
+      "type": "string"
+    },
+    "what_happened": {
+      "description": "What happened, in the parent's own words",
+      "type": "string"
+    },
+    "what_needed": {
+      "description": "What they need \u2014 language help, customs, a doctor, wellness, learning, community",
+      "type": "string"
+    },
+    "where_are_you": {
+      "description": "Where they are right now (airport, plane, home, clinic)",
+      "type": "string"
+    }
+  },
+  "required": [
+    "record_id",
+    "what_happened"
+  ],
+  "rls": {
+    "create": {},
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  },
+  "type": "object"
+}

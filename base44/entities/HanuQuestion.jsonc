@@ -1,0 +1,54 @@
+{
+  "name": "HanuQuestion",
+  "properties": {
+    "answer": {
+      "type": "string"
+    },
+    "asked_by": {
+      "type": "string"
+    },
+    "help_request_id": {
+      "type": "string"
+    },
+    "question": {
+      "type": "string"
+    },
+    "record_id": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "answered-instantly",
+        "waiting",
+        "answered"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "record_id",
+    "question"
+  ],
+  "rls": {
+    "create": {},
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  },
+  "type": "object"
+}
