@@ -28,19 +28,19 @@ export const BACKDROP_GROUPS = [
     label: 'Hindi-speaking regions next',
     photos: [
       { id: 37956311, alt: 'An elegant Indian senior couple together in a Delhi park, warm afternoon light' },
-      { id: 1640777, alt: 'A senior couple together on a slow walk in a garden' },
+      { id: 20676213, alt: 'An elderly Indian couple together beside old stone arches, warm light' },
     ],
   },
   {
     key: 'more-regions',
     label: 'More regions of India',
     photos: [
-      { id: 3768131, alt: 'A well-dressed senior couple in a beautiful home interior' },
-      { id: 3769021, alt: 'An elegant senior couple in an airport lounge' },
-      { id: 3764119, alt: 'A senior parent in warm natural light at home' },
-      { id: 3831823, alt: 'A refined senior couple together in a garden' },
-      { id: 4225920, alt: 'An elegant senior couple on a slow walk together' },
-      { id: 1212984, alt: 'A senior couple sharing a quiet moment together' },
+      { id: 19811308, alt: 'An elegant Indian senior couple together outdoors in warm natural light' },
+      { id: 23489326, alt: 'An elegantly dressed Indian senior couple together in soft evening light' },
+      { id: 38761146, alt: 'An elderly Indian couple together outdoors in warm natural light' },
+      { id: 23489331, alt: 'An Indian senior couple in elegant traditional attire, warm light' },
+      { id: 1370281, alt: 'An elderly Indian couple together on a slow boat ride' },
+      { id: 9761734, alt: 'An elderly Indian couple sharing a warm moment under the trees' },
     ],
   },
 ];
