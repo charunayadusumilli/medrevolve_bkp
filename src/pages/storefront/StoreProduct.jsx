@@ -70,7 +70,7 @@ export default function StoreProduct() {
       const path = `/product/${product.slug}`;
       applyStoreSeo({
         title: `${product.display_name}${product.generic_name ? ` (${product.generic_name})` : ''} — ${isPrescription(product) ? 'cash price confirmed before you start' : money(product.price)} | MedRevolve`,
-        description: `${product.display_name} from MedRevolve. ${isPrescription(product) ? 'Sign up and complete your assessment. Your cash price is confirmed before you start, and nothing is charged before a clinician approves.' : 'Cash-pay pricing, free shipping over $50, subscription savings available.'}`,
+        description: `${product.display_name} from MedRevolve. ${isPrescription(product) ? 'Sign up and complete your assessment. Your cash price is confirmed before you start, and nothing is charged before a clinician approves.' : isLabPanel(product) ? 'Cash-pay pricing with Add to basket and Buy now checkout.' : 'Cash-pay pricing, free shipping over $50, subscription savings available.'}`,
         path,
         jsonLd: productJsonLd(product, path),
       });
@@ -208,7 +208,9 @@ export default function StoreProduct() {
 
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[11px] text-sf-muted">
             <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-sf-accent" /> Licensed US providers</span>
-            <span className="inline-flex items-center gap-1.5"><Truck className="h-3.5 w-3.5 text-sf-accent" /> Free shipping over $50</span>
+            {isLabPanel(product)
+              ? <span className="inline-flex items-center gap-1.5"><Lock className="h-3.5 w-3.5 text-sf-accent" /> Lab requisition and instructions emailed</span>
+              : <span className="inline-flex items-center gap-1.5"><Truck className="h-3.5 w-3.5 text-sf-accent" /> Free shipping over $50</span>}
             <span className="inline-flex items-center gap-1.5"><Lock className="h-3.5 w-3.5 text-sf-accent" /> Private intake</span>
           </div>
 
@@ -217,7 +219,7 @@ export default function StoreProduct() {
       </div>
 
       <div className="mt-10 space-y-4">
-        <ProductTimeline prescription={prescription} />
+        <ProductTimeline prescription={prescription} lab={isLabPanel(product)} />
 
         {product.clinical_notes && (
           <details className="rounded-2xl border border-sf-line bg-sf-surface p-6" open>
@@ -279,6 +281,8 @@ export default function StoreProduct() {
                 ? COMPLIANCE.compounded
                 : product.fda_status === 'fda_approved'
                   ? 'This product is FDA-approved for its labeled indication. A licensed provider determines whether it is appropriate for you. Prescription required.'
+                  : isLabPanel(product)
+                  ? 'This is a diagnostic laboratory test for screening and monitoring. Results are not a diagnosis on their own and should be interpreted with a licensed provider alongside your history and medications.'
                   : 'This product is a dietary supplement. Statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease.'}
           </p>
           {isPrescription(product) && (
