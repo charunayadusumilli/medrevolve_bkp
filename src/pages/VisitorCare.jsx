@@ -30,7 +30,7 @@ function parseMRZ(text) {
   return out;
 }
 function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
-const emptyTraveler = () => ({ name: '', date_of_birth: '', passport_number: '', passport_issue_date: '', passport_expiry_date: '', nationality: '', passport_file_url: '', mrz: '', extracted: false, uploading: false, uploadError: '' });
+const emptyTraveler = () => ({ name: '', date_of_birth: '', passport_number: '', passport_issue_date: '', passport_expiry_date: '', nationality: '', passport_file_url: '', extracted: false, uploading: false, extracting: false, uploadError: '', extractError: '', showManual: false, unclear_fields: [] });
 
 export default function VisitorCare() {
   const [step, setStep] = useState(0);
