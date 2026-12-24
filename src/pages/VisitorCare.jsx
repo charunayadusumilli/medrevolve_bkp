@@ -121,6 +121,12 @@ export default function VisitorCare() {
   async function submit() {
     setSubmitting(true); setSubmitError('');
     const sel = PLANS.find((p) => p.id === selectedPlan) || recommended;
+    // Member cards: never lose Parent 2. The effective traveler count is the largest of the chosen count, the named travelers, and the ticket passengers (2+ names on a ticket means both parents).
+    const ticketNames = (flight.passengers || []).filter(Boolean);
+    const namedCount = travelers.filter((t) => t.name && t.name.trim()).length;
+    const effectiveCount = Math.max(count, namedCount, ticketNames.length >= 2 ? 2 : 1);
+    const t1name = travelers[0].name || ticketNames[0] || '';
+    const t2name = effectiveCount >= 2 ? (travelers[1].name || ticketNames[1] || '') : '';
     const isComfort = chosenPath === 'comfort';
     const comfortLabel = 'Comfort first - MedRevolve telehealth visits for everyday care' + (includeBackstop ? ' + VisitorSecure emergency backstop' : ' (no emergency backstop chosen)');
     const fullLabel = recommended.name;
