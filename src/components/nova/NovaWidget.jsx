@@ -16,6 +16,7 @@ export default function NovaWidget({ segment: forcedSegment, context }) {
   const location = useLocation();
   const { site } = useSite();
   const segment = forcedSegment || detectNovaSegment(location.pathname, site);
+  if (location.pathname.startsWith('/visitor-care')) return null; // Hanu's pages only — never overlap Hanu
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
