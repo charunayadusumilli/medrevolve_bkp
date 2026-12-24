@@ -156,7 +156,7 @@ export default function VisitorParentView() {
           </div>
         )}
 
-        <TalkToUs />
+        <TalkToUs /><p className="mt-4 text-center"><Link to="/visitor-care/dashboard">Back to your family dashboard</Link></p>
         <FlightWatch ticket={data.trip} compact />
         <TravelHelpDoor recordId={id} travelerName={data.parent.full_name || ''} big={screen === 0} />
         <p className="mt-6 text-center text-sm leading-relaxed text-gray-500">
