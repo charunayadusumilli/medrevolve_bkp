@@ -2,9 +2,11 @@ import React, { useEffect, useState } from 'react';
 
 const px = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1400`;
 
-// Real, licensed stock photography of Indian parents. Background only: heavily
-// blurred, faded and vibrant, so the colour stays alive without ever competing
-// with the text in front. To add a photo, add its verified Pexels id to a group
+// Real, licensed stock photography of Indian parents — shown FORWARD, vivid,
+// clear and in focus (Dec 2026: the heavy-blur / faded treatment was removed
+// — "Don't blur it out"). Photos are full colour and sharp; text stays readable
+// because the copy sits on clean white cards in front, not because the photos
+// are washed out. To add a photo, add its verified Pexels id to a group
 // below — no other change is needed; the rotation picks it up automatically.
 // Audience order: Andhra Pradesh & Telangana (Telugu families — Hyderabad,
 // Tirupati, Telugu homes and villages) first, Hindi-speaking regions next,
@@ -109,20 +111,18 @@ export default function VisitorBackdrop({ step = 0, origin = '', stayCity = '', 
         <img
           key={photo.id}
           src={px(photo.id)}
-          alt=""
+          alt={photo.alt || ''}
           loading={i === 0 ? 'eager' : 'lazy'}
-          className={`absolute inset-0 h-full w-full scale-110 object-cover ${
-            reduce ? '' : 'vg-drift'
+          className={`absolute inset-0 h-full w-full object-cover vg-photo ${
+            i === active && !reduce ? 'vg-kenburns' : ''
           } ${reduce ? '' : 'transition-opacity duration-[2400ms] ease-in-out'}`}
-          style={{
-            filter: 'blur(28px) saturate(1.65) brightness(1.08) contrast(1.05)',
-            opacity: i === active ? 0.88 : 0,
-          }}
+          style={{ opacity: i === active ? 1 : 0 }}
         />
       ))}
-      <div className="absolute inset-0 bg-[#F7F5F0]/42" />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#F7F5F0]/35 via-[#F7F5F0]/10 to-[#F7F5F0]/55" />
-      <div className="absolute inset-0 vg-vignette" />
+      {/* No blur, no cream veil, no vignette wash: the photo is the picture.
+          Only a whisper of shade at the very top edge, where the page header
+          sits — the copy itself lives on clean white cards in front. */}
+      <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#F7F5F0]/55 to-transparent" />
     </div>
   );
 }
