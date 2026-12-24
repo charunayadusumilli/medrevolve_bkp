@@ -110,7 +110,7 @@ Deno.serve(async (req) => {
           chosen_path: text(r.chosen_path), telehealth_visits_included: r.telehealth_visits_included === true || r.chosen_path === 'comfort',
           insurance_status: text(r.insurance_status) || 'arranging', insurance_plan_name: text(r.insurance_plan_name),
           flight_booking_reference: text(r.flight_booking_reference), flight_airline: text(r.flight_airline), flight_route: text(r.flight_route), flight_flights: text(r.flight_flights), flight_outbound_flights: text(r.flight_outbound_flights), flight_return_flights: text(r.flight_return_flights), flight_passengers: Array.isArray(r.flight_passengers) ? r.flight_passengers : [], flight_ticket_file_url: text(r.flight_ticket_file_url), flight_legs: splitLegs(r),
-          lead_plan: { name: 'VisitorSecure', total: lead.total, service: lead.service, totalWithService: lead.totalWithService, monthly: lead.monthly, monthlyWithService: lead.monthlyWithService },
+          lead_plan: { name: 'VisitorSecure', total: lead.total, service: lead.service, totalWithService: lead.totalWithService, monthly: lead.monthly, monthlyWithService: lead.monthlyWithService, pricing_basis: lead.basis },
           switch_up_atlas: { name: 'Atlas America', total: atlas.total, service: atlas.service, totalWithService: atlas.totalWithService, monthly: atlas.monthly, monthlyWithService: atlas.monthlyWithService },
           package_shape_note: text(r.package_shape_note) || 'Start basic today. Switch to complete cover any day — you only pay the fuller cover for the days that remain.',
         };
