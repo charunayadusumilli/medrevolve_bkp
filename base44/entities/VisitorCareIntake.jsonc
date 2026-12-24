@@ -75,6 +75,25 @@
     "traveler2_passport_file_url": {
       "type": "string"
     },
+    "flight_ticket_file_url": {
+      "type": "string",
+      "description": "Uploaded flight ticket file URL. Must be stored on every submit that includes a ticket \u2014 never dropped."
+    },
+    "flight_route": {
+      "type": "string",
+      "description": "Flight route / origin city from the ticket (e.g. Hyderabad to New York)"
+    },
+    "flight_passengers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Passenger names read from the flight ticket"
+    },
+    "flight_flights": {
+      "type": "string",
+      "description": "Flight numbers / segments read from the ticket"
+    },
     "arrival_date": {
       "type": "string",
       "format": "date"
@@ -166,7 +185,7 @@
     },
     "telehealth_visits_included": {
       "type": "boolean",
-      "description": "Family asked for MedRevolve telehealth visits for everyday care during the stay. Visits arranged through partner providers, subject to availability, priced by MedRevolve with the family quote."
+      "description": "Telehealth visits are part of the chosen package. Comfort-first IS the telehealth-visits package, so this is always true when chosen_path is comfort, whatever the separate telehealth question answer was. Full-cover is true only when the family also asked for telehealth visits."
     },
     "bringing_medications_from_india": {
       "type": "string",
