@@ -8,6 +8,7 @@ import {
   isPrescription,
   isResearch,
   isCompounded,
+  isLabPanel,
   isAgeGated,
   memberPrice,
   priceDisplay,
