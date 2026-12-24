@@ -33,7 +33,7 @@ export default function PolicyDocuments({ record }) {
   const hasPolicy = status === 'purchased' || status === 'active' || !!idCardUrl || !!certUrl;
   if (!hasPolicy) return null;
   const certNumber = text(record.policy_certificate_number);
-  const planName = text(record.insurance_plan_name);
+  const planName = text(record.insurance_plan_name) || text(record.coverage && record.coverage.plan_name);
   const portalUrl = text(record.carrier_portal_url) || PORTAL_URL;
   const arrival = prettyDate(record.arrival_date);
   const departure = prettyDate(record.departure_date);
