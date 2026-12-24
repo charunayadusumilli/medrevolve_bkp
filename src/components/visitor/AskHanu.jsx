@@ -58,7 +58,19 @@ export default function AskHanu({ recordId, token = '', large = false }) {
       <div className="mt-4 flex flex-wrap gap-2">
         {QUICK.map((q) => (<button key={q} type="button" onClick={() => ask(q)} disabled={sending} className={large ? 'rounded-xl border-2 border-[#4A6741] bg-[#F7F5F0] px-4 py-3 text-lg font-bold text-[#2D3A2D]' : 'rounded-xl border-2 border-[#E8E0D5] bg-[#F7F5F0] px-3 py-2 text-sm font-semibold text-[#2D3A2D]'}>{q}</button>))}
       </div>
-// __THREAD__
+      {loaded && questions.length > 0 && (
+        <div className="mt-5 space-y-3" aria-live="polite">
+          {questions.map((item) => (
+            <div key={item.id} className="rounded-2xl border border-[#E8E0D5] bg-[#F7F5F0] p-4">
+              <p className={large ? 'text-xl font-bold text-[#2D3A2D]' : 'font-bold text-[#2D3A2D]'}><MessageCircleQuestion className="mr-2 inline h-5 w-5 text-[#4A6741]" />{item.question}</p>
+              <p className={large ? 'mt-2 text-xl leading-relaxed text-[#2D3A2D]' : 'mt-2 leading-relaxed text-[#2D3A2D]'}>{item.answer}</p>
+              <p className={large ? 'mt-2 text-base text-[#5A6B5A]' : 'mt-2 text-xs text-[#5A6B5A]'}>{item.status === 'answered-instantly' ? 'Answered right away, from your family file.' : item.status === 'answered' ? 'Answered by the MedRevolve team.' : 'Hanu has your question - we will answer it here and message you.'}</p>
+            </div>
+          ))}
+        </div>
+      )}
+      {loaded && questions.length === 0 && (<p className={large ? 'mt-4 text-lg text-[#5A6B5A]' : 'mt-4 text-sm text-[#5A6B5A]'}>No questions yet for this family - ask your first one below.</p>)}
+// __FORM__
     </section>
   );
 }
