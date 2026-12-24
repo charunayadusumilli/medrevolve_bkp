@@ -91,10 +91,10 @@ Deno.serve(async (req) => {
       };
       const members = (r) => {
         const out = []; const seen = new Set();
-        const push = (name, passport, extra) => { const n = text(name); if (!n) return; const k = n.toLowerCase(); if (seen.has(k)) return; seen.add(k); out.push({ name: n, passportOnFile: !!passport, extraTicketPassenger: !!extra }); };
-        push(r.traveler1_name, r.traveler1_passport_number || r.traveler1_passport_file_url, false);
-        push(r.traveler2_name, r.traveler2_passport_number || r.traveler2_passport_file_url, false);
-        if (r.traveler3_name) push(r.traveler3_name, false, false);
+        const push = (name, passport, extra, whatsappNumber, whatsappOptIn) => { const n = text(name); if (!n) return; const k = n.toLowerCase(); if (seen.has(k)) return; seen.add(k); out.push({ name: n, passportOnFile: !!passport, extraTicketPassenger: !!extra, whatsapp_number: text(whatsappNumber), whatsapp_opt_in: whatsappOptIn === true }); };
+        push(r.traveler1_name, r.traveler1_passport_number || r.traveler1_passport_file_url, false, r.traveler1_whatsapp_number, r.traveler1_whatsapp_opt_in);
+        push(r.traveler2_name, r.traveler2_passport_number || r.traveler2_passport_file_url, false, r.traveler2_whatsapp_number, r.traveler2_whatsapp_opt_in);
+        if (r.traveler3_name) push(r.traveler3_name, false, false, r.traveler3_whatsapp_number, r.traveler3_whatsapp_opt_in);
         (Array.isArray(r.additional_travelers) ? r.additional_travelers : []).forEach((n) => push(n, false, true));
         (Array.isArray(r.flight_passengers) ? r.flight_passengers : []).forEach((n) => push(n, false, true));
         return out;
@@ -105,6 +105,11 @@ Deno.serve(async (req) => {
         const atlas = totals(r, 241, 494); // Atlas America — one switch-up option only, never the lead
         return {
           id: r.id, sponsor_name: text(r.sponsor_name), sponsor_email: text(r.sponsor_email), created_date: r.created_date || '',
+          whatsapp_number: text(r.whatsapp_number), sponsor_whatsapp_number: text(r.whatsapp_number), whatsapp_opt_in: r.whatsapp_opt_in === true, sponsor_whatsapp_opt_in: r.whatsapp_opt_in === true,
+          family_contact_name: text(r.family_contact_name), family_contact_whatsapp_number: text(r.family_contact_whatsapp_number), family_contact_whatsapp_opt_in: r.family_contact_whatsapp_opt_in === true,
+          traveler1_name: text(r.traveler1_name), traveler1_whatsapp_number: text(r.traveler1_whatsapp_number), traveler1_whatsapp_opt_in: r.traveler1_whatsapp_opt_in === true,
+          traveler2_name: text(r.traveler2_name), traveler2_whatsapp_number: text(r.traveler2_whatsapp_number), traveler2_whatsapp_opt_in: r.traveler2_whatsapp_opt_in === true,
+          traveler3_name: text(r.traveler3_name), traveler3_whatsapp_number: text(r.traveler3_whatsapp_number), traveler3_whatsapp_opt_in: r.traveler3_whatsapp_opt_in === true,
           members: members(r), travelers_count: r.travelers_count || members(r).length,
           arrival_date: text(r.arrival_date), departure_date: text(r.departure_date), stay_days: days, stay_city: text(r.stay_city), stay_state: text(r.stay_state),
           chosen_path: text(r.chosen_path), telehealth_visits_included: r.telehealth_visits_included === true || r.chosen_path === 'comfort',
