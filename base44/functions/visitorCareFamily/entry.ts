@@ -63,7 +63,26 @@ function instantAnswer(record, question) {
     if (!hasPolicy) return 'Your cover is still being arranged - no policy has been bought yet, so there are no cover amounts to show. Once it is bought, the full What this cover includes panel will show here.';
     return 'You are covered by ' + cov.plan_name + ' (certificate ' + (cert || 'on your card') + '), ' + from + ' to ' + to + '. Emergencies and new illness or injury: up to $50,000 (the plan maximum), $100 deductible per injury or illness. Emergency room: up to $375 per incident, deductible waived. Hospital stay: up to $1,450, up to 30 days. Doctor / urgent care visits: up to $70 per visit. Prescriptions: up to $150. Emergency dental: up to $550. Emergency medical evacuation: up to $100,000. Repatriation: up to $25,000. COVID-19 is covered as any other illness. Conditions already had (like diabetes or blood pressure) are covered for a sudden, acute flare - not for routine care. Call us first on (877) 999-9062 and we will guide you.';
   }
-// __ASK2__
+  if (q.includes('card') || q.includes('certificate') || q.includes('document')) {
+    if (!hasPolicy) return 'Your insurance card is not ready yet - your cover is still being arranged. Once the policy is bought, your card and certificate will show in the Your insurance card and documents section of your family dashboard.';
+    return 'Your insurance card and certificate are in the Your insurance card and documents section of your family dashboard, under What this cover includes. You can download the ID card and the policy certificate there, and show the card at a hospital or clinic.';
+  }
+  if (q.includes('flight') || q.includes('plane') || q.includes('airport') || q.includes('arrival') || q.includes('departure')) {
+    const legs = Array.isArray(record.flight_legs) ? record.flight_legs : [];
+    const booking = text(record.flight_booking_reference);
+    const route = text(record.flight_route);
+    if (!legs.length && !booking && !route && !text(record.flight_flights)) return 'No flight ticket is on file yet for this family, so there is nothing to check. Add the ticket and MedRevolve will watch the flights for you.';
+    const legText = legs.length ? legs.map((l) => (text(l.flight) || 'Flight') + ' ' + (text(l.from) || '') + ' to ' + (text(l.to) || '') + (text(l.date) ? ' on ' + text(l.date) : '') + ' - ' + (text(l.status) === 'scheduled' ? 'on schedule' : text(l.status) === 'watching' || !text(l.status) ? 'watching' : text(l.status)) + (text(l.change_note) ? ' (change: ' + text(l.change_note) + ')' : '')).join('; ') : (text(record.flight_flights) || route || '');
+    return 'Your flights' + (booking ? ' (booking ' + booking + ')' : '') + ': ' + legText + '. Live flight status is not connected yet, so this is what your ticket says and any change MedRevolve has flagged for you.';
+  }
+  if (q.includes('who') || q.includes('on this file') || q.includes('traveler') || q.includes('traveller') || q.includes('family')) {
+    const names = [text(record.traveler1_name), text(record.traveler2_name), text(record.traveler3_name)].filter(Boolean);
+    return names.length ? 'On this family file: ' + names.join(', ') + '. Your family contact is ' + (text(record.sponsor_name) || 'your sponsor') + '.' : 'No travelers are named on this file yet.';
+  }
+  if (q.includes('portal') || q.includes('worldtrips') || q.includes('member portal') || q.includes('log in') || q.includes('login')) return 'The WorldTrips Member Portal is at worldtrips.my.site.com/MemberPortal. Log in with your certificate number' + (cert ? ' (' + cert + ')' : '') + '. You can also open it from the Your insurance card and documents section.';
+  if (q.includes('doctor') || q.includes('telehealth') || q.includes('see a doctor') || q.includes('sick') || q.includes('ill')) return 'For everyday care, call MedRevolve first on (877) 999-9062 - in Telugu, Hindi or English - and we will guide you, including starting a telehealth visit where that fits. If it is an emergency, call 911 straight away.';
+  if (q.includes('call') || q.includes('phone') || q.includes('reach') || q.includes('contact') || q.includes('talk to')) return 'Call MedRevolve on (877) 999-9062, in Telugu, Hindi or English. For an emergency, call 911 straight away.';
+  return null;
 }
 
 function parentPayload(record, which, cardUrl, policyUrls) {
