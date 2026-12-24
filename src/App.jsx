@@ -151,6 +151,7 @@ import ProviderIntake from './pages/ProviderIntake';
 import ProviderOnboarding from './pages/ProviderOnboarding';
 import PharmacyIntake from './pages/PharmacyIntake';
 import CustomerIntake from './pages/CustomerIntake';
+import VisitorCare from './pages/VisitorCare';
 // ── PERSONALIZED DEMO ─────────────────────────────────────────────────────────
 import PersonalizedDemo from './pages/PersonalizedDemo';
 import OAuthConsent from './pages/OAuthConsent';
@@ -357,6 +358,7 @@ const AuthenticatedApp = () => {
       <Route path="/PatientPortal" element={<LayoutWrapper currentPageName="PatientPortal"><AuthGate><PatientPortal /></AuthGate></LayoutWrapper>} />
       <Route path="/PatientOnboarding" element={<LayoutWrapper currentPageName="PatientOnboarding"><PatientOnboarding /></LayoutWrapper>} />
       <Route path="/CustomerIntake" element={<LayoutWrapper currentPageName="CustomerIntake"><CustomerIntake /></LayoutWrapper>} />
+      <Route path="/visitor-care" element={<LayoutWrapper currentPageName="VisitorCare"><VisitorCare /></LayoutWrapper>} />
       <Route path="/BookAppointment" element={<LayoutWrapper currentPageName="BookAppointment"><BookAppointment /></LayoutWrapper>} />
       <Route path="/MyAppointments" element={<LayoutWrapper currentPageName="MyAppointments"><AuthGate><MyAppointments /></AuthGate></LayoutWrapper>} />
       <Route path="/VisitTypeSelector" element={<LayoutWrapper currentPageName="VisitTypeSelector"><VisitTypeSelector /></LayoutWrapper>} />
