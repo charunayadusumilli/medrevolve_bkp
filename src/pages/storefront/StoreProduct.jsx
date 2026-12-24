@@ -9,6 +9,7 @@ import {
   isPrescription,
   isResearch,
   isCompounded,
+  isLabPanel,
   categoryLabel,
   categoryImage,
   COMPLIANCE,
