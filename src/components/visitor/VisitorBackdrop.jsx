@@ -115,13 +115,13 @@ export default function VisitorBackdrop({ step = 0, origin = '', stayCity = '', 
             reduce ? '' : 'vg-drift'
           } ${reduce ? '' : 'transition-opacity duration-[2400ms] ease-in-out'}`}
           style={{
-            filter: 'blur(40px) saturate(1.25) brightness(1.02)',
-            opacity: i === active ? 0.55 : 0,
+            filter: 'blur(28px) saturate(1.65) brightness(1.08) contrast(1.05)',
+            opacity: i === active ? 0.88 : 0,
           }}
         />
       ))}
-      <div className="absolute inset-0 bg-[#F7F5F0]/78" />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#F7F5F0]/60 via-[#F7F5F0]/25 to-[#F7F5F0]/85" />
+      <div className="absolute inset-0 bg-[#F7F5F0]/42" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#F7F5F0]/35 via-[#F7F5F0]/10 to-[#F7F5F0]/55" />
       <div className="absolute inset-0 vg-vignette" />
     </div>
   );
