@@ -17,7 +17,7 @@ export default function ConsumerLayout({ children }) {
       <ConsumerHeader />
       <main className="flex-1">{children}</main>
       <ConsumerFooter />
-      <NovaWidget />
+      {!location.pathname.startsWith('/visitor-care') && <NovaWidget />}
       <WhatsAppFloat />
     </div>
   );
