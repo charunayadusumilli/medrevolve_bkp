@@ -44,5 +44,21 @@ export default function AskHanu({ recordId, token = '', large = false }) {
       if (!data.instant) setNotice('Hanu has your question - we will answer it here and message you.');
     } catch (e) { setError(e?.response?.data?.error || e?.message || 'We could not send that just now - please call (877) 999-9062 instead.'); } finally { setSending(false); }
   }
-// __RENDER__
+  const titleCls = large ? 'text-3xl font-bold leading-tight text-[#2D3A2D]' : 'text-xl font-bold text-[#2D3A2D]';
+  return (
+    <section className="mt-6 rounded-3xl border-2 border-[#4A6741] bg-white p-6 text-left shadow-sm sm:p-8" aria-label="Ask Hanu anything about this stay">
+      <div className="flex items-start gap-3">
+        <HanuPortrait className={large ? 'h-16 w-16 shrink-0' : 'h-14 w-14 shrink-0'} />
+        <div>
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#4A6741]">Hanu - your personal assistant</p>
+          <h2 className={titleCls}>Ask Hanu anything about this stay</h2>
+          <p className={large ? 'mt-2 text-lg leading-relaxed text-[#5A6B5A]' : 'mt-1 text-sm leading-relaxed text-[#5A6B5A]'}>Ask in your own words. Answers from your family file come back right away; anything else goes to the MedRevolve team, who answer in this same thread. This is not a live AI chat - Hanu answers from your file, and a person answers the rest.</p>
+        </div>
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {QUICK.map((q) => (<button key={q} type="button" onClick={() => ask(q)} disabled={sending} className={large ? 'rounded-xl border-2 border-[#4A6741] bg-[#F7F5F0] px-4 py-3 text-lg font-bold text-[#2D3A2D]' : 'rounded-xl border-2 border-[#E8E0D5] bg-[#F7F5F0] px-3 py-2 text-sm font-semibold text-[#2D3A2D]'}>{q}</button>))}
+      </div>
+// __THREAD__
+    </section>
+  );
 }
