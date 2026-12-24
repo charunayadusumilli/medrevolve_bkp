@@ -12,6 +12,7 @@ import ParentViewLink from '@/components/visitor/ParentViewLink';
 import TalkToUs from '@/components/visitor/TalkToUs';
 import FlightWatch from '@/components/visitor/FlightWatch';
 import TravelHelpDoor from '@/components/visitor/TravelHelpDoor';
+import WhatsAppGroup from '@/components/visitor/WhatsAppGroup';
 import MedRevolveLogo, { MrGoldRule } from '@/components/MedRevolveLogo';
 import { buildFlightLegs, splitFlightNumbers, splitRoute, stayDaysBetween, sponsorGreetingName, LEAD_PLAN_ID, ATLAS_PLAN_ID, vsMonthlyForAge } from '@/lib/visitorCare';
 
@@ -41,12 +42,12 @@ function parseMRZ(text) {
 function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
 function money2(n) { return '$' + Number(n || 0).toFixed(2); }
 const SERVICE_LINE = 'Our service is 11% of the plan price — finding the best cover, handling all the paperwork, and looking after your parents through the stay.';
-const emptyTraveler = () => ({ name: '', date_of_birth: '', passport_number: '', passport_issue_date: '', passport_expiry_date: '', nationality: '', passport_file_url: '', extracted: false, uploading: false, extracting: false, uploadError: '', extractError: '', showManual: false, unclear_fields: [] });
+const emptyTraveler = () => ({ name: '', date_of_birth: '', passport_number: '', passport_issue_date: '', passport_expiry_date: '', nationality: '', passport_file_url: '', whatsapp_number: '', whatsapp_opt_in: false, extracted: false, uploading: false, extracting: false, uploadError: '', extractError: '', showManual: false, unclear_fields: [] });
 
 export default function VisitorCare() {
   const [step, setStep] = useState(0);
   const [signedIn, setSignedIn] = useState(false);
-  const [sponsor, setSponsor] = useState({ name: '', email: '', travelers: 'one', signin: 'google' });
+  const [sponsor, setSponsor] = useState({ name: '', email: '', travelers: 'one', signin: 'google', whatsapp_number: '', whatsapp_opt_in: false });
   const [travelers, setTravelers] = useState([emptyTraveler(), emptyTraveler()]);
   const [trip, setTrip] = useState({ arrival_date: '', departure_date: '', stay_months: 3, useExactDates: false, city: '', state: '' });
   const [answers, setAnswers] = useState({ need_main: '', need_other: '', care_types: [], doctor_visits: '', conditions: [], conditions_other: '', bringing_medications: '', medications_list: '', needs_us_refills: '' });
