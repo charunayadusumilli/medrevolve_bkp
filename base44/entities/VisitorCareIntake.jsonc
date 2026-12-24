@@ -133,6 +133,18 @@
       },
       "description": "Flight Watch legs for the shared ticket \u2014 one leg per flight segment, each with its status and any change flagged."
     },
+    "package_start_tier": {
+      "type": "string",
+      "description": "First offer tier: basic (basic minimum cover, the starting point) or complete. Default shape is start-basic-switch-anytime."
+    },
+    "package_switch_up_plan": {
+      "type": "string",
+      "description": "Complete-cover plan the family can switch up to at any point in the stay, priced for the remaining days only"
+    },
+    "package_shape_note": {
+      "type": "string",
+      "description": "Plain-words note about the start-basic-switch-anytime shape for this family"
+    },
     "flight_last_checked": {
       "type": "string",
       "description": "When MedRevolve last checked the flights on this ticket"
