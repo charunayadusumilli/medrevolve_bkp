@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { CARD, H, SUB, LABEL, pretty } from './parentUi';
+import CoverageBenefits from '../CoverageBenefits';
 
 export default function CoverScreen({ cover }) {
   if (cover.status !== 'active') {
@@ -49,6 +50,7 @@ export default function CoverScreen({ cover }) {
             <figcaption className="mt-3 text-center text-xl font-bold leading-snug text-[#2D3A2D]">Show this card at the hospital or clinic</figcaption>
           </figure>
         )}
+        <CoverageBenefits coverage={cover.coverage} planName={cover.plan_name} certificateNumber={cover.policy_number} coverFrom={cover.cover_from} coverTo={cover.cover_to} large />
       </div>
     </div>
   );
