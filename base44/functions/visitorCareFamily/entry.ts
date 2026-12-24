@@ -20,7 +20,20 @@ function visitorSecureCoverage(record) {
   if (!hasPolicy && !text(record.policy_id_card_url) && !text(record.policy_certificate_url)) return null;
   const planName = text(record.insurance_plan_name);
   if (planName && planName.toLowerCase().indexOf('visitorsecure') === -1) return null;
-// __COV2__
+  return {
+    plan_name: planName || 'VisitorSecure - Plan A',
+    certificate_number: text(record.policy_certificate_number),
+    cover_from: text(record.arrival_date),
+    cover_to: text(record.departure_date),
+    plan_maximum: '$50,000',
+    deductible: '$100',
+    portal_url: text(record.carrier_portal_url) || PORTAL_URL,
+    phone: '(877) 999-9062',
+    items: [
+// __ITEMS__
+    ],
+    preexisting_note: 'Conditions she already has (like diabetes or blood pressure) are covered for a sudden, acute flare - not for routine care. For everyday needs, call us first and we will guide you.',
+  };
 }
 
 function parentPayload(record, which, cardUrl, policyUrls) {
