@@ -30,7 +30,15 @@ function visitorSecureCoverage(record) {
     portal_url: text(record.carrier_portal_url) || PORTAL_URL,
     phone: '(877) 999-9062',
     items: [
-// __ITEMS__
+      { label: 'Emergencies and new illness or injury', amount: 'up to $50,000', note: 'the plan maximum - $100 deductible per injury / illness' },
+      { label: 'Emergency room', amount: 'up to $375 per incident', note: 'deductible waived' },
+      { label: 'Hospital stay', amount: 'up to $1,450', note: 'up to 30 days' },
+      { label: 'Doctor / urgent care visits', amount: 'up to $70 per visit', note: '' },
+      { label: 'Prescriptions', amount: 'up to $150', note: '' },
+      { label: 'Emergency dental', amount: 'up to $550', note: '' },
+      { label: 'Emergency medical evacuation', amount: 'up to $100,000', note: '' },
+      { label: 'Repatriation', amount: 'up to $25,000', note: '' },
+      { label: 'COVID-19', amount: 'covered as any other illness', note: '' },
     ],
     preexisting_note: 'Conditions she already has (like diabetes or blood pressure) are covered for a sudden, acute flare - not for routine care. For everyday needs, call us first and we will guide you.',
   };
