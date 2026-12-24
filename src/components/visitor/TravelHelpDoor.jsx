@@ -36,7 +36,7 @@ export default function TravelHelpDoor({ recordId, travelerName = '', big = fals
       const route = (NEEDS.find((n) => n.key === need) || {}).route || 'MedRevolve team';
       await base44.entities.TravelHelpRequest.create({ record_id: recordId, traveler_name: travelerName || '', what_happened: what.trim(), where_are_you: where.trim(), what_needed: need, language: lang, routed_to: route, status: 'new' });
       setSent(true);
-    } catch (e) { setError('We could not send that just now — please call (833) 633-7385 instead.'); } finally { setSaving(false); }
+    } catch (e) { setError('We could not send that just now — please call (877) 999-9062 instead.'); } finally { setSaving(false); }
   }
 
   return (
@@ -44,10 +44,10 @@ export default function TravelHelpDoor({ recordId, travelerName = '', big = fals
       <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#4A6741]"><HeartHandshake className="h-4 w-4" /> One door for any problem</p>
       <h2 className="mt-2 text-2xl font-bold leading-snug text-[#2D3A2D]">Any problem on your journey? Call MedRevolve — in your language. We take it from there.</h2>
       <p className="mt-2 leading-relaxed text-[#5A6B5A]">Language trouble, customs questions, anything at all — one call, and Hanu takes it from there, then connects you to the right person. We take your request and help however we can.</p>
-      <a href="tel:+18336337385" className="mt-4 flex w-full items-center justify-center gap-3 rounded-2xl bg-[#4A6741] px-6 py-5 text-xl font-bold text-white hover:bg-[#3D5636]"><Phone className="h-6 w-6" /> Call MedRevolve · (833) 633-7385</a>
+      <a href="tel:+18779999062" className="mt-4 flex w-full items-center justify-center gap-3 rounded-2xl bg-[#4A6741] px-6 py-5 text-xl font-bold text-white hover:bg-[#3D5636]"><Phone className="h-6 w-6" /> Call MedRevolve · (877) 999-9062</a>
       <p className="mt-2 text-center text-sm text-[#5A6B5A]">Talk to Hanu · Telugu · Hindi · English</p>
       {sent ? (
-        <p className="mt-4 rounded-xl bg-[#F7F5F0] border border-[#E8E0D5] p-4 font-semibold text-green-800">Thank you — Hanu has your request and will connect you to the right person. If it is urgent, please call (833) 633-7385 now.</p>
+        <p className="mt-4 rounded-xl bg-[#F7F5F0] border border-[#E8E0D5] p-4 font-semibold text-green-800">Thank you — Hanu has your request and will connect you to the right person. If it is urgent, please call (877) 999-9062 now.</p>
       ) : !open ? (
         <button type="button" onClick={() => setOpen(true)} className="mt-4 w-full rounded-2xl border-2 border-[#4A6741] bg-white px-6 py-4 text-lg font-bold text-[#4A6741]">Tell Hanu what happened — a few words is enough</button>
       ) : (

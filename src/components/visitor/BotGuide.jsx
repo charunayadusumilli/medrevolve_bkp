@@ -7,7 +7,7 @@ import MedRevolveLogo from '@/components/MedRevolveLogo';
 // and each parent), travelling with them through each screen of the journey,
 // not just a help icon. Her voice and the channels underneath her are part of
 // her: the Talk to Hanu voice entry (Telugu / Hindi / English), the hosted line
-// (833) 633-7385, the help intake and routing — all presented as Hanu's
+// (877) 999-9062, the help intake and routing — all presented as Hanu's
 // channels, configured under her. She guides first, then connects them to the
 // right specialist or person when needed (a doctor, wellness, learning, or
 // community). Honest label: the talk entry connects to the hosted line; no live
@@ -188,8 +188,8 @@ export default function BotGuide({ step = 0, line, totalSteps = 7 }) {
                 <button key={l.key} type="button" onClick={() => setLang(l.key)} className={'rounded-full border px-3 py-1.5 text-xs font-bold ' + (lang === l.key ? 'border-[#4A6741] bg-[#F7F5F0] text-[#2D3A2D]' : 'border-gray-200 text-[#5A6B5A]')}>{l.label} · {l.script}</button>
               ))}
             </div>
-            <a href="tel:+18336337385" className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#4A6741] px-4 py-3 text-base font-bold text-white hover:bg-[#3D5636]"><Phone className="h-5 w-5" /> Call Hanu · (833) 633-7385</a>
-            <p className="mt-2 text-xs leading-relaxed text-gray-500">Hanu guides first, then connects you to the right specialist or person when needed — a doctor, wellness, learning, or community. This connects to MedRevolve's hosted line, (833) 633-7385.</p>
+            <a href="tel:+18779999062" className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#4A6741] px-4 py-3 text-base font-bold text-white hover:bg-[#3D5636]"><Phone className="h-5 w-5" /> Call Hanu · (877) 999-9062</a>
+            <p className="mt-2 text-xs leading-relaxed text-gray-500">Hanu guides first, then connects you to the right specialist or person when needed — a doctor, wellness, learning, or community. This connects to MedRevolve's hosted line, (877) 999-9062.</p>
           </div>
         </div>
       </div>

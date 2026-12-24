@@ -2,13 +2,13 @@ import React, { useState } from 'react';
 import { Phone, X } from 'lucide-react';
 
 // Talk to Hanu: one tap opens the talk experience with a language choice.
-// The voice line is hosted on MedRevolve's own number, (833) 633-7385.
+// The voice line is hosted on MedRevolve's own number, (877) 999-9062.
 // Honest label: this entry connects to that hosted line. The in-app AI
 // voice guide is being connected, so a live AI conversation in the app is
 // NOT claimed here — for now, the call is the way to talk, and details
 // MedRevolve takes on the call go into the same family record.
-export const TALK_NUMBER = '(833) 633-7385';
-export const TALK_TEL = 'tel:+18336337385';
+export const TALK_NUMBER = '(877) 999-9062';
+export const TALK_TEL = 'tel:+18779999062';
 
 const LANGS = {
   telugu: {
@@ -36,7 +36,7 @@ const LANGS = {
 // education when they need to understand something, community when they
 // want people. The guide routes; it does not pretend to be the doctor.
 const ROUTES = {
-  medical: { label: 'A doctor — medical', text: 'For anything medical, we connect you to a doctor — telehealth first, or in-person care when needed. Call (833) 633-7385 and say you need a doctor.' },
+  medical: { label: 'A doctor — medical', text: 'For anything medical, we connect you to a doctor — telehealth first, or in-person care when needed. Call (877) 999-9062 and say you need a doctor.' },
   wellness: { label: 'Wellness — staying well', text: 'For walks, sleep, food and staying active, we connect you to wellness support and gentle content for the stay.' },
   education: { label: 'Learn — understand something', text: 'When you need to understand your cover, a medicine, or a letter, the guide explains it in your language, simply.' },
   community: { label: 'People — meet others', text: 'When you want people to meet, we connect you to community and Telugu / Hindi-speaking connections near where you are staying.' },
