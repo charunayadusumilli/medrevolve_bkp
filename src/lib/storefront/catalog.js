@@ -38,7 +38,7 @@ export const STOREFRONT_CATEGORIES = [
   {
     slug: 'labs',
     label: 'Labs',
-    tagline: 'At-home panels from $79',
+    tagline: 'Diagnostic lab panels from $79',
     image: 'https://media.base44.com/images/public/698bb392815cbad420c2ec1a/76e07df9e_generated_image.png',
   },
   {
@@ -111,10 +111,18 @@ export function fdaChip(status) {
   return FDA_CHIPS[status] || FDA_CHIPS.supplement;
 }
 
+/** True for the diagnostic blood panels in the labs category (not devices such as the body scale). */
+export function isLabPanel(product) {
+  return product?.category === 'labs' && /-panel$/.test(String(product?.slug || ''));
+}
+
 /** Chip shown next to price — labs describe the service, not a drug status. */
 export function statusChip(product) {
+  if (isLabPanel(product)) {
+    return { label: 'Diagnostic Lab Panel', className: 'bg-sf-line/60 text-sf-muted' };
+  }
   if (product?.category === 'labs') {
-    return { label: 'At-home lab panel', className: 'bg-sf-line/60 text-sf-muted' };
+    return { label: 'Wellness device', className: 'bg-sf-line/60 text-sf-muted' };
   }
   if (product?.rail === 'research') return FDA_CHIPS.research;
   return fdaChip(product?.fda_status);
@@ -127,6 +135,9 @@ export function railBadge(product) {
   }
   if (product?.rail === 'prescription' || product?.rx_required) {
     return { label: 'Prescription required', className: 'bg-sf-sun/20 text-[#7a4d0c]' };
+  }
+  if (isLabPanel(product)) {
+    return { label: 'Cash-pay lab panel', className: 'bg-sf-accent-soft text-sf-accent' };
   }
   return { label: 'Ships today', className: 'bg-sf-accent-soft text-sf-accent' };
 }
@@ -181,7 +192,8 @@ export function memberPrice(product) {
 export function priceDisplay(product) {
   const list = Number(product?.price) || 0;
   const member = memberPrice(product);
-  const gated = isPrescription(product) || product?.category === 'labs';
+  // Lab panels are cash-pay commerce items and show their listed price; only prescriptions stay gated.
+  const gated = isPrescription(product);
   const mode = product?.price_display_mode || 'after_intake';
 
   // A prescription price is only published when the record says so. Payment still
@@ -244,7 +256,7 @@ export function unitPrice(product, purchaseType = 'one_time', doseLabel) {
 export function quoteLine(product, options = {}) {
   const { purchaseType = 'one_time', doseLabel, quantity = 1 } = options;
   const display = priceDisplay(product);
-  const gated = isPrescription(product) || product?.category === 'labs';
+  const gated = isPrescription(product);
   const mode = product?.price_display_mode || 'after_intake';
   const pricePublished = !gated || mode === 'price';
   const unit = pricePublished ? unitPrice(product, purchaseType, doseLabel) : 0;
