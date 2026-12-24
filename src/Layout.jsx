@@ -45,6 +45,8 @@ export default function Layout({ children }) {
   const [user, setUser]               = useState(null);
   const location                      = useLocation();
   const domain                        = detectDomain();
+  // On Visitor Care pages the sticky site header / top bar can clip the flow's own buttons (e.g. Continue with Google), and the floating specialist pill overlaps Hanu / Talk to Hanu — so both are static / hidden there.
+  const isVisitorCare = location.pathname.startsWith('/visitor-care');
 
   useEffect(() => {
     // Cookiebot
@@ -101,10 +103,10 @@ export default function Layout({ children }) {
     <div className="min-h-screen bg-white dark:bg-[#0E1512] transition-colors">
       <AnalyticsTracker />
       <AnswerEngine />
-      <ConnectNow floating />
+      {!isVisitorCare && <ConnectNow floating />}
 
       {/* Top bar — demo booking (phone line retired) */}
-      <div className="bg-[#22302A] border-b border-[#C9A46A]/30 text-white py-2 px-4 sticky top-0 z-[60]">
+      <div className={`bg-[#22302A] border-b border-[#C9A46A]/30 text-white py-2 px-4 ${isVisitorCare ? '' : 'sticky top-0 z-[60]'}`} >
         <div className="flex items-center justify-center gap-x-5 gap-y-1 flex-wrap text-center">
           <BookDemoLink
             className="inline-flex items-center gap-2 text-sm font-semibold hover:opacity-80 transition-opacity">
