@@ -4,9 +4,15 @@ import { CARD, H, SUB, LABEL, pretty, prettyLong } from './parentUi';
 import CoverageBenefits from '../CoverageBenefits';
 import { downloadFile } from '@/lib/downloadFile';
 
-// The record stores the name in capitals — show it the way a person writes it.
-function titleCase(v) {
-  return String(v || '').trim().replace(/\S+/g, (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+// The file stores the name surname first, in capitals (the card prints "PADAIPETTU, USHA").
+// Show it the way the person is addressed: first name first, in title case.
+function displayName(v) {
+  const words = String(v || '').trim().split(/\s+/).filter(Boolean);
+  if (words.length < 2) return words.join('');
+  const given = words.pop();
+  return [given, ...words]
+    .join(' ')
+    .replace(/\S+/g, (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
 }
 
 export default function CoverScreen({ cover, name }) {
@@ -50,7 +56,7 @@ export default function CoverScreen({ cover, name }) {
         {(cover.cover_from || cover.cover_to) && (
           <p className="mt-4 text-2xl font-bold leading-snug text-[#2D3A2D]">Covered {cover.cover_from ? prettyLong(cover.cover_from) : '—'}{cover.cover_to ? ' to ' + prettyLong(cover.cover_to) : ''}</p>
         )}
-        {name && <p className="mt-6 text-3xl font-bold leading-tight text-[#2D3A2D]">{titleCase(name)}</p>}
+        {name && <p className="mt-6 text-3xl font-bold leading-tight text-[#2D3A2D]">{displayName(name)}</p>}
         {cover.card_url && (
           <figure className="mt-5">
             <button type="button" onClick={() => downloadFile(cover.card_url, 'MedRevolve-insurance-card')} aria-label="Tap the card to download it" className="relative block w-full overflow-hidden rounded-2xl border-2 border-[#4A6741]">
