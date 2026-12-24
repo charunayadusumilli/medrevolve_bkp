@@ -22,4 +22,11 @@ export const VISITORSECURE_PLAN_A = {
   ],
   preexisting_note: 'Conditions she already has (like diabetes or blood pressure) are covered for a sudden, acute flare - not for routine care. For everyday needs, call us first and we will guide you.',
 };
-// __MORE__
+function text(v) { return typeof v === 'string' ? v.trim() : ''; }
+function prettyDate(v) {
+  if (!v) return '';
+  const d = new Date(String(v).length <= 10 ? v + 'T12:00:00' : v);
+  if (Number.isNaN(d.getTime())) return String(v);
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+// __MORE2__
