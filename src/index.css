@@ -241,5 +241,5 @@ a, button { transition-timing-function: var(--film-ease); }
 @keyframes vg-hanu-bob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-3px) rotate(1deg); } }
 .vg-hanu-bob { animation: vg-hanu-bob 5s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .vg-hanu-bob { animation: none !important; } }
-.vg-hanu-clearance { padding-bottom: 120px; }
+.vg-hanu-clearance { padding-bottom: 200px; }
 @media (min-width: 640px) { .vg-hanu-clearance { padding-bottom: 48px; } }
