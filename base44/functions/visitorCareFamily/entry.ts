@@ -75,6 +75,7 @@ Deno.serve(async (req) => {
       const mine = (all || []).filter((r) => text(r.sponsor_email).toLowerCase() === email).sort((a, b) => String(b.created_date || '').localeCompare(String(a.created_date || '')));
       const stayDays = (r) => { if (!r.arrival_date || !r.departure_date) return typeof r.stay_days === 'number' ? r.stay_days : null; const d = Math.round((new Date(r.departure_date + 'T12:00:00') - new Date(r.arrival_date + 'T12:00:00')) / 86400000); return d > 0 ? d : (typeof r.stay_days === 'number' ? r.stay_days : null); };
       const ageOn = (dob, on) => { if (!dob || !on) return null; const b = new Date(dob); const o = new Date(on); if (isNaN(b) || isNaN(o)) return null; let a = o.getFullYear() - b.getFullYear(); const m = o.getMonth() - b.getMonth(); if (m < 0 || (m === 0 && o.getDate() < b.getDate())) a--; return a; };
+      const vsMonthly = (a) => a === null || a < 65 ? 29.82 : a < 70 ? 53.41 : a < 80 ? 88.8 : 145.5;
       const totals = (r, monthly60, monthly70) => { const days = stayDays(r) || 0; const ages = [r.traveler1_date_of_birth, r.traveler2_date_of_birth].slice(0, r.travelers_count === 2 ? 2 : 1).map((dob) => ageOn(dob, r.arrival_date)); const monthly = ages.reduce((s, a) => s + (a === null || a < 65 ? monthly60 : monthly70), 0); const total = (monthly / 30) * days; const service = total * 0.11; return { monthly, total, service, totalWithService: total + service, monthlyWithService: monthly * 1.11, days }; };
       const splitLegs = (r) => {
         if (Array.isArray(r.flight_legs) && r.flight_legs.length) {
