@@ -31,9 +31,21 @@ const LANGS = {
   },
 };
 
+// Routing: understand the need, then connect them to the right person or
+// source — a doctor when it is medical, wellness when it is wellness,
+// education when they need to understand something, community when they
+// want people. The guide routes; it does not pretend to be the doctor.
+const ROUTES = {
+  medical: { label: 'A doctor — medical', text: 'For anything medical, we connect you to a doctor — telehealth first, or in-person care when needed. Call (833) 633-7385 and say you need a doctor.' },
+  wellness: { label: 'Wellness — staying well', text: 'For walks, sleep, food and staying active, we connect you to wellness support and gentle content for the stay.' },
+  education: { label: 'Learn — understand something', text: 'When you need to understand your cover, a medicine, or a letter, the guide explains it in your language, simply.' },
+  community: { label: 'People — meet others', text: 'When you want people to meet, we connect you to community and Telugu / Hindi-speaking connections near where you are staying.' },
+};
+
 export default function TalkToUs({ big = false }) {
   const [open, setOpen] = useState(false);
   const [lang, setLang] = useState('telugu');
+  const [need, setNeed] = useState('medical');
   const L = LANGS[lang];
 
   if (!open) {
@@ -67,6 +79,13 @@ export default function TalkToUs({ big = false }) {
       </div>
       <p className="mt-4 text-xl leading-relaxed text-[#2D3A2D]">{L.hello}</p>
       <p className="mt-2 leading-relaxed text-[#5A6B5A]">{L.about}</p>
+      <p className="mt-5 text-sm font-bold uppercase tracking-[0.15em] text-[#4A6741]">What do you need?</p>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {Object.entries(ROUTES).map(([key, v]) => (
+          <button key={key} type="button" onClick={() => setNeed(key)} className={'rounded-xl border-2 px-4 py-2 font-semibold ' + (need === key ? 'border-[#4A6741] bg-[#F7F5F0] text-[#2D3A2D]' : 'border-gray-200 text-[#5A6B5A]')}>{v.label}</button>
+        ))}
+      </div>
+      <p className="mt-3 leading-relaxed text-[#5A6B5A]">{ROUTES[need].text}</p>
       <a href={TALK_TEL} className="mt-5 flex w-full items-center justify-center gap-3 rounded-2xl bg-[#4A6741] px-6 py-5 text-xl font-bold text-white hover:bg-[#3D5636]"><Phone className="h-6 w-6" /> Call {TALK_NUMBER}</a>
       <p className="mt-3 text-sm leading-relaxed text-gray-500">This talk entry connects to MedRevolve's hosted line, {TALK_NUMBER}. The in-app AI voice guide is being connected, so for now the call is the way to talk — no live AI conversation in the app is claimed here. Anything MedRevolve takes down on the call goes into the same family record.</p>
     </div>
