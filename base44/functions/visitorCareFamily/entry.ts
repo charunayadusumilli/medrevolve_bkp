@@ -115,7 +115,7 @@ function parentPayload(record, which, cardUrl, policyUrls) {
     },
     cover: {
       status: (coverActive || text(record.policy_status) === 'purchased' || text(record.policy_status) === 'active' || !!(policyUrls && (policyUrls.idCardUrl || policyUrls.certUrl))) ? 'active' : 'arranging',
-      plan_name: text(record.insurance_plan_name),
+      plan_name: text(record.insurance_plan_name) || (visitorSecureCoverage(record) ? visitorSecureCoverage(record).plan_name : ''),
       carrier: text(record.insurance_carrier),
       policy_number: text(record.policy_certificate_number) || text(record.insurance_policy_number),
       valid_to: text(record.insurance_valid_to),
