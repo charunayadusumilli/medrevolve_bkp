@@ -11,3 +11,11 @@ export function pretty(dateStr) {
   if (isNaN(d.getTime())) return dateStr;
   return d.toLocaleDateString('en-US', { weekday: 'short', month: 'long', day: 'numeric' });
 }
+
+// Year-inclusive date for cover and policy lines, e.g. "December 26, 2026".
+export function prettyLong(dateStr) {
+  if (!dateStr) return '';
+  const d = new Date(`${dateStr}T00:00:00`);
+  if (isNaN(d.getTime())) return dateStr;
+  return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+}

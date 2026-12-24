@@ -106,7 +106,7 @@ export default function VisitorParentView() {
       </div>
     </div>,
     <JourneyScreen key="journey" trip={data.trip} />,
-    <CoverScreen key="cover" cover={data.cover} />,
+    <CoverScreen key="cover" cover={data.cover} name={data.parent.full_name} />,
     <div key="ask" className="vg-rise"><AskHanu recordId={id} token={k} large /></div>,
     <TelehealthScreen key="doctor" phone={data.telehealth.phone} />,
     <FamilyScreen key="family" family={data.family} phone={data.telehealth.phone} />,

@@ -10,6 +10,7 @@ import WhatsAppGroup from '@/components/visitor/WhatsAppGroup';
 import PolicyDocuments from '@/components/visitor/PolicyDocuments';
 import AskHanu from '@/components/visitor/AskHanu';
 import ParentViewLink from '@/components/visitor/ParentViewLink';
+import { prettyLong } from '@/components/visitor/parent/parentUi';
 import MedRevolveLogo, { MrGoldRule } from '@/components/MedRevolveLogo';
 import { sponsorGreetingName } from '@/lib/visitorCare';
 import { signInToFamilyDashboard } from '@/lib/medrevolveAuth';
@@ -65,7 +66,7 @@ export default function VisitorFamilyDashboard() {
                 <div key={i} className="rounded-2xl border border-[#E8E0D5] p-5">
                   <h3 className="text-lg font-bold">{m.name}</h3>
                   <p className="mt-1 text-sm text-[#5A6B5A]">In the vault: passport {m.passportOnFile ? 'uploaded and read' : 'pending - add it before the insurance purchase'}{m.extraTicketPassenger ? ' - Also travelling on this ticket — passport pending' : ''}</p>
-                  <p className="mt-1 text-sm text-[#5A6B5A]">Trip: {r.arrival_date || 'dates to be confirmed'} to {r.departure_date || 'dates to be confirmed'} in {r.stay_city || 'their US stay'}{r.stay_state ? ', ' + r.stay_state : ''} - {r.stay_days || '-'} days</p>
+                  <p className="mt-1 text-sm text-[#5A6B5A]">Trip: {prettyLong(r.arrival_date) || 'dates to be confirmed'} to {prettyLong(r.departure_date) || 'dates to be confirmed'} in {r.stay_city || 'their US stay'}{r.stay_state ? ', ' + r.stay_state : ''} - {r.stay_days || '-'} days</p>
                   <p className="mt-1 text-sm text-[#5A6B5A]">Insurance: {r.insurance_status === 'active' ? 'Active policy' + (r.insurance_plan_name ? ' — ' + r.insurance_plan_name : '') : 'Your cover is being arranged'}</p>
                   {!m.extraTicketPassenger && (<div className="mt-4"><ParentViewLink recordId={r.id} parent={i + 1} /></div>)}
                 </div>
@@ -84,7 +85,7 @@ export default function VisitorFamilyDashboard() {
               <p className="mt-2 text-[#5A6B5A]">Switch to complete cover any day — you only pay the fuller cover for the days that remain. One switch-up option: Atlas America for the {r.stay_days} days is {money2(r.switch_up_atlas.totalWithService)} total (Plan {money2(r.switch_up_atlas.total)} - MedRevolve service (11%) {money2(r.switch_up_atlas.service)} - Total {money2(r.switch_up_atlas.totalWithService)}). Atlas America is one fuller-cover upgrade you can move to — it is not the recommended plan.</p>
               <p className="mt-2 font-semibold">Start basic today. Switch to complete cover any day — you only pay the fuller cover for the days that remain.</p>
             </div>
-            <p className="mt-4 text-sm text-gray-500">Cover window: {r.arrival_date} to {r.departure_date} — {r.stay_days} days, priced for exactly that window, no extra days. {r.package_shape_note}</p>
+            <p className="mt-4 text-sm text-gray-500">Cover window: {prettyLong(r.arrival_date)} to {prettyLong(r.departure_date)} — {r.stay_days} days, priced for exactly that window, no extra days. {r.package_shape_note}</p>
           </div>
         ))}
         <div className="mt-6 text-center"><Link to="/visitor-care" className="font-semibold text-[#4A6741] underline">Back to Parents Visitor Care</Link></div>
