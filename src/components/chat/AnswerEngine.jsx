@@ -122,8 +122,6 @@ function EscalationCard({ onCapture }) {
 
 export default function AnswerEngine() {
   const location = useLocation();
-  // Visitor Care has its own guide, Hanu. The platform Nova chat must never overlap her, the Start button or Talk to a specialist on these pages.
-  if (location.pathname.startsWith('/visitor-care')) return null;
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
@@ -261,6 +259,9 @@ Keep answers concise (2-5 sentences), warm, and professional. Do not use markdow
     setMessages(prev => [...prev, { role: 'assistant', content: reply, route: detectedRoute }]);
     setLoading(false);
   }, [input, loading, buildGrounding]);
+
+  // Visitor Care has its own guide, Hanu. The platform Nova chat must never overlap her, the Start button or Talk to a specialist on these pages. Checked after every hook so hook order never changes.
+  if (location.pathname.startsWith('/visitor-care')) return null;
 
   return (
     <>

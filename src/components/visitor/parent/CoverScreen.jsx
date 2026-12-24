@@ -1,7 +1,8 @@
 import React from 'react';
-import { ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, CheckCircle2, Download } from 'lucide-react';
 import { CARD, H, SUB, LABEL, pretty } from './parentUi';
 import CoverageBenefits from '../CoverageBenefits';
+import { downloadFile } from '@/lib/downloadFile';
 
 export default function CoverScreen({ cover }) {
   if (cover.status !== 'active') {
@@ -46,8 +47,12 @@ export default function CoverScreen({ cover }) {
         )}
         {cover.card_url && (
           <figure className="mt-5">
-            <img src={cover.card_url} alt="Your insurance card" className="w-full rounded-2xl border border-[#E8E0D5]" />
+            <button type="button" onClick={() => downloadFile(cover.card_url, 'MedRevolve-insurance-card')} aria-label="Tap the card to download it" className="relative block w-full overflow-hidden rounded-2xl border-2 border-[#4A6741]">
+              <img src={cover.card_url} alt="Your insurance card" className="w-full" />
+              <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-2 rounded-full bg-[#4A6741] px-4 py-2 text-lg font-bold text-white shadow"><Download className="h-5 w-5" /> Download</span>
+            </button>
             <figcaption className="mt-3 text-center text-xl font-bold leading-snug text-[#2D3A2D]">Show this card at the hospital or clinic</figcaption>
+            <p className="mt-3 flex items-center justify-center gap-2 text-center text-xl font-bold leading-snug text-[#4A6741]"><Download className="h-6 w-6 shrink-0" /> Tap the card to download it</p>
           </figure>
         )}
         <CoverageBenefits coverage={cover.coverage} planName={cover.plan_name} certificateNumber={cover.policy_number} coverFrom={cover.cover_from} coverTo={cover.cover_to} large />

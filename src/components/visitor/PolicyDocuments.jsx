@@ -1,6 +1,7 @@
 import React from 'react';
 import { CreditCard, Download, FileText, ShieldCheck } from 'lucide-react';
 import CoverageBenefits from './CoverageBenefits';
+import { downloadFile } from '@/lib/downloadFile';
 
 // Your insurance card & documents — per family record.
 // Shown ONLY when a real policy exists: policy_status is purchased/active,
@@ -45,12 +46,16 @@ export default function PolicyDocuments({ record }) {
       {idCardUrl && (
         <div className="mt-4">
           <p className="text-sm font-bold uppercase tracking-wide text-[#5A6B5A]">Your insurance ID card</p>
-          {isPdf(idCardUrl) ? (
-            <div className="mt-2 rounded-2xl border border-[#E8E0D5] bg-[#F7F5F0] p-5 text-center"><CreditCard className="mx-auto h-10 w-10 text-[#4A6741]" /><p className="mt-2 font-semibold text-[#2D3A2D]">Your insurance ID card (PDF)</p></div>
-          ) : (
-            <img src={idCardUrl} alt="Your insurance ID card" className="mt-2 w-full rounded-2xl border border-[#E8E0D5]" />
-          )}
-          <a href={idCardUrl} download target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#4A6741] px-5 py-3 font-bold text-white"><Download className="h-5 w-5" /> Download ID card</a>
+          <button type="button" onClick={() => downloadFile(idCardUrl, 'MedRevolve-insurance-card')} aria-label="Tap the card to download your insurance ID card" className="relative mt-2 block w-full overflow-hidden rounded-2xl border border-[#E8E0D5] text-left">
+            {isPdf(idCardUrl) ? (
+              <span className="block bg-[#F7F5F0] p-5 text-center"><CreditCard className="mx-auto h-10 w-10 text-[#4A6741]" /><span className="mt-2 block font-semibold text-[#2D3A2D]">Your insurance ID card (PDF)</span></span>
+            ) : (
+              <img src={idCardUrl} alt="Your insurance ID card" className="w-full" />
+            )}
+            <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-[#4A6741] px-3 py-1 text-sm font-bold text-white shadow"><Download className="h-4 w-4" /> Download</span>
+          </button>
+          <p className="mt-2 flex items-center gap-2 text-sm font-bold text-[#4A6741]"><Download className="h-4 w-4" /> Tap the card to download it</p>
+          <button type="button" onClick={() => downloadFile(idCardUrl, 'MedRevolve-insurance-card')} className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#4A6741] px-5 py-3 font-bold text-white"><Download className="h-5 w-5" /> Download ID card</button>
         </div>
       )}
       <CoverageBenefits coverage={record.coverage} planName={planName} certificateNumber={certNumber} coverFrom={record.arrival_date} coverTo={record.departure_date} />
@@ -58,7 +63,7 @@ export default function PolicyDocuments({ record }) {
         <div className="mt-5 rounded-2xl border border-[#E8E0D5] bg-[#F7F5F0] p-5">
           <p className="flex items-center gap-2 font-bold text-[#2D3A2D]"><FileText className="h-5 w-5 text-[#4A6741]" /> Policy certificate</p>
           <p className="mt-1 text-sm text-[#5A6B5A]">Your full policy certificate from WorldTrips.</p>
-          <a href={certUrl} download target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#4A6741] px-5 py-3 font-bold text-white"><Download className="h-5 w-5" /> Download certificate</a>
+          <button type="button" onClick={() => downloadFile(certUrl, 'MedRevolve-policy-certificate')} className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#4A6741] px-5 py-3 font-bold text-white"><Download className="h-5 w-5" /> Download certificate</button>
         </div>
       )}
       {certNumber && (
