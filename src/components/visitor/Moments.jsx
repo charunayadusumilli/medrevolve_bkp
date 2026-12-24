@@ -9,10 +9,10 @@ const px = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jp
 // real life, in colour, in focus, and the text stays perfectly readable.
 // Honest, descriptive captions only — licensed stock photographs, not customers.
 const TILES = [
-  { id: 3769021, caption: 'Arriving in comfort' },
-  { id: 3768131, caption: 'Together again at home' },
-  { id: 1212984, caption: 'A quiet moment together' },
-  { id: 4225920, caption: 'A slow walk together' },
+  { id: 12196743, caption: 'Arriving in comfort' },
+  { id: 17435473, caption: 'Together again at home' },
+  { id: 29148149, caption: 'A quiet moment together' },
+  { id: 38146292, caption: 'A slow walk together' },
 ];
 
 export default function Moments() {
