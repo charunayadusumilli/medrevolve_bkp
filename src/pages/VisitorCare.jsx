@@ -38,7 +38,11 @@ export default function VisitorCare() {
   const [sponsor, setSponsor] = useState({ name: '', email: '', travelers: 'one', signin: 'google' });
   const [travelers, setTravelers] = useState([emptyTraveler(), emptyTraveler()]);
   const [trip, setTrip] = useState({ arrival_date: '', departure_date: '', stay_months: 3, useExactDates: false, city: '', state: '' });
-  const [answers, setAnswers] = useState({ need_main: '', need_other: '', care_types: [], doctor_visits: '' });
+  const [answers, setAnswers] = useState({ need_main: '', need_other: '', care_types: [], doctor_visits: '', conditions: [], conditions_other: '', bringing_medications: '', medications_list: '', needs_us_refills: '' });
+  const [telehealthAnswer, setTelehealthAnswer] = useState('');
+  const [includeBackstop, setIncludeBackstop] = useState(false);
+  const [chosenPath, setChosenPath] = useState('');
+  const [programsInterest, setProgramsInterest] = useState([]);
   const [deductible, setDeductible] = useState('250');
   const [compare, setCompare] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState('');
@@ -54,7 +58,24 @@ export default function VisitorCare() {
   function monthlyFor(plan, age) { if (age === null) return plan.m60; if (age < 65) return plan.m60; return plan.m70; }
   function planTotals(plan) { const monthly = ages.map((a) => monthlyFor(plan, a)).reduce((s, v) => s + v, 0); const perDay = monthly / 30; return { monthly, perDay, total: perDay * (stayDays || 0), total6mo: perDay * 180 }; }
   const recommendedId = useMemo(() => { const pre = answers.need_main.includes('already have') || answers.care_types.includes('Help with a health problem they already have'); const cardiac = answers.care_types.includes('Heart or blood pressure care'); if (pre) return 'inf'; if (oldestAge !== null && oldestAge >= 70) return 'safe-travels'; if (cardiac && oldestAge !== null && oldestAge >= 65) return 'safe-travels'; return 'atlas'; }, [answers, oldestAge]);
+  const highRiskReasons = [];
+  if (answers.conditions.includes('Heart condition')) highRiskReasons.push('a heart condition');
+  if (answers.conditions.includes('Diabetes')) highRiskReasons.push('diabetes');
+  if (answers.conditions.includes('Blood pressure')) highRiskReasons.push('blood pressure');
+  if (answers.care_types.includes('A hospital stay')) highRiskReasons.push('a possible hospital stay');
+  if (answers.need_main.includes('already have')) highRiskReasons.push('a health problem they already have');
+  const highRisk = highRiskReasons.length > 0;
+  const recommendedPath = highRisk ? 'full' : 'comfort';
+  const backstopPlan = PLANS.find((p) => p.id === 'visitorsecure');
   useEffect(() => { if (!selectedPlan) setSelectedPlan(recommendedId); }, [recommendedId]);
+  useEffect(() => { if (!chosenPath) setChosenPath(recommendedPath); }, [recommendedPath]);
+  const matchedPrograms = [];
+  if (oldestAge === null || oldestAge >= 55) matchedPrograms.push({ id: 'longevity', label: 'Longevity and wellness programs', note: 'Ways to stay active and well during the stay.' });
+  if (oldestAge === null || (oldestAge >= 45 && oldestAge <= 80)) matchedPrograms.push({ id: 'hormone-energy', label: 'Hormone and energy support', note: 'For energy and everyday wellbeing — ask about it during the stay.' });
+  if (answers.conditions.includes('Sleep apnea / uses a CPAP machine')) matchedPrograms.push({ id: 'sleep', label: 'Sleep support', note: 'Help with sleep, CPAP follow-up and equipment or refill help during the stay.' });
+  if (answers.conditions.includes('Heart condition') || answers.conditions.includes('Blood pressure')) matchedPrograms.push({ id: 'heart-followup', label: 'Heart and blood pressure follow-up', note: 'Everyday follow-up care to ask about during the stay.' });
+  if (answers.conditions.includes('Diabetes')) matchedPrograms.push({ id: 'diabetes-support', label: 'Diabetes care support', note: 'Everyday diabetes follow-up to ask about during the stay.' });
+  if (answers.conditions.includes('Mobility help')) matchedPrograms.push({ id: 'mobility', label: 'Mobility support', note: 'Help getting around and staying active during the stay.' });
   const recommended = PLANS.find((p) => p.id === recommendedId);
   const orderedPlans = [recommended, ...PLANS.filter((p) => p.id !== recommendedId)];
   const setTraveler = (i, patch) => setTravelers((ts) => ts.map((t, j) => (j === i ? { ...t, ...patch } : t)));
