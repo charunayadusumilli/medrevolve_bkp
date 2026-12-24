@@ -1,5 +1,6 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
+import { signInWithGoogle } from '@/lib/medrevolveAuth';
 import { appParams } from '@/lib/app-params';
 import { createAxiosClient } from '@base44/sdk/dist/utils/axios-client';
 import { captureAttribution, trackConversion, trackEvent } from '@/lib/tracking';
@@ -136,7 +137,7 @@ export const AuthProvider = ({ children }) => {
     captureAttribution();
     try { window.sessionStorage.setItem('mr_auth_started_v2', '1'); } catch { /* ignore */ }
     trackEvent('conversion', { conversion_type: 'signup_start', service_interest: 'account' });
-    base44.auth.redirectToLogin(window.location.href);
+    signInWithGoogle(window.location.href);
   };
 
   return (
