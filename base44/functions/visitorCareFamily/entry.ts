@@ -14,6 +14,7 @@ function text(v) {
 
 // Only what a parent needs to see. Never passport numbers, dates of birth or file references.
 const PORTAL_URL = 'https://worldtrips.my.site.com/MemberPortal';
+// __COV__
 
 function parentPayload(record, which, cardUrl, policyUrls) {
   const n = which === 2 ? 2 : 1;
