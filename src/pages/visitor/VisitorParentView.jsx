@@ -7,6 +7,8 @@ import CoverScreen from '@/components/visitor/parent/CoverScreen';
 import { TelehealthScreen, FamilyScreen } from '@/components/visitor/parent/CallScreens';
 import TodayScreen from '@/components/visitor/parent/TodayScreen';
 import TalkToUs from '@/components/visitor/TalkToUs';
+import FlightWatch from '@/components/visitor/FlightWatch';
+import TravelHelpDoor from '@/components/visitor/TravelHelpDoor';
 import BotGuide from '@/components/visitor/BotGuide';
 import { CARD, SUB, BIG } from '@/components/visitor/parent/parentUi';
 
@@ -108,7 +110,7 @@ export default function VisitorParentView() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#2D3A2D]">
+    <div className="min-h-screen bg-[#F7F5F0] text-[#2D3A2D] vg-hanu-clearance">
       <div className="mx-auto w-full max-w-xl px-4 pb-6 pt-6 sm:px-6 sm:pt-10">
         <p className="text-center text-[11px] font-bold uppercase tracking-[0.2em] text-[#4A6741]">MedRevolve · Visitor Care</p>
 
@@ -149,6 +151,8 @@ export default function VisitorParentView() {
         )}
 
         <TalkToUs />
+        <FlightWatch ticket={data.trip} compact />
+        <TravelHelpDoor recordId={id} travelerName={data.parent.full_name || ''} big={screen === 0} />
         <p className="mt-6 text-center text-sm leading-relaxed text-gray-500">
           This page only shows your trip. Your passport details stay private with your family.
         </p>
