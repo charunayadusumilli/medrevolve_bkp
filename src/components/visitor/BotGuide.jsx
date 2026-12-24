@@ -73,7 +73,7 @@ export default function BotGuide({ step = 0, line }) {
         <button
           type="button"
           onClick={() => setMinimised(true)}
-          aria-label="Minimise the guide"
+          aria-label="Minimise Nova"
           className="rounded-full p-2 text-gray-400 transition-colors hover:bg-[#F7F5F0] hover:text-[#4A6741]"
         >
           <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
