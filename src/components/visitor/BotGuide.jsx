@@ -152,7 +152,7 @@ export default function BotGuide({ step = 0, line, totalSteps = 7 }) {
     <div className="hanu-dock" data-testid="hanu-widget" data-hanu-mode="minimised">
       <button type="button" onClick={() => setMode('open')} aria-label="Open Hanu, your guide" className="relative flex items-center gap-2 rounded-full border border-[#E8E0D5] bg-white/95 py-2 pl-2 pr-4 shadow-lg backdrop-blur-sm">
         <span className="absolute inset-0 rounded-full bg-[#C9A46A]/30 vg-halo" aria-hidden="true" />
-        <BotFace className="relative h-11 w-11" />
+        <HanuPortrait className="relative h-11 w-11" />
         <span className="relative text-sm font-bold text-[#2D3A2D]">Hanu</span>
       </button>
     </div>
@@ -164,7 +164,7 @@ export default function BotGuide({ step = 0, line, totalSteps = 7 }) {
           <div className="flex items-start gap-3">
             <div className="relative shrink-0">
               <div className="vg-halo absolute -inset-3 rounded-full" aria-hidden="true" />
-              <BotFace />
+              <HanuPortrait />
             </div>
             <div className="min-w-0 flex-1 pt-1">
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#4A6741]">Hanu · Your personal assistant</p>
