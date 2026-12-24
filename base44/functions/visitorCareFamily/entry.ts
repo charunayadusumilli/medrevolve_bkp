@@ -236,6 +236,40 @@ Deno.serve(async (req) => {
       return Response.json({ ok: true, ...parentPayload(record, Number(body.p) === 2 ? 2 : 1, cardUrl, { idCardUrl: policyIdCardUrl, certUrl: policyCertUrl }) });
     }
 
+    if (action === 'thread' || action === 'ask') {
+      const token = text(body.k);
+      let record = null;
+      let askedBy = 'sponsor';
+      if (token) {
+        record = await base44.asServiceRole.entities.VisitorCareIntake.get(recordId).catch((e) => (e.status === 404 ? null : Promise.reject(e)));
+        if (!record || text(record.parent_token) !== token) return Response.json({ error: 'This parent link is not valid. Ask your family for a fresh one.' }, { status: 404 });
+        askedBy = 'parent';
+      } else {
+        const user = await base44.auth.me().catch((e) => (e.status === 401 ? null : Promise.reject(e)));
+        if (!user) return Response.json({ error: 'Please sign in to ask Hanu.' }, { status: 401 });
+        record = await base44.asServiceRole.entities.VisitorCareIntake.get(recordId).catch((e) => (e.status === 404 ? null : Promise.reject(e)));
+        if (!record) return Response.json({ error: 'Not found' }, { status: 404 });
+        const isOwner = text(record.sponsor_email).toLowerCase() === text(user.email).toLowerCase();
+        if (!isOwner && user.role !== 'admin') return Response.json({ error: 'Not found' }, { status: 404 });
+      }
+      const listQuestions = async () => {
+        const all = await base44.asServiceRole.entities.HanuQuestion.filter({ record_id: recordId });
+        return (all || []).sort((a, b) => String(a.created_date || '').localeCompare(String(b.created_date || ''))).map((q) => ({ id: q.id, question: text(q.question), answer: text(q.answer), status: text(q.status), source: text(q.source), created_date: q.created_date || '' }));
+      };
+      if (action === 'thread') return Response.json({ ok: true, questions: await listQuestions() });
+      const question = text(body.question);
+      if (!question) return Response.json({ error: 'Please type a question for Hanu.' }, { status: 400 });
+      const instant = instantAnswer(record, question);
+      if (instant) {
+        const item = await base44.asServiceRole.entities.HanuQuestion.create({ record_id: recordId, asked_by: askedBy, question, answer: instant, status: 'answered-instantly', source: 'family-file' });
+        return Response.json({ ok: true, instant: true, item: { id: item.id, question, answer: instant, status: 'answered-instantly', source: 'family-file', created_date: item.created_date || '' }, questions: await listQuestions() });
+      }
+      const help = await base44.asServiceRole.entities.TravelHelpRequest.create({ record_id: recordId, traveler_name: text(record.traveler1_name), what_happened: question, where_are_you: '', what_needed: 'other', language: 'english', routed_to: 'MedRevolve team', status: 'new' });
+      const waiting = 'Hanu has your question - we will answer it here and message you.';
+      const item = await base44.asServiceRole.entities.HanuQuestion.create({ record_id: recordId, asked_by: askedBy, question, answer: waiting, status: 'waiting', source: 'team', help_request_id: help?.id || '' });
+      return Response.json({ ok: true, instant: false, item: { id: item.id, question, answer: waiting, status: 'waiting', source: 'team', created_date: item.created_date || '' }, questions: await listQuestions() });
+    }
+
     return Response.json({ error: 'Unknown action.' }, { status: 400 });
   } catch (error) {
     console.error('visitorCareFamily error:', error?.message || error);
