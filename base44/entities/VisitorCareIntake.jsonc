@@ -131,6 +131,28 @@
       ],
       "default": "new"
     },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Conditions to plan around: sleep apnea / CPAP, diabetes, blood pressure, heart condition, thyroid, mobility help, none"
+    },
+    "conditions_other": {
+      "type": "string",
+      "description": "Other conditions in their own words"
+    },
+    "programs_interest": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "MedRevolve programs the family asked to hear more about during the stay"
+    },
+    "chosen_path": {
+      "type": "string",
+      "description": "Comfort first or Full cover"
+    },
     "telehealth_visits_included": {
       "type": "boolean",
       "description": "Family asked for MedRevolve telehealth visits for everyday care during the stay. Visits arranged through partner providers, subject to availability, priced by MedRevolve with the family quote."
