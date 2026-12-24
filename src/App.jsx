@@ -73,6 +73,13 @@ import PartnerLayout from './components/partner/PartnerLayout';
 import B2BServices from './pages/b2b/Services';
 import B2BPartners from './pages/b2b/Partners';
 import B2BAudit from './pages/b2b/Audit';
+// ── TARGETING LANDING PAGES (Dec 23, 2026 demand-vs-supply launch) ───────────
+import ConcordLabsPage from './pages/consumer/ConcordLabsPage';
+import ConcordMenopausePage from './pages/consumer/ConcordMenopausePage';
+import FayettevilleLabsPage from './pages/consumer/FayettevilleLabsPage';
+import FayettevilleMenopausePage from './pages/consumer/FayettevilleMenopausePage';
+import WhiteLabelLabTestingMedSpas from './pages/b2b/WhiteLabelLabTestingMedSpas';
+import TelehealthPaymentLegitScriptReadiness from './pages/b2b/TelehealthPaymentLegitScriptReadiness';
 import B2BServiceDetail from './pages/b2b/ServiceDetail';
 import PharmacyIntegration from './pages/b2b/PharmacyIntegration';
 import B2BLaunch from './pages/b2b/Launch';
@@ -410,6 +417,14 @@ const AuthenticatedApp = () => {
       <Route path="/clinic" element={<HealthVaultGate role="clinic"><PartnerLayout><ClinicDashboard /></PartnerLayout></HealthVaultGate>} />
       <Route path="/vendor" element={<PartnerLayout><AuthGate><VendorConsole /></AuthGate></PartnerLayout>} />
       <Route path="/audit" element={<PartnerLayout><B2BAudit /></PartnerLayout>} />
+
+      {/* ── TARGETING LANDING PAGES — consumer (/labs/*, /menopause/*) + B2B ── */}
+      <Route path="/labs/concord-nc" element={<ConsumerShell><ConcordLabsPage /></ConsumerShell>} />
+      <Route path="/menopause/concord-nc" element={<ConsumerShell><ConcordMenopausePage /></ConsumerShell>} />
+      <Route path="/labs/fayetteville-nc" element={<ConsumerShell><FayettevilleLabsPage /></ConsumerShell>} />
+      <Route path="/menopause/fayetteville-nc" element={<ConsumerShell><FayettevilleMenopausePage /></ConsumerShell>} />
+      <Route path="/white-label-lab-testing-med-spas" element={<PartnerLayout><WhiteLabelLabTestingMedSpas /></PartnerLayout>} />
+      <Route path="/telehealth-payment-legitscript-readiness" element={<PartnerLayout><TelehealthPaymentLegitScriptReadiness /></PartnerLayout>} />
 
       {/* ── CATCH-ALL — removed/consumer pages → 404 ──────────────────────── */}
       <Route path="*" element={<PageNotFound />} />
