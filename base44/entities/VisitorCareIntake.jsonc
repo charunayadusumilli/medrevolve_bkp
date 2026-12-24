@@ -11,6 +11,10 @@
       "format": "email",
       "description": "Sponsor email address"
     },
+    "sponsor_phone": {
+      "type": "string",
+      "description": "Optional phone for the family member, so the parent view can offer one-tap calling"
+    },
     "signin_method": {
       "type": "string",
       "enum": [
@@ -175,6 +179,43 @@
     "needs_us_refills": {
       "type": "boolean",
       "description": "Will they need any US refills or pharmacy help during the stay?"
+    },
+    "parent_token": {
+      "type": "string",
+      "description": "Long random code that lets a parent open their own simple view of this family file. Never shown publicly except inside the parent link."
+    },
+    "insurance_status": {
+      "type": "string",
+      "enum": [
+        "arranging",
+        "active"
+      ],
+      "enumColors": [
+        "yellow",
+        "green"
+      ],
+      "default": "arranging",
+      "description": "arranging = cover not bought yet, so the parent sees 'your cover is being arranged'. active = policy bought and the card details can be shown to the parent."
+    },
+    "insurance_plan_name": {
+      "type": "string",
+      "description": "Name of the policy the family bought, shown on the parent view once insurance_status is active"
+    },
+    "insurance_carrier": {
+      "type": "string"
+    },
+    "insurance_policy_number": {
+      "type": "string",
+      "description": "Policy or member number printed on the insurance card"
+    },
+    "insurance_valid_to": {
+      "type": "string",
+      "format": "date",
+      "description": "Last day the policy covers the stay"
+    },
+    "insurance_card_url": {
+      "type": "string",
+      "description": "Private storage reference for the insurance card image. Never a public URL."
     },
     "notification_sent": {
       "type": "boolean",

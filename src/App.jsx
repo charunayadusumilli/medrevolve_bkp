@@ -131,6 +131,7 @@ import PortalHome from './pages/portal/PortalHome';
 import PharmacyConsole from './pages/portal/PharmacyConsole';
 import CreatorConsole from './pages/portal/CreatorConsole';
 import Assessment from './pages/consumer/Assessment';
+import VisitorParentView from './pages/visitor/VisitorParentView';
 import ToolsPage from './pages/storefront/ToolsPage';
 import Subscribe from './pages/Subscribe';
 import AudienceCRM from './pages/AudienceCRM';
@@ -239,6 +240,8 @@ const AuthenticatedApp = () => {
       <Route path="/care/:slug" element={<ConsumerShell><CareCategory /></ConsumerShell>} />
       <Route path="/weight-loss" element={<Navigate to="/care/weight-loss" replace />} />
       <Route path="/assessment/:slug" element={<ConsumerShell><Assessment /></ConsumerShell>} />
+      {/* The parent's own simple view of the same family record — no signup, no layout */}
+      <Route path="/visitor-care/parent/:id" element={<VisitorParentView />} />
       <Route path="/intake/:category" element={<ConsumerShell><IntakeStart /></ConsumerShell>} />
       <Route path="/portal" element={<AuthGate><PortalHome /></AuthGate>} />
       {/* Health Vault: role-based login routing. Each role sees only its
