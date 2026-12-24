@@ -8,6 +8,7 @@ import FlightWatch from '@/components/visitor/FlightWatch';
 import TravelHelpDoor from '@/components/visitor/TravelHelpDoor';
 import WhatsAppGroup from '@/components/visitor/WhatsAppGroup';
 import PolicyDocuments from '@/components/visitor/PolicyDocuments';
+import AskHanu from '@/components/visitor/AskHanu';
 import ParentViewLink from '@/components/visitor/ParentViewLink';
 import MedRevolveLogo, { MrGoldRule } from '@/components/MedRevolveLogo';
 import { sponsorGreetingName } from '@/lib/visitorCare';
@@ -74,6 +75,7 @@ export default function VisitorFamilyDashboard() {
             <TravelHelpDoor recordId={r.id} travelerName={r.members[0]?.name || ''} />
             <WhatsAppGroup record={r} />
             <PolicyDocuments record={r} />
+            <AskHanu recordId={r.id} />
             <div className="mt-6 rounded-2xl border-2 border-[#4A6741] p-6">
               <span className="rounded-full bg-[#4A6741] px-3 py-1 text-xs font-bold text-white">START BASIC — YOUR FIRST OFFER</span>
               <h3 className="mt-3 text-xl font-bold">Start basic today. Switch to complete cover any day.</h3>
