@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Phone, X } from 'lucide-react';
+import MedRevolveLogo from '@/components/MedRevolveLogo';
 
 // Hanu, MedRevolve's guide — the friendly robot from the MedRevolve video ads,
 // now a persistent widget for Visitor Care, her home product. She is the SAME
@@ -108,6 +109,7 @@ export default function BotGuide({ step = 0, line, totalSteps = 7 }) {
             </div>
             <div className="min-w-0 flex-1 pt-1">
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#4A6741]">Hanu · Your guide</p>
+              <div className="mt-1"><MedRevolveLogo size={18} wordmark={false} /></div>
               <p key={text} className="vg-rise mt-1 text-lg leading-snug text-[#2D3A2D]" aria-live="polite">{text}</p>
             </div>
             <div className="flex shrink-0 flex-col gap-1">
