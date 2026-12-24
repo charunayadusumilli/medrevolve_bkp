@@ -209,6 +209,14 @@
       "type": "string",
       "description": "Third traveler on a shared ticket, if any \u2014 they get their own member card and their own family file"
     },
+    "traveler3_whatsapp_number": {
+      "type": "string",
+      "description": "WhatsApp number for traveler 3, where the family has one."
+    },
+    "traveler3_whatsapp_opt_in": {
+      "type": "boolean",
+      "description": "Traveler 3 opted in to WhatsApp messages about this stay."
+    },
     "additional_travelers": {
       "type": "array",
       "items": {
