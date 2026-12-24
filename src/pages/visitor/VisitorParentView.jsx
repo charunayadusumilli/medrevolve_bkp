@@ -160,7 +160,7 @@ export default function VisitorParentView() {
         <FlightWatch ticket={data.trip} compact />
         <TravelHelpDoor recordId={id} travelerName={data.parent.full_name || ''} big={screen === 0} />
         <p className="mt-6 text-center text-sm leading-relaxed text-gray-500">
-          Back to your family dashboard — see below. This page only shows your trip. Your passport details stay private with your family.
+          This page only shows your trip. Your passport details stay private with your family.
         </p>
       </div>
     </div>
