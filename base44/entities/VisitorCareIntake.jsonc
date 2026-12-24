@@ -131,6 +131,22 @@
       ],
       "default": "new"
     },
+    "telehealth_visits_included": {
+      "type": "boolean",
+      "description": "Family asked for MedRevolve telehealth visits for everyday care during the stay. Visits arranged through partner providers, subject to availability, priced by MedRevolve with the family quote."
+    },
+    "bringing_medications_from_india": {
+      "type": "string",
+      "description": "Are they bringing their own medications from India? Yes / No"
+    },
+    "medications_list": {
+      "type": "string",
+      "description": "Which medications they are bringing, free text"
+    },
+    "needs_us_refills": {
+      "type": "boolean",
+      "description": "Will they need any US refills or pharmacy help during the stay?"
+    },
     "notification_sent": {
       "type": "boolean",
       "default": false
