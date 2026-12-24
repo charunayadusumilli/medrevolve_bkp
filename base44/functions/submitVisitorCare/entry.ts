@@ -21,8 +21,31 @@ Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
     const data = await req.json();
+    // Comfort-first IS the telehealth-visits package: the stored flag must always match the chosen package, never the separate question alone.
+    if (data.chosen_path === 'comfort') data.telehealth_visits_included = true;
     if (!data.sponsor_name || !data.sponsor_email) return Response.json({ error: 'Sponsor name and email are required' }, { status: 400 });
     const record = await base44.asServiceRole.entities.VisitorCareIntake.create({ ...data, status: 'new' });
+    // One ticket, many travelers: if this ticket names other family members whose intakes have no ticket yet, link the same shared ticket to them automatically (and fill a blank travel window from it) instead of asking them again. Matching is by the full name as written on the ticket.
+    try {
+      const passengers = Array.isArray(data.flight_passengers) ? data.flight_passengers.filter(Boolean) : [];
+      const hasTicket = data.flight_ticket_file_url || data.flight_booking_reference;
+      if (hasTicket && passengers.length) {
+        const ticketPatch = { flight_ticket_file_url: data.flight_ticket_file_url || '', flight_booking_reference: data.flight_booking_reference || '', flight_airline: data.flight_airline || '', flight_route: data.flight_route || '', flight_passengers: passengers, flight_flights: data.flight_flights || '', flight_legs: Array.isArray(data.flight_legs) ? data.flight_legs : [] };
+        for (const name of passengers) {
+          for (const field of ['traveler1_name', 'traveler2_name']) {
+            const matches = await base44.asServiceRole.entities.VisitorCareIntake.filter({ [field]: name });
+            for (const m of matches || []) {
+              if (m.id === record.id) continue;
+              if (m.flight_ticket_file_url || m.flight_booking_reference) continue;
+              const patch = { ...ticketPatch };
+              if (!m.departure_date && data.departure_date) patch.departure_date = data.departure_date;
+              if (!m.arrival_date && data.arrival_date) patch.arrival_date = data.arrival_date;
+              await base44.asServiceRole.entities.VisitorCareIntake.update(m.id, patch);
+            }
+          }
+        }
+      }
+    } catch (e) { console.error('Shared ticket auto-link failed:', e); }
     let notification_sent = false;
     try {
       const travelers = [1, 2].filter((n) => n === 1 || data.travelers_count === 2).map((n) => {
@@ -32,6 +55,7 @@ Deno.serve(async (req) => {
       const html = '<h2>New Parents Visitor Care request</h2>' +
         '<p><strong>Sponsor:</strong> ' + data.sponsor_name + ' (' + data.sponsor_email + ', sign-in: ' + (data.signin_method || 'not recorded') + ')</p>' +
         '<p><strong>Trip:</strong> arrival ' + (data.arrival_date || '') + ', ' + (data.stay_days || '') + ' days (' + (data.stay_months || '') + ' months), staying in ' + (data.stay_city || '') + ', ' + (data.stay_state || '') + '</p>' +
+        '<p><strong>Flight ticket:</strong> ' + (data.flight_ticket_file_url ? 'uploaded' : 'not uploaded') + (data.flight_booking_reference ? ' — booking ' + data.flight_booking_reference : '') + (data.flight_airline ? ' (' + data.flight_airline + ')' : '') + ' — passengers on the ticket: ' + ((data.flight_passengers || []).join(', ') || 'not listed') + ' — route: ' + (data.flight_route || '') + '</p>' +
         '<p><strong>Travelers:</strong></p><ul>' + travelers + '</ul>' +
         '<p><strong>What they most need cover for:</strong> ' + (data.need_main || '') + ' ' + (data.need_main_other || '') + '</p>' +
         '<p><strong>Care they might need:</strong> ' + ((data.care_types || []).join(', ')) + '</p>' +
