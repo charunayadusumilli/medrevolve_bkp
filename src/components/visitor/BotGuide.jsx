@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
 
-// One warm, short guiding line per step. The bot guides; it never collects anything.
+// Hanu, MedRevolve's guide — the friendly robot from the video ads. One warm,
+// short guiding line per step. Hanu guides; she never collects anything.
+// Talking to a specialist goes through Hanu: she guides first, then
+// connects them to the right specialist or person when needed.
 export const BOT_LINES = {
   0: 'One tap with Google and you are in.',
   1: 'Your name comes from Google. Nothing to type.',
@@ -62,32 +65,36 @@ export default function BotGuide({ step = 0, line }) {
     <div className="vg-cinema mt-6 rounded-3xl border border-[#E8E0D5] bg-white/90 shadow-sm backdrop-blur-sm">
       <div className="vg-gold-rule rounded-t-3xl" />
       <div className="flex items-start gap-3 p-4 sm:gap-4 sm:p-5">
-      <div className="relative shrink-0"><div className="vg-halo absolute -inset-3 rounded-full" aria-hidden="true" /><BotFace /></div>
-      <div className="min-w-0 flex-1 pt-1">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#4A6741]">Hanu · Your guide</p>
-        <p key={text} className="vg-rise mt-1 text-lg leading-snug text-[#2D3A2D] sm:text-xl" aria-live="polite">
-          {text}
-        </p>
-      </div>
-      <div className="flex shrink-0 flex-col gap-1">
-        <button
-          type="button"
-          onClick={() => setMinimised(true)}
-          aria-label="Minimise Hanu"
-          className="rounded-full p-2 text-gray-400 transition-colors hover:bg-[#F7F5F0] hover:text-[#4A6741]"
-        >
-          <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
-            <path d="M5 12h14" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-          </svg>
-        </button>
-        <button
-          type="button"
-          onClick={() => setHidden(true)}
-          aria-label="Hide the guide for now"
-          className="rounded-full p-2 text-gray-400 transition-colors hover:bg-[#F7F5F0] hover:text-[#4A6741]"
-        >
-          <X className="h-4 w-4" />
-        </button>
+        <div className="relative shrink-0">
+          <div className="vg-halo absolute -inset-3 rounded-full" aria-hidden="true" />
+          <BotFace />
+        </div>
+        <div className="min-w-0 flex-1 pt-1">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#4A6741]">Hanu · Your guide</p>
+          <p key={text} className="vg-rise mt-1 text-lg leading-snug text-[#2D3A2D] sm:text-xl" aria-live="polite">
+            {text}
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-col gap-1">
+          <button
+            type="button"
+            onClick={() => setMinimised(true)}
+            aria-label="Minimise Hanu"
+            className="rounded-full p-2 text-gray-400 transition-colors hover:bg-[#F7F5F0] hover:text-[#4A6741]"
+          >
+            <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+              <path d="M5 12h14" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            onClick={() => setHidden(true)}
+            aria-label="Hide the guide for now"
+            className="rounded-full p-2 text-gray-400 transition-colors hover:bg-[#F7F5F0] hover:text-[#4A6741]"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
       </div>
     </div>
   );
