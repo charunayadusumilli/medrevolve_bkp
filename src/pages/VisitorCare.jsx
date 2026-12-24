@@ -53,7 +53,7 @@ export default function VisitorCare() {
   const [error, setError] = useState('');
   const [showEmailFallback, setShowEmailFallback] = useState(false);
   const [googleSigningIn, setGoogleSigningIn] = useState(false);
-  const [flight, setFlight] = useState({ file_url: '', uploading: false, extracting: false, error: '', arrival_date: '', departure_date: '' });
+  const [flight, setFlight] = useState({ file_url: '', uploading: false, extracting: false, error: '', arrival_date: '', departure_date: '', passengers: [], route: '', flights: '' });
   const [approvedPlan, setApprovedPlan] = useState(false);
   const [showCompare, setShowCompare] = useState(false);
   useEffect(() => { try { const saved = window.sessionStorage.getItem('visitor_care_sponsor'); if (saved) { const p = JSON.parse(saved); if (p?.travelers) setSponsor((s) => ({ ...s, travelers: p.travelers })); } } catch {} (async () => { try { const ok = await base44.auth.isAuthenticated(); setSignedIn(!!ok); if (ok) { const me = await base44.auth.me(); if (me?.email) setSponsor((s) => ({ ...s, email: me.email, name: me.display_name || me.full_name || me.name || s.name })); } } catch {} })(); }, []);
