@@ -98,6 +98,45 @@
       "type": "string",
       "description": "Airline operating the shared ticket (e.g. British Airways)"
     },
+    "flight_legs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "flight": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "scheduled, delayed, gate-change, cancelled, or watching (live data not connected yet)"
+          },
+          "gate": {
+            "type": "string"
+          },
+          "change_note": {
+            "type": "string",
+            "description": "Plain-words note about any delay, gate or schedule change"
+          },
+          "last_checked": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Flight Watch legs for the shared ticket \u2014 one leg per flight segment, each with its status and any change flagged."
+    },
+    "flight_last_checked": {
+      "type": "string",
+      "description": "When MedRevolve last checked the flights on this ticket"
+    },
     "flight_flights": {
       "type": "string",
       "description": "Flight numbers / segments read from the ticket"
