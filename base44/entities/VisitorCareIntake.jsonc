@@ -1,0 +1,161 @@
+{
+  "name": "VisitorCareIntake",
+  "type": "object",
+  "properties": {
+    "sponsor_name": {
+      "type": "string",
+      "description": "Family member (sponsor) full name"
+    },
+    "sponsor_email": {
+      "type": "string",
+      "format": "email",
+      "description": "Sponsor email address"
+    },
+    "signin_method": {
+      "type": "string",
+      "enum": [
+        "google",
+        "email_link"
+      ],
+      "description": "How the sponsor signed in"
+    },
+    "travelers_count": {
+      "type": "integer",
+      "description": "1 or 2 parents covered"
+    },
+    "traveler1_name": {
+      "type": "string"
+    },
+    "traveler1_date_of_birth": {
+      "type": "string",
+      "format": "date"
+    },
+    "traveler1_passport_number": {
+      "type": "string"
+    },
+    "traveler1_passport_issue_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "traveler1_passport_expiry_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "traveler1_nationality": {
+      "type": "string"
+    },
+    "traveler1_passport_file_url": {
+      "type": "string"
+    },
+    "traveler2_name": {
+      "type": "string"
+    },
+    "traveler2_date_of_birth": {
+      "type": "string",
+      "format": "date"
+    },
+    "traveler2_passport_number": {
+      "type": "string"
+    },
+    "traveler2_passport_issue_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "traveler2_passport_expiry_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "traveler2_nationality": {
+      "type": "string"
+    },
+    "traveler2_passport_file_url": {
+      "type": "string"
+    },
+    "arrival_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "departure_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "stay_months": {
+      "type": "integer",
+      "description": "Stay length in months, 1 to 6"
+    },
+    "stay_days": {
+      "type": "integer",
+      "description": "Exact stay length in days"
+    },
+    "stay_city": {
+      "type": "string"
+    },
+    "stay_state": {
+      "type": "string"
+    },
+    "need_main": {
+      "type": "string",
+      "description": "What they most need cover for, in plain words"
+    },
+    "need_main_other": {
+      "type": "string"
+    },
+    "care_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Kinds of care or treatments they might need"
+    },
+    "doctor_visits_expected": {
+      "type": "string",
+      "description": "Roughly how many times they expect to see a doctor"
+    },
+    "recommended_plan": {
+      "type": "string"
+    },
+    "selected_plan": {
+      "type": "string"
+    },
+    "estimated_total": {
+      "type": "number",
+      "description": "Estimated total premium for the exact stay, in USD"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "in_progress",
+        "options_prepared",
+        "resolved"
+      ],
+      "default": "new"
+    },
+    "notification_sent": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "sponsor_name",
+    "sponsor_email"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
