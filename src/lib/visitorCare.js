@@ -17,6 +17,7 @@
 export const LEAD_PLAN_ID = 'visitorsecure';
 export const ATLAS_PLAN_ID = 'atlas';
 export const STAY_DAYS = 171;
+export const VS_RATES = [{maxAge:64,monthly:29.82},{maxAge:69,monthly:53.41},{maxAge:79,monthly:88.8},{maxAge:200,monthly:145.5}];
 
 export function stayDaysBetween(arrivalDate, departureDate) {
   if (!arrivalDate || !departureDate) return 0;
