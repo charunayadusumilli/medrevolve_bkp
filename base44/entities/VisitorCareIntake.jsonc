@@ -149,6 +149,13 @@
       },
       "description": "MedRevolve programs the family asked to hear more about during the stay"
     },
+    "help_with": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "What MedRevolve should handle: insurance purchase, telehealth visits, pharmacy/refill help, claims help, one family paperwork file"
+    },
     "chosen_path": {
       "type": "string",
       "description": "Comfort first or Full cover"
