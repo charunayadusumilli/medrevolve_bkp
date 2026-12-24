@@ -14,7 +14,14 @@ function text(v) {
 
 // Only what a parent needs to see. Never passport numbers, dates of birth or file references.
 const PORTAL_URL = 'https://worldtrips.my.site.com/MemberPortal';
-// __COV__
+function visitorSecureCoverage(record) {
+  const status = text(record.policy_status);
+  const hasPolicy = status === 'purchased' || status === 'active' || text(record.insurance_status) === 'active';
+  if (!hasPolicy && !text(record.policy_id_card_url) && !text(record.policy_certificate_url)) return null;
+  const planName = text(record.insurance_plan_name);
+  if (planName && planName.toLowerCase().indexOf('visitorsecure') === -1) return null;
+// __COV2__
+}
 
 function parentPayload(record, which, cardUrl, policyUrls) {
   const n = which === 2 ? 2 : 1;
