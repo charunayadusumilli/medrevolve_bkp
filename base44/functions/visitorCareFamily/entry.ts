@@ -44,6 +44,28 @@ function visitorSecureCoverage(record) {
   };
 }
 
+function prettyShort(v) { const s = text(v); if (!s) return ''; const d = new Date(s.length <= 10 ? s + 'T12:00:00' : s); if (Number.isNaN(d.getTime())) return s; return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
+
+// Ask Hanu: instant answers come ONLY from this family's own file.
+// Anything the file cannot answer returns null, and the question is
+// saved as a TravelHelpRequest for the MedRevolve team instead.
+function instantAnswer(record, question) {
+  const q = String(question || '').toLowerCase();
+  const cov = visitorSecureCoverage(record);
+  const hasPolicy = !!cov;
+  const cert = text(record.policy_certificate_number);
+  const from = prettyShort(record.arrival_date);
+  const to = prettyShort(record.departure_date);
+  if (q.includes('emergency') || q.includes('911') || q.includes('urgent') || q.includes('chest pain') || q.includes('breathing') || q.includes('hurt') || q.includes('accident')) return 'If it is an emergency - chest pain, trouble breathing, a bad fall or anything that cannot wait - call 911 straight away. For anything else, call MedRevolve first, before you go for care: (877) 999-9062, in Telugu, Hindi or English. We will guide you to the right care.';
+  if (q.includes('certificate number') || q.includes('cert number') || q.includes('policy number') || q.includes('member number')) return cert ? 'Your certificate number is ' + cert + '. Use it to log in to the WorldTrips Member Portal.' : 'No certificate number is on file yet - your cover is still being arranged. Once the policy is bought, the number will show here and on your insurance card.';
+  if (q.includes('cover date') || q.includes('when am i covered') || q.includes('when is my cover') || q.includes('cover until') || q.includes('how long') || q.includes('dates')) return (from || to) ? 'Your cover dates are ' + (from || 'to be confirmed') + (to ? ' to ' + to : '') + '.' : 'Your cover dates are not set yet - they will be the dates of the stay, once the trip dates are confirmed.';
+  if (q.includes('covered') || q.includes('coverage') || q.includes('what does') || q.includes('benefit') || q.includes('what am i covered')) {
+    if (!hasPolicy) return 'Your cover is still being arranged - no policy has been bought yet, so there are no cover amounts to show. Once it is bought, the full What this cover includes panel will show here.';
+    return 'You are covered by ' + cov.plan_name + ' (certificate ' + (cert || 'on your card') + '), ' + from + ' to ' + to + '. Emergencies and new illness or injury: up to $50,000 (the plan maximum), $100 deductible per injury or illness. Emergency room: up to $375 per incident, deductible waived. Hospital stay: up to $1,450, up to 30 days. Doctor / urgent care visits: up to $70 per visit. Prescriptions: up to $150. Emergency dental: up to $550. Emergency medical evacuation: up to $100,000. Repatriation: up to $25,000. COVID-19 is covered as any other illness. Conditions already had (like diabetes or blood pressure) are covered for a sudden, acute flare - not for routine care. Call us first on (877) 999-9062 and we will guide you.';
+  }
+// __ASK2__
+}
+
 function parentPayload(record, which, cardUrl, policyUrls) {
   const n = which === 2 ? 2 : 1;
   const rawName = text(record['traveler' + n + '_name']);
