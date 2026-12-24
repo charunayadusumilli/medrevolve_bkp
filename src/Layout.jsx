@@ -15,6 +15,7 @@ import BookDemoLink from '@/components/BookDemoLink';
 import WhatsAppLink from '@/components/WhatsAppLink';
 import ConnectNow from '@/components/ConnectNow';
 import ThemeToggle from '@/components/dtc/ThemeToggle';
+import MedRevolveLogo from '@/components/MedRevolveLogo';
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem,
   DropdownMenuSeparator, DropdownMenuTrigger
@@ -82,7 +83,7 @@ export default function Layout({ children }) {
   const isApp = domain === 'APP';
   const NAV_LINKS = isApp ? DTC_NAV : B2B_NAV;
   const ctaLabel = isApp ? 'Get started' : 'Book a Demo';
-  const ctaColor = isApp ? '#1B2421' : '#A66B3C';
+  const ctaColor = isApp ? '#4A6741' : '#A66B3C'; // Visitor Care / medrevolve.com brand: forest green, gold accent
 
   // All non-medrevolve.com domains — show nothing, no branding, no links
   if (domain === 'DOWN') {
@@ -103,7 +104,7 @@ export default function Layout({ children }) {
       <ConnectNow floating />
 
       {/* Top bar — demo booking (phone line retired) */}
-      <div className="bg-[#0A0A0A] border-b border-white/5 text-white py-2 px-4 sticky top-0 z-[60]">
+      <div className="bg-[#22302A] border-b border-[#C9A46A]/30 text-white py-2 px-4 sticky top-0 z-[60]">
         <div className="flex items-center justify-center gap-x-5 gap-y-1 flex-wrap text-center">
           <BookDemoLink
             className="inline-flex items-center gap-2 text-sm font-semibold hover:opacity-80 transition-opacity">
@@ -132,11 +133,8 @@ export default function Layout({ children }) {
           <div className="flex items-center justify-between h-16">
 
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-2.5 flex-shrink-0">
-              <div className="w-8 h-8 bg-[#0A0A0A] flex items-center justify-center rounded-sm">
-                <span className="text-white font-black text-[11px] tracking-tight">MR</span>
-              </div>
-              <span className="text-base font-bold text-[#0A0A0A] dark:text-white tracking-tight">MedRevolve</span>
+            <Link to="/" className="flex items-center gap-2.5 flex-shrink-0" aria-label="MedRevolve home">
+              <MedRevolveLogo size={32} />
             </Link>
 
             {/* Desktop Nav */}
@@ -161,7 +159,7 @@ export default function Layout({ children }) {
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="ghost" size="sm" className="hidden sm:flex items-center gap-2 text-gray-600 hover:text-gray-900">
-                      <div className="w-7 h-7 rounded-full bg-gray-900 flex items-center justify-center text-white text-xs font-bold">
+                      <div className="w-7 h-7 rounded-full bg-[#4A6741] flex items-center justify-center text-white text-xs font-bold">
                         {(user.full_name || user.email)?.[0]?.toUpperCase() || 'U'}
                       </div>
                       <ChevronDown className="w-3 h-3" />
@@ -221,11 +219,8 @@ export default function Layout({ children }) {
                 <SheetContent side="right" className="w-full max-w-sm bg-white border-l border-gray-100 p-0">
                   <div className="flex flex-col h-full">
                     <div className="flex items-center p-5 border-b border-gray-100">
-                      <Link to="/" className="flex items-center gap-2.5" onClick={closeMenu}>
-                        <div className="w-7 h-7 bg-[#0A0A0A] flex items-center justify-center rounded-sm">
-                          <span className="text-white font-black text-[10px]">MR</span>
-                        </div>
-                        <span className="font-bold text-[#0A0A0A]">MedRevolve</span>
+                      <Link to="/" className="flex items-center gap-2.5" onClick={closeMenu} aria-label="MedRevolve home">
+                        <MedRevolveLogo size={28} />
                       </Link>
                     </div>
                     <nav className="flex-1 p-5 space-y-1">
@@ -244,7 +239,7 @@ export default function Layout({ children }) {
                     </nav>
                     <div className="p-5 border-t border-gray-100 space-y-3">
                       <BookDemoLink onClick={closeMenu}
-                        className="flex items-center justify-center gap-2 w-full bg-gray-900 text-white font-semibold rounded-sm py-3 text-sm">
+                        className="flex items-center justify-center gap-2 w-full bg-[#4A6741] text-white font-semibold rounded-xl py-3 text-sm">
                         <CalendarCheck className="w-4 h-4" /> {ctaLabel}
                       </BookDemoLink>
                       {user ? (
@@ -273,17 +268,14 @@ export default function Layout({ children }) {
       <main>{children}</main>
 
       {/* Footer */}
-      <footer className="bg-[#0A0A0A] text-white border-t border-white/5">
+      <footer className="bg-[#22302A] text-white border-t border-[#C9A46A]/30">
         <div className="max-w-7xl mx-auto px-6 lg:px-16 py-14">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
 
             {/* Brand */}
             <div>
               <div className="flex items-center gap-2.5 mb-4">
-                <div className="w-7 h-7 bg-white flex items-center justify-center rounded-sm">
-                  <span className="text-black font-black text-[10px]">MR</span>
-                </div>
-                <span className="font-bold text-white">MedRevolve</span>
+                <MedRevolveLogo size={28} tone="dark" />
               </div>
               <p className="text-sm text-white/40 leading-relaxed">
                 {isApp
