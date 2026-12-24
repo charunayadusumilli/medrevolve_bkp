@@ -86,6 +86,7 @@ function parentPayload(record, which, cardUrl, policyUrls) {
       carrier_portal_url: text(record.carrier_portal_url) || PORTAL_URL,
       cover_from: text(record.arrival_date),
       cover_to: text(record.departure_date),
+      coverage: visitorSecureCoverage(record),
     },
     telehealth: {
       // Comfort-first IS the telehealth-visits package, so the parent view must agree with the chosen package even for older records stored before the flag was fixed.
@@ -153,7 +154,7 @@ Deno.serve(async (req) => {
           arrival_date: text(r.arrival_date), departure_date: text(r.departure_date), stay_days: days, stay_city: text(r.stay_city), stay_state: text(r.stay_state),
           chosen_path: text(r.chosen_path), telehealth_visits_included: r.telehealth_visits_included === true || r.chosen_path === 'comfort',
           insurance_status: text(r.insurance_status) || 'arranging', insurance_plan_name: text(r.insurance_plan_name),
-          policy_id_card_url: await signedUrl(text(r.policy_id_card_url) || text(r.insurance_card_url)), policy_certificate_url: await signedUrl(r.policy_certificate_url), policy_certificate_number: text(r.policy_certificate_number), policy_status: text(r.policy_status) || 'none', carrier_portal_url: text(r.carrier_portal_url) || 'https://worldtrips.my.site.com/MemberPortal',
+          policy_id_card_url: await signedUrl(text(r.policy_id_card_url) || text(r.insurance_card_url)), policy_certificate_url: await signedUrl(r.policy_certificate_url), policy_certificate_number: text(r.policy_certificate_number), policy_status: text(r.policy_status) || 'none', carrier_portal_url: text(r.carrier_portal_url) || 'https://worldtrips.my.site.com/MemberPortal', coverage: visitorSecureCoverage(r),
           flight_booking_reference: text(r.flight_booking_reference), flight_airline: text(r.flight_airline), flight_route: text(r.flight_route), flight_flights: text(r.flight_flights), flight_outbound_flights: text(r.flight_outbound_flights), flight_return_flights: text(r.flight_return_flights), flight_passengers: Array.isArray(r.flight_passengers) ? r.flight_passengers : [], flight_ticket_file_url: text(r.flight_ticket_file_url), flight_legs: splitLegs(r),
           lead_plan: { name: 'VisitorSecure', total: lead.total, service: lead.service, totalWithService: lead.totalWithService, monthly: lead.monthly, monthlyWithService: lead.monthlyWithService, pricing_basis: lead.basis },
           switch_up_atlas: { name: 'Atlas America', total: atlas.total, service: atlas.service, totalWithService: atlas.totalWithService, monthly: atlas.monthly, monthlyWithService: atlas.monthlyWithService },
