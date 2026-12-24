@@ -33,6 +33,13 @@ function parentPayload(record, which, cardUrl) {
       stay_days: typeof record.stay_days === 'number' ? record.stay_days : null,
       city: text(record.stay_city),
       state: text(record.stay_state),
+      flight_booking_reference: text(record.flight_booking_reference),
+      flight_airline: text(record.flight_airline),
+      flight_route: text(record.flight_route),
+      flight_flights: text(record.flight_flights),
+      flight_passengers: Array.isArray(record.flight_passengers) ? record.flight_passengers : [],
+      flight_legs: Array.isArray(record.flight_legs) ? record.flight_legs : [],
+      flight_last_checked: text(record.flight_last_checked),
     },
     cover: {
       status: coverActive ? 'active' : 'arranging',
@@ -43,7 +50,8 @@ function parentPayload(record, which, cardUrl) {
       card_url: coverActive ? cardUrl : '',
     },
     telehealth: {
-      included: record.telehealth_visits_included === true,
+      // Comfort-first IS the telehealth-visits package, so the parent view must agree with the chosen package even for older records stored before the flag was fixed.
+      included: record.telehealth_visits_included === true || record.chosen_path === 'comfort',
       phone: MEDREVOLVE_PHONE,
     },
   };
