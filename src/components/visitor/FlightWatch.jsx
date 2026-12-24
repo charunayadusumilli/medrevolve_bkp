@@ -1,4 +1,5 @@
 import React from 'react';
+import { buildFlightLegs } from '@/lib/visitorCare';
 import { Plane, Clock, AlertTriangle } from 'lucide-react';
 
 // Flight Watch: once a ticket is on file, MedRevolve follows those flights.
@@ -13,11 +14,8 @@ export function flightLegsFromTicket(t) {
   const legs = Array.isArray(t.flight_legs) && t.flight_legs.length ? t.flight_legs : [];
   if (legs.length) return legs;
   if (!t.flight_booking_reference && !t.flight_route && !t.flight_flights) return [];
-  const label = t.flight_flights || t.flight_route || ('Booking ' + (t.flight_booking_reference || ''));
-  const out = [];
-  if (t.arrival_date) out.push({ flight: label, from: 'Home', to: t.stay_city || 'USA', date: t.arrival_date, status: 'watching', gate: '', change_note: '', last_checked: t.flight_last_checked || '' });
-  if (t.departure_date) out.push({ flight: label, from: t.stay_city || 'USA', to: 'Home', date: t.departure_date, status: 'watching', gate: '', change_note: '', last_checked: t.flight_last_checked || '' });
-  return out;
+  // Outbound flights on the outbound leg only, return flights on the return leg only — never the same list on both. Dates are the US stay window (arrival in the USA to departure from the USA).
+  return buildFlightLegs({ flights: t.flight_flights, route: t.flight_route, arrival_date: t.arrival_date, departure_date: t.departure_date, stay_city: t.stay_city, outbound_flights: t.flight_outbound_flights, return_flights: t.flight_return_flights, outbound_route: t.flight_outbound_route, return_route: t.flight_return_route });
 }
 const STATUS_LABEL = { scheduled: 'On schedule', delayed: 'Delayed', 'gate-change': 'Gate changed', cancelled: 'Cancelled', watching: 'Watching — live status not connected yet' };
 
