@@ -115,6 +115,11 @@ export default function VisitorParentView() {
       <div className="mx-auto w-full max-w-xl px-4 pb-6 pt-6 sm:px-6 sm:pt-10">
         <div className="flex justify-center"><MedRevolveLogo size={36} /></div><MrGoldRule /><p className="mt-3 text-center text-[11px] font-bold uppercase tracking-[0.2em] text-[#4A6741]">MedRevolve · Visitor Care</p>
 
+        <figure className="mt-5 overflow-hidden rounded-3xl border border-[#E8E0D5] bg-white shadow-sm">
+          <div className="overflow-hidden"><img src="https://images.pexels.com/photos/6514796/pexels-photo-6514796.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="A South Asian family photographed together" loading="lazy" className="vg-kenburns h-44 w-full object-cover" /></div>
+          <figcaption className="border-t border-[#E8E0D5] bg-white px-4 py-3 text-center text-sm font-medium text-[#5A6B5A]">Together again — your family is looking after this stay with you.</figcaption>
+        </figure>
+        <p className="mt-2 text-center text-[11px] text-gray-500">Licensed stock photo, not a MedRevolve customer.</p>
         <div className="mt-5 flex items-center gap-3">
           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#E8E0D5]">
             <div
