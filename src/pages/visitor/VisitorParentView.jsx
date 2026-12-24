@@ -4,6 +4,7 @@ import { base44 } from '@/api/base44Client';
 import { ArrowLeft, ArrowRight, Loader2, Heart } from 'lucide-react';
 import JourneyScreen from '@/components/visitor/parent/JourneyScreen';
 import CoverScreen from '@/components/visitor/parent/CoverScreen';
+import AskHanu from '@/components/visitor/AskHanu';
 import { TelehealthScreen, FamilyScreen } from '@/components/visitor/parent/CallScreens';
 import TodayScreen from '@/components/visitor/parent/TodayScreen';
 import TalkToUs from '@/components/visitor/TalkToUs';
@@ -79,6 +80,7 @@ export default function VisitorParentView() {
     'Hello',
     'Your journey',
     'Your cover',
+    'Ask Hanu',
     'A doctor',
     'Your family',
     'For today',
@@ -105,6 +107,7 @@ export default function VisitorParentView() {
     </div>,
     <JourneyScreen key="journey" trip={data.trip} />,
     <CoverScreen key="cover" cover={data.cover} />,
+    <div key="ask" className="vg-rise"><AskHanu recordId={id} token={k} large /></div>,
     <TelehealthScreen key="doctor" phone={data.telehealth.phone} />,
     <FamilyScreen key="family" family={data.family} phone={data.telehealth.phone} />,
     <TodayScreen key="today" trip={data.trip} />,
