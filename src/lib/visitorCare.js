@@ -84,9 +84,11 @@ export function sponsorGreetingName(name) {
   const parts = n.split(/\s+/);
   return parts[0].length <= 1 ? parts.map(cap).join(' ') : cap(parts[0]);
 }
-// VisitorSecure totals from the app's own monthly rates, for the exact
+// VISITORSECURE RECONCILED DEC 2026: verified VisitorsCoverage quote, age 67, 171 days, VisitorSecure 50k/100 ded: Plan 304.44 = 53.41/mo, about 1.77/day as quoted. Old table (163/mo at 65+, 91/mo under 65) was ~3x real and is retired. VS_RATES monthly: under 65 29.82 (0.99/day, estimate, scaled by 53.41/163); 65-69 53.41 (verified); 70-79 88.80 (estimate); 80+ 145.50 (estimate). All estimates until a live quote is pulled; unknown age uses under-65 and is labelled an estimate, never a quote.
+// VisitorSecure totals from the reconciled rates's own monthly rates, for the exact
 // 171-day US stay window, with the 11% MedRevolve service inside one total.
 // monthlyPerPerson: monthly plan price per traveler (m60 under 65, m70 65+).
+export function vsMonthlyForAge(age){const a=(age===null||age===undefined)?0:age;return (VS_RATES.find((b)=>a<=b.maxAge)||VS_RATES[3]).monthly;}
 export function visitorSecureTotals(monthlyPerPerson, days) {
   const monthly = (Array.isArray(monthlyPerPerson) ? monthlyPerPerson : [monthlyPerPerson]).reduce((s, v) => s + (v || 0), 0);
   const total = (monthly / 30) * (days || 0);
