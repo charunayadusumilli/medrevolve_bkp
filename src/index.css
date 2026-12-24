@@ -199,20 +199,34 @@ a, button { transition-timing-function: var(--film-ease); }
 .lane-breathe { animation: lane-breathe 9s ease-in-out infinite; }
 
 /* ── Visitor Care: guide bot + gentle reveals ───────────────────────── */
-@keyframes vg-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+/* Premium, cinematic, calm: slow film-ease motion, soft layered shadows,
+   serif display headings. Everything stays slow and readable for elderly
+   parents; nothing bouncy, nothing fast. Reduced motion turns it all off. */
+@keyframes vg-cinema { from { opacity: 0; transform: translateY(16px) scale(0.995); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes vg-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vg-halo { 0%, 100% { opacity: 0.45; transform: scale(1); } 50% { opacity: 0.75; transform: scale(1.06); } }
+@keyframes vg-shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+.vg-cinema { animation: vg-cinema 1100ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.vg-fade { animation: vg-fade 1200ms ease both; }
+.vg-halo { animation: vg-halo 7s ease-in-out infinite; background: radial-gradient(circle, rgba(201, 164, 106, 0.35) 0%, rgba(201, 164, 106, 0.12) 45%, transparent 70%); }
+.vg-serif { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; }
+.vg-card { box-shadow: 0 1px 2px rgba(45, 58, 45, 0.05), 0 12px 32px -12px rgba(45, 58, 45, 0.18), 0 32px 64px -32px rgba(45, 58, 45, 0.22); }
+.vg-gold-rule { height: 1px; background: linear-gradient(90deg, transparent, #C9A46A 20%, #C9A46A 80%, transparent); background-size: 200% 100%; animation: vg-shimmer 9s linear infinite; }
+.vg-vignette { background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(247, 245, 240, 0.55) 100%); }
+@keyframes vg-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
 @keyframes vg-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
 @keyframes vg-wave { 0%, 70%, 100% { transform: rotate(0deg); } 78% { transform: rotate(-18deg); } 86% { transform: rotate(-5deg); } }
 @keyframes vg-glow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
 @keyframes vg-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes vg-draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes vg-drift { from { transform: scale(1.08) translate3d(0, 0, 0); } to { transform: scale(1.16) translate3d(0, -1.5%, 0); } }
-.vg-bob { animation: vg-bob 3.6s ease-in-out infinite; }
+.vg-bob { animation: vg-bob 5s ease-in-out infinite; }
 .vg-blink { animation: vg-blink 5.4s ease-in-out infinite; transform-origin: center; }
 .vg-wave { animation: vg-wave 4.4s ease-in-out infinite; transform-origin: 52px 34px; }
 .vg-glow { animation: vg-glow 3.6s ease-in-out infinite; }
-.vg-rise { animation: vg-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.vg-rise { animation: vg-rise 1000ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 .vg-draw { animation: vg-draw 900ms cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: top; }
-.vg-drift { animation: vg-drift 42s ease-in-out infinite alternate; }
+.vg-drift { animation: vg-drift 60s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) {
-  .vg-bob, .vg-blink, .vg-wave, .vg-glow, .vg-rise, .vg-draw, .vg-drift { animation: none !important; }
+  .vg-bob, .vg-blink, .vg-wave, .vg-glow, .vg-rise, .vg-draw, .vg-drift, .vg-cinema, .vg-fade, .vg-halo, .vg-gold-rule { animation: none !important; }
 }
