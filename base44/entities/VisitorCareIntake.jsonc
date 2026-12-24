@@ -90,6 +90,14 @@
       },
       "description": "Passenger names read from the flight ticket"
     },
+    "flight_booking_reference": {
+      "type": "string",
+      "description": "Airline booking / PNR for the shared flight ticket (e.g. 2NH4U5). One ticket can carry many travelers; the same reference links every traveler named on it."
+    },
+    "flight_airline": {
+      "type": "string",
+      "description": "Airline operating the shared ticket (e.g. British Airways)"
+    },
     "flight_flights": {
       "type": "string",
       "description": "Flight numbers / segments read from the ticket"
