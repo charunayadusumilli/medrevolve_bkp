@@ -122,6 +122,7 @@ export default function VisitorBackdrop({ step = 0, origin = '', stayCity = '', 
       ))}
       <div className="absolute inset-0 bg-[#F7F5F0]/78" />
       <div className="absolute inset-0 bg-gradient-to-b from-[#F7F5F0]/60 via-[#F7F5F0]/25 to-[#F7F5F0]/85" />
+      <div className="absolute inset-0 vg-vignette" />
     </div>
   );
 }
