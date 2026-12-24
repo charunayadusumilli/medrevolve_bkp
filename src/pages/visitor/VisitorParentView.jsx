@@ -66,7 +66,7 @@ export default function VisitorParentView() {
           <h1 className="mt-4 text-2xl font-bold text-[#2D3A2D]">This page is not open</h1>
           <p className="mt-3 text-lg leading-relaxed text-[#5A6B5A]">{state.error}</p>
           <Link to="/visitor-care" className={`mt-6 ${BIG}`}>
-            Go to Parents Visitor Care
+            Back to your family dashboard
           </Link>
         </div>
       </div>
