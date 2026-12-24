@@ -65,7 +65,7 @@ export default function VisitorParentView() {
           <Heart className="mx-auto h-10 w-10 text-[#4A6741]" />
           <h1 className="mt-4 text-2xl font-bold text-[#2D3A2D]">This page is not open</h1>
           <p className="mt-3 text-lg leading-relaxed text-[#5A6B5A]">{state.error}</p>
-          <Link to="/visitor-care" className={`mt-6 ${BIG}`}>
+          <Link to="/visitor-care/dashboard" className={`mt-6 ${BIG}`}>
             Back to your family dashboard
           </Link>
         </div>
