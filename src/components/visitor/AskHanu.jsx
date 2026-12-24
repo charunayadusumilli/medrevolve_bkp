@@ -70,7 +70,14 @@ export default function AskHanu({ recordId, token = '', large = false }) {
         </div>
       )}
       {loaded && questions.length === 0 && (<p className={large ? 'mt-4 text-lg text-[#5A6B5A]' : 'mt-4 text-sm text-[#5A6B5A]'}>No questions yet for this family - ask your first one below.</p>)}
-// __FORM__
+      <div className="mt-5">
+        <label className={large ? 'text-lg font-bold text-[#2D3A2D]' : 'text-sm font-bold text-[#2D3A2D]'} htmlFor="ask-hanu-text">Your question for Hanu</label>
+        <textarea id="ask-hanu-text" value={text} onChange={(e) => setText(e.target.value)} rows={large ? 3 : 2} placeholder="Type any question about this stay..." className={large ? 'mt-2 w-full rounded-xl border-2 border-[#E8E0D5] p-4 text-xl' : 'mt-1 w-full rounded-xl border-2 border-[#E8E0D5] p-3 text-base'} />
+        {error && <p className="mt-2 text-sm font-semibold text-red-700">{error}</p>}
+        {notice && <p className="mt-2 rounded-xl bg-[#F7F5F0] border border-[#E8E0D5] p-3 font-semibold text-green-800">{notice}</p>}
+        <button type="button" onClick={() => ask(text)} disabled={sending || !text.trim()} className={large ? 'mt-3 flex min-h-[76px] w-full items-center justify-center gap-3 rounded-2xl bg-[#4A6741] px-6 py-5 text-xl font-bold text-white disabled:opacity-60' : 'mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#4A6741] px-6 py-4 text-lg font-bold text-white disabled:opacity-60'}><Send className="h-5 w-5" /> {sending ? 'Asking Hanu...' : 'Ask Hanu'}</button>
+        <p className="mt-3 text-center text-sm text-[#5A6B5A]">Or talk to Hanu now: <a href={TALK_TEL} className="font-bold text-[#4A6741] underline">{TALK_NUMBER}</a> - Telugu, Hindi, English.</p>
+      </div>
     </section>
   );
 }
