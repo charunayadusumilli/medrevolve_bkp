@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Phone, X } from 'lucide-react';
 
-// Talk to us: one tap opens the talk experience with a language choice.
+// Talk to Hanu: one tap opens the talk experience with a language choice.
 // The voice line is hosted on MedRevolve's own number, (833) 633-7385.
 // Honest label: this entry connects to that hosted line. The in-app AI
 // voice guide is being connected, so a live AI conversation in the app is
@@ -56,7 +56,7 @@ export default function TalkToUs({ big = false }) {
           onClick={() => setOpen(true)}
           className={big ? 'flex w-full items-center justify-center gap-3 rounded-2xl bg-[#4A6741] px-6 py-6 text-2xl font-bold text-white shadow-sm hover:bg-[#3D5636]' : 'flex w-full items-center justify-center gap-3 rounded-2xl bg-[#4A6741] px-6 py-4 text-lg font-bold text-white shadow-sm hover:bg-[#3D5636]'}
         >
-          <Phone className="h-7 w-7" /> Talk to us — tap to talk
+          <Phone className="h-7 w-7" /> Talk to Hanu — tap to talk
         </button>
         <p className="mt-2 text-center text-sm text-[#5A6B5A]">Telugu · Hindi · English · {TALK_NUMBER}</p>
       </div>
@@ -64,10 +64,10 @@ export default function TalkToUs({ big = false }) {
   }
 
   return (
-    <div className="mt-6 rounded-3xl border-2 border-[#4A6741] bg-white p-6 text-left shadow-sm">
+    <div className="vg-cinema vg-card mt-6 rounded-3xl border-2 border-[#4A6741] bg-white p-6 text-left">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#4A6741]">Talk to us</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#4A6741]">Talk to Hanu</p>
           <h3 className="mt-1 text-2xl font-bold text-[#2D3A2D]">Choose your language</h3>
         </div>
         <button type="button" onClick={() => setOpen(false)} aria-label="Close the talk panel" className="rounded-full p-2 text-gray-400 hover:bg-[#F7F5F0] hover:text-[#4A6741]"><X className="h-5 w-5" /></button>
@@ -87,7 +87,7 @@ export default function TalkToUs({ big = false }) {
       </div>
       <p className="mt-3 leading-relaxed text-[#5A6B5A]">{ROUTES[need].text}</p>
       <a href={TALK_TEL} className="mt-5 flex w-full items-center justify-center gap-3 rounded-2xl bg-[#4A6741] px-6 py-5 text-xl font-bold text-white hover:bg-[#3D5636]"><Phone className="h-6 w-6" /> Call {TALK_NUMBER}</a>
-      <p className="mt-3 text-sm leading-relaxed text-gray-500">This talk entry connects to MedRevolve's hosted line, {TALK_NUMBER}. The in-app AI voice guide is being connected, so for now the call is the way to talk — no live AI conversation in the app is claimed here. Anything MedRevolve takes down on the call goes into the same family record.</p>
+      <p className="mt-3 text-sm leading-relaxed text-gray-500">Talk to Hanu — Hanu guides first, then connects you to the right specialist or person when needed. This talk entry connects to MedRevolve's hosted line, {TALK_NUMBER}. The in-app AI voice guide is being connected, so for now the call is the way to talk — no live AI conversation in the app is claimed here. Anything MedRevolve takes down on the call goes into the same family record.</p>
     </div>
   );
 }
