@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, User, LogOut, Settings, LayoutDashboard, ChevronDown, FileCheck, CalendarCheck, MessageCircle, Heart } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import { signInWithGoogle } from '@/lib/medrevolveAuth';
 import AnalyticsTracker from '@/components/analytics/AnalyticsTracker';
 import AnswerEngine from '@/components/chat/AnswerEngine';
 import BookDemoLink from '@/components/BookDemoLink';
@@ -204,7 +205,7 @@ export default function Layout({ children }) {
               ) : (
                 <Button variant="ghost" size="sm"
                   className="hidden sm:flex text-sm text-gray-500 hover:text-gray-900"
-                  onClick={() => base44.auth.redirectToLogin(window.location.href)}>
+                  onClick={() => signInWithGoogle(window.location.href)}>
                   <User className="w-4 h-4 mr-1" /> Sign In
                 </Button>
               )}
@@ -256,7 +257,7 @@ export default function Layout({ children }) {
                       ) : (
                         <>
                           <Button variant="outline" className="w-full rounded-sm"
-                            onClick={() => { base44.auth.redirectToLogin(window.location.href); closeMenu(); }}>Sign In</Button>
+                            onClick={() => { signInWithGoogle(window.location.href); closeMenu(); }}>Sign In</Button>
                           <BookDemoLink onClick={closeMenu}>
                             <Button className="w-full text-white rounded-sm font-semibold" style={{ backgroundColor: ctaColor }}>{ctaLabel}</Button>
                           </BookDemoLink>
