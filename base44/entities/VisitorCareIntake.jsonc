@@ -153,6 +153,33 @@
       "type": "string",
       "description": "Flight numbers / segments read from the ticket"
     },
+    "flight_outbound_flights": {
+      "type": "string",
+      "description": "Flight numbers on the way TO the USA only (outbound leg) \u2014 never the return flights"
+    },
+    "flight_return_flights": {
+      "type": "string",
+      "description": "Flight numbers on the way BACK to India only (return leg) \u2014 never the outbound flights"
+    },
+    "flight_outbound_route": {
+      "type": "string",
+      "description": "Route to the USA (origin to the US stay city)"
+    },
+    "flight_return_route": {
+      "type": "string",
+      "description": "Route back from the USA (US stay city to home)"
+    },
+    "traveler3_name": {
+      "type": "string",
+      "description": "Third traveler on a shared ticket, if any \u2014 they get their own member card and their own family file"
+    },
+    "additional_travelers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Extra travelers named on the shared ticket beyond traveler 1 and 2 \u2014 each gets a member card (passport pending)"
+    },
     "arrival_date": {
       "type": "string",
       "format": "date"
