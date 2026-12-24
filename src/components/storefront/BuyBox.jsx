@@ -19,7 +19,7 @@ import { useToast } from '@/components/ui/use-toast';
 export default function BuyBox({ product }) {
   const navigate = useNavigate();
   const rx = isPrescription(product);
-  const intakeOnly = rx || product.category === 'labs';
+  const intakeOnly = rx;
   // A prescription price is shown only when the record publishes one; payment
   // still unlocks after intake and clinician approval.
   const published = priceDisplay(product);
