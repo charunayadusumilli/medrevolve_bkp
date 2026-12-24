@@ -15,6 +15,26 @@
       "type": "string",
       "description": "Optional phone for the family member, so the parent view can offer one-tap calling"
     },
+    "whatsapp_number": {
+      "type": "string",
+      "description": "Sponsor WhatsApp number, as given in the intake (e.g. +1 734-834-0142). Stored so MedRevolve can message the family on WhatsApp about this stay."
+    },
+    "whatsapp_opt_in": {
+      "type": "boolean",
+      "description": "Sponsor explicitly opted in to WhatsApp messages about this stay (checkbox: Message us on WhatsApp about this stay)."
+    },
+    "family_contact_name": {
+      "type": "string",
+      "description": "Another family contact for this stay (e.g. Gautam Nedunuri), shown in the MedRevolve WhatsApp group."
+    },
+    "family_contact_whatsapp_number": {
+      "type": "string",
+      "description": "WhatsApp number for the additional family contact."
+    },
+    "family_contact_whatsapp_opt_in": {
+      "type": "boolean",
+      "description": "Whether the additional family contact opted in to WhatsApp messages about this stay."
+    },
     "signin_method": {
       "type": "string",
       "enum": [
@@ -51,6 +71,14 @@
     "traveler1_passport_file_url": {
       "type": "string"
     },
+    "traveler1_whatsapp_number": {
+      "type": "string",
+      "description": "WhatsApp number for traveler 1, where the family has one."
+    },
+    "traveler1_whatsapp_opt_in": {
+      "type": "boolean",
+      "description": "Traveler 1 opted in to WhatsApp messages about this stay."
+    },
     "traveler2_name": {
       "type": "string"
     },
@@ -74,6 +102,14 @@
     },
     "traveler2_passport_file_url": {
       "type": "string"
+    },
+    "traveler2_whatsapp_number": {
+      "type": "string",
+      "description": "WhatsApp number for traveler 2, where the family has one."
+    },
+    "traveler2_whatsapp_opt_in": {
+      "type": "boolean",
+      "description": "Traveler 2 opted in to WhatsApp messages about this stay."
     },
     "flight_ticket_file_url": {
       "type": "string",
