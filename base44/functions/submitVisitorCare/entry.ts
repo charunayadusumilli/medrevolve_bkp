@@ -43,6 +43,7 @@ Deno.serve(async (req) => {
         '<p><strong>Needs US refills or pharmacy help:</strong> ' + (data.needs_us_refills === true ? 'Yes' : 'No') + '</p>' +
         '<p><strong>Conditions to plan around:</strong> ' + ((data.conditions || []).join(', ') || 'None given') + ' ' + (data.conditions_other || '') + '</p>' +
         '<p><strong>Chosen path:</strong> ' + (data.chosen_path || '') + '</p>' +
+        '<p><strong>What MedRevolve should handle:</strong> ' + ((data.help_with || []).join(', ') || 'Not chosen') + '</p>' +
         '<p><strong>MedRevolve programs they asked to hear more about:</strong> ' + ((data.programs_interest || []).join(', ') || 'None') + '</p>' +
         '<p>Record ID: ' + record.id + '. Please prepare their options for click-to-approve. Nothing has been purchased.</p>';
       await sendEmail(base44, { to: 'rned@medrevolve.com', subject: 'New Parents Visitor Care request — ' + data.sponsor_name, html });
