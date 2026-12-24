@@ -6,6 +6,7 @@ import JourneyScreen from '@/components/visitor/parent/JourneyScreen';
 import CoverScreen from '@/components/visitor/parent/CoverScreen';
 import { TelehealthScreen, FamilyScreen } from '@/components/visitor/parent/CallScreens';
 import TodayScreen from '@/components/visitor/parent/TodayScreen';
+import TalkToUs from '@/components/visitor/TalkToUs';
 import { CARD, SUB, BIG } from '@/components/visitor/parent/parentUi';
 
 // The parent's own simple view of the same family record. No signup, no password.
@@ -94,6 +95,7 @@ export default function VisitorParentView() {
         <button type="button" onClick={() => setScreen(1)} className={`mt-6 ${BIG}`}>
           Show me my journey <ArrowRight className="h-6 w-6" />
         </button>
+        <TalkToUs big />
       </div>
     </div>,
     <JourneyScreen key="journey" trip={data.trip} />,
@@ -143,6 +145,7 @@ export default function VisitorParentView() {
           </div>
         )}
 
+        <TalkToUs />
         <p className="mt-6 text-center text-sm leading-relaxed text-gray-500">
           This page only shows your trip. Your passport details stay private with your family.
         </p>
