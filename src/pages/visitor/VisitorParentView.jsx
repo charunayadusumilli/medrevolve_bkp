@@ -7,6 +7,7 @@ import CoverScreen from '@/components/visitor/parent/CoverScreen';
 import { TelehealthScreen, FamilyScreen } from '@/components/visitor/parent/CallScreens';
 import TodayScreen from '@/components/visitor/parent/TodayScreen';
 import TalkToUs from '@/components/visitor/TalkToUs';
+import BotGuide from '@/components/visitor/BotGuide';
 import { CARD, SUB, BIG } from '@/components/visitor/parent/parentUi';
 
 // The parent's own simple view of the same family record. No signup, no password.
@@ -80,6 +81,7 @@ export default function VisitorParentView() {
     'For today',
   ];
   const last = screens.length - 1;
+  const parentLines = ['Hello — I am Hanu, your guide.', 'Your journey, step by step.', 'Your cover, in simple words.', 'A doctor is one tap away.', 'Your family is close by.', 'For today — a gentle day.'];
 
   const body = [
     <div key="hello" className="vg-rise">
@@ -122,7 +124,8 @@ export default function VisitorParentView() {
           </span>
         </div>
 
-        <main className="mt-6" aria-live="polite">{body[screen]}</main>
+        <main key={screen} className="mt-6 vg-cinema" aria-live="polite">{body[screen]}</main>
+        <BotGuide step={screen} totalSteps={screens.length} line={parentLines[screen]} />
 
         {screen > 0 && (
           <div className="mt-8 flex gap-3">
