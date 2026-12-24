@@ -44,7 +44,7 @@ export default function BotGuide({ step = 0, line }) {
         <button
           type="button"
           onClick={() => setMinimised(false)}
-          aria-label="Show the guide again"
+          aria-label="Show Nova again"
           className="inline-flex items-center gap-2 rounded-full border border-[#E8E0D5] bg-white/90 px-4 py-2 text-sm font-semibold text-[#4A6741] shadow-sm backdrop-blur-sm"
         >
           <svg viewBox="0 0 64 64" className="h-6 w-6" aria-hidden="true">
@@ -52,17 +52,19 @@ export default function BotGuide({ step = 0, line }) {
             <circle cx="26" cy="30.5" r="2.7" fill="#F7F5F0" />
             <circle cx="38" cy="30.5" r="2.7" fill="#F7F5F0" />
           </svg>
-          Show the guide
+          Show Nova
         </button>
       </div>
     );
   }
 
   return (
-    <div className="vg-rise mt-6 flex items-start gap-3 rounded-3xl border border-[#E8E0D5] bg-white/90 p-4 shadow-sm backdrop-blur-sm sm:gap-4 sm:p-5">
-      <BotFace />
+    <div className="vg-cinema mt-6 rounded-3xl border border-[#E8E0D5] bg-white/90 shadow-sm backdrop-blur-sm">
+      <div className="vg-gold-rule rounded-t-3xl" />
+      <div className="flex items-start gap-3 p-4 sm:gap-4 sm:p-5">
+      <div className="relative shrink-0"><div className="vg-halo absolute -inset-3 rounded-full" aria-hidden="true" /><BotFace /></div>
       <div className="min-w-0 flex-1 pt-1">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#4A6741]">Your guide</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#4A6741]">Nova · Your guide</p>
         <p key={text} className="vg-rise mt-1 text-lg leading-snug text-[#2D3A2D] sm:text-xl" aria-live="polite">
           {text}
         </p>
