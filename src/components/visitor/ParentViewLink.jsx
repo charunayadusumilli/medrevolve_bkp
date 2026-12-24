@@ -4,6 +4,10 @@ import { ArrowUpRight, Smartphone } from 'lucide-react';
 
 // One link per parent card. The parent opens their own large-text page — no signup, no password.
 export default function ParentViewLink({ recordId, parent = 1 }) {
+  // A third traveler on a shared ticket has their own family file — never open Parent 1 or 2's view for them.
+  if (parent > 2) {
+    return (<p className="mt-4 rounded-xl bg-[#F7F5F0] p-3 text-sm text-[#5A6B5A]">Also travelling on this ticket — passport pending. This traveler has their own family file; their parent view opens from that file.</p>);
+  }
   const [state, setState] = useState({ loading: true, url: '', error: '' });
 
   useEffect(() => {
