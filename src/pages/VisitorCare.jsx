@@ -13,7 +13,7 @@ import TalkToUs from '@/components/visitor/TalkToUs';
 import FlightWatch from '@/components/visitor/FlightWatch';
 import TravelHelpDoor from '@/components/visitor/TravelHelpDoor';
 import MedRevolveLogo, { MrGoldRule } from '@/components/MedRevolveLogo';
-import { buildFlightLegs, splitFlightNumbers, splitRoute, stayDaysBetween, sponsorGreetingName, LEAD_PLAN_ID, ATLAS_PLAN_ID } from '@/lib/visitorCare';
+import { buildFlightLegs, splitFlightNumbers, splitRoute, stayDaysBetween, sponsorGreetingName, LEAD_PLAN_ID, ATLAS_PLAN_ID, vsMonthlyForAge } from '@/lib/visitorCare';
 
 export const PLANS = [
   { id: 'atlas', name: 'Atlas America', carrier: 'WorldTrips / Tokio Marine HCC', network: 'UnitedHealthcare PPO', max: 'Up to $2M maximum under 65; $50,000 / $100,000 at ages 65-79', acute: 'Acute-onset cover for pre-existing conditions to age 79', m60: 241, m70: 494, tag: 'Best overall', blurb: 'The strongest all-round cover for most visiting parents.' },
@@ -21,7 +21,7 @@ export const PLANS = [
   { id: 'patriot', name: 'Patriot America Plus', carrier: 'IMG', network: 'Comprehensive visitor plan', max: 'Comprehensive limits - see quote', acute: 'No acute-onset cover at age 70+', m60: 226, m70: 431, tag: '', blurb: 'Solid comprehensive cover for younger parents.' },
   { id: 'inf', name: 'INF Elite X', carrier: 'INF', network: 'Comprehensive visitor plan', max: 'Comprehensive limits - see quote', acute: 'Treatment for pre-existing conditions beyond acute onset', m60: 462, m70: 807, tag: 'For pre-existing conditions', blurb: 'For parents who may need treatment for a condition they already have.' },
   { id: 'visitors-protect', name: 'Visitors Protect', carrier: 'Visitors Protect', network: 'Comprehensive visitor plan', max: 'Comprehensive limits - see quote', acute: 'Pre-existing condition cover plus telemedicine', m60: 508, m70: 883, tag: 'Pre-existing + telemedicine', blurb: 'Pre-existing cover with telemedicine included.' },
-  { id: 'visitorsecure', name: 'VisitorSecure', carrier: 'VisitorSecure', network: 'Fixed / limited benefit plan', max: 'Fixed benefit limits - see quote', acute: 'Pays fixed amounts per service', m60: 91, m70: 163, tag: 'Cheapest - basic backstop only', blurb: 'Basic backstop only: it pays fixed amounts per service, not full costs. Only choose this if budget is the main concern.' },
+  { id: 'visitorsecure', name: 'VisitorSecure', carrier: 'VisitorSecure', network: 'Fixed / limited benefit plan', max: 'Fixed benefit limits - see quote', acute: 'Pays fixed amounts per service', m60: 29.82, m70: 53.41, tag: 'Cheapest - basic backstop only', blurb: 'Basic backstop only: it pays fixed amounts per service, not full costs. Only choose this if budget is the main concern.' },
 ];
 
 const US_STATES = ['AL','AK','AZ','AR','CA','CO','CT','DE','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY','DC'];
@@ -75,7 +75,7 @@ export default function VisitorCare() {
   const stayDays = useMemo(() => { if (trip.useExactDates && trip.arrival_date && trip.departure_date) { return stayDaysBetween(trip.arrival_date, trip.departure_date); } return trip.stay_months * 30; }, [trip]);
   const ages = travelers.slice(0, count).map((t) => ageOn(t.date_of_birth, trip.arrival_date || new Date().toISOString().slice(0, 10)));
   const oldestAge = ages.filter((a) => a !== null).length ? Math.max(...ages.filter((a) => a !== null)) : null;
-  function monthlyFor(plan, age) { if (age === null) return plan.m60; if (age < 65) return plan.m60; return plan.m70; }
+  function monthlyFor(plan, age) { if (plan.id === LEAD_PLAN_ID) return vsMonthlyForAge(age); if (age === null) return plan.m60; if (age < 65) return plan.m60; return plan.m70; }
   function planTotals(plan) { const monthly = ages.map((a) => monthlyFor(plan, a)).reduce((s, v) => s + v, 0); const perDay = monthly / 30; const total = perDay * (stayDays || 0); const service = total * 0.11; const monthlyService = monthly * 0.11; return { monthly, perDay, total, total6mo: perDay * 180, service, totalWithService: total + service, monthlyService, monthlyWithService: monthly + monthlyService }; }
   // Fuller-cover upgrade for switch-up / compare only — never the headline.
   const fullerId = useMemo(() => { const pre = answers.need_main.includes('already have') || answers.care_types.includes('Help with a health problem they already have'); const cardiac = answers.care_types.includes('Heart or blood pressure care'); const heart = answers.conditions.includes('Heart condition'); const frequent = answers.doctor_visits === '3 to 5 times' || answers.doctor_visits === 'More than 5 times'; if (pre) return 'inf'; if ((cardiac || heart) && oldestAge !== null && oldestAge >= 65) return 'safe-travels'; if (heart && frequent) return 'safe-travels'; if (oldestAge !== null && oldestAge >= 70) return 'safe-travels'; if (frequent && answers.conditions.length > 0) return 'safe-travels'; return 'atlas'; }, [answers, oldestAge]);
