@@ -6,6 +6,7 @@ import BotGuide from '@/components/visitor/BotGuide';
 import TalkToUs from '@/components/visitor/TalkToUs';
 import FlightWatch from '@/components/visitor/FlightWatch';
 import TravelHelpDoor from '@/components/visitor/TravelHelpDoor';
+import WhatsAppGroup from '@/components/visitor/WhatsAppGroup';
 import ParentViewLink from '@/components/visitor/ParentViewLink';
 import MedRevolveLogo, { MrGoldRule } from '@/components/MedRevolveLogo';
 import { sponsorGreetingName } from '@/lib/visitorCare';
@@ -70,6 +71,7 @@ export default function VisitorFamilyDashboard() {
             <FlightWatch ticket={{ flight_booking_reference: r.flight_booking_reference, flight_airline: r.flight_airline, flight_route: r.flight_route, flight_passengers: r.flight_passengers, flight_flights: r.flight_flights, flight_outbound_flights: r.flight_outbound_flights, flight_return_flights: r.flight_return_flights, arrival_date: r.arrival_date, departure_date: r.departure_date, stay_city: r.stay_city, flight_legs: r.flight_legs }} />
             {r.flight_ticket_file_url && (<p className="mt-3 text-[#5A6B5A]"><a href={r.flight_ticket_file_url} target="_blank" rel="noreferrer" className="font-semibold text-[#4A6741] underline">View the flight ticket</a>{r.flight_booking_reference ? ' — booking ' + r.flight_booking_reference : ''}{r.flight_passengers.length ? ' — shared ticket, passengers: ' + r.flight_passengers.join(', ') : ''}</p>)}
             <TravelHelpDoor recordId={r.id} travelerName={r.members[0]?.name || ''} />
+            <WhatsAppGroup record={r} />
             <div className="mt-6 rounded-2xl border-2 border-[#4A6741] p-6">
               <span className="rounded-full bg-[#4A6741] px-3 py-1 text-xs font-bold text-white">START BASIC — YOUR FIRST OFFER</span>
               <h3 className="mt-3 text-xl font-bold">Start basic today. Switch to complete cover any day.</h3>
