@@ -278,7 +278,9 @@ export default function BuyBox({ product }) {
         ) : (
           <>
             <p className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-sf-accent" /> Reviewed by US-licensed providers</p>
-            <p className="flex items-center gap-2"><Truck className="h-4 w-4 text-sf-accent" /> Free shipping over $50</p>
+            {isLabPanel(product)
+              ? <p className="flex items-center gap-2"><FlaskConical className="h-4 w-4 text-sf-accent" /> Lab requisition and instructions emailed</p>
+              : <p className="flex items-center gap-2"><Truck className="h-4 w-4 text-sf-accent" /> Free shipping over $50</p>}
             {rx && <p className="text-[11px] leading-relaxed">{COMPLIANCE.prescription}</p>}
           </>
         )}
