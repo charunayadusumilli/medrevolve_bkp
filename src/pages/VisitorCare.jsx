@@ -56,8 +56,9 @@ export default function VisitorCare() {
   const [flight, setFlight] = useState({ file_url: '', uploading: false, extracting: false, error: '', arrival_date: '', departure_date: '', passengers: [], route: '', flights: '' });
   const [approvedPlan, setApprovedPlan] = useState(false);
   const [showCompare, setShowCompare] = useState(false);
+  const [additionalCount, setAdditionalCount] = useState(0);
   useEffect(() => { try { const saved = window.sessionStorage.getItem('visitor_care_sponsor'); if (saved) { const p = JSON.parse(saved); if (p?.travelers) setSponsor((s) => ({ ...s, travelers: p.travelers })); } } catch {} (async () => { try { const ok = await base44.auth.isAuthenticated(); setSignedIn(!!ok); if (ok) { const me = await base44.auth.me(); if (me?.email) setSponsor((s) => ({ ...s, email: me.email, name: me.display_name || me.full_name || me.name || s.name })); try { if (window.sessionStorage.getItem('visitor_care_just_signed_in') === '1') { window.sessionStorage.removeItem('visitor_care_just_signed_in'); setStep(2); } } catch {} } } catch {} })(); }, []);
-  const count = sponsor.travelers === 'both' ? 2 : 1;
+  const count = (sponsor.travelers === 'both' ? 2 : 1) + additionalCount;
   const stayDays = useMemo(() => { if (trip.useExactDates && trip.arrival_date && trip.departure_date) { const d = Math.round((new Date(trip.departure_date) - new Date(trip.arrival_date)) / 86400000); return d > 0 ? d : 0; } return trip.stay_months * 30; }, [trip]);
   const ages = travelers.slice(0, count).map((t) => ageOn(t.date_of_birth, trip.arrival_date || new Date().toISOString().slice(0, 10)));
   const oldestAge = ages.filter((a) => a !== null).length ? Math.max(...ages.filter((a) => a !== null)) : null;
@@ -93,6 +94,7 @@ export default function VisitorCare() {
   function googleNext() { setGoogleSigningIn(true); setSponsor((s) => ({ ...s, signin: 'google' })); try { window.sessionStorage.setItem('visitor_care_sponsor', JSON.stringify({ ...sponsor, signin: 'google' })); window.sessionStorage.setItem('visitor_care_just_signed_in', '1'); } catch {} base44.auth.redirectToLogin(window.location.origin + '/visitor-care'); }
   function startNext() { if (!canStart()) { setError('Please add your name and a valid email address.'); return; } setError(''); setSponsor((s) => ({ ...s, signin: 'email_link' })); if (!signedIn) { try { window.sessionStorage.setItem('visitor_care_sponsor', JSON.stringify({ ...sponsor, signin: 'email_link' })); window.sessionStorage.setItem('visitor_care_just_signed_in', '1'); } catch {} base44.auth.redirectToLogin(window.location.origin + '/visitor-care'); return; } setStep(2); }
   function canVault() { return travelers.slice(0, count).some((t) => t.passport_file_url) || !!flight.file_url; }
+  function addFamilyMember() { if (sponsor.travelers !== 'both') { setSponsor((s) => ({ ...s, travelers: 'both' })); } else { setAdditionalCount((c) => c + 1); setTravelers((ts) => [...ts, emptyTraveler()]); } setStep(2); }
   function canPassport() { return travelers.slice(0, count).every((t) => t.name.trim() && t.date_of_birth && t.passport_number.trim() && t.passport_expiry_date); }
   function canTrip() { return trip.arrival_date && stayDays > 0 && stayDays <= 186 && trip.city.trim() && trip.state; }
   function canQuestions() { return answers.need_main && answers.care_types.length > 0 && answers.doctor_visits; }
