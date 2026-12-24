@@ -124,7 +124,7 @@ export default function Layout({ children }) {
 
       {/* Header */}
       <motion.header
-        className={`sticky top-[37px] left-0 right-0 z-50 transition-all duration-300 ${
+        className={`${isVisitorCare ? '' : 'sticky top-[37px]'} left-0 right-0 z-50 transition-all duration-300 ${
           scrolled ? 'bg-white/95 dark:bg-[#0E1512]/95 backdrop-blur-lg shadow-sm border-b border-gray-100 dark:border-white/10' : 'bg-white dark:bg-[#0E1512] border-b border-gray-100 dark:border-white/10'
         }`}
         initial={{ y: -80 }}
@@ -176,6 +176,11 @@ export default function Layout({ children }) {
                     <DropdownMenuItem asChild>
                       <Link to="/PatientPortal" className="cursor-pointer rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2">
                         <LayoutDashboard className="w-4 h-4" /> My Portal
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link to="/visitor-care/dashboard" className="cursor-pointer rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2">
+                        <Heart className="w-4 h-4" /> My family dashboard
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
