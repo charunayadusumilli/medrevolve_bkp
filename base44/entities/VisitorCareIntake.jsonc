@@ -366,6 +366,32 @@
       "type": "string",
       "description": "Private storage reference for the insurance card image. Never a public URL."
     },
+    "policy_id_card_url": {
+      "type": "string",
+      "description": "Policy ID card file (image/PDF) from the purchase confirmation email \u2014 shown on the family dashboard and parent view. Real file only; never a placeholder."
+    },
+    "policy_certificate_url": {
+      "type": "string",
+      "description": "Policy certificate PDF file from the purchase confirmation email \u2014 downloadable from the family dashboard. Real file only; never a placeholder."
+    },
+    "policy_certificate_number": {
+      "type": "string",
+      "description": "Certificate number printed on the insurance ID card \u2014 used to log in to the WorldTrips Member Portal."
+    },
+    "policy_status": {
+      "type": "string",
+      "enum": [
+        "none",
+        "purchased",
+        "active"
+      ],
+      "default": "none",
+      "description": "Policy document status: none = no policy bought yet, purchased = bought and documents on file, active = cover in force."
+    },
+    "carrier_portal_url": {
+      "type": "string",
+      "description": "Carrier member portal URL (WorldTrips Member Portal). Defaults to worldtrips.my.site.com/MemberPortal when empty."
+    },
     "notification_sent": {
       "type": "boolean",
       "default": false
