@@ -13,7 +13,9 @@ function text(v) {
 }
 
 // Only what a parent needs to see. Never passport numbers, dates of birth or file references.
-function parentPayload(record, which, cardUrl) {
+const PORTAL_URL = 'https://worldtrips.my.site.com/MemberPortal';
+
+function parentPayload(record, which, cardUrl, policyUrls) {
   const n = which === 2 ? 2 : 1;
   const rawName = text(record['traveler' + n + '_name']);
   const firstName = rawName ? rawName.split(/\s+/)[0] : '';
@@ -42,12 +44,19 @@ function parentPayload(record, which, cardUrl) {
       flight_last_checked: text(record.flight_last_checked),
     },
     cover: {
-      status: coverActive ? 'active' : 'arranging',
+      status: (coverActive || text(record.policy_status) === 'purchased' || text(record.policy_status) === 'active' || !!(policyUrls && (policyUrls.idCardUrl || policyUrls.certUrl))) ? 'active' : 'arranging',
       plan_name: coverActive ? text(record.insurance_plan_name) : '',
       carrier: coverActive ? text(record.insurance_carrier) : '',
-      policy_number: coverActive ? text(record.insurance_policy_number) : '',
+      policy_number: coverActive ? (text(record.policy_certificate_number) || text(record.insurance_policy_number)) : '',
       valid_to: coverActive ? text(record.insurance_valid_to) : '',
-      card_url: coverActive ? cardUrl : '',
+      card_url: coverActive ? (policyUrls && policyUrls.idCardUrl ? policyUrls.idCardUrl : cardUrl) : '',
+      policy_id_card_url: policyUrls && policyUrls.idCardUrl ? policyUrls.idCardUrl : '',
+      policy_certificate_url: policyUrls && policyUrls.certUrl ? policyUrls.certUrl : '',
+      policy_certificate_number: text(record.policy_certificate_number),
+      policy_status: text(record.policy_status) || 'none',
+      carrier_portal_url: text(record.carrier_portal_url) || PORTAL_URL,
+      cover_from: text(record.arrival_date),
+      cover_to: text(record.departure_date),
     },
     telehealth: {
       // Comfort-first IS the telehealth-visits package, so the parent view must agree with the chosen package even for older records stored before the flag was fixed.
@@ -99,7 +108,8 @@ Deno.serve(async (req) => {
         (Array.isArray(r.flight_passengers) ? r.flight_passengers : []).forEach((n) => push(n, false, true));
         return out;
       };
-      const summarise = (r) => {
+      const signedUrl = async (uri) => { const u = text(uri); if (!u) return ''; if (u.startsWith('http')) return u; try { const s = await base44.asServiceRole.integrations.Core.CreateFileSignedUrl({ file_uri: u, expires_in: 900 }); return s?.signed_url || ''; } catch (e) { console.error('policy document link failed', e?.message || e); return ''; } };
+      const summarise = async (r) => {
         const days = stayDays(r);
         const lead = leadTotals(r); // VisitorSecure, cheapest plan — monthly $91 under 65, $163 at 65+
         const atlas = totals(r, 241, 494); // Atlas America — one switch-up option only, never the lead
@@ -114,13 +124,14 @@ Deno.serve(async (req) => {
           arrival_date: text(r.arrival_date), departure_date: text(r.departure_date), stay_days: days, stay_city: text(r.stay_city), stay_state: text(r.stay_state),
           chosen_path: text(r.chosen_path), telehealth_visits_included: r.telehealth_visits_included === true || r.chosen_path === 'comfort',
           insurance_status: text(r.insurance_status) || 'arranging', insurance_plan_name: text(r.insurance_plan_name),
+          policy_id_card_url: await signedUrl(text(r.policy_id_card_url) || text(r.insurance_card_url)), policy_certificate_url: await signedUrl(r.policy_certificate_url), policy_certificate_number: text(r.policy_certificate_number), policy_status: text(r.policy_status) || 'none', carrier_portal_url: text(r.carrier_portal_url) || 'https://worldtrips.my.site.com/MemberPortal',
           flight_booking_reference: text(r.flight_booking_reference), flight_airline: text(r.flight_airline), flight_route: text(r.flight_route), flight_flights: text(r.flight_flights), flight_outbound_flights: text(r.flight_outbound_flights), flight_return_flights: text(r.flight_return_flights), flight_passengers: Array.isArray(r.flight_passengers) ? r.flight_passengers : [], flight_ticket_file_url: text(r.flight_ticket_file_url), flight_legs: splitLegs(r),
           lead_plan: { name: 'VisitorSecure', total: lead.total, service: lead.service, totalWithService: lead.totalWithService, monthly: lead.monthly, monthlyWithService: lead.monthlyWithService, pricing_basis: lead.basis },
           switch_up_atlas: { name: 'Atlas America', total: atlas.total, service: atlas.service, totalWithService: atlas.totalWithService, monthly: atlas.monthly, monthlyWithService: atlas.monthlyWithService },
           package_shape_note: text(r.package_shape_note) || 'Start basic today. Switch to complete cover any day — you only pay the fuller cover for the days that remain.',
         };
       };
-      return Response.json({ ok: true, email: user.email, records: mine.map(summarise) });
+      return Response.json({ ok: true, email: user.email, records: await Promise.all(mine.map(summarise)) });
     }
 
     if (action === 'link') {
@@ -145,17 +156,13 @@ Deno.serve(async (req) => {
       if (!record || !text(record.parent_token) || text(record.parent_token) !== token) {
         return Response.json({ error: 'This parent link is not valid. Ask your family for a fresh one.' }, { status: 404 });
       }
+      const signedFor = async (uri) => { const u = text(uri); if (!u) return ''; if (u.startsWith('http')) return u; try { const s = await base44.asServiceRole.integrations.Core.CreateFileSignedUrl({ file_uri: u, expires_in: 900 }); return s?.signed_url || ''; } catch (e) { console.error('parent view: card link failed', e?.message || e); return ''; } };
       let cardUrl = '';
       const cardUri = text(record.insurance_card_url);
-      if (record.insurance_status === 'active' && cardUri) {
-        try {
-          const signed = await base44.asServiceRole.integrations.Core.CreateFileSignedUrl({ file_uri: cardUri, expires_in: 900 });
-          cardUrl = signed?.signed_url || '';
-        } catch (e) {
-          console.error('parent view: card link failed', e?.message || e);
-        }
-      }
-      return Response.json({ ok: true, ...parentPayload(record, Number(body.p) === 2 ? 2 : 1, cardUrl) });
+      if (record.insurance_status === 'active' && cardUri) { cardUrl = await signedFor(cardUri); }
+      const policyIdCardUrl = await signedFor(text(record.policy_id_card_url) || cardUri);
+      const policyCertUrl = await signedFor(record.policy_certificate_url);
+      return Response.json({ ok: true, ...parentPayload(record, Number(body.p) === 2 ? 2 : 1, cardUrl, { idCardUrl: policyIdCardUrl, certUrl: policyCertUrl }) });
     }
 
     return Response.json({ error: 'Unknown action.' }, { status: 400 });
