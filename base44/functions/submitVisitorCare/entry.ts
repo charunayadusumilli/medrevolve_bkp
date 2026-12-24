@@ -40,7 +40,10 @@ Deno.serve(async (req) => {
         '<p><strong>MedRevolve telehealth visits for everyday care:</strong> ' + (data.telehealth_visits_included === true ? 'Yes' : data.telehealth_visits_included === false ? 'No' : 'Not answered') + ' — visits arranged through partner providers, subject to provider availability, priced by MedRevolve with the family quote (no visits price in this request).</p>' +
         '<p><strong>Bringing own medications from India:</strong> ' + (data.bringing_medications_from_india || 'Not answered') + '</p>' +
         '<p><strong>Which medications:</strong> ' + (data.medications_list || '—') + '</p>' +
-        '<p><strong>Needs US refills or pharmacy help:</strong> ' + (data.needs_us_refills === true ? 'Yes' : data.needs_us_refills === false ? 'No' : 'Not answered') + '</p>' +
+        '<p><strong>Needs US refills or pharmacy help:</strong> ' + (data.needs_us_refills === true ? 'Yes' : 'No') + '</p>' +
+        '<p><strong>Conditions to plan around:</strong> ' + ((data.conditions || []).join(', ') || 'None given') + ' ' + (data.conditions_other || '') + '</p>' +
+        '<p><strong>Chosen path:</strong> ' + (data.chosen_path || '') + '</p>' +
+        '<p><strong>MedRevolve programs they asked to hear more about:</strong> ' + ((data.programs_interest || []).join(', ') || 'None') + '</p>' +
         '<p>Record ID: ' + record.id + '. Please prepare their options for click-to-approve. Nothing has been purchased.</p>';
       await sendEmail(base44, { to: 'rned@medrevolve.com', subject: 'New Parents Visitor Care request — ' + data.sponsor_name, html });
       notification_sent = true;
