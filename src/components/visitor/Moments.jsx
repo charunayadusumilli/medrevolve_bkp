@@ -9,10 +9,10 @@ const px = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jp
 // real life, in colour, in focus, and the text stays perfectly readable.
 // Honest, descriptive captions only — licensed stock photographs, not customers.
 const TILES = [
-  { id: 36684345, caption: 'Arriving at the airport' },
-  { id: 6514796, caption: 'Together again at home' },
-  { id: 14798020, caption: 'A video call back home' },
-  { id: 11398412, caption: 'A slow walk together' },
+  { id: 3769021, caption: 'Arriving in comfort' },
+  { id: 3768131, caption: 'Together again at home' },
+  { id: 1212984, caption: 'A quiet moment together' },
+  { id: 4225920, caption: 'A slow walk together' },
 ];
 
 export default function Moments() {
@@ -20,7 +20,7 @@ export default function Moments() {
     <section className="mt-8" aria-label="The moments this service is built around">
       <figure className="vg-rise overflow-hidden rounded-3xl border border-[#E8E0D5] bg-white shadow-sm">
         <div className="overflow-hidden">
-          <img src={px(37956311)} alt="An Indian couple in traditional clothing on a walk in a Delhi park" loading="eager" className="vg-kenburns h-56 w-full object-cover sm:h-72" />
+          <img src={px(3762800)} alt="An elegant senior couple together at home in warm natural light" loading="eager" className="vg-kenburns h-56 w-full object-cover sm:h-72" />
         </div>
         <figcaption className="border-t border-[#E8E0D5] bg-white p-5 text-[#2D3A2D]">
           <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#4A6741]">The visit you are planning</p>
